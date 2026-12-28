@@ -1,0 +1,52 @@
+[
+  {
+    "id": "space-create",
+    "kind": "space",
+    "action": "Create"
+  },
+  {
+    "id": "space-update",
+    "kind": "space",
+    "action": "Update"
+  },
+  {
+    "id": "project-create",
+    "kind": "project",
+    "action": "Create"
+  },
+  {
+    "id": "project-update",
+    "kind": "project",
+    "action": "Update"
+  },
+  {
+    "id": "experiment-create",
+    "kind": "experiment",
+    "action": "Create"
+  },
+  {
+    "id": "experiment-update",
+    "kind": "experiment",
+    "action": "Update"
+  },
+  {
+    "id": "sample-create",
+    "kind": "sample",
+    "action": "Create"
+  },
+  {
+    "id": "sample-update",
+    "kind": "sample",
+    "action": "Update"
+  },
+  {
+    "id": "dataset-create",
+    "kind": "dataset",
+    "action": "Create"
+  },
+  {
+    "id": "dataset-update",
+    "kind": "dataset",
+    "action": "Update"
+  }
+]

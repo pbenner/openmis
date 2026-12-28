@@ -1,0 +1,23 @@
+{
+  "format": "openmis.native-mutation-oracle/1",
+  "source_sha256": "f76ed7e3ef0031e3ad5b45de61ec91d48662d3dbe0798dbdd4a3a9cb2db3da3d",
+  "seed_sha256": "0d2d19cc7b8ee3eb4043282e1ac10f977ce63b0a10c6553395b9e6f1b663190e",
+  "server_library_sha256": "a44883f0dc2fb8805c4b5816eae4948ea4826c91ce61314733a5eac54c591e5c",
+  "datastore": "DSS1",
+  "movement_probe": false,
+  "compatibility_certified": false,
+  "runner_artifact": "/home/pbenner/Env/openMIS/artifacts/fixtures/native history lifecycle \u00fc/native_mutation_probe.py",
+  "extra_sources": [
+    {
+      "artifact": "/home/pbenner/Env/openMIS/artifacts/fixtures/native history lifecycle \u00fc/native_history_probe.py",
+      "sha256": "37187ea81f326541e98b2f57eb6ed2bf59c364913873891b3c7288b84d142766"
+    }
+  ],
+  "observation_sha256": "dd3f7ca8a2112934eba97eb3613ffd4e2406f5d7db0ebd51a4e0f6213bb3dd57",
+  "complete": true,
+  "observation_artifact": "artifacts/fixtures/native history lifecycle \u00fc/observation.json",
+  "frozen_observations": "fixtures/openbis-7.0.0/history-observations.json",
+  "native_rule_catalog": "crates/compatibility/src/openbis_7_0/history/rules.json",
+  "native_rule_catalog_sha256": "57a2c9cdd944dfdab41675be2c7633c10cbf85086d0390a9bf1101efc6c348fc",
+  "native_schema_dump": "artifacts/fixtures/openbis-7.0.0/evidence/observations/20261228T004025176489Z/openbis_prod.schema.sql"
+}

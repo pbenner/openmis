@@ -1,0 +1,35 @@
+{
+  "openldap": "2.6.10",
+  "source": "Ubuntu noble-updates APT packages",
+  "mode": "locally extracted; no package scripts or system installation",
+  "packages": [
+    {
+      "package": "ldap-utils_2.6.10+dfsg-0ubuntu0.24.04.1_amd64.deb",
+      "sha256": "3544a55670ffbff4c6915f36bfec473ffd1859964e9d2a74818092472f8b47cc"
+    },
+    {
+      "package": "libargon2-1_0~20190702+dfsg-4build1_amd64.deb",
+      "sha256": "e2c50cb5c50ca598585397f4d4ce43e6f0b5e3ddc212c23b30bdb34ca4a61f66"
+    },
+    {
+      "package": "libldap2_2.6.10+dfsg-0ubuntu0.24.04.1_amd64.deb",
+      "sha256": "7f3f8e565401256f21d5aa562c9f92dbb63537b73aaea6283e4db5264f1598f4"
+    },
+    {
+      "package": "libltdl7_2.4.7-7build1_amd64.deb",
+      "sha256": "02d0d2d7e1bf73f838a92f8df7a9b07b698c837e82bd89aee6a581cf793cd966"
+    },
+    {
+      "package": "libodbc2_2.3.12-1ubuntu0.24.04.1_amd64.deb",
+      "sha256": "95eac9d12c9fe50ed3a8a7bc32ffeb22060d41b224be1e960829baa03faa82a8"
+    },
+    {
+      "package": "libwrap0_7.6.q-33_amd64.deb",
+      "sha256": "36118b862539868408ee056411d6e470068d14c46e5296b29bfb744770f5d2ce"
+    },
+    {
+      "package": "slapd_2.6.10+dfsg-0ubuntu0.24.04.1_amd64.deb",
+      "sha256": "07473bd3e27e49d1b377de0a4fbd5a678bd370a8b41308e15b883b136ec1a1d1"
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "adapter_revision": "2603ac306eb1749b79d3147172ab0e0aa3850f858fe1f321be1541744db1d7a3",
+  "artifacts": {
+    "bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+    "installer_sha256": "c439a332169dce084358a30612f0023f6c56596acc48c94c87514e61f6ac86ef",
+    "server_sha256": "a44883f0dc2fb8805c4b5816eae4948ea4826c91ce61314733a5eac54c591e5c",
+    "source_inventory_sha256": "1e7ecc077e2b431cfbfbbe233c75f545eaee51203229d8ba82fccee626b35e1d"
+  },
+  "runtime": {
+    "build": "7.0.0:1782999440:clean",
+    "java_version": "Temurin 21.0.13.1+2-LTS",
+    "postgresql_version": "18.7 (Debian 18.7-1.pgdg12+5)",
+    "images": {
+      "java": "c862c5db428391582017756c09c9940070d33932830a4f6cc37ac2785077b52e",
+      "postgresql": "6cac465fdb2d06f43c6ea5460c735aeab0040349dde4999a13b5f50ac48cf774"
+    }
+  },
+  "source": null,
+  "databases": {
+    "main": {
+      "configured_database": "openbis_prod",
+      "observed_database": "openbis_prod",
+      "configured_cluster": "7724147100844347403",
+      "observed_cluster": "7724147100844347403",
+      "postgresql_version": "18.7 (Debian 18.7-1.pgdg12+5)",
+      "revision": "213",
+      "catalog": {
+        "rules": {
+          "rows": 77,
+          "sha256": "fcf0bef016b9421609773f43797339afda773c9ac37986aee0a1724734aa6105"
+        },
+        "types": {
+          "rows": 220,
+          "sha256": "5927e03ad3bc2cb6b1da3c31cf9f827c128cc0796e104b478d3ab024eb5ffc38"
+        },
+        "views": {
+          "rows": 12,
+          "sha256": "1246d5f3552ea4a9d4da563607b4f8ef773165beda7d4646280c4b9649c59574"
+        },
+        "columns": {
+          "rows": 884,
+          "sha256": "de0e0ad9a67c44533f4133574b8b7e001575caf3b6b4234e28161e9b66571fd8"
+        },
+        "indexes": {
+          "rows": 305,
+          "sha256": "9e453d996b77f7e7e3962f8e5104ce5192fa9a257dfd1135d25b678c702d5364"
+        },
+        "policies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "routines": {
+          "rows": 51,
+          "sha256": "04d29b826f2aa2bc60a63702bd0f3ffe11dff463a742a15c7dc19083897e3408"
+        },
+        "triggers": {
+          "rows": 742,
+          "sha256": "b04eeea9a28d692ada6415511201060bdc7a676c729f6865ffc1953b218e5d62"
+        },
+        "functions": {
+          "rows": 51,
+          "sha256": "c6f1620af22a54aa6c79f4380cee8858373cd131f16968fdb0ba1a8b499d7051"
+        },
+        "relations": {
+          "rows": 433,
+          "sha256": "cb420f57f50205d90eecdbe12823f1bf43806b6fbbb7ba7d17ece712b6639556"
+        },
+        "sequences": {
+          "rows": 56,
+          "sha256": "21d94a10d5cf58fc44109aa319b9e4639f3bacba8cb204b1c6912842b759227b"
+        },
+        "extensions": {
+          "rows": 1,
+          "sha256": "7de502c586aa12a356d7071dd32b4d93c701ef70a34dbea659a8b3f7234439e8"
+        },
+        "namespaces": {
+          "rows": 1,
+          "sha256": "f6fdf2dc3140704692cfba0b6026be8f612e64aeb97dcc46afc084811fffe130"
+        },
+        "constraints": {
+          "rows": 706,
+          "sha256": "2c79d7c5e4490fb6dcfea9d23751b9f801a1874e2c355bdc329ecdafdb7a505b"
+        },
+        "enum_values": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "type_details": {
+          "rows": 220,
+          "sha256": "18f88b10712da6506d5d23688cc637b4acd5832a8ff6f28f1ef75f6de61d5de6"
+        },
+        "index_details": {
+          "rows": 305,
+          "sha256": "502754555aab8d1914b29ca41a334679f0a981e9b1115a357df7af3f05825392"
+        },
+        "version_records": {
+          "rows": 5,
+          "sha256": "c0bdaf3f91b16947836318606bc27e503d74c3921d40fd8e99e816fc82b0082f"
+        },
+        "relation_details": {
+          "rows": 433,
+          "sha256": "3deef50d2269f6c8ee278f2b12944b1ef3710d7025ca4559934472d7fc7ec73d"
+        }
+      },
+      "residual_materials": [],
+      "registered_stores": {
+        "AFS": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+        "DSS1": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB"
+      },
+      "required_behaviors": [
+        "datatype:ARRAY_INTEGER",
+        "datatype:ARRAY_REAL",
+        "datatype:ARRAY_STRING",
+        "datatype:ARRAY_TIMESTAMP",
+        "datatype:BOOLEAN",
+        "datatype:CONTROLLEDVOCABULARY",
+        "datatype:DATE",
+        "datatype:HYPERLINK",
+        "datatype:INTEGER",
+        "datatype:JSON",
+        "datatype:MULTILINE_VARCHAR",
+        "datatype:REAL",
+        "datatype:SAMPLE",
+        "datatype:TIMESTAMP",
+        "datatype:VARCHAR",
+        "datatype:XML",
+        "native.codegen.continuous-prefix"
+      ]
+    },
+    "messages": {
+      "configured_database": "messages_prod",
+      "observed_database": "messages_prod",
+      "configured_cluster": "7724147100844347403",
+      "observed_cluster": "7724147100844347403",
+      "postgresql_version": "18.7 (Debian 18.7-1.pgdg12+5)",
+      "revision": "001",
+      "catalog": {
+        "rules": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "types": {
+          "rows": 6,
+          "sha256": "8fd46533f03ead795ee729632a529cc49836e61084d3f758bf2913b64ee95be2"
+        },
+        "views": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "columns": {
+          "rows": 16,
+          "sha256": "ac99cdd6818b9f8f6d9fa0e6c9aaebe0e60b958045593b238b91165174fdacb1"
+        },
+        "indexes": {
+          "rows": 10,
+          "sha256": "4e67d8540e35c72465d7398896e44e4c9c402fc6eaadf57b55a85aadccc6e43c"
+        },
+        "policies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "routines": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "triggers": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "functions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "relations": {
+          "rows": 15,
+          "sha256": "70926d41739a19e2e6780a8416c821873606f2883140ffb320e869ace7eb090a"
+        },
+        "sequences": {
+          "rows": 2,
+          "sha256": "678e07f6f2666fc793d8b910fc6c7423439b9803b70a825d1fed87cc8e57dc5a"
+        },
+        "extensions": {
+          "rows": 1,
+          "sha256": "7de502c586aa12a356d7071dd32b4d93c701ef70a34dbea659a8b3f7234439e8"
+        },
+        "namespaces": {
+          "rows": 1,
+          "sha256": "f6fdf2dc3140704692cfba0b6026be8f612e64aeb97dcc46afc084811fffe130"
+        },
+        "constraints": {
+          "rows": 11,
+          "sha256": "a9426d43926e99faee063249d2c3e46dce4159bfd1c88f773d63efa9beb330f6"
+        },
+        "enum_values": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "type_details": {
+          "rows": 6,
+          "sha256": "da77d60540eae42a77f2222f13dcb3a510e966aa3b2358a69d0105a148336b0f"
+        },
+        "index_details": {
+          "rows": 10,
+          "sha256": "9058704b8a12229950b299799fbe5c0f8660606bb1ee5b62fe1e3e368432d6ce"
+        },
+        "version_records": {
+          "rows": 1,
+          "sha256": "a285ccd41a33e0f05f514a988883fb161623e99597dc2e09dad39c076e798d3a"
+        },
+        "relation_details": {
+          "rows": 15,
+          "sha256": "162964a108c26a1dc5a65f1ca5e28508d66ec9c482f23ff65c820dc50471b937"
+        }
+      },
+      "residual_materials": [],
+      "registered_stores": {},
+      "required_behaviors": []
+    },
+    "pathinfo": {
+      "configured_database": "pathinfo_prod",
+      "observed_database": "pathinfo_prod",
+      "configured_cluster": "7724147100844347403",
+      "observed_cluster": "7724147100844347403",
+      "postgresql_version": "18.7 (Debian 18.7-1.pgdg12+5)",
+      "revision": "010",
+      "catalog": {
+        "rules": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "types": {
+          "rows": 20,
+          "sha256": "0ce8e6fa1f90c136d84c29be93b41d69026b845e53fdb4949e879007c3ff66c8"
+        },
+        "views": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "columns": {
+          "rows": 22,
+          "sha256": "31ae3bb53b0f1f266821419f5164dbe1f89221636949a0d8a27bcb0bf9ea6ad9"
+        },
+        "indexes": {
+          "rows": 8,
+          "sha256": "9f2d9a07835ec5e3717a168822ea8a3592f4f4e41f9308cd98eb0cd90cd6e6ac"
+        },
+        "policies": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "routines": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "triggers": {
+          "rows": 4,
+          "sha256": "fd34a2e9bd6cf2ba48d88e360ae345574c36b0546b4ad3baefe5a8b6498a9e48"
+        },
+        "functions": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "relations": {
+          "rows": 15,
+          "sha256": "b0a568ceae360a08391dc0c3b5ff980a0f5b7e813b9eedf44c80aac0a69796d8"
+        },
+        "sequences": {
+          "rows": 2,
+          "sha256": "76c47ff414fb090cf21f02be2930fdd8e2aae0aaaddbfe6883454a3e49892831"
+        },
+        "extensions": {
+          "rows": 1,
+          "sha256": "7de502c586aa12a356d7071dd32b4d93c701ef70a34dbea659a8b3f7234439e8"
+        },
+        "namespaces": {
+          "rows": 1,
+          "sha256": "f6fdf2dc3140704692cfba0b6026be8f612e64aeb97dcc46afc084811fffe130"
+        },
+        "constraints": {
+          "rows": 18,
+          "sha256": "75a2e62c4a07050b7afc8baee82fb3d5435e8227c936889abd4b5325e4b0878c"
+        },
+        "enum_values": {
+          "rows": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "type_details": {
+          "rows": 20,
+          "sha256": "f25fdb2a8b54a39cc07f2db594d5666a03f216120c7f0a548918dbbe629fc04a"
+        },
+        "index_details": {
+          "rows": 8,
+          "sha256": "c9c46b6933123d1e6b1c69ccff02d499be9a8c1d81ef721d102b21fb61f0ddab"
+        },
+        "version_records": {
+          "rows": 1,
+          "sha256": "6008e5322551a57a10b50b5b45296e30430c33c1f682f8dc14813f8179f2d1b6"
+        },
+        "relation_details": {
+          "rows": 15,
+          "sha256": "d4f5dec197b32f4894087c5cd6fd613938788440fcd99461465553cbc2b7a966"
+        }
+      },
+      "residual_materials": [],
+      "registered_stores": {},
+      "required_behaviors": []
+    }
+  },
+  "stores": [
+    {
+      "code": "AFS",
+      "configured_uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+      "observed_uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+      "configured_shares": [
+        "1"
+      ],
+      "observed_shares": [
+        "1"
+      ],
+      "root_identity_verified": true,
+      "layout_verified": true
+    },
+    {
+      "code": "DSS1",
+      "configured_uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+      "observed_uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+      "configured_shares": [
+        "1"
+      ],
+      "observed_shares": [
+        "1"
+      ],
+      "root_identity_verified": true,
+      "layout_verified": true
+    }
+  ],
+  "services": {
+    "as": {
+      "artifact_sha256": "a44883f0dc2fb8805c4b5816eae4948ea4826c91ce61314733a5eac54c591e5c",
+      "configuration_sha256": "885afa4feba1337e3d0ea0caed959e7f960853001a1eb8bf02ad9cd37eaf5310"
+    },
+    "dss": {
+      "artifact_sha256": "650ade30e0c72ecf5d0ec937fbef639b4e67c829c94ab3a5bf16cdb15b0a4625",
+      "configuration_sha256": "d97fd7910661aad878d4e8c92144c9bcc0e2f0472c0bca826e5f2d89b8ce1880"
+    },
+    "afs": {
+      "artifact_sha256": "43497b0cab8a341af37d436b5d91dd5a84ff4098bd1d1ca9812a7f104ffa33d8",
+      "configuration_sha256": "d5c5cbafc4f92010f00cbe778f1b247d51da5eb1ec771831acf74258a99945c0"
+    }
+  },
+  "required_behaviors": [
+    "datatype:ARRAY_INTEGER",
+    "datatype:ARRAY_REAL",
+    "datatype:ARRAY_STRING",
+    "datatype:ARRAY_TIMESTAMP",
+    "datatype:BOOLEAN",
+    "datatype:CONTROLLEDVOCABULARY",
+    "datatype:DATE",
+    "datatype:HYPERLINK",
+    "datatype:INTEGER",
+    "datatype:JSON",
+    "datatype:MULTILINE_VARCHAR",
+    "datatype:REAL",
+    "datatype:SAMPLE",
+    "datatype:TIMESTAMP",
+    "datatype:VARCHAR",
+    "datatype:XML",
+    "native.authorization.v213",
+    "native.codegen.continuous-prefix",
+    "native.history.rules53",
+    "native.storage.dss-afs",
+    "native.values.16"
+  ]
+}

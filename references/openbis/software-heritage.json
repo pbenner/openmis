@@ -1,0 +1,14 @@
+{
+  "version": "7.0.0",
+  "commit": "48c5cfca9c0b251828ba08535e542beb70f5c6e0",
+  "directory": "d336a82aecd26cbf4aeb25437997661341035fb8",
+  "vault_endpoint": "https://archive.softwareheritage.org/api/1/vault/flat/swh:1:dir:d336a82aecd26cbf4aeb25437997661341035fb8/",
+  "vault_response": {
+    "fetch_url": "https://archive.softwareheritage.org/api/1/vault/flat/swh:1:dir:d336a82aecd26cbf4aeb25437997661341035fb8/raw/",
+    "progress_message": "Processing...",
+    "id": 423156540,
+    "status": "pending",
+    "swhid": "swh:1:dir:d336a82aecd26cbf4aeb25437997661341035fb8"
+  },
+  "deferred_version_7_1_0": "exact revision not found (HTTP 404)"
+}

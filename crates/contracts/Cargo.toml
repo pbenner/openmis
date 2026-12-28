@@ -1,0 +1,19 @@
+[package]
+name = "openmis-contracts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+jsonschema = { version = "=0.68.0", default-features = false, features = ["arbitrary-precision"] }
+serde.workspace = true
+serde_json.workspace = true
+
+[[test]]
+name = "wire_values"
+path = "../../tests/contracts/wire_values.rs"
+
+[lints]
+workspace = true
+

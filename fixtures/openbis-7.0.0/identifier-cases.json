@@ -1,0 +1,10 @@
+[
+  {"id":"epoch","epoch_millis":0,"sequence":1},
+  {"id":"millisecond","epoch_millis":1,"sequence":2},
+  {"id":"last-millisecond","epoch_millis":999,"sequence":3},
+  {"id":"first-second","epoch_millis":1000,"sequence":4},
+  {"id":"leap-day","epoch_millis":1709164800000,"sequence":12345},
+  {"id":"year-end","epoch_millis":1735689599999,"sequence":9007199254740993},
+  {"id":"year-start","epoch_millis":1735689600000,"sequence":2147483648},
+  {"id":"long-sequence","epoch_millis":1798452000123,"sequence":9223372036854775807}
+]

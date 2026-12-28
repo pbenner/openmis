@@ -1,0 +1,142 @@
+[
+  {
+    "path": "crates/contracts/src/validation.rs",
+    "literal": "https://openmis.invalid/contracts/",
+    "rationale": "Embedded JSON Schema resource identity. The registry is offline and no request is sent; not an installation endpoint."
+  },
+  {
+    "path": "crates/contracts/src/validation.rs",
+    "literal": "https://json-schema.org/draft/2020-12/schema",
+    "rationale": "Embedded JSON Schema resource identity. The registry is offline and no request is sent; not an installation endpoint."
+  },
+  {
+    "path": "tools/fetch_openbis_archived_source.py",
+    "literal": "https://archive.softwareheritage.org/api/1/revision/",
+    "rationale": "Software Heritage public revision API used by the optional source retrieval tool; reference provenance, not OpenMIS deployment configuration."
+  },
+  {
+    "path": "tools/native_fixture.py",
+    "literal": "http://127.0.0.1:8080",
+    "rationale": "Pinned openBIS native fixture service protocol inside the runner-owned isolated network namespace. The runner creates this topology; host roots and the native mount remain explicit configuration. Not an OpenMIS production endpoint. Evidence: fixtures/manifests/openbis-7.0.0.json."
+  },
+  {
+    "path": "tools/native_fixture.py",
+    "literal": "http://127.0.0.1:8085/afs-server",
+    "rationale": "Pinned openBIS native fixture service protocol inside the runner-owned isolated network namespace. The runner creates this topology; host roots and the native mount remain explicit configuration. Not an OpenMIS production endpoint. Evidence: fixtures/manifests/openbis-7.0.0.json."
+  },
+  {
+    "path": "tools/native_fixture.py",
+    "literal": "http://127.0.0.1",
+    "rationale": "Pinned openBIS native fixture service protocol inside the runner-owned isolated network namespace. The runner creates this topology; host roots and the native mount remain explicit configuration. Not an OpenMIS production endpoint. Evidence: fixtures/manifests/openbis-7.0.0.json."
+  },
+  {
+    "path": "tools/native_fixture.py",
+    "literal": "http://127.0.0.1:8080/openbis/openbis/rmi-application-server-v3.json",
+    "rationale": "Pinned openBIS native fixture service protocol inside the runner-owned isolated network namespace. The runner creates this topology; host roots and the native mount remain explicit configuration. Not an OpenMIS production endpoint. Evidence: fixtures/manifests/openbis-7.0.0.json."
+  },
+  {
+    "path": "tools/native_oracle.py",
+    "literal": "http://127.0.0.1:8081/datastore_server/rmi-data-store-server-v3.json",
+    "rationale": "Pinned native AS/DSS/AFS protocol endpoint inside the fixture-owned isolated network. Matches native_fixture.py topology and the bundled API sources; never used by product clients."
+  },
+  {
+    "path": "tools/native_oracle.py",
+    "literal": "http://127.0.0.1:8080/openbis/openbis/rmi-application-server-v3.json",
+    "rationale": "Pinned native AS/DSS/AFS protocol endpoint inside the fixture-owned isolated network. Matches native_fixture.py topology and the bundled API sources; never used by product clients."
+  },
+  {
+    "path": "tools/native_oracle.py",
+    "literal": "http://127.0.0.1:8085/afs-server/api",
+    "rationale": "Pinned native AS/DSS/AFS protocol endpoint inside the fixture-owned isolated network. Matches native_fixture.py topology and the bundled API sources; never used by product clients."
+  },
+  {
+    "path": "tools/native_oracle.py",
+    "literal": "http://127.0.0.1:8081/datastore_server/session_workspace_file_upload",
+    "rationale": "Pinned native AS/DSS/AFS protocol endpoint inside the fixture-owned isolated network. Matches native_fixture.py topology and the bundled API sources; never used by product clients."
+  },
+  {
+    "path": "tools/native_oracle.py",
+    "literal": "http://127.0.0.1:8081/datastore_server/",
+    "rationale": "Pinned native AS/DSS/AFS protocol endpoint inside the fixture-owned isolated network. Matches native_fixture.py topology and the bundled API sources; never used by product clients."
+  },
+  {
+    "path": "tools/native_oracle.py",
+    "literal": "https://example.invalid/reference/",
+    "rationale": "Synthetic unavailable external dataset reference; no request is made to this address."
+  },
+  {
+    "path": "tools/xtask/src/architecture.rs",
+    "literal": "/home/",
+    "rationale": "Literal scanner pattern, never a path or endpoint used to access resources."
+  },
+  {
+    "path": "tools/xtask/src/architecture.rs",
+    "literal": "/Users/",
+    "rationale": "Literal scanner pattern, never a path or endpoint used to access resources."
+  },
+  {
+    "path": "tools/xtask/src/architecture.rs",
+    "literal": "/opt/",
+    "rationale": "Literal scanner pattern, never a path or endpoint used to access resources."
+  },
+  {
+    "path": "tools/xtask/src/architecture.rs",
+    "literal": "/srv/",
+    "rationale": "Literal scanner pattern, never a path or endpoint used to access resources."
+  },
+  {
+    "path": "tools/xtask/src/architecture.rs",
+    "literal": "/var/",
+    "rationale": "Literal scanner pattern, never a path or endpoint used to access resources."
+  },
+  {
+    "path": "tools/xtask/src/architecture.rs",
+    "literal": "/tmp/",
+    "rationale": "Literal scanner pattern, never a path or endpoint used to access resources."
+  },
+  {
+    "path": "tools/xtask/src/architecture.rs",
+    "literal": "http://",
+    "rationale": "Literal scanner pattern, never a path or endpoint used to access resources."
+  },
+  {
+    "path": "tools/xtask/src/architecture.rs",
+    "literal": "https://",
+    "rationale": "Literal scanner pattern, never a path or endpoint used to access resources."
+  },
+  {
+    "path": "tools/server_fixture.py",
+    "literal": "http://",
+    "rationale": "Protocol scheme only. The isolated test discovers the address from the configured ephemeral listener; no product deployment endpoint or machine root is embedded."
+  },
+  {
+    "path": "dev/auth.providers.example.toml",
+    "literal": "https://research.example.invalid",
+    "rationale": "Reserved .invalid placeholder in an explicitly selected operator example. It is not a compiled endpoint or runtime default and must be replaced for a real deployment."
+  },
+  {
+    "path": "dev/auth.providers.example.toml",
+    "literal": "https://identity.example.invalid",
+    "rationale": "Reserved .invalid placeholder in an explicitly selected operator example. It is not a compiled endpoint or runtime default and must be replaced for a real deployment."
+  },
+  {
+    "path": "dev/auth.providers.example.toml",
+    "literal": "https://research.example.invalid/callback",
+    "rationale": "Reserved .invalid placeholder in an explicitly selected operator example. It is not a compiled endpoint or runtime default and must be replaced for a real deployment."
+  },
+  {
+    "path": "tools/xtask/src/recovery_worker/replay.rs",
+    "literal": "https://receipt-fixture.invalid",
+    "rationale": "Reserved .invalid origin for the in-process HTTP receipt acceptance fixture. Session issuance is controlled fixture setup; no external request is made and no production deployment endpoint is selected."
+  },
+  {
+    "path": "crates/compatibility/src/openbis_7_0/behaviors/normalization.rs",
+    "literal": "http://",
+    "rationale": "Protocol prefix accepted by the pinned native HyperlinkValidationHelper and measured by T040 API probes; contains no deployment host, port or filesystem root."
+  },
+  {
+    "path": "crates/compatibility/src/openbis_7_0/behaviors/normalization.rs",
+    "literal": "https://",
+    "rationale": "Protocol prefix accepted by the pinned native HyperlinkValidationHelper and measured by T040 API probes; contains no deployment host, port or filesystem root."
+  }
+]

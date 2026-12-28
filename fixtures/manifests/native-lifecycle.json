@@ -1,0 +1,23 @@
+{
+  "format": "openmis.native-lifecycle-oracle/1",
+  "sources": {
+    "native_lifecycle_probe.py": {
+      "artifact": "/home/pbenner/Env/openMIS/artifacts/fixtures/native lifecycle nested ü/native_lifecycle_probe.py",
+      "sha256": "3215242463b7bd5a3db18a266a746608b7bbda9c2db5c40afd16125e83404dee"
+    },
+    "native_mutation_probe.py": {
+      "artifact": "/home/pbenner/Env/openMIS/artifacts/fixtures/native lifecycle nested ü/native_mutation_probe.py",
+      "sha256": "38289b023d6290efe399036fdf314cd6c031a76247f85f52234a50edbd9c062b"
+    },
+    "native_lifecycle_physical.py": {
+      "artifact": "/home/pbenner/Env/openMIS/artifacts/fixtures/native lifecycle nested ü/native_lifecycle_physical.py",
+      "sha256": "a9c957b00679d3fead3fa8838bd3b53aa46ab7e85d94f20a600fe5e5984b3f66"
+    }
+  },
+  "seed_sha256": "0d2d19cc7b8ee3eb4043282e1ac10f977ce63b0a10c6553395b9e6f1b663190e",
+  "server_library_sha256": "a44883f0dc2fb8805c4b5816eae4948ea4826c91ce61314733a5eac54c591e5c",
+  "datastore": "DSS1",
+  "compatibility_certified": false,
+  "complete": true,
+  "observation_sha256": "5217b0d0be3268ec0caa1501642f02ec061ef7dd1daaa5fd14f5c2004774e1ed"
+}

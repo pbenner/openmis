@@ -1,0 +1,30 @@
+# Select via [auth] providers_file in the server configuration. No credentials here.
+# All listed providers are required; unsupported modes/configurations fail explicitly.
+origin = "https://research.example.invalid"
+session_ttl_seconds = 28800
+max_sessions = 100000
+max_sessions_per_identity = 32
+max_pending_challenges = 1024
+project_authorization = true
+# Pinned native fixture setting. Other Java matching policies require an adapter.
+project_authorization_users = ".*"
+
+[[providers]]
+id = "institution"
+label = "Institution"
+kind = "oidc"
+endpoint = "https://identity.example.invalid"
+client_id = "openmis"
+client_secret_env = "OPENMIS_AUTH_INSTITUTION_SECRET"
+redirect_uri = "https://research.example.invalid/callback"
+timeout_seconds = 10
+
+[[bindings]]
+provider_id = "institution"
+subject = "replace-with-stable-provider-subject"
+native_user_name = "replace-with-existing-openbis-user"
+
+# LDAP alternative: use kind="ldap", endpoint="ldaps://directory.example.invalid",
+# timeout_seconds=10, and bindings whose subject is the configured distinguished name.
+# Omit client_id, client_secret_env and redirect_uri. ldap:// with start_tls=true is
+# also supported. Plaintext is rejected except explicit numeric loopback test fixtures.

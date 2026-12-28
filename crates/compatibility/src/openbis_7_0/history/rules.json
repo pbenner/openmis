@@ -1,0 +1,320 @@
+[
+  {
+    "name": "content_copies_history_delete",
+    "enabled": "O",
+    "relation": "content_copies",
+    "definition": "CREATE RULE content_copies_history_delete AS\n    ON DELETE TO public.content_copies DO  UPDATE data_set_copies_history SET valid_until_timestamp = CURRENT_TIMESTAMP\n  WHERE ((data_set_copies_history.cc_id)::bigint = (old.id)::bigint);"
+  },
+  {
+    "name": "content_copies_history_insert",
+    "enabled": "O",
+    "relation": "content_copies",
+    "definition": "CREATE RULE content_copies_history_insert AS\n    ON INSERT TO public.content_copies DO  INSERT INTO data_set_copies_history (id, cc_id, data_id, external_code, path, git_commit_hash, git_repository_id, edms_id, edms_code, edms_label, edms_address, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('data_set_copies_history_id_seq'::regclass), new.id, new.data_id, new.external_code, new.path, new.git_commit_hash, new.git_repository_id, new.edms_id, ( SELECT external_data_management_systems.code\n           FROM external_data_management_systems\n          WHERE ((external_data_management_systems.id)::bigint = (new.edms_id)::bigint)), ( SELECT external_data_management_systems.label\n           FROM external_data_management_systems\n          WHERE ((external_data_management_systems.id)::bigint = (new.edms_id)::bigint)), ( SELECT external_data_management_systems.address\n           FROM external_data_management_systems\n          WHERE ((external_data_management_systems.id)::bigint = (new.edms_id)::bigint)), new.pers_id_registerer, new.registration_timestamp);"
+  },
+  {
+    "name": "dataset_experiment_delete",
+    "enabled": "O",
+    "relation": "data_all",
+    "definition": "CREATE RULE dataset_experiment_delete AS\n    ON DELETE TO public.data_all\n   WHERE ((old.expe_id IS NOT NULL) AND (old.samp_id IS NULL)) DO  UPDATE experiment_relationships_history SET valid_until_timestamp = CURRENT_TIMESTAMP\n  WHERE (((experiment_relationships_history.main_expe_id)::bigint = (old.expe_id)::bigint) AND ((experiment_relationships_history.data_id)::bigint = (old.id)::bigint) AND (experiment_relationships_history.valid_until_timestamp IS NULL));"
+  },
+  {
+    "name": "dataset_experiment_insert",
+    "enabled": "O",
+    "relation": "data_all",
+    "definition": "CREATE RULE dataset_experiment_insert AS\n    ON INSERT TO public.data_all\n   WHERE ((new.expe_id IS NOT NULL) AND (new.samp_id IS NULL)) DO ( INSERT INTO experiment_relationships_history (id, main_expe_id, relation_type, data_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('experiment_relationships_history_id_seq'::regclass), new.expe_id, 'OWNER'::text, new.id, 'DATA SET'::text, new.code, new.pers_id_modifier, new.modification_timestamp);\n INSERT INTO data_set_relationships_history (id, main_data_id, relation_type, expe_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('data_set_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.expe_id, 'EXPERIMENT'::text, ( SELECT experiments_all.perm_id\n           FROM experiments_all\n          WHERE ((experiments_all.id)::bigint = (new.expe_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "dataset_experiment_remove_update",
+    "enabled": "O",
+    "relation": "data_all",
+    "definition": "CREATE RULE dataset_experiment_remove_update AS\n    ON UPDATE TO public.data_all\n   WHERE ((old.samp_id IS NULL) AND (new.samp_id IS NOT NULL)) DO ( UPDATE experiment_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((experiment_relationships_history.main_expe_id)::bigint = (old.expe_id)::bigint) AND ((experiment_relationships_history.data_id)::bigint = (old.id)::bigint) AND (experiment_relationships_history.valid_until_timestamp IS NULL));\n UPDATE data_set_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((data_set_relationships_history.main_data_id)::bigint = (old.id)::bigint) AND ((data_set_relationships_history.expe_id)::bigint = (old.expe_id)::bigint) AND (data_set_relationships_history.valid_until_timestamp IS NULL));\n);"
+  },
+  {
+    "name": "dataset_experiment_update",
+    "enabled": "O",
+    "relation": "data_all",
+    "definition": "CREATE RULE dataset_experiment_update AS\n    ON UPDATE TO public.data_all\n   WHERE ((((old.expe_id)::bigint <> (new.expe_id)::bigint) OR (old.samp_id IS NOT NULL)) AND (new.samp_id IS NULL)) DO ( UPDATE experiment_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((experiment_relationships_history.main_expe_id)::bigint = (old.expe_id)::bigint) AND ((experiment_relationships_history.data_id)::bigint = (old.id)::bigint) AND (experiment_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO experiment_relationships_history (id, main_expe_id, relation_type, data_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('experiment_relationships_history_id_seq'::regclass), new.expe_id, 'OWNER'::text, new.id, 'DATA SET'::text, new.code, new.pers_id_modifier, new.modification_timestamp);\n UPDATE data_set_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((data_set_relationships_history.main_data_id)::bigint = (old.id)::bigint) AND ((data_set_relationships_history.expe_id)::bigint = (old.expe_id)::bigint) AND (data_set_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO data_set_relationships_history (id, main_data_id, relation_type, expe_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('data_set_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.expe_id, 'EXPERIMENT'::text, ( SELECT experiments_all.perm_id\n           FROM experiments_all\n          WHERE ((experiments_all.id)::bigint = (new.expe_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "dataset_sample_delete",
+    "enabled": "O",
+    "relation": "data_all",
+    "definition": "CREATE RULE dataset_sample_delete AS\n    ON DELETE TO public.data_all\n   WHERE (old.samp_id IS NOT NULL) DO  UPDATE sample_relationships_history SET valid_until_timestamp = CURRENT_TIMESTAMP\n  WHERE (((sample_relationships_history.main_samp_id)::bigint = (old.samp_id)::bigint) AND ((sample_relationships_history.data_id)::bigint = (old.id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL));"
+  },
+  {
+    "name": "dataset_sample_insert",
+    "enabled": "O",
+    "relation": "data_all",
+    "definition": "CREATE RULE dataset_sample_insert AS\n    ON INSERT TO public.data_all\n   WHERE (new.samp_id IS NOT NULL) DO ( INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, data_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.samp_id, 'OWNER'::text, new.id, 'DATA SET'::text, new.code, new.pers_id_modifier, new.modification_timestamp);\n INSERT INTO data_set_relationships_history (id, main_data_id, relation_type, samp_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('data_set_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.samp_id, 'SAMPLE'::text, ( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (new.samp_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "dataset_sample_remove_update",
+    "enabled": "O",
+    "relation": "data_all",
+    "definition": "CREATE RULE dataset_sample_remove_update AS\n    ON UPDATE TO public.data_all\n   WHERE ((old.samp_id IS NOT NULL) AND (new.samp_id IS NULL)) DO ( UPDATE sample_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((sample_relationships_history.main_samp_id)::bigint = (old.samp_id)::bigint) AND ((sample_relationships_history.data_id)::bigint = (old.id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL));\n UPDATE data_set_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((data_set_relationships_history.main_data_id)::bigint = (old.id)::bigint) AND ((data_set_relationships_history.samp_id)::bigint = (old.samp_id)::bigint) AND (data_set_relationships_history.valid_until_timestamp IS NULL));\n);"
+  },
+  {
+    "name": "dataset_sample_update",
+    "enabled": "O",
+    "relation": "data_all",
+    "definition": "CREATE RULE dataset_sample_update AS\n    ON UPDATE TO public.data_all\n   WHERE ((((old.samp_id)::bigint <> (new.samp_id)::bigint) OR (old.samp_id IS NULL)) AND (new.samp_id IS NOT NULL)) DO ( UPDATE sample_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((sample_relationships_history.main_samp_id)::bigint = (old.samp_id)::bigint) AND ((sample_relationships_history.data_id)::bigint = (old.id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, data_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.samp_id, 'OWNER'::text, new.id, 'DATA SET'::text, new.code, new.pers_id_modifier, new.modification_timestamp);\n UPDATE data_set_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((data_set_relationships_history.main_data_id)::bigint = (old.id)::bigint) AND ((data_set_relationships_history.samp_id)::bigint = (old.samp_id)::bigint) AND (data_set_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO data_set_relationships_history (id, main_data_id, relation_type, samp_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('data_set_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.samp_id, 'SAMPLE'::text, ( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (new.samp_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "data_set_properties_delete",
+    "enabled": "O",
+    "relation": "data_set_properties",
+    "definition": "CREATE RULE data_set_properties_delete AS\n    ON DELETE TO public.data_set_properties\n   WHERE ((((old.value IS NOT NULL) AND (decode(replace(SUBSTRING(old.value FROM 1 FOR 1), '\\'::text, '\\\\'::text), 'escape'::text) <> '\\xefbfbd'::bytea)) OR (old.cvte_id IS NOT NULL) OR (old.samp_prop_id IS NOT NULL) OR (old.integer_array_value IS NOT NULL) OR (old.real_array_value IS NOT NULL) OR (old.string_array_value IS NOT NULL) OR (old.timestamp_array_value IS NOT NULL) OR (old.\"json_value\" IS NOT NULL)) AND (( SELECT data_all.del_id\n           FROM data_all\n          WHERE ((data_all.id)::bigint = (old.ds_id)::bigint)) IS NULL)) DO  INSERT INTO data_set_properties_history (id, ds_id, dstpt_id, value, vocabulary_term, sample, pers_id_author, valid_from_timestamp, valid_until_timestamp, integer_array_value, real_array_value, string_array_value, timestamp_array_value, \"json_value\")\n  VALUES (nextval('data_set_property_id_seq'::regclass), old.ds_id, old.dstpt_id, old.value, ( SELECT ((((t.code)::text || ' ['::text) || (v.code)::text) || ']'::text)\n           FROM (controlled_vocabulary_terms t\n             JOIN controlled_vocabularies v ON (((t.covo_id)::bigint = (v.id)::bigint)))\n          WHERE ((t.id)::bigint = (old.cvte_id)::bigint)), COALESCE((( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (old.samp_prop_id)::bigint)))::character varying, ((old.samp_prop_id)::text)::character varying), old.pers_id_author, old.modification_timestamp, CURRENT_TIMESTAMP, old.integer_array_value, old.real_array_value, old.string_array_value, old.timestamp_array_value, old.\"json_value\");"
+  },
+  {
+    "name": "data_set_properties_update",
+    "enabled": "O",
+    "relation": "data_set_properties",
+    "definition": "CREATE RULE data_set_properties_update AS\n    ON UPDATE TO public.data_set_properties\n   WHERE (((old.value IS NOT NULL) AND (decode(replace(SUBSTRING(old.value FROM 1 FOR 1), '\\'::text, '\\\\'::text), 'escape'::text) <> '\\xefbfbd'::bytea) AND ((old.value)::text <> (new.value)::text)) OR ((old.cvte_id IS NOT NULL) AND ((old.cvte_id)::bigint <> (new.cvte_id)::bigint)) OR ((old.samp_prop_id IS NOT NULL) AND ((old.samp_prop_id)::bigint <> (new.samp_prop_id)::bigint)) OR ((old.integer_array_value IS NOT NULL) AND (old.integer_array_value <> new.integer_array_value)) OR ((old.real_array_value IS NOT NULL) AND (old.real_array_value <> new.real_array_value)) OR ((old.string_array_value IS NOT NULL) AND (old.string_array_value <> new.string_array_value)) OR ((old.timestamp_array_value IS NOT NULL) AND (old.timestamp_array_value <> new.timestamp_array_value)) OR ((old.\"json_value\" IS NOT NULL) AND ((old.\"json_value\")::text <> (new.\"json_value\")::text))) DO  INSERT INTO data_set_properties_history (id, ds_id, dstpt_id, value, vocabulary_term, sample, pers_id_author, valid_from_timestamp, valid_until_timestamp, integer_array_value, real_array_value, string_array_value, timestamp_array_value, \"json_value\")\n  VALUES (nextval('data_set_property_id_seq'::regclass), old.ds_id, old.dstpt_id, old.value, ( SELECT ((((t.code)::text || ' ['::text) || (v.code)::text) || ']'::text)\n           FROM (controlled_vocabulary_terms t\n             JOIN controlled_vocabularies v ON (((t.covo_id)::bigint = (v.id)::bigint)))\n          WHERE ((t.id)::bigint = (old.cvte_id)::bigint)), COALESCE((( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (old.samp_prop_id)::bigint)))::character varying, ((old.samp_prop_id)::text)::character varying), old.pers_id_author, old.modification_timestamp, new.modification_timestamp, old.integer_array_value, old.real_array_value, old.string_array_value, old.timestamp_array_value, old.\"json_value\");"
+  },
+  {
+    "name": "data_relationship_delete",
+    "enabled": "O",
+    "relation": "data_set_relationships_all",
+    "definition": "CREATE RULE data_relationship_delete AS\n    ON DELETE TO public.data_set_relationships_all\n   WHERE (old.del_id IS NULL) DO  UPDATE data_set_relationships_history SET valid_until_timestamp = CURRENT_TIMESTAMP\n  WHERE ((((data_set_relationships_history.main_data_id)::bigint = (old.data_id_parent)::bigint) AND ((data_set_relationships_history.data_id)::bigint = (old.data_id_child)::bigint) AND ((data_set_relationships_history.relation_type)::text = ( SELECT upper((relationship_types.parent_label)::text) AS upper\n           FROM relationship_types\n          WHERE ((relationship_types.id)::bigint = (old.relationship_id)::bigint))) AND (data_set_relationships_history.valid_until_timestamp IS NULL)) OR (((data_set_relationships_history.main_data_id)::bigint = (old.data_id_child)::bigint) AND ((data_set_relationships_history.data_id)::bigint = (old.data_id_parent)::bigint) AND ((data_set_relationships_history.relation_type)::text = ( SELECT upper((relationship_types.child_label)::text) AS upper\n           FROM relationship_types\n          WHERE ((relationship_types.id)::bigint = (old.relationship_id)::bigint))) AND (data_set_relationships_history.valid_until_timestamp IS NULL)));"
+  },
+  {
+    "name": "data_relationship_insert",
+    "enabled": "O",
+    "relation": "data_set_relationships_all",
+    "definition": "CREATE RULE data_relationship_insert AS\n    ON INSERT TO public.data_set_relationships_all\n   WHERE (new.del_id IS NULL) DO ( INSERT INTO data_set_relationships_history (id, main_data_id, relation_type, data_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp, ordinal)\n  VALUES (nextval('data_set_relationships_history_id_seq'::regclass), new.data_id_parent, ( SELECT upper((relationship_types.parent_label)::text) AS upper\n           FROM relationship_types\n          WHERE ((relationship_types.id)::bigint = (new.relationship_id)::bigint)), new.data_id_child, 'DATA SET'::text, ( SELECT data_all.code\n           FROM data_all\n          WHERE ((data_all.id)::bigint = (new.data_id_child)::bigint)), new.pers_id_author, new.modification_timestamp, new.ordinal);\n INSERT INTO data_set_relationships_history (id, main_data_id, relation_type, data_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp, ordinal)\n  VALUES (nextval('data_set_relationships_history_id_seq'::regclass), new.data_id_child, ( SELECT upper((relationship_types.child_label)::text) AS upper\n           FROM relationship_types\n          WHERE ((relationship_types.id)::bigint = (new.relationship_id)::bigint)), new.data_id_parent, 'DATA SET'::text, ( SELECT data_all.code\n           FROM data_all\n          WHERE ((data_all.id)::bigint = (new.data_id_parent)::bigint)), new.pers_id_author, new.modification_timestamp, new.ordinal);\n);"
+  },
+  {
+    "name": "data_relationship_trash_revert_update",
+    "enabled": "O",
+    "relation": "data_set_relationships_all",
+    "definition": "CREATE RULE data_relationship_trash_revert_update AS\n    ON UPDATE TO public.data_set_relationships_all\n   WHERE ((old.del_id IS NOT NULL) AND (new.del_id IS NULL)) DO ( INSERT INTO data_set_relationships_history (id, main_data_id, relation_type, data_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp, ordinal)\n  VALUES (nextval('data_set_relationships_history_id_seq'::regclass), new.data_id_parent, ( SELECT upper((relationship_types.parent_label)::text) AS upper\n           FROM relationship_types\n          WHERE ((relationship_types.id)::bigint = (new.relationship_id)::bigint)), new.data_id_child, 'DATA SET'::text, ( SELECT data_all.code\n           FROM data_all\n          WHERE ((data_all.id)::bigint = (new.data_id_child)::bigint)), new.pers_id_author, new.modification_timestamp, new.ordinal);\n INSERT INTO data_set_relationships_history (id, main_data_id, relation_type, data_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp, ordinal)\n  VALUES (nextval('data_set_relationships_history_id_seq'::regclass), new.data_id_child, ( SELECT upper((relationship_types.child_label)::text) AS upper\n           FROM relationship_types\n          WHERE ((relationship_types.id)::bigint = (new.relationship_id)::bigint)), new.data_id_parent, 'DATA SET'::text, ( SELECT data_all.code\n           FROM data_all\n          WHERE ((data_all.id)::bigint = (new.data_id_parent)::bigint)), new.pers_id_author, new.modification_timestamp, new.ordinal);\n);"
+  },
+  {
+    "name": "data_relationship_trash_update",
+    "enabled": "O",
+    "relation": "data_set_relationships_all",
+    "definition": "CREATE RULE data_relationship_trash_update AS\n    ON UPDATE TO public.data_set_relationships_all\n   WHERE ((new.del_id IS NOT NULL) AND (old.del_id IS NULL)) DO  UPDATE data_set_relationships_history SET valid_until_timestamp = CURRENT_TIMESTAMP\n  WHERE ((((data_set_relationships_history.main_data_id)::bigint = (old.data_id_parent)::bigint) AND ((data_set_relationships_history.data_id)::bigint = (old.data_id_child)::bigint) AND ((data_set_relationships_history.relation_type)::text = ( SELECT upper((relationship_types.parent_label)::text) AS upper\n           FROM relationship_types\n          WHERE ((relationship_types.id)::bigint = (old.relationship_id)::bigint))) AND (data_set_relationships_history.valid_until_timestamp IS NULL)) OR (((data_set_relationships_history.main_data_id)::bigint = (old.data_id_child)::bigint) AND ((data_set_relationships_history.data_id)::bigint = (old.data_id_parent)::bigint) AND ((data_set_relationships_history.relation_type)::text = ( SELECT upper((relationship_types.child_label)::text) AS upper\n           FROM relationship_types\n          WHERE ((relationship_types.id)::bigint = (old.relationship_id)::bigint))) AND (data_set_relationships_history.valid_until_timestamp IS NULL)));"
+  },
+  {
+    "name": "data_relationship_update",
+    "enabled": "O",
+    "relation": "data_set_relationships_all",
+    "definition": "CREATE RULE data_relationship_update AS\n    ON UPDATE TO public.data_set_relationships_all\n   WHERE ((new.del_id IS NULL) AND (old.del_id IS NULL)) DO ( UPDATE data_set_relationships_history SET valid_until_timestamp = CURRENT_TIMESTAMP\n  WHERE ((((data_set_relationships_history.main_data_id)::bigint = (old.data_id_parent)::bigint) AND ((data_set_relationships_history.data_id)::bigint = (old.data_id_child)::bigint) AND ((data_set_relationships_history.relation_type)::text = ( SELECT upper((relationship_types.parent_label)::text) AS upper\n           FROM relationship_types\n          WHERE ((relationship_types.id)::bigint = (old.relationship_id)::bigint))) AND (data_set_relationships_history.valid_until_timestamp IS NULL)) OR (((data_set_relationships_history.main_data_id)::bigint = (old.data_id_child)::bigint) AND ((data_set_relationships_history.data_id)::bigint = (old.data_id_parent)::bigint) AND ((data_set_relationships_history.relation_type)::text = ( SELECT upper((relationship_types.child_label)::text) AS upper\n           FROM relationship_types\n          WHERE ((relationship_types.id)::bigint = (old.relationship_id)::bigint))) AND (data_set_relationships_history.valid_until_timestamp IS NULL)));\n INSERT INTO data_set_relationships_history (id, main_data_id, relation_type, data_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp, ordinal)\n  VALUES (nextval('data_set_relationships_history_id_seq'::regclass), new.data_id_parent, ( SELECT upper((relationship_types.parent_label)::text) AS upper\n           FROM relationship_types\n          WHERE ((relationship_types.id)::bigint = (new.relationship_id)::bigint)), new.data_id_child, 'DATA SET'::text, ( SELECT data_all.code\n           FROM data_all\n          WHERE ((data_all.id)::bigint = (new.data_id_child)::bigint)), new.pers_id_author, new.modification_timestamp, new.ordinal);\n INSERT INTO data_set_relationships_history (id, main_data_id, relation_type, data_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp, ordinal)\n  VALUES (nextval('data_set_relationships_history_id_seq'::regclass), new.data_id_child, ( SELECT upper((relationship_types.child_label)::text) AS upper\n           FROM relationship_types\n          WHERE ((relationship_types.id)::bigint = (new.relationship_id)::bigint)), new.data_id_parent, 'DATA SET'::text, ( SELECT data_all.code\n           FROM data_all\n          WHERE ((data_all.id)::bigint = (new.data_id_parent)::bigint)), new.pers_id_author, new.modification_timestamp, new.ordinal);\n);"
+  },
+  {
+    "name": "experiment_properties_delete",
+    "enabled": "O",
+    "relation": "experiment_properties",
+    "definition": "CREATE RULE experiment_properties_delete AS\n    ON DELETE TO public.experiment_properties\n   WHERE (((old.value IS NOT NULL) AND (decode(replace(SUBSTRING(old.value FROM 1 FOR 1), '\\'::text, '\\\\'::text), 'escape'::text) <> '\\xefbfbd'::bytea)) OR (old.cvte_id IS NOT NULL) OR (old.samp_prop_id IS NOT NULL) OR (old.integer_array_value IS NOT NULL) OR (old.real_array_value IS NOT NULL) OR (old.string_array_value IS NOT NULL) OR (old.timestamp_array_value IS NOT NULL) OR (old.\"json_value\" IS NOT NULL)) DO  INSERT INTO experiment_properties_history (id, expe_id, etpt_id, value, vocabulary_term, sample, pers_id_author, valid_from_timestamp, valid_until_timestamp, integer_array_value, real_array_value, string_array_value, timestamp_array_value, \"json_value\")\n  VALUES (nextval('experiment_property_id_seq'::regclass), old.expe_id, old.etpt_id, old.value, ( SELECT ((((t.code)::text || ' ['::text) || (v.code)::text) || ']'::text)\n           FROM (controlled_vocabulary_terms t\n             JOIN controlled_vocabularies v ON (((t.covo_id)::bigint = (v.id)::bigint)))\n          WHERE ((t.id)::bigint = (old.cvte_id)::bigint)), COALESCE((( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (old.samp_prop_id)::bigint)))::character varying, ((old.samp_prop_id)::text)::character varying), old.pers_id_author, old.modification_timestamp, CURRENT_TIMESTAMP, old.integer_array_value, old.real_array_value, old.string_array_value, old.timestamp_array_value, old.\"json_value\");"
+  },
+  {
+    "name": "experiment_properties_update",
+    "enabled": "O",
+    "relation": "experiment_properties",
+    "definition": "CREATE RULE experiment_properties_update AS\n    ON UPDATE TO public.experiment_properties\n   WHERE (((old.value IS NOT NULL) AND (decode(replace(SUBSTRING(old.value FROM 1 FOR 1), '\\'::text, '\\\\'::text), 'escape'::text) <> '\\xefbfbd'::bytea) AND ((old.value)::text <> (new.value)::text)) OR ((old.cvte_id IS NOT NULL) AND ((old.cvte_id)::bigint <> (new.cvte_id)::bigint)) OR ((old.samp_prop_id IS NOT NULL) AND ((old.samp_prop_id)::bigint <> (new.samp_prop_id)::bigint)) OR ((old.integer_array_value IS NOT NULL) AND (old.integer_array_value <> new.integer_array_value)) OR ((old.real_array_value IS NOT NULL) AND (old.real_array_value <> new.real_array_value)) OR ((old.string_array_value IS NOT NULL) AND (old.string_array_value <> new.string_array_value)) OR ((old.timestamp_array_value IS NOT NULL) AND (old.timestamp_array_value <> new.timestamp_array_value)) OR ((old.\"json_value\" IS NOT NULL) AND ((old.\"json_value\")::text <> (new.\"json_value\")::text))) DO  INSERT INTO experiment_properties_history (id, expe_id, etpt_id, value, vocabulary_term, sample, pers_id_author, valid_from_timestamp, valid_until_timestamp, integer_array_value, real_array_value, string_array_value, timestamp_array_value, \"json_value\")\n  VALUES (nextval('experiment_property_id_seq'::regclass), old.expe_id, old.etpt_id, old.value, ( SELECT ((((t.code)::text || ' ['::text) || (v.code)::text) || ']'::text)\n           FROM (controlled_vocabulary_terms t\n             JOIN controlled_vocabularies v ON (((t.covo_id)::bigint = (v.id)::bigint)))\n          WHERE ((t.id)::bigint = (old.cvte_id)::bigint)), COALESCE((( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (old.samp_prop_id)::bigint)))::character varying, ((old.samp_prop_id)::text)::character varying), old.pers_id_author, old.modification_timestamp, new.modification_timestamp, old.integer_array_value, old.real_array_value, old.string_array_value, old.timestamp_array_value, old.\"json_value\");"
+  },
+  {
+    "name": "experiment_project_delete",
+    "enabled": "O",
+    "relation": "experiments_all",
+    "definition": "CREATE RULE experiment_project_delete AS\n    ON DELETE TO public.experiments_all\n   WHERE (old.proj_id IS NOT NULL) DO  UPDATE project_relationships_history SET valid_until_timestamp = CURRENT_TIMESTAMP\n  WHERE (((project_relationships_history.main_proj_id)::bigint = (old.proj_id)::bigint) AND ((project_relationships_history.expe_id)::bigint = (old.id)::bigint) AND (project_relationships_history.valid_until_timestamp IS NULL));"
+  },
+  {
+    "name": "experiment_project_insert",
+    "enabled": "O",
+    "relation": "experiments_all",
+    "definition": "CREATE RULE experiment_project_insert AS\n    ON INSERT TO public.experiments_all\n   WHERE (new.proj_id IS NOT NULL) DO ( INSERT INTO project_relationships_history (id, main_proj_id, relation_type, expe_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('project_relationships_history_id_seq'::regclass), new.proj_id, 'OWNER'::text, new.id, 'EXPERIMENT'::text, new.perm_id, new.pers_id_modifier, new.modification_timestamp);\n INSERT INTO experiment_relationships_history (id, main_expe_id, relation_type, proj_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('experiment_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.proj_id, 'PROJECT'::text, ( SELECT projects.perm_id\n           FROM projects\n          WHERE ((projects.id)::bigint = (new.proj_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "experiment_project_remove_update",
+    "enabled": "O",
+    "relation": "experiments_all",
+    "definition": "CREATE RULE experiment_project_remove_update AS\n    ON UPDATE TO public.experiments_all\n   WHERE ((old.proj_id IS NOT NULL) AND (new.proj_id IS NULL)) DO ( UPDATE project_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((project_relationships_history.main_proj_id)::bigint = (old.proj_id)::bigint) AND ((project_relationships_history.expe_id)::bigint = (old.id)::bigint) AND (project_relationships_history.valid_until_timestamp IS NULL));\n UPDATE experiment_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((experiment_relationships_history.main_expe_id)::bigint = (old.id)::bigint) AND ((experiment_relationships_history.proj_id)::bigint = (old.proj_id)::bigint) AND (experiment_relationships_history.valid_until_timestamp IS NULL));\n);"
+  },
+  {
+    "name": "experiment_project_update",
+    "enabled": "O",
+    "relation": "experiments_all",
+    "definition": "CREATE RULE experiment_project_update AS\n    ON UPDATE TO public.experiments_all\n   WHERE ((((old.proj_id)::bigint <> (new.proj_id)::bigint) OR (old.proj_id IS NULL)) AND (new.proj_id IS NOT NULL)) DO ( UPDATE project_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((project_relationships_history.main_proj_id)::bigint = (old.proj_id)::bigint) AND ((project_relationships_history.expe_id)::bigint = (old.id)::bigint) AND (project_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO project_relationships_history (id, main_proj_id, relation_type, expe_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('project_relationships_history_id_seq'::regclass), new.proj_id, 'OWNER'::text, new.id, 'EXPERIMENT'::text, new.perm_id, new.pers_id_modifier, new.modification_timestamp);\n UPDATE experiment_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((experiment_relationships_history.main_expe_id)::bigint = (old.id)::bigint) AND ((experiment_relationships_history.proj_id)::bigint = (old.proj_id)::bigint) AND (experiment_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO experiment_relationships_history (id, main_expe_id, relation_type, proj_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('experiment_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.proj_id, 'PROJECT'::text, ( SELECT projects.perm_id\n           FROM projects\n          WHERE ((projects.id)::bigint = (new.proj_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "edms_a_insert_content_copy_history",
+    "enabled": "O",
+    "relation": "external_data_management_systems",
+    "definition": "CREATE RULE edms_a_insert_content_copy_history AS\n    ON UPDATE TO public.external_data_management_systems DO  INSERT INTO data_set_copies_history (id, cc_id, data_id, external_code, path, git_commit_hash, git_repository_id, edms_id, edms_code, edms_label, edms_address, pers_id_author, valid_from_timestamp)  SELECT nextval('data_set_copies_history_id_seq'::regclass) AS nextval,\n            dsch.cc_id,\n            dsch.data_id,\n            dsch.external_code,\n            dsch.path,\n            dsch.git_commit_hash,\n            dsch.git_repository_id,\n            dsch.edms_id,\n            new.code,\n            new.label,\n            new.address,\n            dsch.pers_id_author,\n            CURRENT_TIMESTAMP AS \"current_timestamp\"\n           FROM (data_set_copies_history dsch\n             JOIN external_data_management_systems edms ON (((edms.id)::bigint = (dsch.edms_id)::bigint)))\n          WHERE (((new.id)::bigint = (dsch.edms_id)::bigint) AND (dsch.valid_until_timestamp IS NULL));"
+  },
+  {
+    "name": "edms_b_expire_content_copy_history",
+    "enabled": "O",
+    "relation": "external_data_management_systems",
+    "definition": "CREATE RULE edms_b_expire_content_copy_history AS\n    ON UPDATE TO public.external_data_management_systems DO  UPDATE data_set_copies_history SET valid_until_timestamp = CURRENT_TIMESTAMP\n  WHERE ((data_set_copies_history.valid_until_timestamp IS NULL) AND ((data_set_copies_history.edms_id)::bigint = (new.id)::bigint) AND ((data_set_copies_history.valid_from_timestamp)::timestamp with time zone <> CURRENT_TIMESTAMP));"
+  },
+  {
+    "name": "project_space_insert",
+    "enabled": "O",
+    "relation": "projects",
+    "definition": "CREATE RULE project_space_insert AS\n    ON INSERT TO public.projects\n   WHERE (new.space_id IS NOT NULL) DO  INSERT INTO project_relationships_history (id, main_proj_id, relation_type, space_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('project_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.space_id, 'SPACE'::text, ( SELECT spaces.code\n           FROM spaces\n          WHERE ((spaces.id)::bigint = (new.space_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);"
+  },
+  {
+    "name": "project_space_remove_update",
+    "enabled": "O",
+    "relation": "projects",
+    "definition": "CREATE RULE project_space_remove_update AS\n    ON UPDATE TO public.projects\n   WHERE ((old.space_id IS NOT NULL) AND (new.space_id IS NULL)) DO  UPDATE project_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((project_relationships_history.main_proj_id)::bigint = (old.id)::bigint) AND ((project_relationships_history.space_id)::bigint = (old.space_id)::bigint) AND (project_relationships_history.valid_until_timestamp IS NULL));"
+  },
+  {
+    "name": "project_space_update",
+    "enabled": "O",
+    "relation": "projects",
+    "definition": "CREATE RULE project_space_update AS\n    ON UPDATE TO public.projects\n   WHERE ((((old.space_id)::bigint <> (new.space_id)::bigint) OR (old.space_id IS NULL)) AND (new.space_id IS NOT NULL)) DO ( UPDATE project_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((project_relationships_history.main_proj_id)::bigint = (old.id)::bigint) AND ((project_relationships_history.space_id)::bigint = (old.space_id)::bigint) AND (project_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO project_relationships_history (id, main_proj_id, relation_type, space_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('project_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.space_id, 'SPACE'::text, ( SELECT spaces.code\n           FROM spaces\n          WHERE ((spaces.id)::bigint = (new.space_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "sample_properties_delete",
+    "enabled": "O",
+    "relation": "sample_properties",
+    "definition": "CREATE RULE sample_properties_delete AS\n    ON DELETE TO public.sample_properties\n   WHERE ((((old.value IS NOT NULL) AND (decode(replace(SUBSTRING(old.value FROM 1 FOR 1), '\\'::text, '\\\\'::text), 'escape'::text) <> '\\xefbfbd'::bytea)) OR (old.cvte_id IS NOT NULL) OR (old.samp_prop_id IS NOT NULL) OR (old.integer_array_value IS NOT NULL) OR (old.real_array_value IS NOT NULL) OR (old.string_array_value IS NOT NULL) OR (old.timestamp_array_value IS NOT NULL) OR (old.\"json_value\" IS NOT NULL)) AND (( SELECT samples_all.del_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (old.samp_id)::bigint)) IS NULL)) DO  INSERT INTO sample_properties_history (id, samp_id, stpt_id, value, vocabulary_term, sample, pers_id_author, valid_from_timestamp, valid_until_timestamp, integer_array_value, real_array_value, string_array_value, timestamp_array_value, \"json_value\")\n  VALUES (nextval('sample_property_id_seq'::regclass), old.samp_id, old.stpt_id, old.value, ( SELECT ((((t.code)::text || ' ['::text) || (v.code)::text) || ']'::text)\n           FROM (controlled_vocabulary_terms t\n             JOIN controlled_vocabularies v ON (((t.covo_id)::bigint = (v.id)::bigint)))\n          WHERE ((t.id)::bigint = (old.cvte_id)::bigint)), COALESCE((( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (old.samp_prop_id)::bigint)))::character varying, ((old.samp_prop_id)::text)::character varying), old.pers_id_author, old.modification_timestamp, CURRENT_TIMESTAMP, old.integer_array_value, old.real_array_value, old.string_array_value, old.timestamp_array_value, old.\"json_value\");"
+  },
+  {
+    "name": "sample_properties_update",
+    "enabled": "O",
+    "relation": "sample_properties",
+    "definition": "CREATE RULE sample_properties_update AS\n    ON UPDATE TO public.sample_properties\n   WHERE (((old.value IS NOT NULL) AND (decode(replace(SUBSTRING(old.value FROM 1 FOR 1), '\\'::text, '\\\\'::text), 'escape'::text) <> '\\xefbfbd'::bytea) AND ((old.value)::text <> (new.value)::text)) OR ((old.cvte_id IS NOT NULL) AND ((old.cvte_id)::bigint <> (new.cvte_id)::bigint)) OR ((old.samp_prop_id IS NOT NULL) AND ((old.samp_prop_id)::bigint <> (new.samp_prop_id)::bigint)) OR ((old.integer_array_value IS NOT NULL) AND (old.integer_array_value <> new.integer_array_value)) OR ((old.real_array_value IS NOT NULL) AND (old.real_array_value <> new.real_array_value)) OR ((old.string_array_value IS NOT NULL) AND (old.string_array_value <> new.string_array_value)) OR ((old.timestamp_array_value IS NOT NULL) AND (old.timestamp_array_value <> new.timestamp_array_value)) OR ((old.\"json_value\" IS NOT NULL) AND ((old.\"json_value\")::text <> (new.\"json_value\")::text))) DO  INSERT INTO sample_properties_history (id, samp_id, stpt_id, value, vocabulary_term, sample, pers_id_author, valid_from_timestamp, valid_until_timestamp, integer_array_value, real_array_value, string_array_value, timestamp_array_value, \"json_value\")\n  VALUES (nextval('sample_property_id_seq'::regclass), old.samp_id, old.stpt_id, old.value, ( SELECT ((((t.code)::text || ' ['::text) || (v.code)::text) || ']'::text)\n           FROM (controlled_vocabulary_terms t\n             JOIN controlled_vocabularies v ON (((t.covo_id)::bigint = (v.id)::bigint)))\n          WHERE ((t.id)::bigint = (old.cvte_id)::bigint)), COALESCE((( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (old.samp_prop_id)::bigint)))::character varying, ((old.samp_prop_id)::text)::character varying), old.pers_id_author, old.modification_timestamp, new.modification_timestamp, old.integer_array_value, old.real_array_value, old.string_array_value, old.timestamp_array_value, old.\"json_value\");"
+  },
+  {
+    "name": "sample_child_annotations_update",
+    "enabled": "O",
+    "relation": "sample_relationships_all",
+    "definition": "CREATE RULE sample_child_annotations_update AS\n    ON UPDATE TO public.sample_relationships_all\n   WHERE ((old.del_id IS NULL) AND (new.del_id IS NULL) AND ((old.sample_id_child)::bigint = (new.sample_id_child)::bigint) AND ((old.sample_id_parent)::bigint = (new.sample_id_parent)::bigint) AND (old.child_annotations <> new.child_annotations)) DO  INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, samp_id, entity_kind, entity_perm_id, annotations, pers_id_author, valid_from_timestamp, valid_until_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.sample_id_child, 'CHILD'::text, new.sample_id_parent, 'SAMPLE'::text, ( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (new.sample_id_parent)::bigint)), old.child_annotations, new.pers_id_author, old.modification_timestamp, new.modification_timestamp);"
+  },
+  {
+    "name": "sample_parent_annotations_update",
+    "enabled": "O",
+    "relation": "sample_relationships_all",
+    "definition": "CREATE RULE sample_parent_annotations_update AS\n    ON UPDATE TO public.sample_relationships_all\n   WHERE ((old.del_id IS NULL) AND (new.del_id IS NULL) AND ((old.sample_id_child)::bigint = (new.sample_id_child)::bigint) AND ((old.sample_id_parent)::bigint = (new.sample_id_parent)::bigint) AND (old.parent_annotations <> new.parent_annotations)) DO  INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, samp_id, entity_kind, entity_perm_id, annotations, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.sample_id_parent, 'PARENT'::text, new.sample_id_child, 'SAMPLE'::text, ( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (new.sample_id_child)::bigint)), old.parent_annotations, new.pers_id_author, new.modification_timestamp);"
+  },
+  {
+    "name": "sample_parent_child_delete",
+    "enabled": "O",
+    "relation": "sample_relationships_all",
+    "definition": "CREATE RULE sample_parent_child_delete AS\n    ON DELETE TO public.sample_relationships_all\n   WHERE (old.del_id IS NULL) DO  UPDATE sample_relationships_history SET valid_until_timestamp = CURRENT_TIMESTAMP\n  WHERE ((((sample_relationships_history.main_samp_id)::bigint = (old.sample_id_parent)::bigint) AND ((sample_relationships_history.samp_id)::bigint = (old.sample_id_child)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL)) OR (((sample_relationships_history.main_samp_id)::bigint = (old.sample_id_child)::bigint) AND ((sample_relationships_history.samp_id)::bigint = (old.sample_id_parent)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL)));"
+  },
+  {
+    "name": "sample_parent_child_insert",
+    "enabled": "O",
+    "relation": "sample_relationships_all",
+    "definition": "CREATE RULE sample_parent_child_insert AS\n    ON INSERT TO public.sample_relationships_all\n   WHERE (new.del_id IS NULL) DO ( INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, samp_id, entity_kind, entity_perm_id, annotations, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.sample_id_parent, 'PARENT'::text, new.sample_id_child, 'SAMPLE'::text, ( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (new.sample_id_child)::bigint)), new.parent_annotations, new.pers_id_author, new.modification_timestamp);\n INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, samp_id, entity_kind, entity_perm_id, annotations, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.sample_id_child, 'CHILD'::text, new.sample_id_parent, 'SAMPLE'::text, ( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (new.sample_id_parent)::bigint)), new.child_annotations, new.pers_id_author, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "sample_parent_child_revert_update",
+    "enabled": "O",
+    "relation": "sample_relationships_all",
+    "definition": "CREATE RULE sample_parent_child_revert_update AS\n    ON UPDATE TO public.sample_relationships_all\n   WHERE ((new.del_id IS NULL) AND (old.del_id IS NOT NULL)) DO ( INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, samp_id, entity_kind, entity_perm_id, annotations, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.sample_id_parent, 'PARENT'::text, new.sample_id_child, 'SAMPLE'::text, ( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (new.sample_id_child)::bigint)), new.parent_annotations, new.pers_id_author, new.modification_timestamp);\n INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, samp_id, entity_kind, entity_perm_id, annotations, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.sample_id_child, 'CHILD'::text, new.sample_id_parent, 'SAMPLE'::text, ( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (new.sample_id_parent)::bigint)), new.child_annotations, new.pers_id_author, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "sample_parent_child_update",
+    "enabled": "O",
+    "relation": "sample_relationships_all",
+    "definition": "CREATE RULE sample_parent_child_update AS\n    ON UPDATE TO public.sample_relationships_all\n   WHERE ((new.del_id IS NOT NULL) AND (old.del_id IS NULL)) DO  UPDATE sample_relationships_history SET valid_until_timestamp = CURRENT_TIMESTAMP\n  WHERE ((((sample_relationships_history.main_samp_id)::bigint = (old.sample_id_parent)::bigint) AND ((sample_relationships_history.samp_id)::bigint = (old.sample_id_child)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL)) OR (((sample_relationships_history.main_samp_id)::bigint = (old.sample_id_child)::bigint) AND ((sample_relationships_history.samp_id)::bigint = (old.sample_id_parent)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL)));"
+  },
+  {
+    "name": "sample_container_delete",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_container_delete AS\n    ON DELETE TO public.samples_all\n   WHERE (old.samp_id_part_of IS NOT NULL) DO  UPDATE sample_relationships_history SET valid_until_timestamp = CURRENT_TIMESTAMP\n  WHERE (((sample_relationships_history.main_samp_id)::bigint = (old.samp_id_part_of)::bigint) AND ((sample_relationships_history.samp_id)::bigint = (old.id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL) AND ((sample_relationships_history.relation_type)::text = 'CONTAINER'::text));"
+  },
+  {
+    "name": "sample_container_insert",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_container_insert AS\n    ON INSERT TO public.samples_all\n   WHERE (new.samp_id_part_of IS NOT NULL) DO ( INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, samp_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.samp_id_part_of, 'CONTAINER'::text, new.id, 'SAMPLE'::text, new.perm_id, new.pers_id_modifier, new.modification_timestamp);\n INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, samp_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.id, 'CONTAINED'::text, new.samp_id_part_of, 'SAMPLE'::text, ( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (new.samp_id_part_of)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "sample_container_remove_update",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_container_remove_update AS\n    ON UPDATE TO public.samples_all\n   WHERE ((old.samp_id_part_of IS NOT NULL) AND (new.samp_id_part_of IS NULL)) DO  UPDATE sample_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE ((((sample_relationships_history.main_samp_id)::bigint = (old.samp_id_part_of)::bigint) AND ((sample_relationships_history.samp_id)::bigint = (old.id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL) AND ((sample_relationships_history.relation_type)::text = 'CONTAINER'::text)) OR (((sample_relationships_history.main_samp_id)::bigint = (old.id)::bigint) AND ((sample_relationships_history.samp_id)::bigint = (old.samp_id_part_of)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL) AND ((sample_relationships_history.relation_type)::text = 'CONTAINED'::text)));"
+  },
+  {
+    "name": "sample_container_update",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_container_update AS\n    ON UPDATE TO public.samples_all\n   WHERE ((((old.samp_id_part_of)::bigint <> (new.samp_id_part_of)::bigint) OR (old.samp_id_part_of IS NULL)) AND (new.samp_id_part_of IS NOT NULL)) DO ( UPDATE sample_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE ((((sample_relationships_history.main_samp_id)::bigint = (old.samp_id_part_of)::bigint) AND ((sample_relationships_history.samp_id)::bigint = (old.id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL) AND ((sample_relationships_history.relation_type)::text = 'CONTAINER'::text)) OR (((sample_relationships_history.main_samp_id)::bigint = (old.id)::bigint) AND ((sample_relationships_history.samp_id)::bigint = (old.samp_id_part_of)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL) AND ((sample_relationships_history.relation_type)::text = 'CONTAINED'::text)));\n INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, samp_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.samp_id_part_of, 'CONTAINER'::text, new.id, 'SAMPLE'::text, new.perm_id, new.pers_id_modifier, new.modification_timestamp);\n INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, samp_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.id, 'CONTAINED'::text, new.samp_id_part_of, 'SAMPLE'::text, ( SELECT samples_all.perm_id\n           FROM samples_all\n          WHERE ((samples_all.id)::bigint = (new.samp_id_part_of)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "sample_experiment_delete",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_experiment_delete AS\n    ON DELETE TO public.samples_all\n   WHERE (old.expe_id IS NOT NULL) DO  UPDATE experiment_relationships_history SET valid_until_timestamp = CURRENT_TIMESTAMP\n  WHERE (((experiment_relationships_history.main_expe_id)::bigint = (old.expe_id)::bigint) AND ((experiment_relationships_history.samp_id)::bigint = (old.id)::bigint) AND (experiment_relationships_history.valid_until_timestamp IS NULL));"
+  },
+  {
+    "name": "sample_experiment_insert",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_experiment_insert AS\n    ON INSERT TO public.samples_all\n   WHERE (new.expe_id IS NOT NULL) DO ( INSERT INTO experiment_relationships_history (id, main_expe_id, relation_type, samp_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('experiment_relationships_history_id_seq'::regclass), new.expe_id, 'OWNER'::text, new.id, 'SAMPLE'::text, new.perm_id, new.pers_id_modifier, new.modification_timestamp);\n INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, expe_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.expe_id, 'EXPERIMENT'::text, ( SELECT experiments_all.perm_id\n           FROM experiments_all\n          WHERE ((experiments_all.id)::bigint = (new.expe_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "sample_experiment_remove_update",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_experiment_remove_update AS\n    ON UPDATE TO public.samples_all\n   WHERE ((old.expe_id IS NOT NULL) AND (new.expe_id IS NULL)) DO ( UPDATE experiment_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((experiment_relationships_history.main_expe_id)::bigint = (old.expe_id)::bigint) AND ((experiment_relationships_history.samp_id)::bigint = (old.id)::bigint) AND (experiment_relationships_history.valid_until_timestamp IS NULL));\n UPDATE sample_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((sample_relationships_history.main_samp_id)::bigint = (old.id)::bigint) AND ((sample_relationships_history.expe_id)::bigint = (old.expe_id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL));\n);"
+  },
+  {
+    "name": "sample_experiment_update",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_experiment_update AS\n    ON UPDATE TO public.samples_all\n   WHERE ((((old.expe_id)::bigint <> (new.expe_id)::bigint) OR (old.expe_id IS NULL)) AND (new.expe_id IS NOT NULL)) DO ( UPDATE experiment_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((experiment_relationships_history.main_expe_id)::bigint = (old.expe_id)::bigint) AND ((experiment_relationships_history.samp_id)::bigint = (old.id)::bigint) AND (experiment_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO experiment_relationships_history (id, main_expe_id, relation_type, samp_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('experiment_relationships_history_id_seq'::regclass), new.expe_id, 'OWNER'::text, new.id, 'SAMPLE'::text, new.perm_id, new.pers_id_modifier, new.modification_timestamp);\n UPDATE sample_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((sample_relationships_history.main_samp_id)::bigint = (old.id)::bigint) AND ((sample_relationships_history.expe_id)::bigint = (old.expe_id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, expe_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.expe_id, 'EXPERIMENT'::text, ( SELECT experiments_all.perm_id\n           FROM experiments_all\n          WHERE ((experiments_all.id)::bigint = (new.expe_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "sample_project_insert",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_project_insert AS\n    ON INSERT TO public.samples_all\n   WHERE ((new.expe_id IS NULL) AND (new.proj_id IS NOT NULL)) DO ( INSERT INTO project_relationships_history (id, main_proj_id, relation_type, samp_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('project_relationships_history_id_seq'::regclass), new.proj_id, 'OWNER'::text, new.id, 'SAMPLE'::text, new.perm_id, new.pers_id_modifier, new.modification_timestamp);\n INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, proj_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.proj_id, 'PROJECT'::text, ( SELECT projects.perm_id\n           FROM projects\n          WHERE ((projects.id)::bigint = (new.proj_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "sample_project_remove_update",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_project_remove_update AS\n    ON UPDATE TO public.samples_all\n   WHERE ((old.proj_id IS NOT NULL) AND ((new.proj_id IS NULL) OR ((old.expe_id IS NULL) AND (new.expe_id IS NOT NULL)))) DO ( UPDATE project_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((project_relationships_history.main_proj_id)::bigint = (old.proj_id)::bigint) AND ((project_relationships_history.samp_id)::bigint = (old.id)::bigint) AND (project_relationships_history.valid_until_timestamp IS NULL));\n UPDATE sample_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((sample_relationships_history.main_samp_id)::bigint = (old.id)::bigint) AND ((sample_relationships_history.proj_id)::bigint = (old.proj_id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL));\n);"
+  },
+  {
+    "name": "sample_project_update",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_project_update AS\n    ON UPDATE TO public.samples_all\n   WHERE ((((old.proj_id)::bigint <> (new.proj_id)::bigint) OR (old.proj_id IS NULL) OR (old.expe_id IS NOT NULL)) AND (new.proj_id IS NOT NULL) AND (new.expe_id IS NULL)) DO ( UPDATE project_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((project_relationships_history.main_proj_id)::bigint = (old.proj_id)::bigint) AND ((project_relationships_history.samp_id)::bigint = (old.id)::bigint) AND (project_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO project_relationships_history (id, main_proj_id, relation_type, samp_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('project_relationships_history_id_seq'::regclass), new.proj_id, 'OWNER'::text, new.id, 'SAMPLE'::text, new.perm_id, new.pers_id_modifier, new.modification_timestamp);\n UPDATE sample_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((sample_relationships_history.main_samp_id)::bigint = (old.id)::bigint) AND ((sample_relationships_history.proj_id)::bigint = (old.proj_id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, proj_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.proj_id, 'PROJECT'::text, ( SELECT projects.perm_id\n           FROM projects\n          WHERE ((projects.id)::bigint = (new.proj_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "sample_shared_insert",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_shared_insert AS\n    ON INSERT TO public.samples_all\n   WHERE (new.space_id IS NULL) DO  INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, expe_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.expe_id, new.pers_id_modifier, new.modification_timestamp);"
+  },
+  {
+    "name": "sample_shared_remove_update",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_shared_remove_update AS\n    ON UPDATE TO public.samples_all\n   WHERE ((old.space_id IS NULL) AND (new.space_id IS NOT NULL)) DO  UPDATE sample_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((sample_relationships_history.main_samp_id)::bigint = (old.id)::bigint) AND (sample_relationships_history.space_id IS NULL) AND (sample_relationships_history.entity_perm_id IS NULL) AND (sample_relationships_history.proj_id IS NULL) AND (sample_relationships_history.expe_id IS NULL) AND (sample_relationships_history.valid_until_timestamp IS NULL));"
+  },
+  {
+    "name": "sample_shared_update",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_shared_update AS\n    ON UPDATE TO public.samples_all\n   WHERE ((old.space_id IS NOT NULL) AND (new.space_id IS NULL)) DO ( UPDATE sample_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((sample_relationships_history.main_samp_id)::bigint = (old.id)::bigint) AND ((sample_relationships_history.space_id)::bigint = (old.space_id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, space_id, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.space_id, NULL::text, new.pers_id_modifier, new.modification_timestamp);\n);"
+  },
+  {
+    "name": "sample_space_insert",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_space_insert AS\n    ON INSERT TO public.samples_all\n   WHERE ((new.expe_id IS NULL) AND (new.space_id IS NOT NULL) AND (new.proj_id IS NULL)) DO  INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, space_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.space_id, 'SPACE'::text, ( SELECT spaces.code\n           FROM spaces\n          WHERE ((spaces.id)::bigint = (new.space_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);"
+  },
+  {
+    "name": "sample_space_remove_update",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_space_remove_update AS\n    ON UPDATE TO public.samples_all\n   WHERE ((old.space_id IS NOT NULL) AND ((new.space_id IS NULL) OR ((old.expe_id IS NULL) AND (new.expe_id IS NOT NULL)) OR ((old.proj_id IS NULL) AND (new.proj_id IS NOT NULL)))) DO  UPDATE sample_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((sample_relationships_history.main_samp_id)::bigint = (old.id)::bigint) AND ((sample_relationships_history.space_id)::bigint = (old.space_id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL));"
+  },
+  {
+    "name": "sample_space_update",
+    "enabled": "O",
+    "relation": "samples_all",
+    "definition": "CREATE RULE sample_space_update AS\n    ON UPDATE TO public.samples_all\n   WHERE ((((old.space_id)::bigint <> (new.space_id)::bigint) OR (old.space_id IS NULL) OR (old.expe_id IS NOT NULL) OR (old.proj_id IS NOT NULL)) AND (new.space_id IS NOT NULL) AND (new.expe_id IS NULL) AND (new.proj_id IS NULL)) DO ( UPDATE sample_relationships_history SET valid_until_timestamp = new.modification_timestamp\n  WHERE (((sample_relationships_history.main_samp_id)::bigint = (old.id)::bigint) AND ((sample_relationships_history.space_id)::bigint = (old.space_id)::bigint) AND (sample_relationships_history.valid_until_timestamp IS NULL));\n INSERT INTO sample_relationships_history (id, main_samp_id, relation_type, space_id, entity_kind, entity_perm_id, pers_id_author, valid_from_timestamp)\n  VALUES (nextval('sample_relationships_history_id_seq'::regclass), new.id, 'OWNED'::text, new.space_id, 'SPACE'::text, ( SELECT spaces.code\n           FROM spaces\n          WHERE ((spaces.id)::bigint = (new.space_id)::bigint)), new.pers_id_modifier, new.modification_timestamp);\n);"
+  }
+]

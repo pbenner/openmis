@@ -1,0 +1,44 @@
+{
+  "format_version": 1,
+  "repository": "https://sissource.ethz.ch/sispub/openbis.git",
+  "tag_listing": "https://sissource.ethz.ch/sispub/openbis/-/tags",
+  "releases": [
+    {
+      "version": "7.0.0",
+      "role": "primary",
+      "commit": "48c5cfca9c0b251828ba08535e542beb70f5c6e0",
+      "release_bundle": {
+        "url": "https://mirror.openbis.ch/pub/release/7.x/2026-07-02-7.0.0/openbis-release-7.0.0+1782999440.tar.gz",
+        "published_md5": "6feb644b19909e022461a8f328ed1cce",
+        "sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+        "local_path": "references/openbis/.downloads/openbis-release-7.0.0+1782999440.tar.gz"
+      },
+      "implementation_baseline": "release_bundle_with_local_patch",
+      "complete_source_tree_required": false,
+      "commit_role": "expected_upstream_tag_for_optional_source_lookup",
+      "release_bundle_source_commit_verified": false,
+      "local_patches": [
+        {
+          "id": "openbis-7.0.0-openmis-null-array-history-1",
+          "required_for_implementation": true,
+          "manifest": "fixtures/manifests/openbis-7.0.0-null-array-history.json",
+          "upstream_server_sha256": "a44883f0dc2fb8805c4b5816eae4948ea4826c91ce61314733a5eac54c591e5c",
+          "patched_server_sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+          "candidate_profile": "fixtures/openbis-7.0.0/compatibility-profile.patched.json"
+        }
+      ]
+    }
+  ],
+  "deferred_releases": [
+    {
+      "version": "7.1.0",
+      "role": "deferred",
+      "commit": "f7317b4b88f3189ac3785d00b1bf686239f9b436",
+      "release_bundle": {
+        "url": "https://mirror.openbis.ch/pub/release/7.x/2026-12-14-7.1.0/openbis-release-7.1.0+1797239915.tar.gz",
+        "published_md5": "bdd51cf3d60b787bfe6c672193929430",
+        "sha256": "f0d7f082c00c8b0e9bbf52405a3a5527a55123f0063da78dc8029fdfc61e1a1f"
+      }
+    }
+  ]
+}

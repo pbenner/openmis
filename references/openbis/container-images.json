@@ -1,0 +1,45 @@
+{
+  "repository": "openbis/openbis-app",
+  "source": "https://hub.docker.com/v2/repositories/openbis/openbis-app/tags/?page_size=100",
+  "purpose": "Available binary reference images; source commit identity and runtime compatibility are not verified by image tags.",
+  "images": [
+    {
+      "tag": "7.1.0",
+      "index_digest": "sha256:a45749a495233ad7e0f8986868ba05da2b9acdf87d4ac8e6f1f9e72fb1f1a2df",
+      "updated": "2026-12-24T14:01:19.045347Z",
+      "platforms": [
+        {
+          "os": "linux",
+          "architecture": "amd64",
+          "digest": "sha256:3aa44f9a6098627e5347f4a8a18f73ca1823444c20ab1d7546c105bab6caaf2b",
+          "size": 2092812680
+        },
+        {
+          "os": "linux",
+          "architecture": "arm64",
+          "digest": "sha256:dde9f8a1de324f9596e3d064ed1b33f4501c76706f65a4f0339f17e121f0ea5b",
+          "size": 2085698482
+        }
+      ]
+    },
+    {
+      "tag": "7.0.0",
+      "index_digest": "sha256:a56197a5c78154fae19663ab1c3d000d7125c276b6b8a49a6e1cadec10cbc84d",
+      "updated": "2026-11-25T19:14:39.573543Z",
+      "platforms": [
+        {
+          "os": "linux",
+          "architecture": "amd64",
+          "digest": "sha256:cd8f9905ce4228f5f7ba138c119172592370b93a46e981434197343853601e8d",
+          "size": 2057669860
+        },
+        {
+          "os": "linux",
+          "architecture": "arm64",
+          "digest": "sha256:68db4ceee2f4aa250280e2833aeb3536ba59739c57fb010899fea705dc31920e",
+          "size": 2050630347
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+[
+  {
+    "id": "varchar-0",
+    "datatype": "VARCHAR",
+    "value": ""
+  },
+  {
+    "id": "varchar-1",
+    "datatype": "VARCHAR",
+    "value": "hello"
+  },
+  {
+    "id": "varchar-2",
+    "datatype": "VARCHAR",
+    "value": "研究 ü"
+  },
+  {
+    "id": "varchar-3",
+    "datatype": "VARCHAR",
+    "value": "line\nnext"
+  },
+  {
+    "id": "multiline_varchar-0",
+    "datatype": "MULTILINE_VARCHAR",
+    "value": ""
+  },
+  {
+    "id": "multiline_varchar-1",
+    "datatype": "MULTILINE_VARCHAR",
+    "value": "first\nsecond"
+  },
+  {
+    "id": "integer-0",
+    "datatype": "INTEGER",
+    "value": "0"
+  },
+  {
+    "id": "integer-1",
+    "datatype": "INTEGER",
+    "value": "1"
+  },
+  {
+    "id": "integer-2",
+    "datatype": "INTEGER",
+    "value": "-1"
+  },
+  {
+    "id": "integer-3",
+    "datatype": "INTEGER",
+    "value": "9007199254740993"
+  },
+  {
+    "id": "integer-4",
+    "datatype": "INTEGER",
+    "value": "9223372036854775807"
+  },
+  {
+    "id": "integer-5",
+    "datatype": "INTEGER",
+    "value": "-9223372036854775808"
+  },
+  {
+    "id": "integer-6",
+    "datatype": "INTEGER",
+    "value": "9223372036854775808"
+  },
+  {
+    "id": "integer-7",
+    "datatype": "INTEGER",
+    "value": "1.5"
+  },
+  {
+    "id": "integer-8",
+    "datatype": "INTEGER",
+    "value": "+01"
+  },
+  {
+    "id": "integer-9",
+    "datatype": "INTEGER",
+    "value": " 1"
+  },
+  {
+    "id": "integer-10",
+    "datatype": "INTEGER",
+    "value": ""
+  },
+  {
+    "id": "real-0",
+    "datatype": "REAL",
+    "value": "0"
+  },
+  {
+    "id": "real-1",
+    "datatype": "REAL",
+    "value": "-0.0"
+  },
+  {
+    "id": "real-2",
+    "datatype": "REAL",
+    "value": "1.25"
+  },
+  {
+    "id": "real-3",
+    "datatype": "REAL",
+    "value": "1e7"
+  },
+  {
+    "id": "real-4",
+    "datatype": "REAL",
+    "value": "1e-4"
+  },
+  {
+    "id": "real-5",
+    "datatype": "REAL",
+    "value": "9007199254740993"
+  },
+  {
+    "id": "real-6",
+    "datatype": "REAL",
+    "value": "1.7976931348623157e308"
+  },
+  {
+    "id": "real-7",
+    "datatype": "REAL",
+    "value": "4.9e-324"
+  },
+  {
+    "id": "real-8",
+    "datatype": "REAL",
+    "value": "1e309"
+  },
+  {
+    "id": "real-9",
+    "datatype": "REAL",
+    "value": "NaN"
+  },
+  {
+    "id": "real-10",
+    "datatype": "REAL",
+    "value": "Infinity"
+  },
+  {
+    "id": "real-11",
+    "datatype": "REAL",
+    "value": "broken"
+  },
+  {
+    "id": "boolean-0",
+    "datatype": "BOOLEAN",
+    "value": "true"
+  },
+  {
+    "id": "boolean-1",
+    "datatype": "BOOLEAN",
+    "value": "false"
+  },
+  {
+    "id": "boolean-2",
+    "datatype": "BOOLEAN",
+    "value": "TRUE"
+  },
+  {
+    "id": "boolean-3",
+    "datatype": "BOOLEAN",
+    "value": "False"
+  },
+  {
+    "id": "boolean-4",
+    "datatype": "BOOLEAN",
+    "value": "yes"
+  },
+  {
+    "id": "boolean-5",
+    "datatype": "BOOLEAN",
+    "value": "0"
+  },
+  {
+    "id": "boolean-6",
+    "datatype": "BOOLEAN",
+    "value": ""
+  },
+  {
+    "id": "date-0",
+    "datatype": "DATE",
+    "value": "2026-01-01"
+  },
+  {
+    "id": "date-1",
+    "datatype": "DATE",
+    "value": "2024-02-29"
+  },
+  {
+    "id": "date-2",
+    "datatype": "DATE",
+    "value": "2025-02-29"
+  },
+  {
+    "id": "date-3",
+    "datatype": "DATE",
+    "value": "2026-13-01"
+  },
+  {
+    "id": "date-4",
+    "datatype": "DATE",
+    "value": "2026-02-31"
+  },
+  {
+    "id": "date-5",
+    "datatype": "DATE",
+    "value": "2026-01-01tail"
+  },
+  {
+    "id": "timestamp-0",
+    "datatype": "TIMESTAMP",
+    "value": "2026-01-01 12:00:00 +0000"
+  },
+  {
+    "id": "timestamp-1",
+    "datatype": "TIMESTAMP",
+    "value": "2026-01-01 13:00:00 +0100"
+  },
+  {
+    "id": "timestamp-2",
+    "datatype": "TIMESTAMP",
+    "value": "2026-01-01T12:00:00Z"
+  },
+  {
+    "id": "timestamp-3",
+    "datatype": "TIMESTAMP",
+    "value": "2026-01-01 12:00:00.123 +0000"
+  },
+  {
+    "id": "timestamp-4",
+    "datatype": "TIMESTAMP",
+    "value": "2026-02-31 12:00:00 +0000"
+  },
+  {
+    "id": "timestamp-5",
+    "datatype": "TIMESTAMP",
+    "value": "broken"
+  },
+  {
+    "id": "hyperlink-0",
+    "datatype": "HYPERLINK",
+    "value": "https://example.invalid/path"
+  },
+  {
+    "id": "hyperlink-1",
+    "datatype": "HYPERLINK",
+    "value": "http://example.invalid"
+  },
+  {
+    "id": "hyperlink-2",
+    "datatype": "HYPERLINK",
+    "value": "ftp://example.invalid/file"
+  },
+  {
+    "id": "hyperlink-3",
+    "datatype": "HYPERLINK",
+    "value": "file:///unavailable"
+  },
+  {
+    "id": "hyperlink-4",
+    "datatype": "HYPERLINK",
+    "value": "javascript:ignored"
+  },
+  {
+    "id": "hyperlink-5",
+    "datatype": "HYPERLINK",
+    "value": "https://bad host/path"
+  },
+  {
+    "id": "xml-0",
+    "datatype": "XML",
+    "value": "<root/>"
+  },
+  {
+    "id": "xml-1",
+    "datatype": "XML",
+    "value": "<root>ü</root>"
+  },
+  {
+    "id": "xml-2",
+    "datatype": "XML",
+    "value": "<root>"
+  },
+  {
+    "id": "xml-3",
+    "datatype": "XML",
+    "value": ""
+  },
+  {
+    "id": "json-0",
+    "datatype": "JSON",
+    "value": "{\"integer\":9007199254740993,\"nested\":[true,null,\"ü\"]}"
+  },
+  {
+    "id": "json-1",
+    "datatype": "JSON",
+    "value": "null"
+  },
+  {
+    "id": "json-2",
+    "datatype": "JSON",
+    "value": "[]"
+  },
+  {
+    "id": "json-3",
+    "datatype": "JSON",
+    "value": "[1,2]"
+  },
+  {
+    "id": "json-4",
+    "datatype": "JSON",
+    "value": "{\"broken\":}"
+  },
+  {
+    "id": "array_integer-0",
+    "datatype": "ARRAY_INTEGER",
+    "value": "[1,-2,9007199254740993]"
+  },
+  {
+    "id": "array_integer-1",
+    "datatype": "ARRAY_INTEGER",
+    "value": "[]"
+  },
+  {
+    "id": "array_integer-2",
+    "datatype": "ARRAY_INTEGER",
+    "value": "[1.5]"
+  },
+  {
+    "id": "array_integer-3",
+    "datatype": "ARRAY_INTEGER",
+    "value": "[9223372036854775808]"
+  },
+  {
+    "id": "array_integer-4",
+    "datatype": "ARRAY_INTEGER",
+    "value": "[null]"
+  },
+  {
+    "id": "array_real-0",
+    "datatype": "ARRAY_REAL",
+    "value": "[1.25,-2.5]"
+  },
+  {
+    "id": "array_real-1",
+    "datatype": "ARRAY_REAL",
+    "value": "[]"
+  },
+  {
+    "id": "array_real-2",
+    "datatype": "ARRAY_REAL",
+    "value": "[\"NaN\"]"
+  },
+  {
+    "id": "array_string-0",
+    "datatype": "ARRAY_STRING",
+    "value": "[\"alpha\",\"ü\",\"with spaces\"]"
+  },
+  {
+    "id": "array_string-1",
+    "datatype": "ARRAY_STRING",
+    "value": "[]"
+  },
+  {
+    "id": "array_string-2",
+    "datatype": "ARRAY_STRING",
+    "value": "[null]"
+  },
+  {
+    "id": "array_timestamp-0",
+    "datatype": "ARRAY_TIMESTAMP",
+    "value": "[\"2026-01-01 12:00:00 +0000\"]"
+  },
+  {
+    "id": "array_timestamp-1",
+    "datatype": "ARRAY_TIMESTAMP",
+    "value": "[]"
+  },
+  {
+    "id": "array_timestamp-2",
+    "datatype": "ARRAY_TIMESTAMP",
+    "value": "[\"broken\"]"
+  }
+]

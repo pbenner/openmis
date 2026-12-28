@@ -1,0 +1,85 @@
+{
+  "release": "7.0.0",
+  "source_commit": null,
+  "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+  "installer_jar_sha256": "c439a332169dce084358a30612f0023f6c56596acc48c94c87514e61f6ac86ef",
+  "observed_build": "7.0.0:1782999440:clean",
+  "recorded_at": "2026-12-28T00:40:25.175623+00:00",
+  "native_services_started": true,
+  "services": {
+    "db": {
+      "Running": true,
+      "StartedAt": "2026-12-28T01:35:41.084623905+01:00"
+    },
+    "as": {
+      "Running": true,
+      "StartedAt": "2026-12-28T01:35:42.754517994+01:00"
+    },
+    "dss": {
+      "Running": true,
+      "StartedAt": "2026-12-28T01:35:53.927690202+01:00"
+    },
+    "afs": {
+      "Running": true,
+      "StartedAt": "2026-12-28T01:35:58.41437198+01:00"
+    }
+  },
+  "runtime_manifest_sha256": "f51c441069719c0873086c9686e811298b2d6187d896eafd51416370c21178ee",
+  "source_manifest_sha256": "1e7ecc077e2b431cfbfbbe233c75f545eaee51203229d8ba82fccee626b35e1d",
+  "images": {
+    "java": "docker.io/library/eclipse-temurin@sha256:c862c5db428391582017756c09c9940070d33932830a4f6cc37ac2785077b52e",
+    "postgresql": "docker.io/library/postgres@sha256:6cac465fdb2d06f43c6ea5460c735aeab0040349dde4999a13b5f50ac48cf774"
+  },
+  "database_versions": {
+    "messages_prod": [
+      "001"
+    ],
+    "openbis_prod": [
+      "213"
+    ],
+    "pathinfo_prod": [
+      "010"
+    ]
+  },
+  "schema_manifest": "../../artifacts/fixtures/openbis-7.0.0/evidence/observations/20261228T004025176489Z/schema.json",
+  "storage_manifest": "../../artifacts/fixtures/openbis-7.0.0/evidence/observations/20261228T004025176489Z/storage.json",
+  "oracle_observations": "../../artifacts/fixtures/openbis-7.0.0/evidence/observations/20261228T004025176489Z/oracle.json",
+  "namespace_mode": "single-id-namespace",
+  "compatibility_certified": false,
+  "remaining": [
+    "Production ownership and writer-fencing verification",
+    "OpenMIS behavior and complete differential acceptance"
+  ],
+  "seed_observations": "../../artifacts/fixtures/openbis-7.0.0/evidence/observations/20261228T004025176489Z/seed-progress.json",
+  "seed_state": "complete",
+  "seed_cases": [
+    "afs_files",
+    "authorization",
+    "deletion_restore",
+    "dss_files",
+    "history",
+    "metadata",
+    "placements",
+    "protected_types",
+    "relations",
+    "unavailable_files",
+    "unchanged_observations",
+    "values"
+  ],
+  "evidence_sha256": {
+    "afs.log": "7a4d8bec6b9d7b5b3252c4073963117c05df1eaf6afca58eed971aba30a9db55",
+    "as.log": "3f312c7e135956d00b36f3cd0c56e66375b32662d72504c958f33cb89611e01d",
+    "assembly.json": "8d1054b5dd81d8446a46e658eaad55080969e131602304d22a41a29d99b40e78",
+    "db.log": "8e79598fa0f0941e7640cc5bfe3a197b1495d136d95e2a3543c5c64e9e4746e2",
+    "dss.log": "26735939db8be0d48712b1a4315e588628c0314ce61c7a687b765f30213be152",
+    "install.log": "f39c5384dda988ca93d0fa039e1419addab646c13f16a00e1bbe09e41eaf4a61",
+    "messages_prod.schema.sql": "2cee0125e9d65fa0f47bf80cc143dec4bf12bfc5d785ec0e920d6b60d9902f4a",
+    "openbis_prod.schema.sql": "5b27ab1b54334c24eecfee5ca1561af9002225a4ada911c24dcc4bb7804558c2",
+    "oracle.json": "d5dbb8774e3236316d959c078a0450662f715567b53ebfb0eaa7b9396a56203a",
+    "pathinfo_prod.schema.sql": "e4d592de13c19492f7d2fc0331bd98b5592b2e0f95764ebe58836f4b78cfe514",
+    "schema.json": "44bca203cc7494dbad7af1c7a26dcc16b00fa1c2808ccd51b54087eefe23d032",
+    "seed-progress.json": "894b9e9e4fcc2e5086f475e1ec9bf62702685de464a1880698ad4f1120ec3d13",
+    "storage.json": "4e6f26afa9ea5cfa89569e9227d8b64df700569e3fc7f27a30c35f99a7f4d7f8"
+  },
+  "fixture_manifest": "../../artifacts/fixtures/openbis-7.0.0/evidence/observations/20261228T004025176489Z/manifest.json"
+}

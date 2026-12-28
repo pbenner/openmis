@@ -1,0 +1,65 @@
+[ {
+  "id" : "space-delete",
+  "kind" : "space",
+  "action" : "Delete",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.space.SpaceAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "SPACE_ADMIN", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "SPACE_ADMIN", "SPACE_ETL_SERVER" ]
+}, {
+  "id" : "project-delete",
+  "kind" : "project",
+  "action" : "Delete",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.project.ProjectAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER" ]
+}, {
+  "id" : "experiment-delete",
+  "kind" : "experiment",
+  "action" : "Delete",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.experiment.ExperimentAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_POWER_USER", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "PROJECT_POWER_USER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER" ]
+}, {
+  "id" : "sample-delete",
+  "kind" : "sample",
+  "action" : "Delete",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.sample.SampleAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_POWER_USER", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "PROJECT_POWER_USER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER" ]
+}, {
+  "id" : "dataset-delete",
+  "kind" : "dataset",
+  "action" : "Delete",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.dataset.DataSetAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_POWER_USER", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "PROJECT_POWER_USER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER" ]
+}, {
+  "id" : "deletion-revert",
+  "kind" : "deletion",
+  "action" : "Revert",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.deletion.DeletionAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_USER", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "PROJECT_POWER_USER", "PROJECT_USER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER", "SPACE_USER" ]
+}, {
+  "id" : "dataset-archive",
+  "kind" : "dataset",
+  "action" : "Archive",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.dataset.DataSetAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_POWER_USER", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "PROJECT_POWER_USER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER" ]
+}, {
+  "id" : "dataset-unarchive",
+  "kind" : "dataset",
+  "action" : "Unarchive",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.dataset.DataSetAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_USER", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "PROJECT_POWER_USER", "PROJECT_USER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER", "SPACE_USER" ]
+} ]

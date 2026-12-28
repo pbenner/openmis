@@ -1,0 +1,18 @@
+[package]
+name = "openmis-client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+blocking = ["reqwest/blocking"]
+
+[dependencies]
+openmis-contracts.workspace = true
+reqwest.workspace = true
+
+[lints]
+workspace = true
+

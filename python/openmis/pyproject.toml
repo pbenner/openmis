@@ -1,0 +1,14 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openmis"
+version = "0.1.0"
+description = "Typed Python clients for OpenMIS"
+requires-python = ">=3.11"
+dependencies = ["httpx==0.29.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openmis"]
+

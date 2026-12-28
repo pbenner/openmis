@@ -1,0 +1,6001 @@
+[ {
+  "id" : "real-edge-0",
+  "datatype" : "REAL",
+  "input" : "0",
+  "accepted" : true,
+  "normalized" : "0.0"
+}, {
+  "id" : "real-edge-1",
+  "datatype" : "REAL",
+  "input" : "-0.0",
+  "accepted" : true,
+  "normalized" : "-0.0"
+}, {
+  "id" : "real-edge-2",
+  "datatype" : "REAL",
+  "input" : "4.9e-324",
+  "accepted" : true,
+  "normalized" : "4.9E-324"
+}, {
+  "id" : "real-edge-3",
+  "datatype" : "REAL",
+  "input" : "9.9e-324",
+  "accepted" : true,
+  "normalized" : "9.9E-324"
+}, {
+  "id" : "real-edge-4",
+  "datatype" : "REAL",
+  "input" : "1e-323",
+  "accepted" : true,
+  "normalized" : "9.9E-324"
+}, {
+  "id" : "real-edge-5",
+  "datatype" : "REAL",
+  "input" : "1.7976931348623157e308",
+  "accepted" : true,
+  "normalized" : "1.7976931348623157E308"
+}, {
+  "id" : "real-edge-6",
+  "datatype" : "REAL",
+  "input" : "1e-323",
+  "accepted" : true,
+  "normalized" : "9.9E-324"
+}, {
+  "id" : "real-edge-7",
+  "datatype" : "REAL",
+  "input" : "-1e-323",
+  "accepted" : true,
+  "normalized" : "-9.9E-324"
+}, {
+  "id" : "real-edge-8",
+  "datatype" : "REAL",
+  "input" : "1e-320",
+  "accepted" : true,
+  "normalized" : "1.0E-320"
+}, {
+  "id" : "real-edge-9",
+  "datatype" : "REAL",
+  "input" : "-1e-320",
+  "accepted" : true,
+  "normalized" : "-1.0E-320"
+}, {
+  "id" : "real-edge-10",
+  "datatype" : "REAL",
+  "input" : "1e-317",
+  "accepted" : true,
+  "normalized" : "1.0E-317"
+}, {
+  "id" : "real-edge-11",
+  "datatype" : "REAL",
+  "input" : "-1e-317",
+  "accepted" : true,
+  "normalized" : "-1.0E-317"
+}, {
+  "id" : "real-edge-12",
+  "datatype" : "REAL",
+  "input" : "1e-314",
+  "accepted" : true,
+  "normalized" : "1.0E-314"
+}, {
+  "id" : "real-edge-13",
+  "datatype" : "REAL",
+  "input" : "-1e-314",
+  "accepted" : true,
+  "normalized" : "-1.0E-314"
+}, {
+  "id" : "real-edge-14",
+  "datatype" : "REAL",
+  "input" : "1e-311",
+  "accepted" : true,
+  "normalized" : "1.0E-311"
+}, {
+  "id" : "real-edge-15",
+  "datatype" : "REAL",
+  "input" : "-1e-311",
+  "accepted" : true,
+  "normalized" : "-1.0E-311"
+}, {
+  "id" : "real-edge-16",
+  "datatype" : "REAL",
+  "input" : "1e-308",
+  "accepted" : true,
+  "normalized" : "1.0E-308"
+}, {
+  "id" : "real-edge-17",
+  "datatype" : "REAL",
+  "input" : "-1e-308",
+  "accepted" : true,
+  "normalized" : "-1.0E-308"
+}, {
+  "id" : "real-edge-18",
+  "datatype" : "REAL",
+  "input" : "1e-305",
+  "accepted" : true,
+  "normalized" : "1.0E-305"
+}, {
+  "id" : "real-edge-19",
+  "datatype" : "REAL",
+  "input" : "-1e-305",
+  "accepted" : true,
+  "normalized" : "-1.0E-305"
+}, {
+  "id" : "real-edge-20",
+  "datatype" : "REAL",
+  "input" : "1e-302",
+  "accepted" : true,
+  "normalized" : "1.0E-302"
+}, {
+  "id" : "real-edge-21",
+  "datatype" : "REAL",
+  "input" : "-1e-302",
+  "accepted" : true,
+  "normalized" : "-1.0E-302"
+}, {
+  "id" : "real-edge-22",
+  "datatype" : "REAL",
+  "input" : "1e-299",
+  "accepted" : true,
+  "normalized" : "1.0E-299"
+}, {
+  "id" : "real-edge-23",
+  "datatype" : "REAL",
+  "input" : "-1e-299",
+  "accepted" : true,
+  "normalized" : "-1.0E-299"
+}, {
+  "id" : "real-edge-24",
+  "datatype" : "REAL",
+  "input" : "1e-296",
+  "accepted" : true,
+  "normalized" : "1.0E-296"
+}, {
+  "id" : "real-edge-25",
+  "datatype" : "REAL",
+  "input" : "-1e-296",
+  "accepted" : true,
+  "normalized" : "-1.0E-296"
+}, {
+  "id" : "real-edge-26",
+  "datatype" : "REAL",
+  "input" : "1e-293",
+  "accepted" : true,
+  "normalized" : "1.0E-293"
+}, {
+  "id" : "real-edge-27",
+  "datatype" : "REAL",
+  "input" : "-1e-293",
+  "accepted" : true,
+  "normalized" : "-1.0E-293"
+}, {
+  "id" : "real-edge-28",
+  "datatype" : "REAL",
+  "input" : "1e-290",
+  "accepted" : true,
+  "normalized" : "1.0E-290"
+}, {
+  "id" : "real-edge-29",
+  "datatype" : "REAL",
+  "input" : "-1e-290",
+  "accepted" : true,
+  "normalized" : "-1.0E-290"
+}, {
+  "id" : "real-edge-30",
+  "datatype" : "REAL",
+  "input" : "1e-287",
+  "accepted" : true,
+  "normalized" : "1.0E-287"
+}, {
+  "id" : "real-edge-31",
+  "datatype" : "REAL",
+  "input" : "-1e-287",
+  "accepted" : true,
+  "normalized" : "-1.0E-287"
+}, {
+  "id" : "real-edge-32",
+  "datatype" : "REAL",
+  "input" : "1e-284",
+  "accepted" : true,
+  "normalized" : "1.0E-284"
+}, {
+  "id" : "real-edge-33",
+  "datatype" : "REAL",
+  "input" : "-1e-284",
+  "accepted" : true,
+  "normalized" : "-1.0E-284"
+}, {
+  "id" : "real-edge-34",
+  "datatype" : "REAL",
+  "input" : "1e-281",
+  "accepted" : true,
+  "normalized" : "1.0E-281"
+}, {
+  "id" : "real-edge-35",
+  "datatype" : "REAL",
+  "input" : "-1e-281",
+  "accepted" : true,
+  "normalized" : "-1.0E-281"
+}, {
+  "id" : "real-edge-36",
+  "datatype" : "REAL",
+  "input" : "1e-278",
+  "accepted" : true,
+  "normalized" : "1.0E-278"
+}, {
+  "id" : "real-edge-37",
+  "datatype" : "REAL",
+  "input" : "-1e-278",
+  "accepted" : true,
+  "normalized" : "-1.0E-278"
+}, {
+  "id" : "real-edge-38",
+  "datatype" : "REAL",
+  "input" : "1e-275",
+  "accepted" : true,
+  "normalized" : "1.0E-275"
+}, {
+  "id" : "real-edge-39",
+  "datatype" : "REAL",
+  "input" : "-1e-275",
+  "accepted" : true,
+  "normalized" : "-1.0E-275"
+}, {
+  "id" : "real-edge-40",
+  "datatype" : "REAL",
+  "input" : "1e-272",
+  "accepted" : true,
+  "normalized" : "1.0E-272"
+}, {
+  "id" : "real-edge-41",
+  "datatype" : "REAL",
+  "input" : "-1e-272",
+  "accepted" : true,
+  "normalized" : "-1.0E-272"
+}, {
+  "id" : "real-edge-42",
+  "datatype" : "REAL",
+  "input" : "1e-269",
+  "accepted" : true,
+  "normalized" : "1.0E-269"
+}, {
+  "id" : "real-edge-43",
+  "datatype" : "REAL",
+  "input" : "-1e-269",
+  "accepted" : true,
+  "normalized" : "-1.0E-269"
+}, {
+  "id" : "real-edge-44",
+  "datatype" : "REAL",
+  "input" : "1e-266",
+  "accepted" : true,
+  "normalized" : "1.0E-266"
+}, {
+  "id" : "real-edge-45",
+  "datatype" : "REAL",
+  "input" : "-1e-266",
+  "accepted" : true,
+  "normalized" : "-1.0E-266"
+}, {
+  "id" : "real-edge-46",
+  "datatype" : "REAL",
+  "input" : "1e-263",
+  "accepted" : true,
+  "normalized" : "1.0E-263"
+}, {
+  "id" : "real-edge-47",
+  "datatype" : "REAL",
+  "input" : "-1e-263",
+  "accepted" : true,
+  "normalized" : "-1.0E-263"
+}, {
+  "id" : "real-edge-48",
+  "datatype" : "REAL",
+  "input" : "1e-260",
+  "accepted" : true,
+  "normalized" : "1.0E-260"
+}, {
+  "id" : "real-edge-49",
+  "datatype" : "REAL",
+  "input" : "-1e-260",
+  "accepted" : true,
+  "normalized" : "-1.0E-260"
+}, {
+  "id" : "real-edge-50",
+  "datatype" : "REAL",
+  "input" : "1e-257",
+  "accepted" : true,
+  "normalized" : "1.0E-257"
+}, {
+  "id" : "real-edge-51",
+  "datatype" : "REAL",
+  "input" : "-1e-257",
+  "accepted" : true,
+  "normalized" : "-1.0E-257"
+}, {
+  "id" : "real-edge-52",
+  "datatype" : "REAL",
+  "input" : "1e-254",
+  "accepted" : true,
+  "normalized" : "1.0E-254"
+}, {
+  "id" : "real-edge-53",
+  "datatype" : "REAL",
+  "input" : "-1e-254",
+  "accepted" : true,
+  "normalized" : "-1.0E-254"
+}, {
+  "id" : "real-edge-54",
+  "datatype" : "REAL",
+  "input" : "1e-251",
+  "accepted" : true,
+  "normalized" : "1.0E-251"
+}, {
+  "id" : "real-edge-55",
+  "datatype" : "REAL",
+  "input" : "-1e-251",
+  "accepted" : true,
+  "normalized" : "-1.0E-251"
+}, {
+  "id" : "real-edge-56",
+  "datatype" : "REAL",
+  "input" : "1e-248",
+  "accepted" : true,
+  "normalized" : "1.0E-248"
+}, {
+  "id" : "real-edge-57",
+  "datatype" : "REAL",
+  "input" : "-1e-248",
+  "accepted" : true,
+  "normalized" : "-1.0E-248"
+}, {
+  "id" : "real-edge-58",
+  "datatype" : "REAL",
+  "input" : "1e-245",
+  "accepted" : true,
+  "normalized" : "1.0E-245"
+}, {
+  "id" : "real-edge-59",
+  "datatype" : "REAL",
+  "input" : "-1e-245",
+  "accepted" : true,
+  "normalized" : "-1.0E-245"
+}, {
+  "id" : "real-edge-60",
+  "datatype" : "REAL",
+  "input" : "1e-242",
+  "accepted" : true,
+  "normalized" : "1.0E-242"
+}, {
+  "id" : "real-edge-61",
+  "datatype" : "REAL",
+  "input" : "-1e-242",
+  "accepted" : true,
+  "normalized" : "-1.0E-242"
+}, {
+  "id" : "real-edge-62",
+  "datatype" : "REAL",
+  "input" : "1e-239",
+  "accepted" : true,
+  "normalized" : "1.0E-239"
+}, {
+  "id" : "real-edge-63",
+  "datatype" : "REAL",
+  "input" : "-1e-239",
+  "accepted" : true,
+  "normalized" : "-1.0E-239"
+}, {
+  "id" : "real-edge-64",
+  "datatype" : "REAL",
+  "input" : "1e-236",
+  "accepted" : true,
+  "normalized" : "1.0E-236"
+}, {
+  "id" : "real-edge-65",
+  "datatype" : "REAL",
+  "input" : "-1e-236",
+  "accepted" : true,
+  "normalized" : "-1.0E-236"
+}, {
+  "id" : "real-edge-66",
+  "datatype" : "REAL",
+  "input" : "1e-233",
+  "accepted" : true,
+  "normalized" : "1.0E-233"
+}, {
+  "id" : "real-edge-67",
+  "datatype" : "REAL",
+  "input" : "-1e-233",
+  "accepted" : true,
+  "normalized" : "-1.0E-233"
+}, {
+  "id" : "real-edge-68",
+  "datatype" : "REAL",
+  "input" : "1e-230",
+  "accepted" : true,
+  "normalized" : "1.0E-230"
+}, {
+  "id" : "real-edge-69",
+  "datatype" : "REAL",
+  "input" : "-1e-230",
+  "accepted" : true,
+  "normalized" : "-1.0E-230"
+}, {
+  "id" : "real-edge-70",
+  "datatype" : "REAL",
+  "input" : "1e-227",
+  "accepted" : true,
+  "normalized" : "1.0E-227"
+}, {
+  "id" : "real-edge-71",
+  "datatype" : "REAL",
+  "input" : "-1e-227",
+  "accepted" : true,
+  "normalized" : "-1.0E-227"
+}, {
+  "id" : "real-edge-72",
+  "datatype" : "REAL",
+  "input" : "1e-224",
+  "accepted" : true,
+  "normalized" : "1.0E-224"
+}, {
+  "id" : "real-edge-73",
+  "datatype" : "REAL",
+  "input" : "-1e-224",
+  "accepted" : true,
+  "normalized" : "-1.0E-224"
+}, {
+  "id" : "real-edge-74",
+  "datatype" : "REAL",
+  "input" : "1e-221",
+  "accepted" : true,
+  "normalized" : "1.0E-221"
+}, {
+  "id" : "real-edge-75",
+  "datatype" : "REAL",
+  "input" : "-1e-221",
+  "accepted" : true,
+  "normalized" : "-1.0E-221"
+}, {
+  "id" : "real-edge-76",
+  "datatype" : "REAL",
+  "input" : "1e-218",
+  "accepted" : true,
+  "normalized" : "1.0E-218"
+}, {
+  "id" : "real-edge-77",
+  "datatype" : "REAL",
+  "input" : "-1e-218",
+  "accepted" : true,
+  "normalized" : "-1.0E-218"
+}, {
+  "id" : "real-edge-78",
+  "datatype" : "REAL",
+  "input" : "1e-215",
+  "accepted" : true,
+  "normalized" : "1.0E-215"
+}, {
+  "id" : "real-edge-79",
+  "datatype" : "REAL",
+  "input" : "-1e-215",
+  "accepted" : true,
+  "normalized" : "-1.0E-215"
+}, {
+  "id" : "real-edge-80",
+  "datatype" : "REAL",
+  "input" : "1e-212",
+  "accepted" : true,
+  "normalized" : "1.0E-212"
+}, {
+  "id" : "real-edge-81",
+  "datatype" : "REAL",
+  "input" : "-1e-212",
+  "accepted" : true,
+  "normalized" : "-1.0E-212"
+}, {
+  "id" : "real-edge-82",
+  "datatype" : "REAL",
+  "input" : "1e-209",
+  "accepted" : true,
+  "normalized" : "1.0E-209"
+}, {
+  "id" : "real-edge-83",
+  "datatype" : "REAL",
+  "input" : "-1e-209",
+  "accepted" : true,
+  "normalized" : "-1.0E-209"
+}, {
+  "id" : "real-edge-84",
+  "datatype" : "REAL",
+  "input" : "1e-206",
+  "accepted" : true,
+  "normalized" : "1.0E-206"
+}, {
+  "id" : "real-edge-85",
+  "datatype" : "REAL",
+  "input" : "-1e-206",
+  "accepted" : true,
+  "normalized" : "-1.0E-206"
+}, {
+  "id" : "real-edge-86",
+  "datatype" : "REAL",
+  "input" : "1e-203",
+  "accepted" : true,
+  "normalized" : "1.0E-203"
+}, {
+  "id" : "real-edge-87",
+  "datatype" : "REAL",
+  "input" : "-1e-203",
+  "accepted" : true,
+  "normalized" : "-1.0E-203"
+}, {
+  "id" : "real-edge-88",
+  "datatype" : "REAL",
+  "input" : "1e-200",
+  "accepted" : true,
+  "normalized" : "1.0E-200"
+}, {
+  "id" : "real-edge-89",
+  "datatype" : "REAL",
+  "input" : "-1e-200",
+  "accepted" : true,
+  "normalized" : "-1.0E-200"
+}, {
+  "id" : "real-edge-90",
+  "datatype" : "REAL",
+  "input" : "1e-197",
+  "accepted" : true,
+  "normalized" : "1.0E-197"
+}, {
+  "id" : "real-edge-91",
+  "datatype" : "REAL",
+  "input" : "-1e-197",
+  "accepted" : true,
+  "normalized" : "-1.0E-197"
+}, {
+  "id" : "real-edge-92",
+  "datatype" : "REAL",
+  "input" : "1e-194",
+  "accepted" : true,
+  "normalized" : "1.0E-194"
+}, {
+  "id" : "real-edge-93",
+  "datatype" : "REAL",
+  "input" : "-1e-194",
+  "accepted" : true,
+  "normalized" : "-1.0E-194"
+}, {
+  "id" : "real-edge-94",
+  "datatype" : "REAL",
+  "input" : "1e-191",
+  "accepted" : true,
+  "normalized" : "1.0E-191"
+}, {
+  "id" : "real-edge-95",
+  "datatype" : "REAL",
+  "input" : "-1e-191",
+  "accepted" : true,
+  "normalized" : "-1.0E-191"
+}, {
+  "id" : "real-edge-96",
+  "datatype" : "REAL",
+  "input" : "1e-188",
+  "accepted" : true,
+  "normalized" : "1.0E-188"
+}, {
+  "id" : "real-edge-97",
+  "datatype" : "REAL",
+  "input" : "-1e-188",
+  "accepted" : true,
+  "normalized" : "-1.0E-188"
+}, {
+  "id" : "real-edge-98",
+  "datatype" : "REAL",
+  "input" : "1e-185",
+  "accepted" : true,
+  "normalized" : "1.0E-185"
+}, {
+  "id" : "real-edge-99",
+  "datatype" : "REAL",
+  "input" : "-1e-185",
+  "accepted" : true,
+  "normalized" : "-1.0E-185"
+}, {
+  "id" : "real-edge-100",
+  "datatype" : "REAL",
+  "input" : "1e-182",
+  "accepted" : true,
+  "normalized" : "1.0E-182"
+}, {
+  "id" : "real-edge-101",
+  "datatype" : "REAL",
+  "input" : "-1e-182",
+  "accepted" : true,
+  "normalized" : "-1.0E-182"
+}, {
+  "id" : "real-edge-102",
+  "datatype" : "REAL",
+  "input" : "1e-179",
+  "accepted" : true,
+  "normalized" : "1.0E-179"
+}, {
+  "id" : "real-edge-103",
+  "datatype" : "REAL",
+  "input" : "-1e-179",
+  "accepted" : true,
+  "normalized" : "-1.0E-179"
+}, {
+  "id" : "real-edge-104",
+  "datatype" : "REAL",
+  "input" : "1e-176",
+  "accepted" : true,
+  "normalized" : "1.0E-176"
+}, {
+  "id" : "real-edge-105",
+  "datatype" : "REAL",
+  "input" : "-1e-176",
+  "accepted" : true,
+  "normalized" : "-1.0E-176"
+}, {
+  "id" : "real-edge-106",
+  "datatype" : "REAL",
+  "input" : "1e-173",
+  "accepted" : true,
+  "normalized" : "1.0E-173"
+}, {
+  "id" : "real-edge-107",
+  "datatype" : "REAL",
+  "input" : "-1e-173",
+  "accepted" : true,
+  "normalized" : "-1.0E-173"
+}, {
+  "id" : "real-edge-108",
+  "datatype" : "REAL",
+  "input" : "1e-170",
+  "accepted" : true,
+  "normalized" : "1.0E-170"
+}, {
+  "id" : "real-edge-109",
+  "datatype" : "REAL",
+  "input" : "-1e-170",
+  "accepted" : true,
+  "normalized" : "-1.0E-170"
+}, {
+  "id" : "real-edge-110",
+  "datatype" : "REAL",
+  "input" : "1e-167",
+  "accepted" : true,
+  "normalized" : "1.0E-167"
+}, {
+  "id" : "real-edge-111",
+  "datatype" : "REAL",
+  "input" : "-1e-167",
+  "accepted" : true,
+  "normalized" : "-1.0E-167"
+}, {
+  "id" : "real-edge-112",
+  "datatype" : "REAL",
+  "input" : "1e-164",
+  "accepted" : true,
+  "normalized" : "1.0E-164"
+}, {
+  "id" : "real-edge-113",
+  "datatype" : "REAL",
+  "input" : "-1e-164",
+  "accepted" : true,
+  "normalized" : "-1.0E-164"
+}, {
+  "id" : "real-edge-114",
+  "datatype" : "REAL",
+  "input" : "1e-161",
+  "accepted" : true,
+  "normalized" : "1.0E-161"
+}, {
+  "id" : "real-edge-115",
+  "datatype" : "REAL",
+  "input" : "-1e-161",
+  "accepted" : true,
+  "normalized" : "-1.0E-161"
+}, {
+  "id" : "real-edge-116",
+  "datatype" : "REAL",
+  "input" : "1e-158",
+  "accepted" : true,
+  "normalized" : "1.0E-158"
+}, {
+  "id" : "real-edge-117",
+  "datatype" : "REAL",
+  "input" : "-1e-158",
+  "accepted" : true,
+  "normalized" : "-1.0E-158"
+}, {
+  "id" : "real-edge-118",
+  "datatype" : "REAL",
+  "input" : "1e-155",
+  "accepted" : true,
+  "normalized" : "1.0E-155"
+}, {
+  "id" : "real-edge-119",
+  "datatype" : "REAL",
+  "input" : "-1e-155",
+  "accepted" : true,
+  "normalized" : "-1.0E-155"
+}, {
+  "id" : "real-edge-120",
+  "datatype" : "REAL",
+  "input" : "1e-152",
+  "accepted" : true,
+  "normalized" : "1.0E-152"
+}, {
+  "id" : "real-edge-121",
+  "datatype" : "REAL",
+  "input" : "-1e-152",
+  "accepted" : true,
+  "normalized" : "-1.0E-152"
+}, {
+  "id" : "real-edge-122",
+  "datatype" : "REAL",
+  "input" : "1e-149",
+  "accepted" : true,
+  "normalized" : "1.0E-149"
+}, {
+  "id" : "real-edge-123",
+  "datatype" : "REAL",
+  "input" : "-1e-149",
+  "accepted" : true,
+  "normalized" : "-1.0E-149"
+}, {
+  "id" : "real-edge-124",
+  "datatype" : "REAL",
+  "input" : "1e-146",
+  "accepted" : true,
+  "normalized" : "1.0E-146"
+}, {
+  "id" : "real-edge-125",
+  "datatype" : "REAL",
+  "input" : "-1e-146",
+  "accepted" : true,
+  "normalized" : "-1.0E-146"
+}, {
+  "id" : "real-edge-126",
+  "datatype" : "REAL",
+  "input" : "1e-143",
+  "accepted" : true,
+  "normalized" : "1.0E-143"
+}, {
+  "id" : "real-edge-127",
+  "datatype" : "REAL",
+  "input" : "-1e-143",
+  "accepted" : true,
+  "normalized" : "-1.0E-143"
+}, {
+  "id" : "real-edge-128",
+  "datatype" : "REAL",
+  "input" : "1e-140",
+  "accepted" : true,
+  "normalized" : "1.0E-140"
+}, {
+  "id" : "real-edge-129",
+  "datatype" : "REAL",
+  "input" : "-1e-140",
+  "accepted" : true,
+  "normalized" : "-1.0E-140"
+}, {
+  "id" : "real-edge-130",
+  "datatype" : "REAL",
+  "input" : "1e-137",
+  "accepted" : true,
+  "normalized" : "1.0E-137"
+}, {
+  "id" : "real-edge-131",
+  "datatype" : "REAL",
+  "input" : "-1e-137",
+  "accepted" : true,
+  "normalized" : "-1.0E-137"
+}, {
+  "id" : "real-edge-132",
+  "datatype" : "REAL",
+  "input" : "1e-134",
+  "accepted" : true,
+  "normalized" : "1.0E-134"
+}, {
+  "id" : "real-edge-133",
+  "datatype" : "REAL",
+  "input" : "-1e-134",
+  "accepted" : true,
+  "normalized" : "-1.0E-134"
+}, {
+  "id" : "real-edge-134",
+  "datatype" : "REAL",
+  "input" : "1e-131",
+  "accepted" : true,
+  "normalized" : "1.0E-131"
+}, {
+  "id" : "real-edge-135",
+  "datatype" : "REAL",
+  "input" : "-1e-131",
+  "accepted" : true,
+  "normalized" : "-1.0E-131"
+}, {
+  "id" : "real-edge-136",
+  "datatype" : "REAL",
+  "input" : "1e-128",
+  "accepted" : true,
+  "normalized" : "1.0E-128"
+}, {
+  "id" : "real-edge-137",
+  "datatype" : "REAL",
+  "input" : "-1e-128",
+  "accepted" : true,
+  "normalized" : "-1.0E-128"
+}, {
+  "id" : "real-edge-138",
+  "datatype" : "REAL",
+  "input" : "1e-125",
+  "accepted" : true,
+  "normalized" : "1.0E-125"
+}, {
+  "id" : "real-edge-139",
+  "datatype" : "REAL",
+  "input" : "-1e-125",
+  "accepted" : true,
+  "normalized" : "-1.0E-125"
+}, {
+  "id" : "real-edge-140",
+  "datatype" : "REAL",
+  "input" : "1e-122",
+  "accepted" : true,
+  "normalized" : "1.0E-122"
+}, {
+  "id" : "real-edge-141",
+  "datatype" : "REAL",
+  "input" : "-1e-122",
+  "accepted" : true,
+  "normalized" : "-1.0E-122"
+}, {
+  "id" : "real-edge-142",
+  "datatype" : "REAL",
+  "input" : "1e-119",
+  "accepted" : true,
+  "normalized" : "1.0E-119"
+}, {
+  "id" : "real-edge-143",
+  "datatype" : "REAL",
+  "input" : "-1e-119",
+  "accepted" : true,
+  "normalized" : "-1.0E-119"
+}, {
+  "id" : "real-edge-144",
+  "datatype" : "REAL",
+  "input" : "1e-116",
+  "accepted" : true,
+  "normalized" : "1.0E-116"
+}, {
+  "id" : "real-edge-145",
+  "datatype" : "REAL",
+  "input" : "-1e-116",
+  "accepted" : true,
+  "normalized" : "-1.0E-116"
+}, {
+  "id" : "real-edge-146",
+  "datatype" : "REAL",
+  "input" : "1e-113",
+  "accepted" : true,
+  "normalized" : "1.0E-113"
+}, {
+  "id" : "real-edge-147",
+  "datatype" : "REAL",
+  "input" : "-1e-113",
+  "accepted" : true,
+  "normalized" : "-1.0E-113"
+}, {
+  "id" : "real-edge-148",
+  "datatype" : "REAL",
+  "input" : "1e-110",
+  "accepted" : true,
+  "normalized" : "1.0E-110"
+}, {
+  "id" : "real-edge-149",
+  "datatype" : "REAL",
+  "input" : "-1e-110",
+  "accepted" : true,
+  "normalized" : "-1.0E-110"
+}, {
+  "id" : "real-edge-150",
+  "datatype" : "REAL",
+  "input" : "1e-107",
+  "accepted" : true,
+  "normalized" : "1.0E-107"
+}, {
+  "id" : "real-edge-151",
+  "datatype" : "REAL",
+  "input" : "-1e-107",
+  "accepted" : true,
+  "normalized" : "-1.0E-107"
+}, {
+  "id" : "real-edge-152",
+  "datatype" : "REAL",
+  "input" : "1e-104",
+  "accepted" : true,
+  "normalized" : "1.0E-104"
+}, {
+  "id" : "real-edge-153",
+  "datatype" : "REAL",
+  "input" : "-1e-104",
+  "accepted" : true,
+  "normalized" : "-1.0E-104"
+}, {
+  "id" : "real-edge-154",
+  "datatype" : "REAL",
+  "input" : "1e-101",
+  "accepted" : true,
+  "normalized" : "1.0E-101"
+}, {
+  "id" : "real-edge-155",
+  "datatype" : "REAL",
+  "input" : "-1e-101",
+  "accepted" : true,
+  "normalized" : "-1.0E-101"
+}, {
+  "id" : "real-edge-156",
+  "datatype" : "REAL",
+  "input" : "1e-98",
+  "accepted" : true,
+  "normalized" : "1.0E-98"
+}, {
+  "id" : "real-edge-157",
+  "datatype" : "REAL",
+  "input" : "-1e-98",
+  "accepted" : true,
+  "normalized" : "-1.0E-98"
+}, {
+  "id" : "real-edge-158",
+  "datatype" : "REAL",
+  "input" : "1e-95",
+  "accepted" : true,
+  "normalized" : "1.0E-95"
+}, {
+  "id" : "real-edge-159",
+  "datatype" : "REAL",
+  "input" : "-1e-95",
+  "accepted" : true,
+  "normalized" : "-1.0E-95"
+}, {
+  "id" : "real-edge-160",
+  "datatype" : "REAL",
+  "input" : "1e-92",
+  "accepted" : true,
+  "normalized" : "1.0E-92"
+}, {
+  "id" : "real-edge-161",
+  "datatype" : "REAL",
+  "input" : "-1e-92",
+  "accepted" : true,
+  "normalized" : "-1.0E-92"
+}, {
+  "id" : "real-edge-162",
+  "datatype" : "REAL",
+  "input" : "1e-89",
+  "accepted" : true,
+  "normalized" : "1.0E-89"
+}, {
+  "id" : "real-edge-163",
+  "datatype" : "REAL",
+  "input" : "-1e-89",
+  "accepted" : true,
+  "normalized" : "-1.0E-89"
+}, {
+  "id" : "real-edge-164",
+  "datatype" : "REAL",
+  "input" : "1e-86",
+  "accepted" : true,
+  "normalized" : "1.0E-86"
+}, {
+  "id" : "real-edge-165",
+  "datatype" : "REAL",
+  "input" : "-1e-86",
+  "accepted" : true,
+  "normalized" : "-1.0E-86"
+}, {
+  "id" : "real-edge-166",
+  "datatype" : "REAL",
+  "input" : "1e-83",
+  "accepted" : true,
+  "normalized" : "1.0E-83"
+}, {
+  "id" : "real-edge-167",
+  "datatype" : "REAL",
+  "input" : "-1e-83",
+  "accepted" : true,
+  "normalized" : "-1.0E-83"
+}, {
+  "id" : "real-edge-168",
+  "datatype" : "REAL",
+  "input" : "1e-80",
+  "accepted" : true,
+  "normalized" : "1.0E-80"
+}, {
+  "id" : "real-edge-169",
+  "datatype" : "REAL",
+  "input" : "-1e-80",
+  "accepted" : true,
+  "normalized" : "-1.0E-80"
+}, {
+  "id" : "real-edge-170",
+  "datatype" : "REAL",
+  "input" : "1e-77",
+  "accepted" : true,
+  "normalized" : "1.0E-77"
+}, {
+  "id" : "real-edge-171",
+  "datatype" : "REAL",
+  "input" : "-1e-77",
+  "accepted" : true,
+  "normalized" : "-1.0E-77"
+}, {
+  "id" : "real-edge-172",
+  "datatype" : "REAL",
+  "input" : "1e-74",
+  "accepted" : true,
+  "normalized" : "1.0E-74"
+}, {
+  "id" : "real-edge-173",
+  "datatype" : "REAL",
+  "input" : "-1e-74",
+  "accepted" : true,
+  "normalized" : "-1.0E-74"
+}, {
+  "id" : "real-edge-174",
+  "datatype" : "REAL",
+  "input" : "1e-71",
+  "accepted" : true,
+  "normalized" : "1.0E-71"
+}, {
+  "id" : "real-edge-175",
+  "datatype" : "REAL",
+  "input" : "-1e-71",
+  "accepted" : true,
+  "normalized" : "-1.0E-71"
+}, {
+  "id" : "real-edge-176",
+  "datatype" : "REAL",
+  "input" : "1e-68",
+  "accepted" : true,
+  "normalized" : "1.0E-68"
+}, {
+  "id" : "real-edge-177",
+  "datatype" : "REAL",
+  "input" : "-1e-68",
+  "accepted" : true,
+  "normalized" : "-1.0E-68"
+}, {
+  "id" : "real-edge-178",
+  "datatype" : "REAL",
+  "input" : "1e-65",
+  "accepted" : true,
+  "normalized" : "1.0E-65"
+}, {
+  "id" : "real-edge-179",
+  "datatype" : "REAL",
+  "input" : "-1e-65",
+  "accepted" : true,
+  "normalized" : "-1.0E-65"
+}, {
+  "id" : "real-edge-180",
+  "datatype" : "REAL",
+  "input" : "1e-62",
+  "accepted" : true,
+  "normalized" : "1.0E-62"
+}, {
+  "id" : "real-edge-181",
+  "datatype" : "REAL",
+  "input" : "-1e-62",
+  "accepted" : true,
+  "normalized" : "-1.0E-62"
+}, {
+  "id" : "real-edge-182",
+  "datatype" : "REAL",
+  "input" : "1e-59",
+  "accepted" : true,
+  "normalized" : "1.0E-59"
+}, {
+  "id" : "real-edge-183",
+  "datatype" : "REAL",
+  "input" : "-1e-59",
+  "accepted" : true,
+  "normalized" : "-1.0E-59"
+}, {
+  "id" : "real-edge-184",
+  "datatype" : "REAL",
+  "input" : "1e-56",
+  "accepted" : true,
+  "normalized" : "1.0E-56"
+}, {
+  "id" : "real-edge-185",
+  "datatype" : "REAL",
+  "input" : "-1e-56",
+  "accepted" : true,
+  "normalized" : "-1.0E-56"
+}, {
+  "id" : "real-edge-186",
+  "datatype" : "REAL",
+  "input" : "1e-53",
+  "accepted" : true,
+  "normalized" : "1.0E-53"
+}, {
+  "id" : "real-edge-187",
+  "datatype" : "REAL",
+  "input" : "-1e-53",
+  "accepted" : true,
+  "normalized" : "-1.0E-53"
+}, {
+  "id" : "real-edge-188",
+  "datatype" : "REAL",
+  "input" : "1e-50",
+  "accepted" : true,
+  "normalized" : "1.0E-50"
+}, {
+  "id" : "real-edge-189",
+  "datatype" : "REAL",
+  "input" : "-1e-50",
+  "accepted" : true,
+  "normalized" : "-1.0E-50"
+}, {
+  "id" : "real-edge-190",
+  "datatype" : "REAL",
+  "input" : "1e-47",
+  "accepted" : true,
+  "normalized" : "1.0E-47"
+}, {
+  "id" : "real-edge-191",
+  "datatype" : "REAL",
+  "input" : "-1e-47",
+  "accepted" : true,
+  "normalized" : "-1.0E-47"
+}, {
+  "id" : "real-edge-192",
+  "datatype" : "REAL",
+  "input" : "1e-44",
+  "accepted" : true,
+  "normalized" : "1.0E-44"
+}, {
+  "id" : "real-edge-193",
+  "datatype" : "REAL",
+  "input" : "-1e-44",
+  "accepted" : true,
+  "normalized" : "-1.0E-44"
+}, {
+  "id" : "real-edge-194",
+  "datatype" : "REAL",
+  "input" : "1e-41",
+  "accepted" : true,
+  "normalized" : "1.0E-41"
+}, {
+  "id" : "real-edge-195",
+  "datatype" : "REAL",
+  "input" : "-1e-41",
+  "accepted" : true,
+  "normalized" : "-1.0E-41"
+}, {
+  "id" : "real-edge-196",
+  "datatype" : "REAL",
+  "input" : "1e-38",
+  "accepted" : true,
+  "normalized" : "1.0E-38"
+}, {
+  "id" : "real-edge-197",
+  "datatype" : "REAL",
+  "input" : "-1e-38",
+  "accepted" : true,
+  "normalized" : "-1.0E-38"
+}, {
+  "id" : "real-edge-198",
+  "datatype" : "REAL",
+  "input" : "1e-35",
+  "accepted" : true,
+  "normalized" : "1.0E-35"
+}, {
+  "id" : "real-edge-199",
+  "datatype" : "REAL",
+  "input" : "-1e-35",
+  "accepted" : true,
+  "normalized" : "-1.0E-35"
+}, {
+  "id" : "real-edge-200",
+  "datatype" : "REAL",
+  "input" : "1e-32",
+  "accepted" : true,
+  "normalized" : "1.0E-32"
+}, {
+  "id" : "real-edge-201",
+  "datatype" : "REAL",
+  "input" : "-1e-32",
+  "accepted" : true,
+  "normalized" : "-1.0E-32"
+}, {
+  "id" : "real-edge-202",
+  "datatype" : "REAL",
+  "input" : "1e-29",
+  "accepted" : true,
+  "normalized" : "1.0E-29"
+}, {
+  "id" : "real-edge-203",
+  "datatype" : "REAL",
+  "input" : "-1e-29",
+  "accepted" : true,
+  "normalized" : "-1.0E-29"
+}, {
+  "id" : "real-edge-204",
+  "datatype" : "REAL",
+  "input" : "1e-26",
+  "accepted" : true,
+  "normalized" : "1.0E-26"
+}, {
+  "id" : "real-edge-205",
+  "datatype" : "REAL",
+  "input" : "-1e-26",
+  "accepted" : true,
+  "normalized" : "-1.0E-26"
+}, {
+  "id" : "real-edge-206",
+  "datatype" : "REAL",
+  "input" : "1e-23",
+  "accepted" : true,
+  "normalized" : "1.0E-23"
+}, {
+  "id" : "real-edge-207",
+  "datatype" : "REAL",
+  "input" : "-1e-23",
+  "accepted" : true,
+  "normalized" : "-1.0E-23"
+}, {
+  "id" : "real-edge-208",
+  "datatype" : "REAL",
+  "input" : "1e-20",
+  "accepted" : true,
+  "normalized" : "1.0E-20"
+}, {
+  "id" : "real-edge-209",
+  "datatype" : "REAL",
+  "input" : "-1e-20",
+  "accepted" : true,
+  "normalized" : "-1.0E-20"
+}, {
+  "id" : "real-edge-210",
+  "datatype" : "REAL",
+  "input" : "1e-17",
+  "accepted" : true,
+  "normalized" : "1.0E-17"
+}, {
+  "id" : "real-edge-211",
+  "datatype" : "REAL",
+  "input" : "-1e-17",
+  "accepted" : true,
+  "normalized" : "-1.0E-17"
+}, {
+  "id" : "real-edge-212",
+  "datatype" : "REAL",
+  "input" : "1e-14",
+  "accepted" : true,
+  "normalized" : "1.0E-14"
+}, {
+  "id" : "real-edge-213",
+  "datatype" : "REAL",
+  "input" : "-1e-14",
+  "accepted" : true,
+  "normalized" : "-1.0E-14"
+}, {
+  "id" : "real-edge-214",
+  "datatype" : "REAL",
+  "input" : "1e-11",
+  "accepted" : true,
+  "normalized" : "1.0E-11"
+}, {
+  "id" : "real-edge-215",
+  "datatype" : "REAL",
+  "input" : "-1e-11",
+  "accepted" : true,
+  "normalized" : "-1.0E-11"
+}, {
+  "id" : "real-edge-216",
+  "datatype" : "REAL",
+  "input" : "1e-8",
+  "accepted" : true,
+  "normalized" : "1.0E-8"
+}, {
+  "id" : "real-edge-217",
+  "datatype" : "REAL",
+  "input" : "-1e-8",
+  "accepted" : true,
+  "normalized" : "-1.0E-8"
+}, {
+  "id" : "real-edge-218",
+  "datatype" : "REAL",
+  "input" : "1e-5",
+  "accepted" : true,
+  "normalized" : "1.0E-5"
+}, {
+  "id" : "real-edge-219",
+  "datatype" : "REAL",
+  "input" : "-1e-5",
+  "accepted" : true,
+  "normalized" : "-1.0E-5"
+}, {
+  "id" : "real-edge-220",
+  "datatype" : "REAL",
+  "input" : "1e-2",
+  "accepted" : true,
+  "normalized" : "0.01"
+}, {
+  "id" : "real-edge-221",
+  "datatype" : "REAL",
+  "input" : "-1e-2",
+  "accepted" : true,
+  "normalized" : "-0.01"
+}, {
+  "id" : "real-edge-222",
+  "datatype" : "REAL",
+  "input" : "1e1",
+  "accepted" : true,
+  "normalized" : "10.0"
+}, {
+  "id" : "real-edge-223",
+  "datatype" : "REAL",
+  "input" : "-1e1",
+  "accepted" : true,
+  "normalized" : "-10.0"
+}, {
+  "id" : "real-edge-224",
+  "datatype" : "REAL",
+  "input" : "1e4",
+  "accepted" : true,
+  "normalized" : "10000.0"
+}, {
+  "id" : "real-edge-225",
+  "datatype" : "REAL",
+  "input" : "-1e4",
+  "accepted" : true,
+  "normalized" : "-10000.0"
+}, {
+  "id" : "real-edge-226",
+  "datatype" : "REAL",
+  "input" : "1e7",
+  "accepted" : true,
+  "normalized" : "1.0E7"
+}, {
+  "id" : "real-edge-227",
+  "datatype" : "REAL",
+  "input" : "-1e7",
+  "accepted" : true,
+  "normalized" : "-1.0E7"
+}, {
+  "id" : "real-edge-228",
+  "datatype" : "REAL",
+  "input" : "1e10",
+  "accepted" : true,
+  "normalized" : "1.0E10"
+}, {
+  "id" : "real-edge-229",
+  "datatype" : "REAL",
+  "input" : "-1e10",
+  "accepted" : true,
+  "normalized" : "-1.0E10"
+}, {
+  "id" : "real-edge-230",
+  "datatype" : "REAL",
+  "input" : "1e13",
+  "accepted" : true,
+  "normalized" : "1.0E13"
+}, {
+  "id" : "real-edge-231",
+  "datatype" : "REAL",
+  "input" : "-1e13",
+  "accepted" : true,
+  "normalized" : "-1.0E13"
+}, {
+  "id" : "real-edge-232",
+  "datatype" : "REAL",
+  "input" : "1e16",
+  "accepted" : true,
+  "normalized" : "1.0E16"
+}, {
+  "id" : "real-edge-233",
+  "datatype" : "REAL",
+  "input" : "-1e16",
+  "accepted" : true,
+  "normalized" : "-1.0E16"
+}, {
+  "id" : "real-edge-234",
+  "datatype" : "REAL",
+  "input" : "1e19",
+  "accepted" : true,
+  "normalized" : "1.0E19"
+}, {
+  "id" : "real-edge-235",
+  "datatype" : "REAL",
+  "input" : "-1e19",
+  "accepted" : true,
+  "normalized" : "-1.0E19"
+}, {
+  "id" : "real-edge-236",
+  "datatype" : "REAL",
+  "input" : "1e22",
+  "accepted" : true,
+  "normalized" : "1.0E22"
+}, {
+  "id" : "real-edge-237",
+  "datatype" : "REAL",
+  "input" : "-1e22",
+  "accepted" : true,
+  "normalized" : "-1.0E22"
+}, {
+  "id" : "real-edge-238",
+  "datatype" : "REAL",
+  "input" : "1e25",
+  "accepted" : true,
+  "normalized" : "1.0E25"
+}, {
+  "id" : "real-edge-239",
+  "datatype" : "REAL",
+  "input" : "-1e25",
+  "accepted" : true,
+  "normalized" : "-1.0E25"
+}, {
+  "id" : "real-edge-240",
+  "datatype" : "REAL",
+  "input" : "1e28",
+  "accepted" : true,
+  "normalized" : "1.0E28"
+}, {
+  "id" : "real-edge-241",
+  "datatype" : "REAL",
+  "input" : "-1e28",
+  "accepted" : true,
+  "normalized" : "-1.0E28"
+}, {
+  "id" : "real-edge-242",
+  "datatype" : "REAL",
+  "input" : "1e31",
+  "accepted" : true,
+  "normalized" : "1.0E31"
+}, {
+  "id" : "real-edge-243",
+  "datatype" : "REAL",
+  "input" : "-1e31",
+  "accepted" : true,
+  "normalized" : "-1.0E31"
+}, {
+  "id" : "real-edge-244",
+  "datatype" : "REAL",
+  "input" : "1e34",
+  "accepted" : true,
+  "normalized" : "1.0E34"
+}, {
+  "id" : "real-edge-245",
+  "datatype" : "REAL",
+  "input" : "-1e34",
+  "accepted" : true,
+  "normalized" : "-1.0E34"
+}, {
+  "id" : "real-edge-246",
+  "datatype" : "REAL",
+  "input" : "1e37",
+  "accepted" : true,
+  "normalized" : "1.0E37"
+}, {
+  "id" : "real-edge-247",
+  "datatype" : "REAL",
+  "input" : "-1e37",
+  "accepted" : true,
+  "normalized" : "-1.0E37"
+}, {
+  "id" : "real-edge-248",
+  "datatype" : "REAL",
+  "input" : "1e40",
+  "accepted" : true,
+  "normalized" : "1.0E40"
+}, {
+  "id" : "real-edge-249",
+  "datatype" : "REAL",
+  "input" : "-1e40",
+  "accepted" : true,
+  "normalized" : "-1.0E40"
+}, {
+  "id" : "real-edge-250",
+  "datatype" : "REAL",
+  "input" : "1e43",
+  "accepted" : true,
+  "normalized" : "1.0E43"
+}, {
+  "id" : "real-edge-251",
+  "datatype" : "REAL",
+  "input" : "-1e43",
+  "accepted" : true,
+  "normalized" : "-1.0E43"
+}, {
+  "id" : "real-edge-252",
+  "datatype" : "REAL",
+  "input" : "1e46",
+  "accepted" : true,
+  "normalized" : "1.0E46"
+}, {
+  "id" : "real-edge-253",
+  "datatype" : "REAL",
+  "input" : "-1e46",
+  "accepted" : true,
+  "normalized" : "-1.0E46"
+}, {
+  "id" : "real-edge-254",
+  "datatype" : "REAL",
+  "input" : "1e49",
+  "accepted" : true,
+  "normalized" : "1.0E49"
+}, {
+  "id" : "real-edge-255",
+  "datatype" : "REAL",
+  "input" : "-1e49",
+  "accepted" : true,
+  "normalized" : "-1.0E49"
+}, {
+  "id" : "real-edge-256",
+  "datatype" : "REAL",
+  "input" : "1e52",
+  "accepted" : true,
+  "normalized" : "1.0E52"
+}, {
+  "id" : "real-edge-257",
+  "datatype" : "REAL",
+  "input" : "-1e52",
+  "accepted" : true,
+  "normalized" : "-1.0E52"
+}, {
+  "id" : "real-edge-258",
+  "datatype" : "REAL",
+  "input" : "1e55",
+  "accepted" : true,
+  "normalized" : "1.0E55"
+}, {
+  "id" : "real-edge-259",
+  "datatype" : "REAL",
+  "input" : "-1e55",
+  "accepted" : true,
+  "normalized" : "-1.0E55"
+}, {
+  "id" : "real-edge-260",
+  "datatype" : "REAL",
+  "input" : "1e58",
+  "accepted" : true,
+  "normalized" : "1.0E58"
+}, {
+  "id" : "real-edge-261",
+  "datatype" : "REAL",
+  "input" : "-1e58",
+  "accepted" : true,
+  "normalized" : "-1.0E58"
+}, {
+  "id" : "real-edge-262",
+  "datatype" : "REAL",
+  "input" : "1e61",
+  "accepted" : true,
+  "normalized" : "1.0E61"
+}, {
+  "id" : "real-edge-263",
+  "datatype" : "REAL",
+  "input" : "-1e61",
+  "accepted" : true,
+  "normalized" : "-1.0E61"
+}, {
+  "id" : "real-edge-264",
+  "datatype" : "REAL",
+  "input" : "1e64",
+  "accepted" : true,
+  "normalized" : "1.0E64"
+}, {
+  "id" : "real-edge-265",
+  "datatype" : "REAL",
+  "input" : "-1e64",
+  "accepted" : true,
+  "normalized" : "-1.0E64"
+}, {
+  "id" : "real-edge-266",
+  "datatype" : "REAL",
+  "input" : "1e67",
+  "accepted" : true,
+  "normalized" : "1.0E67"
+}, {
+  "id" : "real-edge-267",
+  "datatype" : "REAL",
+  "input" : "-1e67",
+  "accepted" : true,
+  "normalized" : "-1.0E67"
+}, {
+  "id" : "real-edge-268",
+  "datatype" : "REAL",
+  "input" : "1e70",
+  "accepted" : true,
+  "normalized" : "1.0E70"
+}, {
+  "id" : "real-edge-269",
+  "datatype" : "REAL",
+  "input" : "-1e70",
+  "accepted" : true,
+  "normalized" : "-1.0E70"
+}, {
+  "id" : "real-edge-270",
+  "datatype" : "REAL",
+  "input" : "1e73",
+  "accepted" : true,
+  "normalized" : "1.0E73"
+}, {
+  "id" : "real-edge-271",
+  "datatype" : "REAL",
+  "input" : "-1e73",
+  "accepted" : true,
+  "normalized" : "-1.0E73"
+}, {
+  "id" : "real-edge-272",
+  "datatype" : "REAL",
+  "input" : "1e76",
+  "accepted" : true,
+  "normalized" : "1.0E76"
+}, {
+  "id" : "real-edge-273",
+  "datatype" : "REAL",
+  "input" : "-1e76",
+  "accepted" : true,
+  "normalized" : "-1.0E76"
+}, {
+  "id" : "real-edge-274",
+  "datatype" : "REAL",
+  "input" : "1e79",
+  "accepted" : true,
+  "normalized" : "1.0E79"
+}, {
+  "id" : "real-edge-275",
+  "datatype" : "REAL",
+  "input" : "-1e79",
+  "accepted" : true,
+  "normalized" : "-1.0E79"
+}, {
+  "id" : "real-edge-276",
+  "datatype" : "REAL",
+  "input" : "1e82",
+  "accepted" : true,
+  "normalized" : "1.0E82"
+}, {
+  "id" : "real-edge-277",
+  "datatype" : "REAL",
+  "input" : "-1e82",
+  "accepted" : true,
+  "normalized" : "-1.0E82"
+}, {
+  "id" : "real-edge-278",
+  "datatype" : "REAL",
+  "input" : "1e85",
+  "accepted" : true,
+  "normalized" : "1.0E85"
+}, {
+  "id" : "real-edge-279",
+  "datatype" : "REAL",
+  "input" : "-1e85",
+  "accepted" : true,
+  "normalized" : "-1.0E85"
+}, {
+  "id" : "real-edge-280",
+  "datatype" : "REAL",
+  "input" : "1e88",
+  "accepted" : true,
+  "normalized" : "1.0E88"
+}, {
+  "id" : "real-edge-281",
+  "datatype" : "REAL",
+  "input" : "-1e88",
+  "accepted" : true,
+  "normalized" : "-1.0E88"
+}, {
+  "id" : "real-edge-282",
+  "datatype" : "REAL",
+  "input" : "1e91",
+  "accepted" : true,
+  "normalized" : "1.0E91"
+}, {
+  "id" : "real-edge-283",
+  "datatype" : "REAL",
+  "input" : "-1e91",
+  "accepted" : true,
+  "normalized" : "-1.0E91"
+}, {
+  "id" : "real-edge-284",
+  "datatype" : "REAL",
+  "input" : "1e94",
+  "accepted" : true,
+  "normalized" : "1.0E94"
+}, {
+  "id" : "real-edge-285",
+  "datatype" : "REAL",
+  "input" : "-1e94",
+  "accepted" : true,
+  "normalized" : "-1.0E94"
+}, {
+  "id" : "real-edge-286",
+  "datatype" : "REAL",
+  "input" : "1e97",
+  "accepted" : true,
+  "normalized" : "1.0E97"
+}, {
+  "id" : "real-edge-287",
+  "datatype" : "REAL",
+  "input" : "-1e97",
+  "accepted" : true,
+  "normalized" : "-1.0E97"
+}, {
+  "id" : "real-edge-288",
+  "datatype" : "REAL",
+  "input" : "1e100",
+  "accepted" : true,
+  "normalized" : "1.0E100"
+}, {
+  "id" : "real-edge-289",
+  "datatype" : "REAL",
+  "input" : "-1e100",
+  "accepted" : true,
+  "normalized" : "-1.0E100"
+}, {
+  "id" : "real-edge-290",
+  "datatype" : "REAL",
+  "input" : "1e103",
+  "accepted" : true,
+  "normalized" : "1.0E103"
+}, {
+  "id" : "real-edge-291",
+  "datatype" : "REAL",
+  "input" : "-1e103",
+  "accepted" : true,
+  "normalized" : "-1.0E103"
+}, {
+  "id" : "real-edge-292",
+  "datatype" : "REAL",
+  "input" : "1e106",
+  "accepted" : true,
+  "normalized" : "1.0E106"
+}, {
+  "id" : "real-edge-293",
+  "datatype" : "REAL",
+  "input" : "-1e106",
+  "accepted" : true,
+  "normalized" : "-1.0E106"
+}, {
+  "id" : "real-edge-294",
+  "datatype" : "REAL",
+  "input" : "1e109",
+  "accepted" : true,
+  "normalized" : "1.0E109"
+}, {
+  "id" : "real-edge-295",
+  "datatype" : "REAL",
+  "input" : "-1e109",
+  "accepted" : true,
+  "normalized" : "-1.0E109"
+}, {
+  "id" : "real-edge-296",
+  "datatype" : "REAL",
+  "input" : "1e112",
+  "accepted" : true,
+  "normalized" : "1.0E112"
+}, {
+  "id" : "real-edge-297",
+  "datatype" : "REAL",
+  "input" : "-1e112",
+  "accepted" : true,
+  "normalized" : "-1.0E112"
+}, {
+  "id" : "real-edge-298",
+  "datatype" : "REAL",
+  "input" : "1e115",
+  "accepted" : true,
+  "normalized" : "1.0E115"
+}, {
+  "id" : "real-edge-299",
+  "datatype" : "REAL",
+  "input" : "-1e115",
+  "accepted" : true,
+  "normalized" : "-1.0E115"
+}, {
+  "id" : "real-edge-300",
+  "datatype" : "REAL",
+  "input" : "1e118",
+  "accepted" : true,
+  "normalized" : "1.0E118"
+}, {
+  "id" : "real-edge-301",
+  "datatype" : "REAL",
+  "input" : "-1e118",
+  "accepted" : true,
+  "normalized" : "-1.0E118"
+}, {
+  "id" : "real-edge-302",
+  "datatype" : "REAL",
+  "input" : "1e121",
+  "accepted" : true,
+  "normalized" : "1.0E121"
+}, {
+  "id" : "real-edge-303",
+  "datatype" : "REAL",
+  "input" : "-1e121",
+  "accepted" : true,
+  "normalized" : "-1.0E121"
+}, {
+  "id" : "real-edge-304",
+  "datatype" : "REAL",
+  "input" : "1e124",
+  "accepted" : true,
+  "normalized" : "1.0E124"
+}, {
+  "id" : "real-edge-305",
+  "datatype" : "REAL",
+  "input" : "-1e124",
+  "accepted" : true,
+  "normalized" : "-1.0E124"
+}, {
+  "id" : "real-edge-306",
+  "datatype" : "REAL",
+  "input" : "1e127",
+  "accepted" : true,
+  "normalized" : "1.0E127"
+}, {
+  "id" : "real-edge-307",
+  "datatype" : "REAL",
+  "input" : "-1e127",
+  "accepted" : true,
+  "normalized" : "-1.0E127"
+}, {
+  "id" : "real-edge-308",
+  "datatype" : "REAL",
+  "input" : "1e130",
+  "accepted" : true,
+  "normalized" : "1.0E130"
+}, {
+  "id" : "real-edge-309",
+  "datatype" : "REAL",
+  "input" : "-1e130",
+  "accepted" : true,
+  "normalized" : "-1.0E130"
+}, {
+  "id" : "real-edge-310",
+  "datatype" : "REAL",
+  "input" : "1e133",
+  "accepted" : true,
+  "normalized" : "1.0E133"
+}, {
+  "id" : "real-edge-311",
+  "datatype" : "REAL",
+  "input" : "-1e133",
+  "accepted" : true,
+  "normalized" : "-1.0E133"
+}, {
+  "id" : "real-edge-312",
+  "datatype" : "REAL",
+  "input" : "1e136",
+  "accepted" : true,
+  "normalized" : "1.0E136"
+}, {
+  "id" : "real-edge-313",
+  "datatype" : "REAL",
+  "input" : "-1e136",
+  "accepted" : true,
+  "normalized" : "-1.0E136"
+}, {
+  "id" : "real-edge-314",
+  "datatype" : "REAL",
+  "input" : "1e139",
+  "accepted" : true,
+  "normalized" : "1.0E139"
+}, {
+  "id" : "real-edge-315",
+  "datatype" : "REAL",
+  "input" : "-1e139",
+  "accepted" : true,
+  "normalized" : "-1.0E139"
+}, {
+  "id" : "real-edge-316",
+  "datatype" : "REAL",
+  "input" : "1e142",
+  "accepted" : true,
+  "normalized" : "1.0E142"
+}, {
+  "id" : "real-edge-317",
+  "datatype" : "REAL",
+  "input" : "-1e142",
+  "accepted" : true,
+  "normalized" : "-1.0E142"
+}, {
+  "id" : "real-edge-318",
+  "datatype" : "REAL",
+  "input" : "1e145",
+  "accepted" : true,
+  "normalized" : "1.0E145"
+}, {
+  "id" : "real-edge-319",
+  "datatype" : "REAL",
+  "input" : "-1e145",
+  "accepted" : true,
+  "normalized" : "-1.0E145"
+}, {
+  "id" : "real-edge-320",
+  "datatype" : "REAL",
+  "input" : "1e148",
+  "accepted" : true,
+  "normalized" : "1.0E148"
+}, {
+  "id" : "real-edge-321",
+  "datatype" : "REAL",
+  "input" : "-1e148",
+  "accepted" : true,
+  "normalized" : "-1.0E148"
+}, {
+  "id" : "real-edge-322",
+  "datatype" : "REAL",
+  "input" : "1e151",
+  "accepted" : true,
+  "normalized" : "1.0E151"
+}, {
+  "id" : "real-edge-323",
+  "datatype" : "REAL",
+  "input" : "-1e151",
+  "accepted" : true,
+  "normalized" : "-1.0E151"
+}, {
+  "id" : "real-edge-324",
+  "datatype" : "REAL",
+  "input" : "1e154",
+  "accepted" : true,
+  "normalized" : "1.0E154"
+}, {
+  "id" : "real-edge-325",
+  "datatype" : "REAL",
+  "input" : "-1e154",
+  "accepted" : true,
+  "normalized" : "-1.0E154"
+}, {
+  "id" : "real-edge-326",
+  "datatype" : "REAL",
+  "input" : "1e157",
+  "accepted" : true,
+  "normalized" : "1.0E157"
+}, {
+  "id" : "real-edge-327",
+  "datatype" : "REAL",
+  "input" : "-1e157",
+  "accepted" : true,
+  "normalized" : "-1.0E157"
+}, {
+  "id" : "real-edge-328",
+  "datatype" : "REAL",
+  "input" : "1e160",
+  "accepted" : true,
+  "normalized" : "1.0E160"
+}, {
+  "id" : "real-edge-329",
+  "datatype" : "REAL",
+  "input" : "-1e160",
+  "accepted" : true,
+  "normalized" : "-1.0E160"
+}, {
+  "id" : "real-edge-330",
+  "datatype" : "REAL",
+  "input" : "1e163",
+  "accepted" : true,
+  "normalized" : "1.0E163"
+}, {
+  "id" : "real-edge-331",
+  "datatype" : "REAL",
+  "input" : "-1e163",
+  "accepted" : true,
+  "normalized" : "-1.0E163"
+}, {
+  "id" : "real-edge-332",
+  "datatype" : "REAL",
+  "input" : "1e166",
+  "accepted" : true,
+  "normalized" : "1.0E166"
+}, {
+  "id" : "real-edge-333",
+  "datatype" : "REAL",
+  "input" : "-1e166",
+  "accepted" : true,
+  "normalized" : "-1.0E166"
+}, {
+  "id" : "real-edge-334",
+  "datatype" : "REAL",
+  "input" : "1e169",
+  "accepted" : true,
+  "normalized" : "1.0E169"
+}, {
+  "id" : "real-edge-335",
+  "datatype" : "REAL",
+  "input" : "-1e169",
+  "accepted" : true,
+  "normalized" : "-1.0E169"
+}, {
+  "id" : "real-edge-336",
+  "datatype" : "REAL",
+  "input" : "1e172",
+  "accepted" : true,
+  "normalized" : "1.0E172"
+}, {
+  "id" : "real-edge-337",
+  "datatype" : "REAL",
+  "input" : "-1e172",
+  "accepted" : true,
+  "normalized" : "-1.0E172"
+}, {
+  "id" : "real-edge-338",
+  "datatype" : "REAL",
+  "input" : "1e175",
+  "accepted" : true,
+  "normalized" : "1.0E175"
+}, {
+  "id" : "real-edge-339",
+  "datatype" : "REAL",
+  "input" : "-1e175",
+  "accepted" : true,
+  "normalized" : "-1.0E175"
+}, {
+  "id" : "real-edge-340",
+  "datatype" : "REAL",
+  "input" : "1e178",
+  "accepted" : true,
+  "normalized" : "1.0E178"
+}, {
+  "id" : "real-edge-341",
+  "datatype" : "REAL",
+  "input" : "-1e178",
+  "accepted" : true,
+  "normalized" : "-1.0E178"
+}, {
+  "id" : "real-edge-342",
+  "datatype" : "REAL",
+  "input" : "1e181",
+  "accepted" : true,
+  "normalized" : "1.0E181"
+}, {
+  "id" : "real-edge-343",
+  "datatype" : "REAL",
+  "input" : "-1e181",
+  "accepted" : true,
+  "normalized" : "-1.0E181"
+}, {
+  "id" : "real-edge-344",
+  "datatype" : "REAL",
+  "input" : "1e184",
+  "accepted" : true,
+  "normalized" : "1.0E184"
+}, {
+  "id" : "real-edge-345",
+  "datatype" : "REAL",
+  "input" : "-1e184",
+  "accepted" : true,
+  "normalized" : "-1.0E184"
+}, {
+  "id" : "real-edge-346",
+  "datatype" : "REAL",
+  "input" : "1e187",
+  "accepted" : true,
+  "normalized" : "1.0E187"
+}, {
+  "id" : "real-edge-347",
+  "datatype" : "REAL",
+  "input" : "-1e187",
+  "accepted" : true,
+  "normalized" : "-1.0E187"
+}, {
+  "id" : "real-edge-348",
+  "datatype" : "REAL",
+  "input" : "1e190",
+  "accepted" : true,
+  "normalized" : "1.0E190"
+}, {
+  "id" : "real-edge-349",
+  "datatype" : "REAL",
+  "input" : "-1e190",
+  "accepted" : true,
+  "normalized" : "-1.0E190"
+}, {
+  "id" : "real-edge-350",
+  "datatype" : "REAL",
+  "input" : "1e193",
+  "accepted" : true,
+  "normalized" : "1.0E193"
+}, {
+  "id" : "real-edge-351",
+  "datatype" : "REAL",
+  "input" : "-1e193",
+  "accepted" : true,
+  "normalized" : "-1.0E193"
+}, {
+  "id" : "real-edge-352",
+  "datatype" : "REAL",
+  "input" : "1e196",
+  "accepted" : true,
+  "normalized" : "1.0E196"
+}, {
+  "id" : "real-edge-353",
+  "datatype" : "REAL",
+  "input" : "-1e196",
+  "accepted" : true,
+  "normalized" : "-1.0E196"
+}, {
+  "id" : "real-edge-354",
+  "datatype" : "REAL",
+  "input" : "1e199",
+  "accepted" : true,
+  "normalized" : "1.0E199"
+}, {
+  "id" : "real-edge-355",
+  "datatype" : "REAL",
+  "input" : "-1e199",
+  "accepted" : true,
+  "normalized" : "-1.0E199"
+}, {
+  "id" : "real-edge-356",
+  "datatype" : "REAL",
+  "input" : "1e202",
+  "accepted" : true,
+  "normalized" : "1.0E202"
+}, {
+  "id" : "real-edge-357",
+  "datatype" : "REAL",
+  "input" : "-1e202",
+  "accepted" : true,
+  "normalized" : "-1.0E202"
+}, {
+  "id" : "real-edge-358",
+  "datatype" : "REAL",
+  "input" : "1e205",
+  "accepted" : true,
+  "normalized" : "1.0E205"
+}, {
+  "id" : "real-edge-359",
+  "datatype" : "REAL",
+  "input" : "-1e205",
+  "accepted" : true,
+  "normalized" : "-1.0E205"
+}, {
+  "id" : "real-edge-360",
+  "datatype" : "REAL",
+  "input" : "1e208",
+  "accepted" : true,
+  "normalized" : "1.0E208"
+}, {
+  "id" : "real-edge-361",
+  "datatype" : "REAL",
+  "input" : "-1e208",
+  "accepted" : true,
+  "normalized" : "-1.0E208"
+}, {
+  "id" : "real-edge-362",
+  "datatype" : "REAL",
+  "input" : "1e211",
+  "accepted" : true,
+  "normalized" : "1.0E211"
+}, {
+  "id" : "real-edge-363",
+  "datatype" : "REAL",
+  "input" : "-1e211",
+  "accepted" : true,
+  "normalized" : "-1.0E211"
+}, {
+  "id" : "real-edge-364",
+  "datatype" : "REAL",
+  "input" : "1e214",
+  "accepted" : true,
+  "normalized" : "1.0E214"
+}, {
+  "id" : "real-edge-365",
+  "datatype" : "REAL",
+  "input" : "-1e214",
+  "accepted" : true,
+  "normalized" : "-1.0E214"
+}, {
+  "id" : "real-edge-366",
+  "datatype" : "REAL",
+  "input" : "1e217",
+  "accepted" : true,
+  "normalized" : "1.0E217"
+}, {
+  "id" : "real-edge-367",
+  "datatype" : "REAL",
+  "input" : "-1e217",
+  "accepted" : true,
+  "normalized" : "-1.0E217"
+}, {
+  "id" : "real-edge-368",
+  "datatype" : "REAL",
+  "input" : "1e220",
+  "accepted" : true,
+  "normalized" : "1.0E220"
+}, {
+  "id" : "real-edge-369",
+  "datatype" : "REAL",
+  "input" : "-1e220",
+  "accepted" : true,
+  "normalized" : "-1.0E220"
+}, {
+  "id" : "real-edge-370",
+  "datatype" : "REAL",
+  "input" : "1e223",
+  "accepted" : true,
+  "normalized" : "1.0E223"
+}, {
+  "id" : "real-edge-371",
+  "datatype" : "REAL",
+  "input" : "-1e223",
+  "accepted" : true,
+  "normalized" : "-1.0E223"
+}, {
+  "id" : "real-edge-372",
+  "datatype" : "REAL",
+  "input" : "1e226",
+  "accepted" : true,
+  "normalized" : "1.0E226"
+}, {
+  "id" : "real-edge-373",
+  "datatype" : "REAL",
+  "input" : "-1e226",
+  "accepted" : true,
+  "normalized" : "-1.0E226"
+}, {
+  "id" : "real-edge-374",
+  "datatype" : "REAL",
+  "input" : "1e229",
+  "accepted" : true,
+  "normalized" : "1.0E229"
+}, {
+  "id" : "real-edge-375",
+  "datatype" : "REAL",
+  "input" : "-1e229",
+  "accepted" : true,
+  "normalized" : "-1.0E229"
+}, {
+  "id" : "real-edge-376",
+  "datatype" : "REAL",
+  "input" : "1e232",
+  "accepted" : true,
+  "normalized" : "1.0E232"
+}, {
+  "id" : "real-edge-377",
+  "datatype" : "REAL",
+  "input" : "-1e232",
+  "accepted" : true,
+  "normalized" : "-1.0E232"
+}, {
+  "id" : "real-edge-378",
+  "datatype" : "REAL",
+  "input" : "1e235",
+  "accepted" : true,
+  "normalized" : "1.0E235"
+}, {
+  "id" : "real-edge-379",
+  "datatype" : "REAL",
+  "input" : "-1e235",
+  "accepted" : true,
+  "normalized" : "-1.0E235"
+}, {
+  "id" : "real-edge-380",
+  "datatype" : "REAL",
+  "input" : "1e238",
+  "accepted" : true,
+  "normalized" : "1.0E238"
+}, {
+  "id" : "real-edge-381",
+  "datatype" : "REAL",
+  "input" : "-1e238",
+  "accepted" : true,
+  "normalized" : "-1.0E238"
+}, {
+  "id" : "real-edge-382",
+  "datatype" : "REAL",
+  "input" : "1e241",
+  "accepted" : true,
+  "normalized" : "1.0E241"
+}, {
+  "id" : "real-edge-383",
+  "datatype" : "REAL",
+  "input" : "-1e241",
+  "accepted" : true,
+  "normalized" : "-1.0E241"
+}, {
+  "id" : "real-edge-384",
+  "datatype" : "REAL",
+  "input" : "1e244",
+  "accepted" : true,
+  "normalized" : "1.0E244"
+}, {
+  "id" : "real-edge-385",
+  "datatype" : "REAL",
+  "input" : "-1e244",
+  "accepted" : true,
+  "normalized" : "-1.0E244"
+}, {
+  "id" : "real-edge-386",
+  "datatype" : "REAL",
+  "input" : "1e247",
+  "accepted" : true,
+  "normalized" : "1.0E247"
+}, {
+  "id" : "real-edge-387",
+  "datatype" : "REAL",
+  "input" : "-1e247",
+  "accepted" : true,
+  "normalized" : "-1.0E247"
+}, {
+  "id" : "real-edge-388",
+  "datatype" : "REAL",
+  "input" : "1e250",
+  "accepted" : true,
+  "normalized" : "1.0E250"
+}, {
+  "id" : "real-edge-389",
+  "datatype" : "REAL",
+  "input" : "-1e250",
+  "accepted" : true,
+  "normalized" : "-1.0E250"
+}, {
+  "id" : "real-edge-390",
+  "datatype" : "REAL",
+  "input" : "1e253",
+  "accepted" : true,
+  "normalized" : "1.0E253"
+}, {
+  "id" : "real-edge-391",
+  "datatype" : "REAL",
+  "input" : "-1e253",
+  "accepted" : true,
+  "normalized" : "-1.0E253"
+}, {
+  "id" : "real-edge-392",
+  "datatype" : "REAL",
+  "input" : "1e256",
+  "accepted" : true,
+  "normalized" : "1.0E256"
+}, {
+  "id" : "real-edge-393",
+  "datatype" : "REAL",
+  "input" : "-1e256",
+  "accepted" : true,
+  "normalized" : "-1.0E256"
+}, {
+  "id" : "real-edge-394",
+  "datatype" : "REAL",
+  "input" : "1e259",
+  "accepted" : true,
+  "normalized" : "1.0E259"
+}, {
+  "id" : "real-edge-395",
+  "datatype" : "REAL",
+  "input" : "-1e259",
+  "accepted" : true,
+  "normalized" : "-1.0E259"
+}, {
+  "id" : "real-edge-396",
+  "datatype" : "REAL",
+  "input" : "1e262",
+  "accepted" : true,
+  "normalized" : "1.0E262"
+}, {
+  "id" : "real-edge-397",
+  "datatype" : "REAL",
+  "input" : "-1e262",
+  "accepted" : true,
+  "normalized" : "-1.0E262"
+}, {
+  "id" : "real-edge-398",
+  "datatype" : "REAL",
+  "input" : "1e265",
+  "accepted" : true,
+  "normalized" : "1.0E265"
+}, {
+  "id" : "real-edge-399",
+  "datatype" : "REAL",
+  "input" : "-1e265",
+  "accepted" : true,
+  "normalized" : "-1.0E265"
+}, {
+  "id" : "real-edge-400",
+  "datatype" : "REAL",
+  "input" : "1e268",
+  "accepted" : true,
+  "normalized" : "1.0E268"
+}, {
+  "id" : "real-edge-401",
+  "datatype" : "REAL",
+  "input" : "-1e268",
+  "accepted" : true,
+  "normalized" : "-1.0E268"
+}, {
+  "id" : "real-edge-402",
+  "datatype" : "REAL",
+  "input" : "1e271",
+  "accepted" : true,
+  "normalized" : "1.0E271"
+}, {
+  "id" : "real-edge-403",
+  "datatype" : "REAL",
+  "input" : "-1e271",
+  "accepted" : true,
+  "normalized" : "-1.0E271"
+}, {
+  "id" : "real-edge-404",
+  "datatype" : "REAL",
+  "input" : "1e274",
+  "accepted" : true,
+  "normalized" : "1.0E274"
+}, {
+  "id" : "real-edge-405",
+  "datatype" : "REAL",
+  "input" : "-1e274",
+  "accepted" : true,
+  "normalized" : "-1.0E274"
+}, {
+  "id" : "real-edge-406",
+  "datatype" : "REAL",
+  "input" : "1e277",
+  "accepted" : true,
+  "normalized" : "1.0E277"
+}, {
+  "id" : "real-edge-407",
+  "datatype" : "REAL",
+  "input" : "-1e277",
+  "accepted" : true,
+  "normalized" : "-1.0E277"
+}, {
+  "id" : "real-edge-408",
+  "datatype" : "REAL",
+  "input" : "1e280",
+  "accepted" : true,
+  "normalized" : "1.0E280"
+}, {
+  "id" : "real-edge-409",
+  "datatype" : "REAL",
+  "input" : "-1e280",
+  "accepted" : true,
+  "normalized" : "-1.0E280"
+}, {
+  "id" : "real-edge-410",
+  "datatype" : "REAL",
+  "input" : "1e283",
+  "accepted" : true,
+  "normalized" : "1.0E283"
+}, {
+  "id" : "real-edge-411",
+  "datatype" : "REAL",
+  "input" : "-1e283",
+  "accepted" : true,
+  "normalized" : "-1.0E283"
+}, {
+  "id" : "real-edge-412",
+  "datatype" : "REAL",
+  "input" : "1e286",
+  "accepted" : true,
+  "normalized" : "1.0E286"
+}, {
+  "id" : "real-edge-413",
+  "datatype" : "REAL",
+  "input" : "-1e286",
+  "accepted" : true,
+  "normalized" : "-1.0E286"
+}, {
+  "id" : "real-edge-414",
+  "datatype" : "REAL",
+  "input" : "1e289",
+  "accepted" : true,
+  "normalized" : "1.0E289"
+}, {
+  "id" : "real-edge-415",
+  "datatype" : "REAL",
+  "input" : "-1e289",
+  "accepted" : true,
+  "normalized" : "-1.0E289"
+}, {
+  "id" : "real-edge-416",
+  "datatype" : "REAL",
+  "input" : "1e292",
+  "accepted" : true,
+  "normalized" : "1.0E292"
+}, {
+  "id" : "real-edge-417",
+  "datatype" : "REAL",
+  "input" : "-1e292",
+  "accepted" : true,
+  "normalized" : "-1.0E292"
+}, {
+  "id" : "real-edge-418",
+  "datatype" : "REAL",
+  "input" : "1e295",
+  "accepted" : true,
+  "normalized" : "1.0E295"
+}, {
+  "id" : "real-edge-419",
+  "datatype" : "REAL",
+  "input" : "-1e295",
+  "accepted" : true,
+  "normalized" : "-1.0E295"
+}, {
+  "id" : "real-edge-420",
+  "datatype" : "REAL",
+  "input" : "1e298",
+  "accepted" : true,
+  "normalized" : "1.0E298"
+}, {
+  "id" : "real-edge-421",
+  "datatype" : "REAL",
+  "input" : "-1e298",
+  "accepted" : true,
+  "normalized" : "-1.0E298"
+}, {
+  "id" : "real-edge-422",
+  "datatype" : "REAL",
+  "input" : "1e301",
+  "accepted" : true,
+  "normalized" : "1.0E301"
+}, {
+  "id" : "real-edge-423",
+  "datatype" : "REAL",
+  "input" : "-1e301",
+  "accepted" : true,
+  "normalized" : "-1.0E301"
+}, {
+  "id" : "real-edge-424",
+  "datatype" : "REAL",
+  "input" : "1e304",
+  "accepted" : true,
+  "normalized" : "1.0E304"
+}, {
+  "id" : "real-edge-425",
+  "datatype" : "REAL",
+  "input" : "-1e304",
+  "accepted" : true,
+  "normalized" : "-1.0E304"
+}, {
+  "id" : "real-edge-426",
+  "datatype" : "REAL",
+  "input" : "1e307",
+  "accepted" : true,
+  "normalized" : "1.0E307"
+}, {
+  "id" : "real-edge-427",
+  "datatype" : "REAL",
+  "input" : "-1e307",
+  "accepted" : true,
+  "normalized" : "-1.0E307"
+}, {
+  "id" : "real-edge-428",
+  "datatype" : "REAL",
+  "input" : "-2.7646531440171995e+188",
+  "accepted" : true,
+  "normalized" : "-2.7646531440171995E188"
+}, {
+  "id" : "real-edge-429",
+  "datatype" : "REAL",
+  "input" : "4.944486878517743e+244",
+  "accepted" : true,
+  "normalized" : "4.944486878517743E244"
+}, {
+  "id" : "real-edge-430",
+  "datatype" : "REAL",
+  "input" : "1.2754165491062592e-43",
+  "accepted" : true,
+  "normalized" : "1.2754165491062592E-43"
+}, {
+  "id" : "real-edge-431",
+  "datatype" : "REAL",
+  "input" : "-1.3723609658787426e-270",
+  "accepted" : true,
+  "normalized" : "-1.3723609658787426E-270"
+}, {
+  "id" : "real-edge-432",
+  "datatype" : "REAL",
+  "input" : "-7.235852443514069e+51",
+  "accepted" : true,
+  "normalized" : "-7.235852443514069E51"
+}, {
+  "id" : "real-edge-433",
+  "datatype" : "REAL",
+  "input" : "-1.743747269494452e+124",
+  "accepted" : true,
+  "normalized" : "-1.743747269494452E124"
+}, {
+  "id" : "real-edge-434",
+  "datatype" : "REAL",
+  "input" : "-6.050740211025558e-177",
+  "accepted" : true,
+  "normalized" : "-6.050740211025558E-177"
+}, {
+  "id" : "real-edge-435",
+  "datatype" : "REAL",
+  "input" : "-2.3804103071426885e-245",
+  "accepted" : true,
+  "normalized" : "-2.3804103071426885E-245"
+}, {
+  "id" : "real-edge-436",
+  "datatype" : "REAL",
+  "input" : "-1.0274602013450824e-202",
+  "accepted" : true,
+  "normalized" : "-1.0274602013450824E-202"
+}, {
+  "id" : "real-edge-437",
+  "datatype" : "REAL",
+  "input" : "-7.948340108856826e+92",
+  "accepted" : true,
+  "normalized" : "-7.948340108856826E92"
+}, {
+  "id" : "real-edge-438",
+  "datatype" : "REAL",
+  "input" : "-5.821763107645565e+110",
+  "accepted" : true,
+  "normalized" : "-5.821763107645565E110"
+}, {
+  "id" : "real-edge-439",
+  "datatype" : "REAL",
+  "input" : "-2.8126411206854744e-140",
+  "accepted" : true,
+  "normalized" : "-2.8126411206854744E-140"
+}, {
+  "id" : "real-edge-440",
+  "datatype" : "REAL",
+  "input" : "-1.8689171984647577e+189",
+  "accepted" : true,
+  "normalized" : "-1.8689171984647577E189"
+}, {
+  "id" : "real-edge-441",
+  "datatype" : "REAL",
+  "input" : "2.86191293296016e-89",
+  "accepted" : true,
+  "normalized" : "2.86191293296016E-89"
+}, {
+  "id" : "real-edge-442",
+  "datatype" : "REAL",
+  "input" : "-1.6328454815490536e+229",
+  "accepted" : true,
+  "normalized" : "-1.6328454815490536E229"
+}, {
+  "id" : "real-edge-443",
+  "datatype" : "REAL",
+  "input" : "2.9386685454456716e+54",
+  "accepted" : true,
+  "normalized" : "2.9386685454456716E54"
+}, {
+  "id" : "real-edge-444",
+  "datatype" : "REAL",
+  "input" : "-4.639818991259343e-30",
+  "accepted" : true,
+  "normalized" : "-4.639818991259343E-30"
+}, {
+  "id" : "real-edge-445",
+  "datatype" : "REAL",
+  "input" : "-2.2106101402305623e-56",
+  "accepted" : true,
+  "normalized" : "-2.2106101402305623E-56"
+}, {
+  "id" : "real-edge-446",
+  "datatype" : "REAL",
+  "input" : "1.872536952174773e-14",
+  "accepted" : true,
+  "normalized" : "1.872536952174773E-14"
+}, {
+  "id" : "real-edge-447",
+  "datatype" : "REAL",
+  "input" : "-1.1831175701154936e+219",
+  "accepted" : true,
+  "normalized" : "-1.1831175701154936E219"
+}, {
+  "id" : "real-edge-448",
+  "datatype" : "REAL",
+  "input" : "5.507183312801442e-195",
+  "accepted" : true,
+  "normalized" : "5.507183312801442E-195"
+}, {
+  "id" : "real-edge-449",
+  "datatype" : "REAL",
+  "input" : "1.0697518296362785e+141",
+  "accepted" : true,
+  "normalized" : "1.0697518296362785E141"
+}, {
+  "id" : "real-edge-450",
+  "datatype" : "REAL",
+  "input" : "1.5008794186365496e+184",
+  "accepted" : true,
+  "normalized" : "1.5008794186365496E184"
+}, {
+  "id" : "real-edge-451",
+  "datatype" : "REAL",
+  "input" : "-1.761065814141011e-09",
+  "accepted" : true,
+  "normalized" : "-1.761065814141011E-9"
+}, {
+  "id" : "real-edge-452",
+  "datatype" : "REAL",
+  "input" : "-1.1003785188804671e-98",
+  "accepted" : true,
+  "normalized" : "-1.1003785188804671E-98"
+}, {
+  "id" : "real-edge-453",
+  "datatype" : "REAL",
+  "input" : "2.839670118693053e-267",
+  "accepted" : true,
+  "normalized" : "2.839670118693053E-267"
+}, {
+  "id" : "real-edge-454",
+  "datatype" : "REAL",
+  "input" : "4.478371665918139e-234",
+  "accepted" : true,
+  "normalized" : "4.478371665918139E-234"
+}, {
+  "id" : "real-edge-455",
+  "datatype" : "REAL",
+  "input" : "-6.736771156977922e-122",
+  "accepted" : true,
+  "normalized" : "-6.736771156977922E-122"
+}, {
+  "id" : "real-edge-456",
+  "datatype" : "REAL",
+  "input" : "4.9691007837774105e-211",
+  "accepted" : true,
+  "normalized" : "4.9691007837774105E-211"
+}, {
+  "id" : "real-edge-457",
+  "datatype" : "REAL",
+  "input" : "-3.42851224770034e+204",
+  "accepted" : true,
+  "normalized" : "-3.42851224770034E204"
+}, {
+  "id" : "real-edge-458",
+  "datatype" : "REAL",
+  "input" : "-9.513070935287993e-278",
+  "accepted" : true,
+  "normalized" : "-9.513070935287993E-278"
+}, {
+  "id" : "real-edge-459",
+  "datatype" : "REAL",
+  "input" : "1.302529966469973e+223",
+  "accepted" : true,
+  "normalized" : "1.302529966469973E223"
+}, {
+  "id" : "real-edge-460",
+  "datatype" : "REAL",
+  "input" : "1.6885899884461926e-178",
+  "accepted" : true,
+  "normalized" : "1.6885899884461926E-178"
+}, {
+  "id" : "real-edge-461",
+  "datatype" : "REAL",
+  "input" : "1.453396785861997e-248",
+  "accepted" : true,
+  "normalized" : "1.453396785861997E-248"
+}, {
+  "id" : "real-edge-462",
+  "datatype" : "REAL",
+  "input" : "-1.1395089191761385e+50",
+  "accepted" : true,
+  "normalized" : "-1.1395089191761385E50"
+}, {
+  "id" : "real-edge-463",
+  "datatype" : "REAL",
+  "input" : "8.928122759887983e+194",
+  "accepted" : true,
+  "normalized" : "8.928122759887983E194"
+}, {
+  "id" : "real-edge-464",
+  "datatype" : "REAL",
+  "input" : "-1.6686973775598501e+227",
+  "accepted" : true,
+  "normalized" : "-1.6686973775598501E227"
+}, {
+  "id" : "real-edge-465",
+  "datatype" : "REAL",
+  "input" : "6.109114243434059e-40",
+  "accepted" : true,
+  "normalized" : "6.109114243434059E-40"
+}, {
+  "id" : "real-edge-466",
+  "datatype" : "REAL",
+  "input" : "-2.7403045148968075e-215",
+  "accepted" : true,
+  "normalized" : "-2.7403045148968075E-215"
+}, {
+  "id" : "real-edge-467",
+  "datatype" : "REAL",
+  "input" : "4.7936384289659696e+148",
+  "accepted" : true,
+  "normalized" : "4.7936384289659696E148"
+}, {
+  "id" : "real-edge-468",
+  "datatype" : "REAL",
+  "input" : "6.4108985887986995e-236",
+  "accepted" : true,
+  "normalized" : "6.4108985887986995E-236"
+}, {
+  "id" : "real-edge-469",
+  "datatype" : "REAL",
+  "input" : "1.0781466026925168e+64",
+  "accepted" : true,
+  "normalized" : "1.0781466026925168E64"
+}, {
+  "id" : "real-edge-470",
+  "datatype" : "REAL",
+  "input" : "-3.5077086129828337e+298",
+  "accepted" : true,
+  "normalized" : "-3.5077086129828337E298"
+}, {
+  "id" : "real-edge-471",
+  "datatype" : "REAL",
+  "input" : "2.1721153666272654e+294",
+  "accepted" : true,
+  "normalized" : "2.1721153666272654E294"
+}, {
+  "id" : "real-edge-472",
+  "datatype" : "REAL",
+  "input" : "7.485236717308841e-118",
+  "accepted" : true,
+  "normalized" : "7.485236717308841E-118"
+}, {
+  "id" : "real-edge-473",
+  "datatype" : "REAL",
+  "input" : "-1.7387260897521487e-173",
+  "accepted" : true,
+  "normalized" : "-1.7387260897521487E-173"
+}, {
+  "id" : "real-edge-474",
+  "datatype" : "REAL",
+  "input" : "2.0938281849053414e+181",
+  "accepted" : true,
+  "normalized" : "2.0938281849053414E181"
+}, {
+  "id" : "real-edge-475",
+  "datatype" : "REAL",
+  "input" : "-6.443889885381493e-243",
+  "accepted" : true,
+  "normalized" : "-6.443889885381493E-243"
+}, {
+  "id" : "real-edge-476",
+  "datatype" : "REAL",
+  "input" : "6.642758092099376e+206",
+  "accepted" : true,
+  "normalized" : "6.642758092099376E206"
+}, {
+  "id" : "real-edge-477",
+  "datatype" : "REAL",
+  "input" : "2.782322394669045e+226",
+  "accepted" : true,
+  "normalized" : "2.782322394669045E226"
+}, {
+  "id" : "real-edge-478",
+  "datatype" : "REAL",
+  "input" : "7.550261890252955e-283",
+  "accepted" : true,
+  "normalized" : "7.550261890252955E-283"
+}, {
+  "id" : "real-edge-479",
+  "datatype" : "REAL",
+  "input" : "3.124404984005874e+171",
+  "accepted" : true,
+  "normalized" : "3.124404984005874E171"
+}, {
+  "id" : "real-edge-480",
+  "datatype" : "REAL",
+  "input" : "-1.973554222855792e-247",
+  "accepted" : true,
+  "normalized" : "-1.973554222855792E-247"
+}, {
+  "id" : "real-edge-481",
+  "datatype" : "REAL",
+  "input" : "-6.396781246854273e+247",
+  "accepted" : true,
+  "normalized" : "-6.396781246854273E247"
+}, {
+  "id" : "real-edge-482",
+  "datatype" : "REAL",
+  "input" : "8.350045933174792e+229",
+  "accepted" : true,
+  "normalized" : "8.350045933174792E229"
+}, {
+  "id" : "real-edge-483",
+  "datatype" : "REAL",
+  "input" : "-1.9925509631496412e-131",
+  "accepted" : true,
+  "normalized" : "-1.9925509631496412E-131"
+}, {
+  "id" : "real-edge-484",
+  "datatype" : "REAL",
+  "input" : "-5.82948095873041e+214",
+  "accepted" : true,
+  "normalized" : "-5.82948095873041E214"
+}, {
+  "id" : "real-edge-485",
+  "datatype" : "REAL",
+  "input" : "2.057547029524567e-68",
+  "accepted" : true,
+  "normalized" : "2.057547029524567E-68"
+}, {
+  "id" : "real-edge-486",
+  "datatype" : "REAL",
+  "input" : "1.1650457931958537e-50",
+  "accepted" : true,
+  "normalized" : "1.1650457931958537E-50"
+}, {
+  "id" : "real-edge-487",
+  "datatype" : "REAL",
+  "input" : "-3.485167528812316e-141",
+  "accepted" : true,
+  "normalized" : "-3.485167528812316E-141"
+}, {
+  "id" : "real-edge-488",
+  "datatype" : "REAL",
+  "input" : "5.776542782324539e-126",
+  "accepted" : true,
+  "normalized" : "5.776542782324539E-126"
+}, {
+  "id" : "real-edge-489",
+  "datatype" : "REAL",
+  "input" : "-1.895168140846883e+209",
+  "accepted" : true,
+  "normalized" : "-1.895168140846883E209"
+}, {
+  "id" : "real-edge-490",
+  "datatype" : "REAL",
+  "input" : "7.2888743798161306e-292",
+  "accepted" : true,
+  "normalized" : "7.2888743798161306E-292"
+}, {
+  "id" : "real-edge-491",
+  "datatype" : "REAL",
+  "input" : "6.675071620700197e-217",
+  "accepted" : true,
+  "normalized" : "6.675071620700197E-217"
+}, {
+  "id" : "real-edge-492",
+  "datatype" : "REAL",
+  "input" : "3.0421553549446393e+184",
+  "accepted" : true,
+  "normalized" : "3.0421553549446393E184"
+}, {
+  "id" : "real-edge-493",
+  "datatype" : "REAL",
+  "input" : "7.074225762601551e+47",
+  "accepted" : true,
+  "normalized" : "7.074225762601551E47"
+}, {
+  "id" : "real-edge-494",
+  "datatype" : "REAL",
+  "input" : "2.8639120466611985e+166",
+  "accepted" : true,
+  "normalized" : "2.8639120466611985E166"
+}, {
+  "id" : "real-edge-495",
+  "datatype" : "REAL",
+  "input" : "4.131194447407089e-101",
+  "accepted" : true,
+  "normalized" : "4.131194447407089E-101"
+}, {
+  "id" : "real-edge-496",
+  "datatype" : "REAL",
+  "input" : "4.973450517728273e+286",
+  "accepted" : true,
+  "normalized" : "4.973450517728273E286"
+}, {
+  "id" : "real-edge-497",
+  "datatype" : "REAL",
+  "input" : "1.3164521744779245e+117",
+  "accepted" : true,
+  "normalized" : "1.3164521744779245E117"
+}, {
+  "id" : "real-edge-498",
+  "datatype" : "REAL",
+  "input" : "6.2326356913639e-303",
+  "accepted" : true,
+  "normalized" : "6.2326356913639E-303"
+}, {
+  "id" : "real-edge-499",
+  "datatype" : "REAL",
+  "input" : "4.105174301291812e+223",
+  "accepted" : true,
+  "normalized" : "4.105174301291812E223"
+}, {
+  "id" : "real-edge-500",
+  "datatype" : "REAL",
+  "input" : "-9.06494160356814e-170",
+  "accepted" : true,
+  "normalized" : "-9.06494160356814E-170"
+}, {
+  "id" : "real-edge-501",
+  "datatype" : "REAL",
+  "input" : "6.618613107457371e-165",
+  "accepted" : true,
+  "normalized" : "6.618613107457371E-165"
+}, {
+  "id" : "real-edge-502",
+  "datatype" : "REAL",
+  "input" : "6.1703738339653815e-254",
+  "accepted" : true,
+  "normalized" : "6.1703738339653815E-254"
+}, {
+  "id" : "real-edge-503",
+  "datatype" : "REAL",
+  "input" : "-1.0775729365866423e-47",
+  "accepted" : true,
+  "normalized" : "-1.0775729365866423E-47"
+}, {
+  "id" : "real-edge-504",
+  "datatype" : "REAL",
+  "input" : "1.3351296188055856e-223",
+  "accepted" : true,
+  "normalized" : "1.3351296188055856E-223"
+}, {
+  "id" : "real-edge-505",
+  "datatype" : "REAL",
+  "input" : "-1.2794565857835127e-29",
+  "accepted" : true,
+  "normalized" : "-1.2794565857835127E-29"
+}, {
+  "id" : "real-edge-506",
+  "datatype" : "REAL",
+  "input" : "2.771680868214282e+94",
+  "accepted" : true,
+  "normalized" : "2.771680868214282E94"
+}, {
+  "id" : "real-edge-507",
+  "datatype" : "REAL",
+  "input" : "1.52351282682487e+243",
+  "accepted" : true,
+  "normalized" : "1.52351282682487E243"
+}, {
+  "id" : "real-edge-508",
+  "datatype" : "REAL",
+  "input" : "-1.673205692612347e+234",
+  "accepted" : true,
+  "normalized" : "-1.673205692612347E234"
+}, {
+  "id" : "real-edge-509",
+  "datatype" : "REAL",
+  "input" : "6.774871386968062e+273",
+  "accepted" : true,
+  "normalized" : "6.774871386968062E273"
+}, {
+  "id" : "real-edge-510",
+  "datatype" : "REAL",
+  "input" : "-8.821702040737599e-232",
+  "accepted" : true,
+  "normalized" : "-8.821702040737599E-232"
+}, {
+  "id" : "real-edge-511",
+  "datatype" : "REAL",
+  "input" : "6.461151690326647e-10",
+  "accepted" : true,
+  "normalized" : "6.461151690326647E-10"
+}, {
+  "id" : "real-edge-512",
+  "datatype" : "REAL",
+  "input" : "5.842883222256711e+201",
+  "accepted" : true,
+  "normalized" : "5.842883222256711E201"
+}, {
+  "id" : "real-edge-513",
+  "datatype" : "REAL",
+  "input" : "9.165485374931326e-147",
+  "accepted" : true,
+  "normalized" : "9.165485374931326E-147"
+}, {
+  "id" : "real-edge-514",
+  "datatype" : "REAL",
+  "input" : "-5.824454513747449e+171",
+  "accepted" : true,
+  "normalized" : "-5.824454513747449E171"
+}, {
+  "id" : "real-edge-515",
+  "datatype" : "REAL",
+  "input" : "3449930438706.8623",
+  "accepted" : true,
+  "normalized" : "3.4499304387068623E12"
+}, {
+  "id" : "real-edge-516",
+  "datatype" : "REAL",
+  "input" : "-4.9113770718897796e-83",
+  "accepted" : true,
+  "normalized" : "-4.9113770718897796E-83"
+}, {
+  "id" : "real-edge-517",
+  "datatype" : "REAL",
+  "input" : "7.841253506469898e-204",
+  "accepted" : true,
+  "normalized" : "7.841253506469898E-204"
+}, {
+  "id" : "real-edge-518",
+  "datatype" : "REAL",
+  "input" : "3.444311791281432e+215",
+  "accepted" : true,
+  "normalized" : "3.444311791281432E215"
+}, {
+  "id" : "real-edge-519",
+  "datatype" : "REAL",
+  "input" : "-9.48456411833905e-103",
+  "accepted" : true,
+  "normalized" : "-9.48456411833905E-103"
+}, {
+  "id" : "real-edge-520",
+  "datatype" : "REAL",
+  "input" : "-9.747708160913947e+242",
+  "accepted" : true,
+  "normalized" : "-9.747708160913947E242"
+}, {
+  "id" : "real-edge-521",
+  "datatype" : "REAL",
+  "input" : "-7.187026453902822e+232",
+  "accepted" : true,
+  "normalized" : "-7.187026453902822E232"
+}, {
+  "id" : "real-edge-522",
+  "datatype" : "REAL",
+  "input" : "1.9029924096787443e-300",
+  "accepted" : true,
+  "normalized" : "1.9029924096787443E-300"
+}, {
+  "id" : "real-edge-523",
+  "datatype" : "REAL",
+  "input" : "-3.9108321362705986e+121",
+  "accepted" : true,
+  "normalized" : "-3.9108321362705986E121"
+}, {
+  "id" : "real-edge-524",
+  "datatype" : "REAL",
+  "input" : "-8.475157248477121e+296",
+  "accepted" : true,
+  "normalized" : "-8.475157248477121E296"
+}, {
+  "id" : "real-edge-525",
+  "datatype" : "REAL",
+  "input" : "-7.557776865922922e+83",
+  "accepted" : true,
+  "normalized" : "-7.557776865922922E83"
+}, {
+  "id" : "real-edge-526",
+  "datatype" : "REAL",
+  "input" : "-1.6826488218569863e-261",
+  "accepted" : true,
+  "normalized" : "-1.6826488218569863E-261"
+}, {
+  "id" : "real-edge-527",
+  "datatype" : "REAL",
+  "input" : "-1.5640329524389847e+277",
+  "accepted" : true,
+  "normalized" : "-1.5640329524389847E277"
+}, {
+  "id" : "real-edge-528",
+  "datatype" : "REAL",
+  "input" : "-4.317098317140642e-256",
+  "accepted" : true,
+  "normalized" : "-4.317098317140642E-256"
+}, {
+  "id" : "real-edge-529",
+  "datatype" : "REAL",
+  "input" : "1.545431912547975e+76",
+  "accepted" : true,
+  "normalized" : "1.545431912547975E76"
+}, {
+  "id" : "real-edge-530",
+  "datatype" : "REAL",
+  "input" : "5.359650936303118e+267",
+  "accepted" : true,
+  "normalized" : "5.359650936303118E267"
+}, {
+  "id" : "real-edge-531",
+  "datatype" : "REAL",
+  "input" : "5.288783975204914e-141",
+  "accepted" : true,
+  "normalized" : "5.288783975204914E-141"
+}, {
+  "id" : "real-edge-532",
+  "datatype" : "REAL",
+  "input" : "5.974177258741058e+219",
+  "accepted" : true,
+  "normalized" : "5.974177258741058E219"
+}, {
+  "id" : "real-edge-533",
+  "datatype" : "REAL",
+  "input" : "-1.4529718174027802e-142",
+  "accepted" : true,
+  "normalized" : "-1.4529718174027802E-142"
+}, {
+  "id" : "real-edge-534",
+  "datatype" : "REAL",
+  "input" : "5.8248462849387225e-115",
+  "accepted" : true,
+  "normalized" : "5.8248462849387225E-115"
+}, {
+  "id" : "real-edge-535",
+  "datatype" : "REAL",
+  "input" : "4.068987246552767e-89",
+  "accepted" : true,
+  "normalized" : "4.068987246552767E-89"
+}, {
+  "id" : "real-edge-536",
+  "datatype" : "REAL",
+  "input" : "5.821403194995241e+282",
+  "accepted" : true,
+  "normalized" : "5.821403194995241E282"
+}, {
+  "id" : "real-edge-537",
+  "datatype" : "REAL",
+  "input" : "3.735248565332299e+159",
+  "accepted" : true,
+  "normalized" : "3.735248565332299E159"
+}, {
+  "id" : "real-edge-538",
+  "datatype" : "REAL",
+  "input" : "4.9227773546423375e+57",
+  "accepted" : true,
+  "normalized" : "4.9227773546423375E57"
+}, {
+  "id" : "real-edge-539",
+  "datatype" : "REAL",
+  "input" : "-3.0416798998668392e-46",
+  "accepted" : true,
+  "normalized" : "-3.0416798998668392E-46"
+}, {
+  "id" : "real-edge-540",
+  "datatype" : "REAL",
+  "input" : "6.142545148331014e+148",
+  "accepted" : true,
+  "normalized" : "6.142545148331014E148"
+}, {
+  "id" : "real-edge-541",
+  "datatype" : "REAL",
+  "input" : "-1.4460648935158576e-247",
+  "accepted" : true,
+  "normalized" : "-1.4460648935158576E-247"
+}, {
+  "id" : "real-edge-542",
+  "datatype" : "REAL",
+  "input" : "2.2579556730164094e-138",
+  "accepted" : true,
+  "normalized" : "2.2579556730164094E-138"
+}, {
+  "id" : "real-edge-543",
+  "datatype" : "REAL",
+  "input" : "-1.9179947765712628e+202",
+  "accepted" : true,
+  "normalized" : "-1.9179947765712628E202"
+}, {
+  "id" : "real-edge-544",
+  "datatype" : "REAL",
+  "input" : "1.8059025270536465e-10",
+  "accepted" : true,
+  "normalized" : "1.8059025270536465E-10"
+}, {
+  "id" : "real-edge-545",
+  "datatype" : "REAL",
+  "input" : "-1.4733321684631384e+249",
+  "accepted" : true,
+  "normalized" : "-1.4733321684631384E249"
+}, {
+  "id" : "real-edge-546",
+  "datatype" : "REAL",
+  "input" : "-1.3289429346858257e+271",
+  "accepted" : true,
+  "normalized" : "-1.3289429346858257E271"
+}, {
+  "id" : "real-edge-547",
+  "datatype" : "REAL",
+  "input" : "4.719105454986772e+148",
+  "accepted" : true,
+  "normalized" : "4.719105454986772E148"
+}, {
+  "id" : "real-edge-548",
+  "datatype" : "REAL",
+  "input" : "-2.8880176032473013e-05",
+  "accepted" : true,
+  "normalized" : "-2.8880176032473013E-5"
+}, {
+  "id" : "real-edge-549",
+  "datatype" : "REAL",
+  "input" : "3.287077872343833e+232",
+  "accepted" : true,
+  "normalized" : "3.287077872343833E232"
+}, {
+  "id" : "real-edge-550",
+  "datatype" : "REAL",
+  "input" : "1.2758818528066176e+56",
+  "accepted" : true,
+  "normalized" : "1.2758818528066176E56"
+}, {
+  "id" : "real-edge-551",
+  "datatype" : "REAL",
+  "input" : "2.6481264115375986e-189",
+  "accepted" : true,
+  "normalized" : "2.6481264115375986E-189"
+}, {
+  "id" : "real-edge-552",
+  "datatype" : "REAL",
+  "input" : "-7.691704760548055e+197",
+  "accepted" : true,
+  "normalized" : "-7.691704760548055E197"
+}, {
+  "id" : "real-edge-553",
+  "datatype" : "REAL",
+  "input" : "1.2377816214747387e-83",
+  "accepted" : true,
+  "normalized" : "1.2377816214747387E-83"
+}, {
+  "id" : "real-edge-554",
+  "datatype" : "REAL",
+  "input" : "3.4557733512191953e+47",
+  "accepted" : true,
+  "normalized" : "3.4557733512191953E47"
+}, {
+  "id" : "real-edge-555",
+  "datatype" : "REAL",
+  "input" : "-6.7236983629341786e-93",
+  "accepted" : true,
+  "normalized" : "-6.7236983629341786E-93"
+}, {
+  "id" : "real-edge-556",
+  "datatype" : "REAL",
+  "input" : "-8.220734197661918e-279",
+  "accepted" : true,
+  "normalized" : "-8.220734197661918E-279"
+}, {
+  "id" : "real-edge-557",
+  "datatype" : "REAL",
+  "input" : "-1.6169259999454555e-12",
+  "accepted" : true,
+  "normalized" : "-1.6169259999454555E-12"
+}, {
+  "id" : "real-edge-558",
+  "datatype" : "REAL",
+  "input" : "-1.2850029103433162e+87",
+  "accepted" : true,
+  "normalized" : "-1.2850029103433162E87"
+}, {
+  "id" : "real-edge-559",
+  "datatype" : "REAL",
+  "input" : "5.822247800667461e-30",
+  "accepted" : true,
+  "normalized" : "5.822247800667461E-30"
+}, {
+  "id" : "real-edge-560",
+  "datatype" : "REAL",
+  "input" : "1.0422883779980416e-299",
+  "accepted" : true,
+  "normalized" : "1.0422883779980416E-299"
+}, {
+  "id" : "real-edge-561",
+  "datatype" : "REAL",
+  "input" : "7.592466227161454e+133",
+  "accepted" : true,
+  "normalized" : "7.592466227161454E133"
+}, {
+  "id" : "real-edge-562",
+  "datatype" : "REAL",
+  "input" : "-2.6600890954902978e+250",
+  "accepted" : true,
+  "normalized" : "-2.6600890954902978E250"
+}, {
+  "id" : "real-edge-563",
+  "datatype" : "REAL",
+  "input" : "-7.132056745771378e+249",
+  "accepted" : true,
+  "normalized" : "-7.132056745771378E249"
+}, {
+  "id" : "real-edge-564",
+  "datatype" : "REAL",
+  "input" : "2.323167940801876e+150",
+  "accepted" : true,
+  "normalized" : "2.323167940801876E150"
+}, {
+  "id" : "real-edge-565",
+  "datatype" : "REAL",
+  "input" : "2.4516877422483014e-147",
+  "accepted" : true,
+  "normalized" : "2.4516877422483014E-147"
+}, {
+  "id" : "real-edge-566",
+  "datatype" : "REAL",
+  "input" : "8.273023779197789e-181",
+  "accepted" : true,
+  "normalized" : "8.273023779197789E-181"
+}, {
+  "id" : "real-edge-567",
+  "datatype" : "REAL",
+  "input" : "-1.5426776232885338e+171",
+  "accepted" : true,
+  "normalized" : "-1.5426776232885338E171"
+}, {
+  "id" : "real-edge-568",
+  "datatype" : "REAL",
+  "input" : "-1.4695059152152787e+32",
+  "accepted" : true,
+  "normalized" : "-1.4695059152152787E32"
+}, {
+  "id" : "real-edge-569",
+  "datatype" : "REAL",
+  "input" : "3.957825018229431e-116",
+  "accepted" : true,
+  "normalized" : "3.957825018229431E-116"
+}, {
+  "id" : "real-edge-570",
+  "datatype" : "REAL",
+  "input" : "-1.185893721996473e-96",
+  "accepted" : true,
+  "normalized" : "-1.185893721996473E-96"
+}, {
+  "id" : "real-edge-571",
+  "datatype" : "REAL",
+  "input" : "8.151074797122591e+98",
+  "accepted" : true,
+  "normalized" : "8.151074797122591E98"
+}, {
+  "id" : "real-edge-572",
+  "datatype" : "REAL",
+  "input" : "-1.6653516856505007e-231",
+  "accepted" : true,
+  "normalized" : "-1.6653516856505007E-231"
+}, {
+  "id" : "real-edge-573",
+  "datatype" : "REAL",
+  "input" : "4.356966453777998e-199",
+  "accepted" : true,
+  "normalized" : "4.356966453777998E-199"
+}, {
+  "id" : "real-edge-574",
+  "datatype" : "REAL",
+  "input" : "9.725088562222847e-267",
+  "accepted" : true,
+  "normalized" : "9.725088562222847E-267"
+}, {
+  "id" : "real-edge-575",
+  "datatype" : "REAL",
+  "input" : "-3.2642460779639212e+277",
+  "accepted" : true,
+  "normalized" : "-3.2642460779639212E277"
+}, {
+  "id" : "real-edge-576",
+  "datatype" : "REAL",
+  "input" : "-9.427537937390433e-28",
+  "accepted" : true,
+  "normalized" : "-9.427537937390433E-28"
+}, {
+  "id" : "real-edge-577",
+  "datatype" : "REAL",
+  "input" : "-1.1579538645460536e+51",
+  "accepted" : true,
+  "normalized" : "-1.1579538645460536E51"
+}, {
+  "id" : "real-edge-578",
+  "datatype" : "REAL",
+  "input" : "-1.2435948306684165e-195",
+  "accepted" : true,
+  "normalized" : "-1.2435948306684165E-195"
+}, {
+  "id" : "real-edge-579",
+  "datatype" : "REAL",
+  "input" : "3.297040568583053e-183",
+  "accepted" : true,
+  "normalized" : "3.297040568583053E-183"
+}, {
+  "id" : "real-edge-580",
+  "datatype" : "REAL",
+  "input" : "-3.6485351344743888e+87",
+  "accepted" : true,
+  "normalized" : "-3.6485351344743888E87"
+}, {
+  "id" : "real-edge-581",
+  "datatype" : "REAL",
+  "input" : "2190.924588739855",
+  "accepted" : true,
+  "normalized" : "2190.924588739855"
+}, {
+  "id" : "real-edge-582",
+  "datatype" : "REAL",
+  "input" : "-3.3469737892273505e-163",
+  "accepted" : true,
+  "normalized" : "-3.3469737892273505E-163"
+}, {
+  "id" : "real-edge-583",
+  "datatype" : "REAL",
+  "input" : "2.523098830891348e+196",
+  "accepted" : true,
+  "normalized" : "2.523098830891348E196"
+}, {
+  "id" : "real-edge-584",
+  "datatype" : "REAL",
+  "input" : "2.3410455083568184e-45",
+  "accepted" : true,
+  "normalized" : "2.3410455083568184E-45"
+}, {
+  "id" : "real-edge-585",
+  "datatype" : "REAL",
+  "input" : "4.2679943568767035e+302",
+  "accepted" : true,
+  "normalized" : "4.2679943568767035E302"
+}, {
+  "id" : "real-edge-586",
+  "datatype" : "REAL",
+  "input" : "3.26209954993389e-295",
+  "accepted" : true,
+  "normalized" : "3.26209954993389E-295"
+}, {
+  "id" : "real-edge-587",
+  "datatype" : "REAL",
+  "input" : "-8.301345262860952e+301",
+  "accepted" : true,
+  "normalized" : "-8.301345262860952E301"
+}, {
+  "id" : "real-edge-588",
+  "datatype" : "REAL",
+  "input" : "4.5648913739243126e-86",
+  "accepted" : true,
+  "normalized" : "4.5648913739243126E-86"
+}, {
+  "id" : "real-edge-589",
+  "datatype" : "REAL",
+  "input" : "8.547655943074411e+194",
+  "accepted" : true,
+  "normalized" : "8.547655943074411E194"
+}, {
+  "id" : "real-edge-590",
+  "datatype" : "REAL",
+  "input" : "-3.504049590569311e-243",
+  "accepted" : true,
+  "normalized" : "-3.504049590569311E-243"
+}, {
+  "id" : "real-edge-591",
+  "datatype" : "REAL",
+  "input" : "1.9132612643428863e+87",
+  "accepted" : true,
+  "normalized" : "1.9132612643428863E87"
+}, {
+  "id" : "real-edge-592",
+  "datatype" : "REAL",
+  "input" : "3.383534562947103e+101",
+  "accepted" : true,
+  "normalized" : "3.383534562947103E101"
+}, {
+  "id" : "real-edge-593",
+  "datatype" : "REAL",
+  "input" : "-2.8558772684363334e-213",
+  "accepted" : true,
+  "normalized" : "-2.8558772684363334E-213"
+}, {
+  "id" : "real-edge-594",
+  "datatype" : "REAL",
+  "input" : "1.8799054018196772e-174",
+  "accepted" : true,
+  "normalized" : "1.8799054018196772E-174"
+}, {
+  "id" : "real-edge-595",
+  "datatype" : "REAL",
+  "input" : "-6.913915794305609e-109",
+  "accepted" : true,
+  "normalized" : "-6.913915794305609E-109"
+}, {
+  "id" : "real-edge-596",
+  "datatype" : "REAL",
+  "input" : "2.737794583460495e-134",
+  "accepted" : true,
+  "normalized" : "2.737794583460495E-134"
+}, {
+  "id" : "real-edge-597",
+  "datatype" : "REAL",
+  "input" : "-6.582802787247348e-184",
+  "accepted" : true,
+  "normalized" : "-6.582802787247348E-184"
+}, {
+  "id" : "real-edge-598",
+  "datatype" : "REAL",
+  "input" : "6.196830151224838e+79",
+  "accepted" : true,
+  "normalized" : "6.196830151224838E79"
+}, {
+  "id" : "real-edge-599",
+  "datatype" : "REAL",
+  "input" : "8.961165803659906e+209",
+  "accepted" : true,
+  "normalized" : "8.961165803659906E209"
+}, {
+  "id" : "real-edge-600",
+  "datatype" : "REAL",
+  "input" : "2.102815578111138e+62",
+  "accepted" : true,
+  "normalized" : "2.102815578111138E62"
+}, {
+  "id" : "real-edge-601",
+  "datatype" : "REAL",
+  "input" : "1.412401313625923e-282",
+  "accepted" : true,
+  "normalized" : "1.412401313625923E-282"
+}, {
+  "id" : "real-edge-602",
+  "datatype" : "REAL",
+  "input" : "-1.689162759273236e+112",
+  "accepted" : true,
+  "normalized" : "-1.689162759273236E112"
+}, {
+  "id" : "real-edge-603",
+  "datatype" : "REAL",
+  "input" : "4.436290676365227e-220",
+  "accepted" : true,
+  "normalized" : "4.436290676365227E-220"
+}, {
+  "id" : "real-edge-604",
+  "datatype" : "REAL",
+  "input" : "1.220870239431854e-294",
+  "accepted" : true,
+  "normalized" : "1.220870239431854E-294"
+}, {
+  "id" : "real-edge-605",
+  "datatype" : "REAL",
+  "input" : "-1.8699618490698274e-19",
+  "accepted" : true,
+  "normalized" : "-1.8699618490698274E-19"
+}, {
+  "id" : "real-edge-606",
+  "datatype" : "REAL",
+  "input" : "3.420475473108253e+227",
+  "accepted" : true,
+  "normalized" : "3.420475473108253E227"
+}, {
+  "id" : "real-edge-607",
+  "datatype" : "REAL",
+  "input" : "-2.7500398611068717e+75",
+  "accepted" : true,
+  "normalized" : "-2.7500398611068717E75"
+}, {
+  "id" : "real-edge-608",
+  "datatype" : "REAL",
+  "input" : "6.469233336510902e+289",
+  "accepted" : true,
+  "normalized" : "6.469233336510902E289"
+}, {
+  "id" : "real-edge-609",
+  "datatype" : "REAL",
+  "input" : "8.712118540432164e+125",
+  "accepted" : true,
+  "normalized" : "8.712118540432164E125"
+}, {
+  "id" : "real-edge-610",
+  "datatype" : "REAL",
+  "input" : "4.4334586394711236e+252",
+  "accepted" : true,
+  "normalized" : "4.4334586394711236E252"
+}, {
+  "id" : "real-edge-611",
+  "datatype" : "REAL",
+  "input" : "2.5332250313317924e-259",
+  "accepted" : true,
+  "normalized" : "2.5332250313317924E-259"
+}, {
+  "id" : "real-edge-612",
+  "datatype" : "REAL",
+  "input" : "-1.1786093156121882e+289",
+  "accepted" : true,
+  "normalized" : "-1.1786093156121882E289"
+}, {
+  "id" : "real-edge-613",
+  "datatype" : "REAL",
+  "input" : "-1.0085907141806634e+234",
+  "accepted" : true,
+  "normalized" : "-1.0085907141806634E234"
+}, {
+  "id" : "real-edge-614",
+  "datatype" : "REAL",
+  "input" : "-4.1449552785339695e+151",
+  "accepted" : true,
+  "normalized" : "-4.1449552785339695E151"
+}, {
+  "id" : "real-edge-615",
+  "datatype" : "REAL",
+  "input" : "-2.05360248531469e-231",
+  "accepted" : true,
+  "normalized" : "-2.05360248531469E-231"
+}, {
+  "id" : "real-edge-616",
+  "datatype" : "REAL",
+  "input" : "2.8131617339805456e+114",
+  "accepted" : true,
+  "normalized" : "2.8131617339805456E114"
+}, {
+  "id" : "real-edge-617",
+  "datatype" : "REAL",
+  "input" : "2.767762574237813e+170",
+  "accepted" : true,
+  "normalized" : "2.767762574237813E170"
+}, {
+  "id" : "real-edge-618",
+  "datatype" : "REAL",
+  "input" : "-8.81897383866876e+269",
+  "accepted" : true,
+  "normalized" : "-8.81897383866876E269"
+}, {
+  "id" : "real-edge-619",
+  "datatype" : "REAL",
+  "input" : "-1.5506440350992316e-52",
+  "accepted" : true,
+  "normalized" : "-1.5506440350992316E-52"
+}, {
+  "id" : "real-edge-620",
+  "datatype" : "REAL",
+  "input" : "-9.379820145147291e+257",
+  "accepted" : true,
+  "normalized" : "-9.379820145147291E257"
+}, {
+  "id" : "real-edge-621",
+  "datatype" : "REAL",
+  "input" : "4.850352102840864e-232",
+  "accepted" : true,
+  "normalized" : "4.850352102840864E-232"
+}, {
+  "id" : "real-edge-622",
+  "datatype" : "REAL",
+  "input" : "-9.379332310058881e-14",
+  "accepted" : true,
+  "normalized" : "-9.379332310058881E-14"
+}, {
+  "id" : "real-edge-623",
+  "datatype" : "REAL",
+  "input" : "-3.8878294678916697e+177",
+  "accepted" : true,
+  "normalized" : "-3.8878294678916697E177"
+}, {
+  "id" : "real-edge-624",
+  "datatype" : "REAL",
+  "input" : "-4.354011089983477e-156",
+  "accepted" : true,
+  "normalized" : "-4.354011089983477E-156"
+}, {
+  "id" : "real-edge-625",
+  "datatype" : "REAL",
+  "input" : "-7.410479798776069e-274",
+  "accepted" : true,
+  "normalized" : "-7.410479798776069E-274"
+}, {
+  "id" : "real-edge-626",
+  "datatype" : "REAL",
+  "input" : "-1.1622168358887877e-294",
+  "accepted" : true,
+  "normalized" : "-1.1622168358887877E-294"
+}, {
+  "id" : "real-edge-627",
+  "datatype" : "REAL",
+  "input" : "-4.912674655041822e-150",
+  "accepted" : true,
+  "normalized" : "-4.912674655041822E-150"
+}, {
+  "id" : "real-edge-628",
+  "datatype" : "REAL",
+  "input" : "-5.130157988988827e+162",
+  "accepted" : true,
+  "normalized" : "-5.130157988988827E162"
+}, {
+  "id" : "real-edge-629",
+  "datatype" : "REAL",
+  "input" : "6.288664850098997e+157",
+  "accepted" : true,
+  "normalized" : "6.288664850098997E157"
+}, {
+  "id" : "real-edge-630",
+  "datatype" : "REAL",
+  "input" : "-5.137498768792807e-14",
+  "accepted" : true,
+  "normalized" : "-5.137498768792807E-14"
+}, {
+  "id" : "real-edge-631",
+  "datatype" : "REAL",
+  "input" : "6.775973661536949e+196",
+  "accepted" : true,
+  "normalized" : "6.775973661536949E196"
+}, {
+  "id" : "real-edge-632",
+  "datatype" : "REAL",
+  "input" : "7.890188683115957e-220",
+  "accepted" : true,
+  "normalized" : "7.890188683115957E-220"
+}, {
+  "id" : "real-edge-633",
+  "datatype" : "REAL",
+  "input" : "2.789136767468086e+151",
+  "accepted" : true,
+  "normalized" : "2.789136767468086E151"
+}, {
+  "id" : "real-edge-634",
+  "datatype" : "REAL",
+  "input" : "-9.686534997355792e+48",
+  "accepted" : true,
+  "normalized" : "-9.686534997355792E48"
+}, {
+  "id" : "real-edge-635",
+  "datatype" : "REAL",
+  "input" : "3.202265446085776e-173",
+  "accepted" : true,
+  "normalized" : "3.202265446085776E-173"
+}, {
+  "id" : "real-edge-636",
+  "datatype" : "REAL",
+  "input" : "8.685894613292703e-88",
+  "accepted" : true,
+  "normalized" : "8.685894613292703E-88"
+}, {
+  "id" : "real-edge-637",
+  "datatype" : "REAL",
+  "input" : "5.048755036580425e-104",
+  "accepted" : true,
+  "normalized" : "5.048755036580425E-104"
+}, {
+  "id" : "real-edge-638",
+  "datatype" : "REAL",
+  "input" : "2.2567248967478366e+230",
+  "accepted" : true,
+  "normalized" : "2.2567248967478366E230"
+}, {
+  "id" : "real-edge-639",
+  "datatype" : "REAL",
+  "input" : "1.3458001937439313e-176",
+  "accepted" : true,
+  "normalized" : "1.3458001937439313E-176"
+}, {
+  "id" : "real-edge-640",
+  "datatype" : "REAL",
+  "input" : "1.4274929988878858e-156",
+  "accepted" : true,
+  "normalized" : "1.4274929988878858E-156"
+}, {
+  "id" : "real-edge-641",
+  "datatype" : "REAL",
+  "input" : "-1.9797994734204555e-245",
+  "accepted" : true,
+  "normalized" : "-1.9797994734204555E-245"
+}, {
+  "id" : "real-edge-642",
+  "datatype" : "REAL",
+  "input" : "-1.4462309993415382e+196",
+  "accepted" : true,
+  "normalized" : "-1.4462309993415382E196"
+}, {
+  "id" : "real-edge-643",
+  "datatype" : "REAL",
+  "input" : "1.489302179539484e-119",
+  "accepted" : true,
+  "normalized" : "1.489302179539484E-119"
+}, {
+  "id" : "real-edge-644",
+  "datatype" : "REAL",
+  "input" : "4.87168900538145e-49",
+  "accepted" : true,
+  "normalized" : "4.87168900538145E-49"
+}, {
+  "id" : "real-edge-645",
+  "datatype" : "REAL",
+  "input" : "-4.6934806304781544e-194",
+  "accepted" : true,
+  "normalized" : "-4.6934806304781544E-194"
+}, {
+  "id" : "real-edge-646",
+  "datatype" : "REAL",
+  "input" : "-5846487633703.879",
+  "accepted" : true,
+  "normalized" : "-5.846487633703879E12"
+}, {
+  "id" : "real-edge-647",
+  "datatype" : "REAL",
+  "input" : "8.125213069441768e+72",
+  "accepted" : true,
+  "normalized" : "8.125213069441768E72"
+}, {
+  "id" : "real-edge-648",
+  "datatype" : "REAL",
+  "input" : "4.35490123074776e-147",
+  "accepted" : true,
+  "normalized" : "4.35490123074776E-147"
+}, {
+  "id" : "real-edge-649",
+  "datatype" : "REAL",
+  "input" : "3.2917965878685046e-25",
+  "accepted" : true,
+  "normalized" : "3.2917965878685046E-25"
+}, {
+  "id" : "real-edge-650",
+  "datatype" : "REAL",
+  "input" : "-7.669556919117412e+23",
+  "accepted" : true,
+  "normalized" : "-7.669556919117412E23"
+}, {
+  "id" : "real-edge-651",
+  "datatype" : "REAL",
+  "input" : "3.638239766822097e+49",
+  "accepted" : true,
+  "normalized" : "3.638239766822097E49"
+}, {
+  "id" : "real-edge-652",
+  "datatype" : "REAL",
+  "input" : "2.335403776920179e-128",
+  "accepted" : true,
+  "normalized" : "2.335403776920179E-128"
+}, {
+  "id" : "real-edge-653",
+  "datatype" : "REAL",
+  "input" : "-4.1420741638997205e-56",
+  "accepted" : true,
+  "normalized" : "-4.1420741638997205E-56"
+}, {
+  "id" : "real-edge-654",
+  "datatype" : "REAL",
+  "input" : "-2.0094185739828609e-137",
+  "accepted" : true,
+  "normalized" : "-2.0094185739828609E-137"
+}, {
+  "id" : "real-edge-655",
+  "datatype" : "REAL",
+  "input" : "-3.7493412785487356e-112",
+  "accepted" : true,
+  "normalized" : "-3.7493412785487356E-112"
+}, {
+  "id" : "real-edge-656",
+  "datatype" : "REAL",
+  "input" : "1.8485138448745504e+124",
+  "accepted" : true,
+  "normalized" : "1.8485138448745504E124"
+}, {
+  "id" : "real-edge-657",
+  "datatype" : "REAL",
+  "input" : "-4.726115289960193e+83",
+  "accepted" : true,
+  "normalized" : "-4.726115289960193E83"
+}, {
+  "id" : "real-edge-658",
+  "datatype" : "REAL",
+  "input" : "6.361517761036345e+292",
+  "accepted" : true,
+  "normalized" : "6.361517761036345E292"
+}, {
+  "id" : "real-edge-659",
+  "datatype" : "REAL",
+  "input" : "-2.800176639052345e+193",
+  "accepted" : true,
+  "normalized" : "-2.800176639052345E193"
+}, {
+  "id" : "real-edge-660",
+  "datatype" : "REAL",
+  "input" : "-1.6056714902187674e-72",
+  "accepted" : true,
+  "normalized" : "-1.6056714902187674E-72"
+}, {
+  "id" : "real-edge-661",
+  "datatype" : "REAL",
+  "input" : "2.2010230636063208e+35",
+  "accepted" : true,
+  "normalized" : "2.2010230636063208E35"
+}, {
+  "id" : "real-edge-662",
+  "datatype" : "REAL",
+  "input" : "-1.0441661124546854e+265",
+  "accepted" : true,
+  "normalized" : "-1.0441661124546854E265"
+}, {
+  "id" : "real-edge-663",
+  "datatype" : "REAL",
+  "input" : "-1.903139870483936e-256",
+  "accepted" : true,
+  "normalized" : "-1.903139870483936E-256"
+}, {
+  "id" : "real-edge-664",
+  "datatype" : "REAL",
+  "input" : "-9.432662998956492e-255",
+  "accepted" : true,
+  "normalized" : "-9.432662998956492E-255"
+}, {
+  "id" : "real-edge-665",
+  "datatype" : "REAL",
+  "input" : "2.4117613893854378e+41",
+  "accepted" : true,
+  "normalized" : "2.4117613893854378E41"
+}, {
+  "id" : "real-edge-666",
+  "datatype" : "REAL",
+  "input" : "-5.215226803714147e+254",
+  "accepted" : true,
+  "normalized" : "-5.215226803714147E254"
+}, {
+  "id" : "real-edge-667",
+  "datatype" : "REAL",
+  "input" : "-1.764755365022432e+274",
+  "accepted" : true,
+  "normalized" : "-1.764755365022432E274"
+}, {
+  "id" : "real-edge-668",
+  "datatype" : "REAL",
+  "input" : "-6.322191581747665e-206",
+  "accepted" : true,
+  "normalized" : "-6.322191581747665E-206"
+}, {
+  "id" : "real-edge-669",
+  "datatype" : "REAL",
+  "input" : "-4.6426002503826436e+253",
+  "accepted" : true,
+  "normalized" : "-4.6426002503826436E253"
+}, {
+  "id" : "real-edge-670",
+  "datatype" : "REAL",
+  "input" : "1.9490061961758112e-98",
+  "accepted" : true,
+  "normalized" : "1.9490061961758112E-98"
+}, {
+  "id" : "real-edge-671",
+  "datatype" : "REAL",
+  "input" : "2.1266157217346737e-44",
+  "accepted" : true,
+  "normalized" : "2.1266157217346737E-44"
+}, {
+  "id" : "real-edge-672",
+  "datatype" : "REAL",
+  "input" : "3.0796712863223263e+249",
+  "accepted" : true,
+  "normalized" : "3.0796712863223263E249"
+}, {
+  "id" : "real-edge-673",
+  "datatype" : "REAL",
+  "input" : "-4.354257275646351e+296",
+  "accepted" : true,
+  "normalized" : "-4.354257275646351E296"
+}, {
+  "id" : "real-edge-674",
+  "datatype" : "REAL",
+  "input" : "-1.7743170055742274e+232",
+  "accepted" : true,
+  "normalized" : "-1.7743170055742274E232"
+}, {
+  "id" : "real-edge-675",
+  "datatype" : "REAL",
+  "input" : "2.5095493413992518e-225",
+  "accepted" : true,
+  "normalized" : "2.5095493413992518E-225"
+}, {
+  "id" : "real-edge-676",
+  "datatype" : "REAL",
+  "input" : "-2.0488555847505992e+65",
+  "accepted" : true,
+  "normalized" : "-2.0488555847505992E65"
+}, {
+  "id" : "real-edge-677",
+  "datatype" : "REAL",
+  "input" : "-1.3144515405583887e+184",
+  "accepted" : true,
+  "normalized" : "-1.3144515405583887E184"
+}, {
+  "id" : "real-edge-678",
+  "datatype" : "REAL",
+  "input" : "1.109261827846369e-91",
+  "accepted" : true,
+  "normalized" : "1.109261827846369E-91"
+}, {
+  "id" : "real-edge-679",
+  "datatype" : "REAL",
+  "input" : "-1.9371703625787993e-231",
+  "accepted" : true,
+  "normalized" : "-1.9371703625787993E-231"
+}, {
+  "id" : "real-edge-680",
+  "datatype" : "REAL",
+  "input" : "2.6958609860264637e-90",
+  "accepted" : true,
+  "normalized" : "2.6958609860264637E-90"
+}, {
+  "id" : "real-edge-681",
+  "datatype" : "REAL",
+  "input" : "1.7262373471181865e+144",
+  "accepted" : true,
+  "normalized" : "1.7262373471181865E144"
+}, {
+  "id" : "real-edge-682",
+  "datatype" : "REAL",
+  "input" : "4.235858289184802e-82",
+  "accepted" : true,
+  "normalized" : "4.235858289184802E-82"
+}, {
+  "id" : "real-edge-683",
+  "datatype" : "REAL",
+  "input" : "1.7724033756171066e-239",
+  "accepted" : true,
+  "normalized" : "1.7724033756171066E-239"
+}, {
+  "id" : "real-edge-684",
+  "datatype" : "REAL",
+  "input" : "-1.5924109560217122e+29",
+  "accepted" : true,
+  "normalized" : "-1.5924109560217122E29"
+}, {
+  "id" : "real-edge-685",
+  "datatype" : "REAL",
+  "input" : "-2.286852868827461e-296",
+  "accepted" : true,
+  "normalized" : "-2.286852868827461E-296"
+}, {
+  "id" : "real-edge-686",
+  "datatype" : "REAL",
+  "input" : "3.1524561022454946e+96",
+  "accepted" : true,
+  "normalized" : "3.1524561022454946E96"
+}, {
+  "id" : "real-edge-687",
+  "datatype" : "REAL",
+  "input" : "-2.838904783348166e+42",
+  "accepted" : true,
+  "normalized" : "-2.838904783348166E42"
+}, {
+  "id" : "real-edge-688",
+  "datatype" : "REAL",
+  "input" : "2.730054542979586e+51",
+  "accepted" : true,
+  "normalized" : "2.730054542979586E51"
+}, {
+  "id" : "real-edge-689",
+  "datatype" : "REAL",
+  "input" : "3.534707451328951e+158",
+  "accepted" : true,
+  "normalized" : "3.534707451328951E158"
+}, {
+  "id" : "real-edge-690",
+  "datatype" : "REAL",
+  "input" : "-1.3692720578599281e-15",
+  "accepted" : true,
+  "normalized" : "-1.3692720578599281E-15"
+}, {
+  "id" : "real-edge-691",
+  "datatype" : "REAL",
+  "input" : "3.821565173861946e+137",
+  "accepted" : true,
+  "normalized" : "3.821565173861946E137"
+}, {
+  "id" : "real-edge-692",
+  "datatype" : "REAL",
+  "input" : "2.1344749520935228e+188",
+  "accepted" : true,
+  "normalized" : "2.1344749520935228E188"
+}, {
+  "id" : "real-edge-693",
+  "datatype" : "REAL",
+  "input" : "-2.7643760505459684e-201",
+  "accepted" : true,
+  "normalized" : "-2.7643760505459684E-201"
+}, {
+  "id" : "real-edge-694",
+  "datatype" : "REAL",
+  "input" : "1.4435469948581398e+218",
+  "accepted" : true,
+  "normalized" : "1.4435469948581398E218"
+}, {
+  "id" : "real-edge-695",
+  "datatype" : "REAL",
+  "input" : "1.0319907545307842e+34",
+  "accepted" : true,
+  "normalized" : "1.0319907545307842E34"
+}, {
+  "id" : "real-edge-696",
+  "datatype" : "REAL",
+  "input" : "9.005901687103734e+60",
+  "accepted" : true,
+  "normalized" : "9.005901687103734E60"
+}, {
+  "id" : "real-edge-697",
+  "datatype" : "REAL",
+  "input" : "-6.813358668986396e+85",
+  "accepted" : true,
+  "normalized" : "-6.813358668986396E85"
+}, {
+  "id" : "real-edge-698",
+  "datatype" : "REAL",
+  "input" : "-3.889062333638008e+290",
+  "accepted" : true,
+  "normalized" : "-3.889062333638008E290"
+}, {
+  "id" : "real-edge-699",
+  "datatype" : "REAL",
+  "input" : "-1.3380342606956298e+160",
+  "accepted" : true,
+  "normalized" : "-1.3380342606956298E160"
+}, {
+  "id" : "real-edge-700",
+  "datatype" : "REAL",
+  "input" : "-1.9415992482968322e-190",
+  "accepted" : true,
+  "normalized" : "-1.9415992482968322E-190"
+}, {
+  "id" : "real-edge-701",
+  "datatype" : "REAL",
+  "input" : "-5.424399096960361e-135",
+  "accepted" : true,
+  "normalized" : "-5.424399096960361E-135"
+}, {
+  "id" : "real-edge-702",
+  "datatype" : "REAL",
+  "input" : "1.8805566033769503e+75",
+  "accepted" : true,
+  "normalized" : "1.8805566033769503E75"
+}, {
+  "id" : "real-edge-703",
+  "datatype" : "REAL",
+  "input" : "-8.488923177585851e-206",
+  "accepted" : true,
+  "normalized" : "-8.488923177585851E-206"
+}, {
+  "id" : "real-edge-704",
+  "datatype" : "REAL",
+  "input" : "2.6171994859114623e+280",
+  "accepted" : true,
+  "normalized" : "2.6171994859114623E280"
+}, {
+  "id" : "real-edge-705",
+  "datatype" : "REAL",
+  "input" : "8.889455553513e-84",
+  "accepted" : true,
+  "normalized" : "8.889455553513E-84"
+}, {
+  "id" : "real-edge-706",
+  "datatype" : "REAL",
+  "input" : "8.925424644763014e+83",
+  "accepted" : true,
+  "normalized" : "8.925424644763014E83"
+}, {
+  "id" : "real-edge-707",
+  "datatype" : "REAL",
+  "input" : "-1.0246504284854684e-105",
+  "accepted" : true,
+  "normalized" : "-1.0246504284854684E-105"
+}, {
+  "id" : "real-edge-708",
+  "datatype" : "REAL",
+  "input" : "1.0360727757684245e+307",
+  "accepted" : true,
+  "normalized" : "1.0360727757684245E307"
+}, {
+  "id" : "real-edge-709",
+  "datatype" : "REAL",
+  "input" : "1.1009155097047394e+287",
+  "accepted" : true,
+  "normalized" : "1.1009155097047394E287"
+}, {
+  "id" : "real-edge-710",
+  "datatype" : "REAL",
+  "input" : "-4.446209080349833e-184",
+  "accepted" : true,
+  "normalized" : "-4.446209080349833E-184"
+}, {
+  "id" : "real-edge-711",
+  "datatype" : "REAL",
+  "input" : "-2.6169901732639328e+75",
+  "accepted" : true,
+  "normalized" : "-2.6169901732639328E75"
+}, {
+  "id" : "real-edge-712",
+  "datatype" : "REAL",
+  "input" : "-1.0661933949830307e+206",
+  "accepted" : true,
+  "normalized" : "-1.0661933949830307E206"
+}, {
+  "id" : "real-edge-713",
+  "datatype" : "REAL",
+  "input" : "2.545269928616838e-28",
+  "accepted" : true,
+  "normalized" : "2.545269928616838E-28"
+}, {
+  "id" : "real-edge-714",
+  "datatype" : "REAL",
+  "input" : "1.2424954175890798e+61",
+  "accepted" : true,
+  "normalized" : "1.2424954175890798E61"
+}, {
+  "id" : "real-edge-715",
+  "datatype" : "REAL",
+  "input" : "-8.240663841883183e+218",
+  "accepted" : true,
+  "normalized" : "-8.240663841883183E218"
+}, {
+  "id" : "real-edge-716",
+  "datatype" : "REAL",
+  "input" : "-1.4566453923805063e-243",
+  "accepted" : true,
+  "normalized" : "-1.4566453923805063E-243"
+}, {
+  "id" : "real-edge-717",
+  "datatype" : "REAL",
+  "input" : "-3.0239133394325484e-287",
+  "accepted" : true,
+  "normalized" : "-3.0239133394325484E-287"
+}, {
+  "id" : "real-edge-718",
+  "datatype" : "REAL",
+  "input" : "-1.0107591910864758e+241",
+  "accepted" : true,
+  "normalized" : "-1.0107591910864758E241"
+}, {
+  "id" : "real-edge-719",
+  "datatype" : "REAL",
+  "input" : "-3.3494267806753366e+299",
+  "accepted" : true,
+  "normalized" : "-3.3494267806753366E299"
+}, {
+  "id" : "real-edge-720",
+  "datatype" : "REAL",
+  "input" : "1.655933677688549e+38",
+  "accepted" : true,
+  "normalized" : "1.655933677688549E38"
+}, {
+  "id" : "real-edge-721",
+  "datatype" : "REAL",
+  "input" : "1.0378474097603714e-130",
+  "accepted" : true,
+  "normalized" : "1.0378474097603714E-130"
+}, {
+  "id" : "real-edge-722",
+  "datatype" : "REAL",
+  "input" : "1.180938549381121e-43",
+  "accepted" : true,
+  "normalized" : "1.180938549381121E-43"
+}, {
+  "id" : "real-edge-723",
+  "datatype" : "REAL",
+  "input" : "-2.2885015111192968e-107",
+  "accepted" : true,
+  "normalized" : "-2.2885015111192968E-107"
+}, {
+  "id" : "real-edge-724",
+  "datatype" : "REAL",
+  "input" : "-2.617551907896487e+220",
+  "accepted" : true,
+  "normalized" : "-2.617551907896487E220"
+}, {
+  "id" : "real-edge-725",
+  "datatype" : "REAL",
+  "input" : "3.906471817762957e+221",
+  "accepted" : true,
+  "normalized" : "3.906471817762957E221"
+}, {
+  "id" : "real-edge-726",
+  "datatype" : "REAL",
+  "input" : "-3.897296588620523e+270",
+  "accepted" : true,
+  "normalized" : "-3.897296588620523E270"
+}, {
+  "id" : "real-edge-727",
+  "datatype" : "REAL",
+  "input" : "1.2827135020630656e+162",
+  "accepted" : true,
+  "normalized" : "1.2827135020630656E162"
+}, {
+  "id" : "real-edge-728",
+  "datatype" : "REAL",
+  "input" : "2.086503794976774e+303",
+  "accepted" : true,
+  "normalized" : "2.086503794976774E303"
+}, {
+  "id" : "real-edge-729",
+  "datatype" : "REAL",
+  "input" : "-0.029291454260993093",
+  "accepted" : true,
+  "normalized" : "-0.029291454260993093"
+}, {
+  "id" : "real-edge-730",
+  "datatype" : "REAL",
+  "input" : "-3.1539647310640076e+280",
+  "accepted" : true,
+  "normalized" : "-3.1539647310640076E280"
+}, {
+  "id" : "real-edge-731",
+  "datatype" : "REAL",
+  "input" : "1.0953880566059876e+43",
+  "accepted" : true,
+  "normalized" : "1.0953880566059876E43"
+}, {
+  "id" : "real-edge-732",
+  "datatype" : "REAL",
+  "input" : "3.0612938505906953e-188",
+  "accepted" : true,
+  "normalized" : "3.0612938505906953E-188"
+}, {
+  "id" : "real-edge-733",
+  "datatype" : "REAL",
+  "input" : "-5.322272090290141e+297",
+  "accepted" : true,
+  "normalized" : "-5.322272090290141E297"
+}, {
+  "id" : "real-edge-734",
+  "datatype" : "REAL",
+  "input" : "-9.093883788094077e+299",
+  "accepted" : true,
+  "normalized" : "-9.093883788094077E299"
+}, {
+  "id" : "real-edge-735",
+  "datatype" : "REAL",
+  "input" : "9.557929397558994e-189",
+  "accepted" : true,
+  "normalized" : "9.557929397558994E-189"
+}, {
+  "id" : "real-edge-736",
+  "datatype" : "REAL",
+  "input" : "-1.8232814573736107e-42",
+  "accepted" : true,
+  "normalized" : "-1.8232814573736107E-42"
+}, {
+  "id" : "real-edge-737",
+  "datatype" : "REAL",
+  "input" : "-2.8131833733598017e+71",
+  "accepted" : true,
+  "normalized" : "-2.8131833733598017E71"
+}, {
+  "id" : "real-edge-738",
+  "datatype" : "REAL",
+  "input" : "-7.868288760773316e-212",
+  "accepted" : true,
+  "normalized" : "-7.868288760773316E-212"
+}, {
+  "id" : "real-edge-739",
+  "datatype" : "REAL",
+  "input" : "6883994931.863187",
+  "accepted" : true,
+  "normalized" : "6.883994931863187E9"
+}, {
+  "id" : "real-edge-740",
+  "datatype" : "REAL",
+  "input" : "3.1341256122265286e-179",
+  "accepted" : true,
+  "normalized" : "3.1341256122265286E-179"
+}, {
+  "id" : "real-edge-741",
+  "datatype" : "REAL",
+  "input" : "-2.1663097226157097e-207",
+  "accepted" : true,
+  "normalized" : "-2.1663097226157097E-207"
+}, {
+  "id" : "real-edge-742",
+  "datatype" : "REAL",
+  "input" : "-5.954864757313604e-118",
+  "accepted" : true,
+  "normalized" : "-5.954864757313604E-118"
+}, {
+  "id" : "real-edge-743",
+  "datatype" : "REAL",
+  "input" : "1.5608853141389875e+34",
+  "accepted" : true,
+  "normalized" : "1.5608853141389875E34"
+}, {
+  "id" : "real-edge-744",
+  "datatype" : "REAL",
+  "input" : "1.2061350461388196e+19",
+  "accepted" : true,
+  "normalized" : "1.2061350461388196E19"
+}, {
+  "id" : "real-edge-745",
+  "datatype" : "REAL",
+  "input" : "-2.6266848568784028e-86",
+  "accepted" : true,
+  "normalized" : "-2.6266848568784028E-86"
+}, {
+  "id" : "real-edge-746",
+  "datatype" : "REAL",
+  "input" : "-3.6171795179769616e-137",
+  "accepted" : true,
+  "normalized" : "-3.6171795179769616E-137"
+}, {
+  "id" : "real-edge-747",
+  "datatype" : "REAL",
+  "input" : "-1.2911528250507168e-05",
+  "accepted" : true,
+  "normalized" : "-1.2911528250507168E-5"
+}, {
+  "id" : "real-edge-748",
+  "datatype" : "REAL",
+  "input" : "-2.7611821123521465e-247",
+  "accepted" : true,
+  "normalized" : "-2.7611821123521465E-247"
+}, {
+  "id" : "real-edge-749",
+  "datatype" : "REAL",
+  "input" : "9.607896916070291e-99",
+  "accepted" : true,
+  "normalized" : "9.607896916070291E-99"
+}, {
+  "id" : "real-edge-750",
+  "datatype" : "REAL",
+  "input" : "-1.1282960871151073e+296",
+  "accepted" : true,
+  "normalized" : "-1.1282960871151073E296"
+}, {
+  "id" : "real-edge-751",
+  "datatype" : "REAL",
+  "input" : "9.788686427764885e-51",
+  "accepted" : true,
+  "normalized" : "9.788686427764885E-51"
+}, {
+  "id" : "real-edge-752",
+  "datatype" : "REAL",
+  "input" : "-2.636760627825441e-149",
+  "accepted" : true,
+  "normalized" : "-2.636760627825441E-149"
+}, {
+  "id" : "real-edge-753",
+  "datatype" : "REAL",
+  "input" : "1.7830049786962487e+152",
+  "accepted" : true,
+  "normalized" : "1.7830049786962487E152"
+}, {
+  "id" : "real-edge-754",
+  "datatype" : "REAL",
+  "input" : "-1.2715869112731382e-161",
+  "accepted" : true,
+  "normalized" : "-1.2715869112731382E-161"
+}, {
+  "id" : "real-edge-755",
+  "datatype" : "REAL",
+  "input" : "-1.7640849716756258e-53",
+  "accepted" : true,
+  "normalized" : "-1.7640849716756258E-53"
+}, {
+  "id" : "real-edge-756",
+  "datatype" : "REAL",
+  "input" : "-6.853347789137503e+274",
+  "accepted" : true,
+  "normalized" : "-6.853347789137503E274"
+}, {
+  "id" : "real-edge-757",
+  "datatype" : "REAL",
+  "input" : "-4.760663305560217e+49",
+  "accepted" : true,
+  "normalized" : "-4.760663305560217E49"
+}, {
+  "id" : "real-edge-758",
+  "datatype" : "REAL",
+  "input" : "-6.983407828082911e+298",
+  "accepted" : true,
+  "normalized" : "-6.983407828082911E298"
+}, {
+  "id" : "real-edge-759",
+  "datatype" : "REAL",
+  "input" : "-2.9137828981590145e+244",
+  "accepted" : true,
+  "normalized" : "-2.9137828981590145E244"
+}, {
+  "id" : "real-edge-760",
+  "datatype" : "REAL",
+  "input" : "3.1216385102074575e+168",
+  "accepted" : true,
+  "normalized" : "3.1216385102074575E168"
+}, {
+  "id" : "real-edge-761",
+  "datatype" : "REAL",
+  "input" : "3.7451338140812884e-77",
+  "accepted" : true,
+  "normalized" : "3.7451338140812884E-77"
+}, {
+  "id" : "real-edge-762",
+  "datatype" : "REAL",
+  "input" : "-7.983838185371607e-76",
+  "accepted" : true,
+  "normalized" : "-7.983838185371607E-76"
+}, {
+  "id" : "real-edge-763",
+  "datatype" : "REAL",
+  "input" : "1.4926319787499875e-199",
+  "accepted" : true,
+  "normalized" : "1.4926319787499875E-199"
+}, {
+  "id" : "real-edge-764",
+  "datatype" : "REAL",
+  "input" : "7.15968702099314e-77",
+  "accepted" : true,
+  "normalized" : "7.15968702099314E-77"
+}, {
+  "id" : "real-edge-765",
+  "datatype" : "REAL",
+  "input" : "-6.637710682280445e-62",
+  "accepted" : true,
+  "normalized" : "-6.637710682280445E-62"
+}, {
+  "id" : "real-edge-766",
+  "datatype" : "REAL",
+  "input" : "2.48351079808195e-166",
+  "accepted" : true,
+  "normalized" : "2.48351079808195E-166"
+}, {
+  "id" : "real-edge-767",
+  "datatype" : "REAL",
+  "input" : "2.121388718177622e-190",
+  "accepted" : true,
+  "normalized" : "2.121388718177622E-190"
+}, {
+  "id" : "real-edge-768",
+  "datatype" : "REAL",
+  "input" : "-2.280918341549423e-142",
+  "accepted" : true,
+  "normalized" : "-2.280918341549423E-142"
+}, {
+  "id" : "real-edge-769",
+  "datatype" : "REAL",
+  "input" : "-1.4039063967493251e-174",
+  "accepted" : true,
+  "normalized" : "-1.4039063967493251E-174"
+}, {
+  "id" : "real-edge-770",
+  "datatype" : "REAL",
+  "input" : "-9.588890203424194e-162",
+  "accepted" : true,
+  "normalized" : "-9.588890203424194E-162"
+}, {
+  "id" : "real-edge-771",
+  "datatype" : "REAL",
+  "input" : "-3.0304456704194823e+113",
+  "accepted" : true,
+  "normalized" : "-3.0304456704194823E113"
+}, {
+  "id" : "real-edge-772",
+  "datatype" : "REAL",
+  "input" : "9.755019369825654e+23",
+  "accepted" : true,
+  "normalized" : "9.755019369825654E23"
+}, {
+  "id" : "real-edge-773",
+  "datatype" : "REAL",
+  "input" : "-6.79166948063216e+247",
+  "accepted" : true,
+  "normalized" : "-6.79166948063216E247"
+}, {
+  "id" : "real-edge-774",
+  "datatype" : "REAL",
+  "input" : "-9.013780648673966e+282",
+  "accepted" : true,
+  "normalized" : "-9.013780648673966E282"
+}, {
+  "id" : "real-edge-775",
+  "datatype" : "REAL",
+  "input" : "1.5163877754501907e+55",
+  "accepted" : true,
+  "normalized" : "1.5163877754501907E55"
+}, {
+  "id" : "real-edge-776",
+  "datatype" : "REAL",
+  "input" : "1.863046075099046e+251",
+  "accepted" : true,
+  "normalized" : "1.863046075099046E251"
+}, {
+  "id" : "real-edge-777",
+  "datatype" : "REAL",
+  "input" : "-5.377963795093896e-143",
+  "accepted" : true,
+  "normalized" : "-5.377963795093896E-143"
+}, {
+  "id" : "real-edge-778",
+  "datatype" : "REAL",
+  "input" : "-1.2363159524296782e+135",
+  "accepted" : true,
+  "normalized" : "-1.2363159524296782E135"
+}, {
+  "id" : "real-edge-779",
+  "datatype" : "REAL",
+  "input" : "1.1642518521310131e-256",
+  "accepted" : true,
+  "normalized" : "1.1642518521310131E-256"
+}, {
+  "id" : "real-edge-780",
+  "datatype" : "REAL",
+  "input" : "-6.8877130487929995e-164",
+  "accepted" : true,
+  "normalized" : "-6.8877130487929995E-164"
+}, {
+  "id" : "real-edge-781",
+  "datatype" : "REAL",
+  "input" : "1.6399446013108696e+93",
+  "accepted" : true,
+  "normalized" : "1.6399446013108696E93"
+}, {
+  "id" : "real-edge-782",
+  "datatype" : "REAL",
+  "input" : "3.98863295814808e+242",
+  "accepted" : true,
+  "normalized" : "3.98863295814808E242"
+}, {
+  "id" : "real-edge-783",
+  "datatype" : "REAL",
+  "input" : "5.524003075364987e-222",
+  "accepted" : true,
+  "normalized" : "5.524003075364987E-222"
+}, {
+  "id" : "real-edge-784",
+  "datatype" : "REAL",
+  "input" : "1.8285051034114876e-127",
+  "accepted" : true,
+  "normalized" : "1.8285051034114876E-127"
+}, {
+  "id" : "real-edge-785",
+  "datatype" : "REAL",
+  "input" : "-0.007732924680784782",
+  "accepted" : true,
+  "normalized" : "-0.007732924680784782"
+}, {
+  "id" : "real-edge-786",
+  "datatype" : "REAL",
+  "input" : "1.7530304173196646e-57",
+  "accepted" : true,
+  "normalized" : "1.7530304173196646E-57"
+}, {
+  "id" : "real-edge-787",
+  "datatype" : "REAL",
+  "input" : "1.160559588704132e-197",
+  "accepted" : true,
+  "normalized" : "1.160559588704132E-197"
+}, {
+  "id" : "real-edge-788",
+  "datatype" : "REAL",
+  "input" : "-3.2321289145895544e-91",
+  "accepted" : true,
+  "normalized" : "-3.2321289145895544E-91"
+}, {
+  "id" : "real-edge-789",
+  "datatype" : "REAL",
+  "input" : "-6.10013187906241e-30",
+  "accepted" : true,
+  "normalized" : "-6.10013187906241E-30"
+}, {
+  "id" : "real-edge-790",
+  "datatype" : "REAL",
+  "input" : "-1.1417999038902677e+61",
+  "accepted" : true,
+  "normalized" : "-1.1417999038902677E61"
+}, {
+  "id" : "real-edge-791",
+  "datatype" : "REAL",
+  "input" : "3.5952783228792407e-127",
+  "accepted" : true,
+  "normalized" : "3.5952783228792407E-127"
+}, {
+  "id" : "real-edge-792",
+  "datatype" : "REAL",
+  "input" : "-1.5727669972200055e-78",
+  "accepted" : true,
+  "normalized" : "-1.5727669972200055E-78"
+}, {
+  "id" : "real-edge-793",
+  "datatype" : "REAL",
+  "input" : "1.9234845972302812e-88",
+  "accepted" : true,
+  "normalized" : "1.9234845972302812E-88"
+}, {
+  "id" : "real-edge-794",
+  "datatype" : "REAL",
+  "input" : "-3.6697791729894716e+23",
+  "accepted" : true,
+  "normalized" : "-3.6697791729894716E23"
+}, {
+  "id" : "real-edge-795",
+  "datatype" : "REAL",
+  "input" : "-9.81583036173194e-205",
+  "accepted" : true,
+  "normalized" : "-9.81583036173194E-205"
+}, {
+  "id" : "real-edge-796",
+  "datatype" : "REAL",
+  "input" : "-1.2368763012236322e+204",
+  "accepted" : true,
+  "normalized" : "-1.2368763012236322E204"
+}, {
+  "id" : "real-edge-797",
+  "datatype" : "REAL",
+  "input" : "2.646494296975324e+193",
+  "accepted" : true,
+  "normalized" : "2.646494296975324E193"
+}, {
+  "id" : "real-edge-798",
+  "datatype" : "REAL",
+  "input" : "-6.703733498274674e-168",
+  "accepted" : true,
+  "normalized" : "-6.703733498274674E-168"
+}, {
+  "id" : "real-edge-799",
+  "datatype" : "REAL",
+  "input" : "7.751782556169678e-249",
+  "accepted" : true,
+  "normalized" : "7.751782556169678E-249"
+}, {
+  "id" : "real-edge-800",
+  "datatype" : "REAL",
+  "input" : "5.8020252899774005e-179",
+  "accepted" : true,
+  "normalized" : "5.8020252899774005E-179"
+}, {
+  "id" : "real-edge-801",
+  "datatype" : "REAL",
+  "input" : "1.3323536703085097e-163",
+  "accepted" : true,
+  "normalized" : "1.3323536703085097E-163"
+}, {
+  "id" : "real-edge-802",
+  "datatype" : "REAL",
+  "input" : "-3.7362977147605325e+215",
+  "accepted" : true,
+  "normalized" : "-3.7362977147605325E215"
+}, {
+  "id" : "real-edge-803",
+  "datatype" : "REAL",
+  "input" : "-5.25809473040664e-191",
+  "accepted" : true,
+  "normalized" : "-5.25809473040664E-191"
+}, {
+  "id" : "real-edge-804",
+  "datatype" : "REAL",
+  "input" : "-9.686051973633752e-112",
+  "accepted" : true,
+  "normalized" : "-9.686051973633752E-112"
+}, {
+  "id" : "real-edge-805",
+  "datatype" : "REAL",
+  "input" : "9.640061951737597e-88",
+  "accepted" : true,
+  "normalized" : "9.640061951737597E-88"
+}, {
+  "id" : "real-edge-806",
+  "datatype" : "REAL",
+  "input" : "-3.8600902458552348e-193",
+  "accepted" : true,
+  "normalized" : "-3.8600902458552348E-193"
+}, {
+  "id" : "real-edge-807",
+  "datatype" : "REAL",
+  "input" : "1.1960597473749987e-111",
+  "accepted" : true,
+  "normalized" : "1.1960597473749987E-111"
+}, {
+  "id" : "real-edge-808",
+  "datatype" : "REAL",
+  "input" : "-1.3873781770692514e+258",
+  "accepted" : true,
+  "normalized" : "-1.3873781770692514E258"
+}, {
+  "id" : "real-edge-809",
+  "datatype" : "REAL",
+  "input" : "-1.0930463288985937e-98",
+  "accepted" : true,
+  "normalized" : "-1.0930463288985937E-98"
+}, {
+  "id" : "real-edge-810",
+  "datatype" : "REAL",
+  "input" : "-4.055229366253001e+50",
+  "accepted" : true,
+  "normalized" : "-4.055229366253001E50"
+}, {
+  "id" : "real-edge-811",
+  "datatype" : "REAL",
+  "input" : "3.2796666888215386e+281",
+  "accepted" : true,
+  "normalized" : "3.2796666888215386E281"
+}, {
+  "id" : "real-edge-812",
+  "datatype" : "REAL",
+  "input" : "1281493642137570.8",
+  "accepted" : true,
+  "normalized" : "1.2814936421375708E15"
+}, {
+  "id" : "real-edge-813",
+  "datatype" : "REAL",
+  "input" : "2.995204074557691e-123",
+  "accepted" : true,
+  "normalized" : "2.995204074557691E-123"
+}, {
+  "id" : "real-edge-814",
+  "datatype" : "REAL",
+  "input" : "-6.211759379537329e-260",
+  "accepted" : true,
+  "normalized" : "-6.211759379537329E-260"
+}, {
+  "id" : "real-edge-815",
+  "datatype" : "REAL",
+  "input" : "-1.168394651134271e+304",
+  "accepted" : true,
+  "normalized" : "-1.168394651134271E304"
+}, {
+  "id" : "real-edge-816",
+  "datatype" : "REAL",
+  "input" : "2.8593510751044987e+231",
+  "accepted" : true,
+  "normalized" : "2.8593510751044987E231"
+}, {
+  "id" : "real-edge-817",
+  "datatype" : "REAL",
+  "input" : "-1.182100548770494e+96",
+  "accepted" : true,
+  "normalized" : "-1.182100548770494E96"
+}, {
+  "id" : "real-edge-818",
+  "datatype" : "REAL",
+  "input" : "6.776881269537052e+90",
+  "accepted" : true,
+  "normalized" : "6.776881269537052E90"
+}, {
+  "id" : "real-edge-819",
+  "datatype" : "REAL",
+  "input" : "-1.6242906483877298e+75",
+  "accepted" : true,
+  "normalized" : "-1.6242906483877298E75"
+}, {
+  "id" : "real-edge-820",
+  "datatype" : "REAL",
+  "input" : "4.809929486500563e-154",
+  "accepted" : true,
+  "normalized" : "4.809929486500563E-154"
+}, {
+  "id" : "real-edge-821",
+  "datatype" : "REAL",
+  "input" : "-1.006295511352982e-64",
+  "accepted" : true,
+  "normalized" : "-1.006295511352982E-64"
+}, {
+  "id" : "real-edge-822",
+  "datatype" : "REAL",
+  "input" : "1.1517754902523086e+110",
+  "accepted" : true,
+  "normalized" : "1.1517754902523086E110"
+}, {
+  "id" : "real-edge-823",
+  "datatype" : "REAL",
+  "input" : "6.342502223397748e-250",
+  "accepted" : true,
+  "normalized" : "6.342502223397748E-250"
+}, {
+  "id" : "real-edge-824",
+  "datatype" : "REAL",
+  "input" : "-9.633910565473514e+75",
+  "accepted" : true,
+  "normalized" : "-9.633910565473514E75"
+}, {
+  "id" : "real-edge-825",
+  "datatype" : "REAL",
+  "input" : "6.186103090389129e+303",
+  "accepted" : true,
+  "normalized" : "6.186103090389129E303"
+}, {
+  "id" : "real-edge-826",
+  "datatype" : "REAL",
+  "input" : "-2.4088139801353826e-53",
+  "accepted" : true,
+  "normalized" : "-2.4088139801353826E-53"
+}, {
+  "id" : "real-edge-827",
+  "datatype" : "REAL",
+  "input" : "71990589295.84697",
+  "accepted" : true,
+  "normalized" : "7.199058929584697E10"
+}, {
+  "id" : "real-edge-828",
+  "datatype" : "REAL",
+  "input" : "-5.452323806418429e-54",
+  "accepted" : true,
+  "normalized" : "-5.452323806418429E-54"
+}, {
+  "id" : "real-edge-829",
+  "datatype" : "REAL",
+  "input" : "3.3855556833008463e-237",
+  "accepted" : true,
+  "normalized" : "3.3855556833008463E-237"
+}, {
+  "id" : "real-edge-830",
+  "datatype" : "REAL",
+  "input" : "-2.1749489389266868e+105",
+  "accepted" : true,
+  "normalized" : "-2.1749489389266868E105"
+}, {
+  "id" : "real-edge-831",
+  "datatype" : "REAL",
+  "input" : "-6.080524819733813e-286",
+  "accepted" : true,
+  "normalized" : "-6.080524819733813E-286"
+}, {
+  "id" : "real-edge-832",
+  "datatype" : "REAL",
+  "input" : "-1.0577202329495102e+266",
+  "accepted" : true,
+  "normalized" : "-1.0577202329495102E266"
+}, {
+  "id" : "real-edge-833",
+  "datatype" : "REAL",
+  "input" : "-37367511.34412603",
+  "accepted" : true,
+  "normalized" : "-3.736751134412603E7"
+}, {
+  "id" : "real-edge-834",
+  "datatype" : "REAL",
+  "input" : "7.483044544436528e-132",
+  "accepted" : true,
+  "normalized" : "7.483044544436528E-132"
+}, {
+  "id" : "real-edge-835",
+  "datatype" : "REAL",
+  "input" : "1.8277307272172504e-214",
+  "accepted" : true,
+  "normalized" : "1.8277307272172504E-214"
+}, {
+  "id" : "real-edge-836",
+  "datatype" : "REAL",
+  "input" : "1.652955345257752e-50",
+  "accepted" : true,
+  "normalized" : "1.652955345257752E-50"
+}, {
+  "id" : "real-edge-837",
+  "datatype" : "REAL",
+  "input" : "-1.444197784592208e-166",
+  "accepted" : true,
+  "normalized" : "-1.444197784592208E-166"
+}, {
+  "id" : "real-edge-838",
+  "datatype" : "REAL",
+  "input" : "-4439066890447152.0",
+  "accepted" : true,
+  "normalized" : "-4.439066890447152E15"
+}, {
+  "id" : "real-edge-839",
+  "datatype" : "REAL",
+  "input" : "-6.2237751406363365e-06",
+  "accepted" : true,
+  "normalized" : "-6.2237751406363365E-6"
+}, {
+  "id" : "real-edge-840",
+  "datatype" : "REAL",
+  "input" : "4.293932385606548e+54",
+  "accepted" : true,
+  "normalized" : "4.293932385606548E54"
+}, {
+  "id" : "real-edge-841",
+  "datatype" : "REAL",
+  "input" : "-2.0192437442724837e+93",
+  "accepted" : true,
+  "normalized" : "-2.0192437442724837E93"
+}, {
+  "id" : "real-edge-842",
+  "datatype" : "REAL",
+  "input" : "-5.551898969273803e-234",
+  "accepted" : true,
+  "normalized" : "-5.551898969273803E-234"
+}, {
+  "id" : "real-edge-843",
+  "datatype" : "REAL",
+  "input" : "-8.144869935822368e-76",
+  "accepted" : true,
+  "normalized" : "-8.144869935822368E-76"
+}, {
+  "id" : "real-edge-844",
+  "datatype" : "REAL",
+  "input" : "-4.448692307237143e-283",
+  "accepted" : true,
+  "normalized" : "-4.448692307237143E-283"
+}, {
+  "id" : "real-edge-845",
+  "datatype" : "REAL",
+  "input" : "-4.518896743648645e+257",
+  "accepted" : true,
+  "normalized" : "-4.518896743648645E257"
+}, {
+  "id" : "real-edge-846",
+  "datatype" : "REAL",
+  "input" : "5.751562014237011e+122",
+  "accepted" : true,
+  "normalized" : "5.751562014237011E122"
+}, {
+  "id" : "real-edge-847",
+  "datatype" : "REAL",
+  "input" : "-3.3703577090912678e-65",
+  "accepted" : true,
+  "normalized" : "-3.3703577090912678E-65"
+}, {
+  "id" : "real-edge-848",
+  "datatype" : "REAL",
+  "input" : "2.0907044774703352e+157",
+  "accepted" : true,
+  "normalized" : "2.0907044774703352E157"
+}, {
+  "id" : "real-edge-849",
+  "datatype" : "REAL",
+  "input" : "-2.2601205632066934e-145",
+  "accepted" : true,
+  "normalized" : "-2.2601205632066934E-145"
+}, {
+  "id" : "real-edge-850",
+  "datatype" : "REAL",
+  "input" : "-1.1249581357732851e+279",
+  "accepted" : true,
+  "normalized" : "-1.1249581357732851E279"
+}, {
+  "id" : "real-edge-851",
+  "datatype" : "REAL",
+  "input" : "1.0810990952246188e-149",
+  "accepted" : true,
+  "normalized" : "1.0810990952246188E-149"
+}, {
+  "id" : "real-edge-852",
+  "datatype" : "REAL",
+  "input" : "3.616986259829542e+32",
+  "accepted" : true,
+  "normalized" : "3.616986259829542E32"
+}, {
+  "id" : "real-edge-853",
+  "datatype" : "REAL",
+  "input" : "-1.492293330414723e+273",
+  "accepted" : true,
+  "normalized" : "-1.492293330414723E273"
+}, {
+  "id" : "real-edge-854",
+  "datatype" : "REAL",
+  "input" : "1022515037618.2837",
+  "accepted" : true,
+  "normalized" : "1.0225150376182837E12"
+}, {
+  "id" : "real-edge-855",
+  "datatype" : "REAL",
+  "input" : "1.3511837398127047e-243",
+  "accepted" : true,
+  "normalized" : "1.3511837398127047E-243"
+}, {
+  "id" : "real-edge-856",
+  "datatype" : "REAL",
+  "input" : "9.183289457916183e-127",
+  "accepted" : true,
+  "normalized" : "9.183289457916183E-127"
+}, {
+  "id" : "real-edge-857",
+  "datatype" : "REAL",
+  "input" : "1.5945248919545845e+301",
+  "accepted" : true,
+  "normalized" : "1.5945248919545845E301"
+}, {
+  "id" : "real-edge-858",
+  "datatype" : "REAL",
+  "input" : "3.453494706535142e+95",
+  "accepted" : true,
+  "normalized" : "3.453494706535142E95"
+}, {
+  "id" : "real-edge-859",
+  "datatype" : "REAL",
+  "input" : "1.8455148367280644e-130",
+  "accepted" : true,
+  "normalized" : "1.8455148367280644E-130"
+}, {
+  "id" : "real-edge-860",
+  "datatype" : "REAL",
+  "input" : "-5.162840439062291e+150",
+  "accepted" : true,
+  "normalized" : "-5.162840439062291E150"
+}, {
+  "id" : "real-edge-861",
+  "datatype" : "REAL",
+  "input" : "-8.924907619477921e-98",
+  "accepted" : true,
+  "normalized" : "-8.924907619477921E-98"
+}, {
+  "id" : "real-edge-862",
+  "datatype" : "REAL",
+  "input" : "2.642599663483813e-16",
+  "accepted" : true,
+  "normalized" : "2.642599663483813E-16"
+}, {
+  "id" : "real-edge-863",
+  "datatype" : "REAL",
+  "input" : "-2.3430262408582274e-42",
+  "accepted" : true,
+  "normalized" : "-2.3430262408582274E-42"
+}, {
+  "id" : "real-edge-864",
+  "datatype" : "REAL",
+  "input" : "9.866277583142297e+144",
+  "accepted" : true,
+  "normalized" : "9.866277583142297E144"
+}, {
+  "id" : "real-edge-865",
+  "datatype" : "REAL",
+  "input" : "1.6078646669975784e+130",
+  "accepted" : true,
+  "normalized" : "1.6078646669975784E130"
+}, {
+  "id" : "real-edge-866",
+  "datatype" : "REAL",
+  "input" : "-1.1065700632301466e-149",
+  "accepted" : true,
+  "normalized" : "-1.1065700632301466E-149"
+}, {
+  "id" : "real-edge-867",
+  "datatype" : "REAL",
+  "input" : "-7.08598388225612e+55",
+  "accepted" : true,
+  "normalized" : "-7.08598388225612E55"
+}, {
+  "id" : "real-edge-868",
+  "datatype" : "REAL",
+  "input" : "-7.001074551831302e-293",
+  "accepted" : true,
+  "normalized" : "-7.001074551831302E-293"
+}, {
+  "id" : "real-edge-869",
+  "datatype" : "REAL",
+  "input" : "5.65692696877351e+162",
+  "accepted" : true,
+  "normalized" : "5.65692696877351E162"
+}, {
+  "id" : "real-edge-870",
+  "datatype" : "REAL",
+  "input" : "2.0460517200817714e+169",
+  "accepted" : true,
+  "normalized" : "2.0460517200817714E169"
+}, {
+  "id" : "real-edge-871",
+  "datatype" : "REAL",
+  "input" : "-5.346704240147579e+296",
+  "accepted" : true,
+  "normalized" : "-5.346704240147579E296"
+}, {
+  "id" : "real-edge-872",
+  "datatype" : "REAL",
+  "input" : "-3.199273372545553e+60",
+  "accepted" : true,
+  "normalized" : "-3.199273372545553E60"
+}, {
+  "id" : "real-edge-873",
+  "datatype" : "REAL",
+  "input" : "1.9623328170622625e-255",
+  "accepted" : true,
+  "normalized" : "1.9623328170622625E-255"
+}, {
+  "id" : "real-edge-874",
+  "datatype" : "REAL",
+  "input" : "-7.983954930804992e+166",
+  "accepted" : true,
+  "normalized" : "-7.983954930804992E166"
+}, {
+  "id" : "real-edge-875",
+  "datatype" : "REAL",
+  "input" : "7.486388743995487e-24",
+  "accepted" : true,
+  "normalized" : "7.486388743995487E-24"
+}, {
+  "id" : "real-edge-876",
+  "datatype" : "REAL",
+  "input" : "-1.9950200666930283e+74",
+  "accepted" : true,
+  "normalized" : "-1.9950200666930283E74"
+}, {
+  "id" : "real-edge-877",
+  "datatype" : "REAL",
+  "input" : "1.8088938693518007e+95",
+  "accepted" : true,
+  "normalized" : "1.8088938693518007E95"
+}, {
+  "id" : "real-edge-878",
+  "datatype" : "REAL",
+  "input" : "1.5285344936021573e-130",
+  "accepted" : true,
+  "normalized" : "1.5285344936021573E-130"
+}, {
+  "id" : "real-edge-879",
+  "datatype" : "REAL",
+  "input" : "-4.134597656852777e+180",
+  "accepted" : true,
+  "normalized" : "-4.134597656852777E180"
+}, {
+  "id" : "real-edge-880",
+  "datatype" : "REAL",
+  "input" : "4.8050771800156253e+76",
+  "accepted" : true,
+  "normalized" : "4.8050771800156253E76"
+}, {
+  "id" : "real-edge-881",
+  "datatype" : "REAL",
+  "input" : "3.3103928427145076e-304",
+  "accepted" : true,
+  "normalized" : "3.3103928427145076E-304"
+}, {
+  "id" : "real-edge-882",
+  "datatype" : "REAL",
+  "input" : "-2.5319983295702437e+150",
+  "accepted" : true,
+  "normalized" : "-2.5319983295702437E150"
+}, {
+  "id" : "real-edge-883",
+  "datatype" : "REAL",
+  "input" : "-1.7867281179499167e-34",
+  "accepted" : true,
+  "normalized" : "-1.7867281179499167E-34"
+}, {
+  "id" : "real-edge-884",
+  "datatype" : "REAL",
+  "input" : "7.676492790526932e+212",
+  "accepted" : true,
+  "normalized" : "7.676492790526932E212"
+}, {
+  "id" : "real-edge-885",
+  "datatype" : "REAL",
+  "input" : "-3.2350662178359404e-53",
+  "accepted" : true,
+  "normalized" : "-3.2350662178359404E-53"
+}, {
+  "id" : "real-edge-886",
+  "datatype" : "REAL",
+  "input" : "1.0508790973742113e+183",
+  "accepted" : true,
+  "normalized" : "1.0508790973742113E183"
+}, {
+  "id" : "real-edge-887",
+  "datatype" : "REAL",
+  "input" : "-1.6090911313340851e-208",
+  "accepted" : true,
+  "normalized" : "-1.6090911313340851E-208"
+}, {
+  "id" : "real-edge-888",
+  "datatype" : "REAL",
+  "input" : "-1.618962782561386e+135",
+  "accepted" : true,
+  "normalized" : "-1.618962782561386E135"
+}, {
+  "id" : "real-edge-889",
+  "datatype" : "REAL",
+  "input" : "-5.512505780407783e-167",
+  "accepted" : true,
+  "normalized" : "-5.512505780407783E-167"
+}, {
+  "id" : "real-edge-890",
+  "datatype" : "REAL",
+  "input" : "-1.137517343020254e+63",
+  "accepted" : true,
+  "normalized" : "-1.137517343020254E63"
+}, {
+  "id" : "real-edge-891",
+  "datatype" : "REAL",
+  "input" : "-1.4039922170025932e+179",
+  "accepted" : true,
+  "normalized" : "-1.4039922170025932E179"
+}, {
+  "id" : "real-edge-892",
+  "datatype" : "REAL",
+  "input" : "3.9402892116339773e+96",
+  "accepted" : true,
+  "normalized" : "3.9402892116339773E96"
+}, {
+  "id" : "real-edge-893",
+  "datatype" : "REAL",
+  "input" : "-4.599230916224983e+48",
+  "accepted" : true,
+  "normalized" : "-4.599230916224983E48"
+}, {
+  "id" : "real-edge-894",
+  "datatype" : "REAL",
+  "input" : "9.170300044303392e-20",
+  "accepted" : true,
+  "normalized" : "9.170300044303392E-20"
+}, {
+  "id" : "real-edge-895",
+  "datatype" : "REAL",
+  "input" : "-3.1419029941387266e-180",
+  "accepted" : true,
+  "normalized" : "-3.1419029941387266E-180"
+}, {
+  "id" : "real-edge-896",
+  "datatype" : "REAL",
+  "input" : "-1.2532893882985299e+221",
+  "accepted" : true,
+  "normalized" : "-1.2532893882985299E221"
+}, {
+  "id" : "real-edge-897",
+  "datatype" : "REAL",
+  "input" : "-5.134177966270549e+105",
+  "accepted" : true,
+  "normalized" : "-5.134177966270549E105"
+}, {
+  "id" : "real-edge-898",
+  "datatype" : "REAL",
+  "input" : "-2.4576647175181224e-303",
+  "accepted" : true,
+  "normalized" : "-2.4576647175181224E-303"
+}, {
+  "id" : "real-edge-899",
+  "datatype" : "REAL",
+  "input" : "-4.0190329712581954e+222",
+  "accepted" : true,
+  "normalized" : "-4.0190329712581954E222"
+}, {
+  "id" : "real-edge-900",
+  "datatype" : "REAL",
+  "input" : "7.436817900510646e-164",
+  "accepted" : true,
+  "normalized" : "7.436817900510646E-164"
+}, {
+  "id" : "real-edge-901",
+  "datatype" : "REAL",
+  "input" : "8.916359618785552e-172",
+  "accepted" : true,
+  "normalized" : "8.916359618785552E-172"
+}, {
+  "id" : "real-edge-902",
+  "datatype" : "REAL",
+  "input" : "3.866473942231114e+208",
+  "accepted" : true,
+  "normalized" : "3.866473942231114E208"
+}, {
+  "id" : "real-edge-903",
+  "datatype" : "REAL",
+  "input" : "-6.748711732092264e-135",
+  "accepted" : true,
+  "normalized" : "-6.748711732092264E-135"
+}, {
+  "id" : "real-edge-904",
+  "datatype" : "REAL",
+  "input" : "-4.138483556106962e+213",
+  "accepted" : true,
+  "normalized" : "-4.138483556106962E213"
+}, {
+  "id" : "real-edge-905",
+  "datatype" : "REAL",
+  "input" : "4.870127866171511e-11",
+  "accepted" : true,
+  "normalized" : "4.870127866171511E-11"
+}, {
+  "id" : "real-edge-906",
+  "datatype" : "REAL",
+  "input" : "-6.672077716886468e-20",
+  "accepted" : true,
+  "normalized" : "-6.672077716886468E-20"
+}, {
+  "id" : "real-edge-907",
+  "datatype" : "REAL",
+  "input" : "2.0974712797949e-81",
+  "accepted" : true,
+  "normalized" : "2.0974712797949E-81"
+}, {
+  "id" : "real-edge-908",
+  "datatype" : "REAL",
+  "input" : "-3.1569206853878325e-26",
+  "accepted" : true,
+  "normalized" : "-3.1569206853878325E-26"
+}, {
+  "id" : "real-edge-909",
+  "datatype" : "REAL",
+  "input" : "9.261646504093094e+264",
+  "accepted" : true,
+  "normalized" : "9.261646504093094E264"
+}, {
+  "id" : "real-edge-910",
+  "datatype" : "REAL",
+  "input" : "7.808389455397174e-68",
+  "accepted" : true,
+  "normalized" : "7.808389455397174E-68"
+}, {
+  "id" : "real-edge-911",
+  "datatype" : "REAL",
+  "input" : "-1.643798815266768e-15",
+  "accepted" : true,
+  "normalized" : "-1.643798815266768E-15"
+}, {
+  "id" : "real-edge-912",
+  "datatype" : "REAL",
+  "input" : "1.0648801860866801e+279",
+  "accepted" : true,
+  "normalized" : "1.0648801860866801E279"
+}, {
+  "id" : "real-edge-913",
+  "datatype" : "REAL",
+  "input" : "-1.9307060672855115e+128",
+  "accepted" : true,
+  "normalized" : "-1.9307060672855115E128"
+}, {
+  "id" : "real-edge-914",
+  "datatype" : "REAL",
+  "input" : "1.6092873113669554e-31",
+  "accepted" : true,
+  "normalized" : "1.6092873113669554E-31"
+}, {
+  "id" : "real-edge-915",
+  "datatype" : "REAL",
+  "input" : "-1.9119618846201844e-59",
+  "accepted" : true,
+  "normalized" : "-1.9119618846201844E-59"
+}, {
+  "id" : "real-edge-916",
+  "datatype" : "REAL",
+  "input" : "6.773426925394704e-118",
+  "accepted" : true,
+  "normalized" : "6.773426925394704E-118"
+}, {
+  "id" : "real-edge-917",
+  "datatype" : "REAL",
+  "input" : "-2.926945232824153e+255",
+  "accepted" : true,
+  "normalized" : "-2.926945232824153E255"
+}, {
+  "id" : "real-edge-918",
+  "datatype" : "REAL",
+  "input" : "-2.783800822223737e-302",
+  "accepted" : true,
+  "normalized" : "-2.783800822223737E-302"
+}, {
+  "id" : "real-edge-919",
+  "datatype" : "REAL",
+  "input" : "6.7401285705700475e+196",
+  "accepted" : true,
+  "normalized" : "6.7401285705700475E196"
+}, {
+  "id" : "real-edge-920",
+  "datatype" : "REAL",
+  "input" : "-1.154653110662012e-126",
+  "accepted" : true,
+  "normalized" : "-1.154653110662012E-126"
+}, {
+  "id" : "real-edge-921",
+  "datatype" : "REAL",
+  "input" : "-1.1825491455539413e+229",
+  "accepted" : true,
+  "normalized" : "-1.1825491455539413E229"
+}, {
+  "id" : "real-edge-922",
+  "datatype" : "REAL",
+  "input" : "-1.0496778191467657e+220",
+  "accepted" : true,
+  "normalized" : "-1.0496778191467657E220"
+}, {
+  "id" : "real-edge-923",
+  "datatype" : "REAL",
+  "input" : "-7.351247517491867e-189",
+  "accepted" : true,
+  "normalized" : "-7.351247517491867E-189"
+}, {
+  "id" : "real-edge-924",
+  "datatype" : "REAL",
+  "input" : "1.0491119493340875e-107",
+  "accepted" : true,
+  "normalized" : "1.0491119493340875E-107"
+}, {
+  "id" : "real-edge-925",
+  "datatype" : "REAL",
+  "input" : "1.0167082818514229e+113",
+  "accepted" : true,
+  "normalized" : "1.0167082818514229E113"
+}, {
+  "id" : "real-edge-926",
+  "datatype" : "REAL",
+  "input" : "900154128986209.9",
+  "accepted" : true,
+  "normalized" : "9.001541289862099E14"
+}, {
+  "id" : "real-edge-927",
+  "datatype" : "REAL",
+  "input" : "6.148847049651066e+272",
+  "accepted" : true,
+  "normalized" : "6.148847049651066E272"
+}, {
+  "id" : "real-edge-928",
+  "datatype" : "REAL",
+  "input" : "-2.683247328462076e-229",
+  "accepted" : true,
+  "normalized" : "-2.683247328462076E-229"
+}, {
+  "id" : "real-edge-929",
+  "datatype" : "REAL",
+  "input" : "2.994955358455766e-67",
+  "accepted" : true,
+  "normalized" : "2.994955358455766E-67"
+}, {
+  "id" : "real-edge-930",
+  "datatype" : "REAL",
+  "input" : "2.2358541532623773e+128",
+  "accepted" : true,
+  "normalized" : "2.2358541532623773E128"
+}, {
+  "id" : "real-edge-931",
+  "datatype" : "REAL",
+  "input" : "2.210512327235028e-210",
+  "accepted" : true,
+  "normalized" : "2.210512327235028E-210"
+}, {
+  "id" : "real-edge-932",
+  "datatype" : "REAL",
+  "input" : "4.4684055546641997e+154",
+  "accepted" : true,
+  "normalized" : "4.4684055546641997E154"
+}, {
+  "id" : "real-edge-933",
+  "datatype" : "REAL",
+  "input" : "-5.701784953094814e+303",
+  "accepted" : true,
+  "normalized" : "-5.701784953094814E303"
+}, {
+  "id" : "real-edge-934",
+  "datatype" : "REAL",
+  "input" : "-7.814000966301362e-119",
+  "accepted" : true,
+  "normalized" : "-7.814000966301362E-119"
+}, {
+  "id" : "real-edge-935",
+  "datatype" : "REAL",
+  "input" : "2.2805318524959763e-138",
+  "accepted" : true,
+  "normalized" : "2.2805318524959763E-138"
+}, {
+  "id" : "real-edge-936",
+  "datatype" : "REAL",
+  "input" : "4.714646952017123e+23",
+  "accepted" : true,
+  "normalized" : "4.714646952017123E23"
+}, {
+  "id" : "real-edge-937",
+  "datatype" : "REAL",
+  "input" : "-7.475724933068278e-41",
+  "accepted" : true,
+  "normalized" : "-7.475724933068278E-41"
+}, {
+  "id" : "real-edge-938",
+  "datatype" : "REAL",
+  "input" : "-1.4333440492729612e+233",
+  "accepted" : true,
+  "normalized" : "-1.4333440492729612E233"
+}, {
+  "id" : "real-edge-939",
+  "datatype" : "REAL",
+  "input" : "-1.8202164445501068e-11",
+  "accepted" : true,
+  "normalized" : "-1.8202164445501068E-11"
+}, {
+  "id" : "real-edge-940",
+  "datatype" : "REAL",
+  "input" : "5.4154356716335205e-196",
+  "accepted" : true,
+  "normalized" : "5.4154356716335205E-196"
+}, {
+  "id" : "real-edge-941",
+  "datatype" : "REAL",
+  "input" : "7.13886345854763e+257",
+  "accepted" : true,
+  "normalized" : "7.13886345854763E257"
+}, {
+  "id" : "real-edge-942",
+  "datatype" : "REAL",
+  "input" : "6.627620938179349e+187",
+  "accepted" : true,
+  "normalized" : "6.627620938179349E187"
+}, {
+  "id" : "real-edge-943",
+  "datatype" : "REAL",
+  "input" : "3.4077922063644508e+100",
+  "accepted" : true,
+  "normalized" : "3.4077922063644508E100"
+}, {
+  "id" : "real-edge-944",
+  "datatype" : "REAL",
+  "input" : "-2.285031639666548e+215",
+  "accepted" : true,
+  "normalized" : "-2.285031639666548E215"
+}, {
+  "id" : "real-edge-945",
+  "datatype" : "REAL",
+  "input" : "2.3755829665275597e-241",
+  "accepted" : true,
+  "normalized" : "2.3755829665275597E-241"
+}, {
+  "id" : "real-edge-946",
+  "datatype" : "REAL",
+  "input" : "9.323063886613992e+252",
+  "accepted" : true,
+  "normalized" : "9.323063886613992E252"
+}, {
+  "id" : "real-edge-947",
+  "datatype" : "REAL",
+  "input" : "-1.2857568863299127e-124",
+  "accepted" : true,
+  "normalized" : "-1.2857568863299127E-124"
+}, {
+  "id" : "real-edge-948",
+  "datatype" : "REAL",
+  "input" : "7.530418038267414e-97",
+  "accepted" : true,
+  "normalized" : "7.530418038267414E-97"
+}, {
+  "id" : "real-edge-949",
+  "datatype" : "REAL",
+  "input" : "-6.563107091348612e+105",
+  "accepted" : true,
+  "normalized" : "-6.563107091348612E105"
+}, {
+  "id" : "real-edge-950",
+  "datatype" : "REAL",
+  "input" : "1.3504520716602352e+58",
+  "accepted" : true,
+  "normalized" : "1.3504520716602352E58"
+}, {
+  "id" : "real-edge-951",
+  "datatype" : "REAL",
+  "input" : "7.40477113977361e-30",
+  "accepted" : true,
+  "normalized" : "7.40477113977361E-30"
+}, {
+  "id" : "real-edge-952",
+  "datatype" : "REAL",
+  "input" : "6.14080584467072e-239",
+  "accepted" : true,
+  "normalized" : "6.14080584467072E-239"
+}, {
+  "id" : "real-edge-953",
+  "datatype" : "REAL",
+  "input" : "-1.85607039302506e-136",
+  "accepted" : true,
+  "normalized" : "-1.85607039302506E-136"
+}, {
+  "id" : "real-edge-954",
+  "datatype" : "REAL",
+  "input" : "1.073871542015017e+168",
+  "accepted" : true,
+  "normalized" : "1.073871542015017E168"
+}, {
+  "id" : "real-edge-955",
+  "datatype" : "REAL",
+  "input" : "-1.4137805498358656e+249",
+  "accepted" : true,
+  "normalized" : "-1.4137805498358656E249"
+}, {
+  "id" : "real-edge-956",
+  "datatype" : "REAL",
+  "input" : "-1.245884139181192e-207",
+  "accepted" : true,
+  "normalized" : "-1.245884139181192E-207"
+}, {
+  "id" : "real-edge-957",
+  "datatype" : "REAL",
+  "input" : "-3.6251873296987234e-66",
+  "accepted" : true,
+  "normalized" : "-3.6251873296987234E-66"
+}, {
+  "id" : "real-edge-958",
+  "datatype" : "REAL",
+  "input" : "-5.571314576437261e-211",
+  "accepted" : true,
+  "normalized" : "-5.571314576437261E-211"
+}, {
+  "id" : "real-edge-959",
+  "datatype" : "REAL",
+  "input" : "1.9232910875925958e+204",
+  "accepted" : true,
+  "normalized" : "1.9232910875925958E204"
+}, {
+  "id" : "real-edge-960",
+  "datatype" : "REAL",
+  "input" : "-2.3155344426369284e+124",
+  "accepted" : true,
+  "normalized" : "-2.3155344426369284E124"
+}, {
+  "id" : "real-edge-961",
+  "datatype" : "REAL",
+  "input" : "-3.016442464256046e+203",
+  "accepted" : true,
+  "normalized" : "-3.016442464256046E203"
+}, {
+  "id" : "real-edge-962",
+  "datatype" : "REAL",
+  "input" : "-6.902997310766254e+33",
+  "accepted" : true,
+  "normalized" : "-6.902997310766254E33"
+}, {
+  "id" : "real-edge-963",
+  "datatype" : "REAL",
+  "input" : "9.428656453442674e-46",
+  "accepted" : true,
+  "normalized" : "9.428656453442674E-46"
+}, {
+  "id" : "real-edge-964",
+  "datatype" : "REAL",
+  "input" : "6.507325797883442e+99",
+  "accepted" : true,
+  "normalized" : "6.507325797883442E99"
+}, {
+  "id" : "real-edge-965",
+  "datatype" : "REAL",
+  "input" : "-3.0978935898137136e-100",
+  "accepted" : true,
+  "normalized" : "-3.0978935898137136E-100"
+}, {
+  "id" : "real-edge-966",
+  "datatype" : "REAL",
+  "input" : "-4.964879095405227e-37",
+  "accepted" : true,
+  "normalized" : "-4.964879095405227E-37"
+}, {
+  "id" : "real-edge-967",
+  "datatype" : "REAL",
+  "input" : "-4.5720153118459214e+72",
+  "accepted" : true,
+  "normalized" : "-4.5720153118459214E72"
+}, {
+  "id" : "real-edge-968",
+  "datatype" : "REAL",
+  "input" : "5.596796757540025e-82",
+  "accepted" : true,
+  "normalized" : "5.596796757540025E-82"
+}, {
+  "id" : "real-edge-969",
+  "datatype" : "REAL",
+  "input" : "-1.1831876222171748e+48",
+  "accepted" : true,
+  "normalized" : "-1.1831876222171748E48"
+}, {
+  "id" : "real-edge-970",
+  "datatype" : "REAL",
+  "input" : "-1.2008975180852883e-21",
+  "accepted" : true,
+  "normalized" : "-1.2008975180852883E-21"
+}, {
+  "id" : "real-edge-971",
+  "datatype" : "REAL",
+  "input" : "-7.09456905919343e+291",
+  "accepted" : true,
+  "normalized" : "-7.09456905919343E291"
+}, {
+  "id" : "real-edge-972",
+  "datatype" : "REAL",
+  "input" : "1.5111058840709027e+249",
+  "accepted" : true,
+  "normalized" : "1.5111058840709027E249"
+}, {
+  "id" : "real-edge-973",
+  "datatype" : "REAL",
+  "input" : "-3.462499153943275e-62",
+  "accepted" : true,
+  "normalized" : "-3.462499153943275E-62"
+}, {
+  "id" : "real-edge-974",
+  "datatype" : "REAL",
+  "input" : "1.0356297672173815e-161",
+  "accepted" : true,
+  "normalized" : "1.0356297672173815E-161"
+}, {
+  "id" : "real-edge-975",
+  "datatype" : "REAL",
+  "input" : "-4.9044839004939606e+129",
+  "accepted" : true,
+  "normalized" : "-4.9044839004939606E129"
+}, {
+  "id" : "real-edge-976",
+  "datatype" : "REAL",
+  "input" : "-4.884885570215807e-210",
+  "accepted" : true,
+  "normalized" : "-4.884885570215807E-210"
+}, {
+  "id" : "real-edge-977",
+  "datatype" : "REAL",
+  "input" : "8.650052551146702e+290",
+  "accepted" : true,
+  "normalized" : "8.650052551146702E290"
+}, {
+  "id" : "real-edge-978",
+  "datatype" : "REAL",
+  "input" : "1.6627194305628396e+106",
+  "accepted" : true,
+  "normalized" : "1.6627194305628396E106"
+}, {
+  "id" : "real-edge-979",
+  "datatype" : "REAL",
+  "input" : "9.636717692735973e+200",
+  "accepted" : true,
+  "normalized" : "9.636717692735973E200"
+}, {
+  "id" : "real-edge-980",
+  "datatype" : "REAL",
+  "input" : "7.45658011763949e+101",
+  "accepted" : true,
+  "normalized" : "7.45658011763949E101"
+}, {
+  "id" : "real-edge-981",
+  "datatype" : "REAL",
+  "input" : "2.9760354311482653e-46",
+  "accepted" : true,
+  "normalized" : "2.9760354311482653E-46"
+}, {
+  "id" : "real-edge-982",
+  "datatype" : "REAL",
+  "input" : "9.505275239126909e-272",
+  "accepted" : true,
+  "normalized" : "9.505275239126909E-272"
+}, {
+  "id" : "real-edge-983",
+  "datatype" : "REAL",
+  "input" : "-9.161825154937406e+30",
+  "accepted" : true,
+  "normalized" : "-9.161825154937406E30"
+}, {
+  "id" : "real-edge-984",
+  "datatype" : "REAL",
+  "input" : "-1.3812696848199658e-280",
+  "accepted" : true,
+  "normalized" : "-1.3812696848199658E-280"
+}, {
+  "id" : "real-edge-985",
+  "datatype" : "REAL",
+  "input" : "1.1389023789850048e+303",
+  "accepted" : true,
+  "normalized" : "1.1389023789850048E303"
+}, {
+  "id" : "real-edge-986",
+  "datatype" : "REAL",
+  "input" : "-1.9525876711325547e+217",
+  "accepted" : true,
+  "normalized" : "-1.9525876711325547E217"
+}, {
+  "id" : "real-edge-987",
+  "datatype" : "REAL",
+  "input" : "1.1753236404479863e-250",
+  "accepted" : true,
+  "normalized" : "1.1753236404479863E-250"
+}, {
+  "id" : "real-edge-988",
+  "datatype" : "REAL",
+  "input" : "1.4323597337623027e-182",
+  "accepted" : true,
+  "normalized" : "1.4323597337623027E-182"
+}, {
+  "id" : "real-edge-989",
+  "datatype" : "REAL",
+  "input" : "5.478789365111129e+202",
+  "accepted" : true,
+  "normalized" : "5.478789365111129E202"
+}, {
+  "id" : "real-edge-990",
+  "datatype" : "REAL",
+  "input" : "-1.6644355856649507e-255",
+  "accepted" : true,
+  "normalized" : "-1.6644355856649507E-255"
+}, {
+  "id" : "real-edge-991",
+  "datatype" : "REAL",
+  "input" : "3.853559913231755e-70",
+  "accepted" : true,
+  "normalized" : "3.853559913231755E-70"
+}, {
+  "id" : "real-edge-992",
+  "datatype" : "REAL",
+  "input" : "9.68679852883177e+95",
+  "accepted" : true,
+  "normalized" : "9.68679852883177E95"
+}, {
+  "id" : "real-edge-993",
+  "datatype" : "REAL",
+  "input" : "1.1074301835521008e-277",
+  "accepted" : true,
+  "normalized" : "1.1074301835521008E-277"
+}, {
+  "id" : "real-edge-994",
+  "datatype" : "REAL",
+  "input" : "-1.9889948041343918e+26",
+  "accepted" : true,
+  "normalized" : "-1.9889948041343918E26"
+}, {
+  "id" : "real-edge-995",
+  "datatype" : "REAL",
+  "input" : "-9.035258017428818e-275",
+  "accepted" : true,
+  "normalized" : "-9.035258017428818E-275"
+}, {
+  "id" : "real-edge-996",
+  "datatype" : "REAL",
+  "input" : "9.97016318157287e-96",
+  "accepted" : true,
+  "normalized" : "9.97016318157287E-96"
+}, {
+  "id" : "real-edge-997",
+  "datatype" : "REAL",
+  "input" : "-1.1769219839517124e-144",
+  "accepted" : true,
+  "normalized" : "-1.1769219839517124E-144"
+}, {
+  "id" : "real-edge-998",
+  "datatype" : "REAL",
+  "input" : "-2.9936970547037835e+42",
+  "accepted" : true,
+  "normalized" : "-2.9936970547037835E42"
+}, {
+  "id" : "real-edge-999",
+  "datatype" : "REAL",
+  "input" : "1.6805331420540573e-205",
+  "accepted" : true,
+  "normalized" : "1.6805331420540573E-205"
+} ]

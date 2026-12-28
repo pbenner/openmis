@@ -1,0 +1,42 @@
+{
+  "format": "openmis.assessment-fixture/1",
+  "complete": true,
+  "compatibility_certified": false,
+  "source_sha256": "5016723e078aa7c8f07ace9fb52d05997ac1d96e11daf93c096595f2630dbab0",
+  "inputs": {
+    "schema": {
+      "path": "/home/pbenner/Env/openMIS/artifacts/fixtures/openbis-7.0.0/evidence/observations/20261228T004025176489Z/schema.json",
+      "sha256": "44bca203cc7494dbad7af1c7a26dcc16b00fa1c2808ccd51b54087eefe23d032"
+    },
+    "storage": {
+      "path": "/home/pbenner/Env/openMIS/artifacts/fixtures/openbis-7.0.0/evidence/observations/20261228T004025176489Z/storage.json",
+      "sha256": "4e6f26afa9ea5cfa89569e9227d8b64df700569e3fc7f27a30c35f99a7f4d7f8"
+    },
+    "storage_observations": {
+      "path": "/home/pbenner/Env/openMIS/fixtures/openbis-7.0.0/storage-observations.json",
+      "sha256": "fcca1c059788827953ec781e6611c058da6bdbb8c2d0cf10279366874122c4f5"
+    },
+    "queries": {
+      "path": "/home/pbenner/Env/openMIS/crates/compatibility/src/assessment/catalog_queries.json",
+      "sha256": "0b5cf1b9d58c544d3af2082ae44f672180c5e2f8ffba3226c3a0487d9e8a3610"
+    },
+    "workspace_manifest": {
+      "path": "/home/pbenner/Env/openMIS/Cargo.toml",
+      "sha256": "3fe8492b0c499c81a00fbfa5f58533ff080d9ce9d6b8847bb3d89fcea94751d4"
+    },
+    "dependency_lock": {
+      "path": "/home/pbenner/Env/openMIS/Cargo.lock",
+      "sha256": "1771175924e1b88f20abd67cf6367f3b1aa163b63402c5a3b06e9307c3f3d16a"
+    }
+  },
+  "artifacts": {
+    "compatibility-profile.json": "71b3cdb30e72a502e47105120c7060e45b54e8f0aa25b7fcb4d15c3740f7e7e1",
+    "assessment-observation.json": "24675f0a58cd708adafe43f6c7b3f6be33ee5c2623cc6668fe9c654dffe88d03",
+    "catalog.json": "85999826c9614e20a18ffea4e18640d949bd5c1aa880a1c97497226e3a15f4fd",
+    "adapter-files.json": "90367bdf0f53782a7f43baf2bae87299bf38fe321dfd4297339296accf09e8de",
+    "java-version.txt": "8a710a5f14701a0b8dd97ae64ae9e2e7951078fe036190b0b59d37a51fb9ef7c"
+  },
+  "evidence_root": "artifacts/fixtures/native assessment complete ü",
+  "frozen_profile": "fixtures/openbis-7.0.0/compatibility-profile.json",
+  "frozen_observation": "fixtures/openbis-7.0.0/assessment-observation.json"
+}

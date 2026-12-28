@@ -1,0 +1,37 @@
+{
+  "recorded_at": "2026-12-27T23:13:57.970058+00:00",
+  "release": "7.0.0",
+  "origin": "Nested Java API source archive inside the checksum-verified release bundle",
+  "container_members": [
+    "references/openbis/.downloads/openbis-release-7.0.0+1782999440.tar.gz",
+    "api/openbis-java-api-7.0.0.tar.gz",
+    "openbis-java-api/openbis-java-api-sources-7.0.0.zip"
+  ],
+  "local_archive": "references/openbis/.downloads/openbis-java-api-sources-7.0.0.zip",
+  "bytes": 3635782,
+  "sha256": "e2add3345bc46412f41e6b711a94991d8968bf96de2b66c7c1980ea55e2241d0",
+  "java_source_files": 3377,
+  "example_paths": [
+    "ch/systemsx/cisd/openbis/generic/shared/basic/IStringIdHolder.java",
+    "ch/systemsx/cisd/openbis/generic/shared/basic/IIdHolder.java",
+    "ch/systemsx/cisd/openbis/generic/shared/basic/ICustomIdHolder.java",
+    "ch/systemsx/cisd/openbis/generic/shared/basic/StringId.java",
+    "ch/systemsx/cisd/openbis/generic/shared/basic/ICodeHolder.java"
+  ],
+  "additional_bundled_sources": {
+    "python_client_files": 65,
+    "javascript_client_files": 1021
+  },
+  "scope": "API/shared Java sources and Python/JavaScript client sources inspected. Installer service packs inventoried; compiled server artifacts and configuration/plugins are present. Complete server/repository source and Git tree equivalence are not established.",
+  "updated_at": "2026-12-27T23:43:18.807923+00:00",
+  "java_source_entries": 3377,
+  "unique_java_source_paths": 1261,
+  "java_source_files_count_note": "The previous java_source_files count counts ZIP entries, including repeated identical paths.",
+  "conflicting_java_duplicate_contents": 0,
+  "extracted_java_sources": "references/openbis/.downloads/inspected-7.0.0/java-sources",
+  "duplicate_handling": "Each selected ZIP entry is retained under its archive index; no entry overwrites another.",
+  "inventory": {
+    "path": "references/openbis/.downloads/inspected-7.0.0/java-source-inventory.json",
+    "sha256": "849d48afba5c71d910217542c91e3cdc9343a88c4017a56492b7dbcbe62cc8bd"
+  }
+}

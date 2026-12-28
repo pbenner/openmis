@@ -1,0 +1,2189 @@
+{
+  "root": "/home/pbenner/Env/openMIS/artifacts/fixtures/fencing control verified ü",
+  "container_name": "openmis-fencing-verified-db",
+  "native_mount": "/fencing-verified",
+  "network": "container:openmis-baseline-700-db",
+  "image": "docker.io/library/postgres@sha256:6cac465fdb2d06f43c6ea5460c735aeab0040349dde4999a13b5f50ac48cf774",
+  "port": 55435,
+  "host_socket": "/home/pbenner/Env/openMIS/artifacts/fixtures/fencing control verified ü/socket",
+  "control_database": "openmis_control",
+  "migration_role": "fixture_migrator",
+  "runtime_role": "fixture_runtime",
+  "legacy_schema_before": [
+    {
+      "kind": "i",
+      "name": "ag_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "ag_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "agp_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "atta_exac_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "atta_expe_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "atta_expe_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "atta_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "atta_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "atta_proj_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "atta_proj_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "atta_samp_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "atta_samp_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "attachment_content_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "attachment_contents",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "attachment_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "attachments",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "authorization_group_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "authorization_group_persons",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "authorization_groups",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "coco_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "code_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "content_copies",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "content_copies_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "content_copies_unique_check_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "controlled_vocabularies",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "controlled_vocabulary_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "controlled_vocabulary_terms",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "copl_name_ver_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "core_plugin_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "core_plugins",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "covo_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "covo_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "covo_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "cvte_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "cvte_covo_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "cvte_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "cvte_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "cvte_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dast_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dast_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "v",
+      "name": "data",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_acct_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_afs_data_expe_id_samp_id_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "data_all",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_del_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "v",
+      "name": "data_deleted",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_dsty_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_expe_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "data_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_idfrz_ch_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_idfrz_ch_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_idfrz_comp_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_idfrz_comp_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_idfrz_cont_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_idfrz_cont_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_idfrz_p_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_idfrz_p_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_idfrz_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_idfrz_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_samp_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "data_set_copies_history",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "data_set_copies_history_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "v",
+      "name": "data_set_history_view",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "data_set_properties",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "data_set_properties_history",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_set_properties_search_index",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_set_properties_unique_cvte",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_set_properties_unique_samp",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_set_properties_unique_value",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "data_set_property_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "data_set_relationship_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "v",
+      "name": "data_set_relationships",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "data_set_relationships_all",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "data_set_relationships_history",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "data_set_relationships_history_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "data_set_type_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "data_set_type_property_types",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "data_set_type_property_types_unique",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "data_set_types",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "data_store_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "data_store_service_data_set_types",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "data_store_services",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "data_store_services_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "data_stores",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "data_type_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "data_types",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "database_instance_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "database_version_logs",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "datarelh_data_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "datarelh_main_data_fk_data_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "datarelh_main_data_fk_expe_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "datarelh_main_data_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "datarelh_main_data_fk_samp_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "datarelh_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "daty_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "daty_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "del_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "del_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "deletion_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "deletions",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsch_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dspr_cvte_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dspr_ds_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dspr_dstpt_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dspr_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dspr_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dspr_sapr_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsprh_etpt_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsprh_expe_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsprh_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsprh_vuts_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsre_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsre_data_fk_i_child",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsre_data_fk_i_parent",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsre_del_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dssdst_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dssdst_ds_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dssdst_dst_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsse_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsse_ds_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsse_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dstpt_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dstpt_dsty_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "dstpt_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dstpt_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dstpt_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dstpt_prty_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsty_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "dsty_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "edms_code_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "edms_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "entity_operations_log",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "entity_operations_log_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "entity_operations_log_rid_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "eol_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "eol_reg_id_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "etpt_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "etpt_exty_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "etpt_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "etpt_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "etpt_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "etpt_prty_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "event_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "events",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "events_search",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "events_search_entity_project_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "events_search_entity_project_perm_id_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "events_search_entity_registerer_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "events_search_entity_registration_timestamp_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "events_search_entity_space_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "events_search_entity_space_perm_id_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "events_search_exac_id_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "events_search_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "events_search_pers_id_registerer_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "events_search_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "events_search_registration_timestamp_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "evnt_exac_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "evnt_fr_id_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "evnt_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "evnt_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exac_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exda_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exda_cvte_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exda_cvte_stored_on_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exda_loty_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exda_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_del_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_exty_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_idfrz_d_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_idfrz_d_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_idfrz_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_idfrz_s_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_idfrz_s_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_idfrz_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_pi_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expe_proj_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "experiment_code_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "v",
+      "name": "experiment_history_view",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "experiment_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "experiment_properties",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "experiment_properties_history",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "experiment_properties_search_index",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "experiment_properties_unique_cvte",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "experiment_properties_unique_samp",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "experiment_properties_unique_value",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "experiment_property_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "experiment_relationships_history",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "experiment_relationships_history_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "experiment_type_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "experiment_type_property_types",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "experiment_type_property_types_unique",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "experiment_types",
+      "schema": "public"
+    },
+    {
+      "kind": "v",
+      "name": "experiments",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "experiments_all",
+      "schema": "public"
+    },
+    {
+      "kind": "v",
+      "name": "experiments_deleted",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expr_cvte_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expr_etpt_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expr_expe_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expr_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expr_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "expr_sapr_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exprh_etpt_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exprh_expe_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exprh_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exprh_vuts_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exrelh_data_id_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exrelh_main_expe_fk_data_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exrelh_main_expe_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exrelh_main_expe_fk_proj_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exrelh_main_expe_fk_samp_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exrelh_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exrelh_samp_id_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "external_data",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "external_data_management_system_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "external_data_management_systems",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exty_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "exty_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "filt_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "filt_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "filt_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "filter_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "filters",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "grid_custom_columns",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "grid_custom_columns_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "grid_custom_columns_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "grid_custom_columns_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "grid_custom_columns_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "link_data",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "link_data_idfrz_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "link_data_idfrz_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "lnda_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "locator_type_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "locator_types",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "loty_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "loty_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "metaproject_assignment_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "v",
+      "name": "metaproject_assignments",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "metaproject_assignments_all",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaproject_assignments_all_data_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaproject_assignments_all_del_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaproject_assignments_all_expe_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaproject_assignments_all_mepr_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaproject_assignments_all_mepr_id_data_id_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaproject_assignments_all_mepr_id_expe_id_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaproject_assignments_all_mepr_id_samp_id_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaproject_assignments_all_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaproject_assignments_all_samp_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "metaproject_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "metaprojects",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaprojects_name_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaprojects_name_owner_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaprojects_owner_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "metaprojects_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "operation_executions",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "operation_executions_availability_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "operation_executions_code_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "operation_executions_code_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "operation_executions_details_availability_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "operation_executions_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "operation_executions_owner_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "operation_executions_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "operation_executions_summary_availability_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "perm_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "pers_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "pers_is_active_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "pers_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "pers_space_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "person_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "persons",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "post_registration_dataset_queue",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "post_registration_dataset_queue_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "prdq_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "proj_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "proj_idfrz_e_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "proj_idfrz_e_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "proj_idfrz_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "proj_idfrz_s_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "proj_idfrz_s_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "proj_idfrz_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "proj_pers_fk_i_leader",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "proj_pers_fk_i_registerer",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "proj_pi_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "proj_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "proj_space_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "project_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "project_relationships_history",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "project_relationships_history_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "projects",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "property_type_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "property_types",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "prrelh_main_proj_fk_expe_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "prrelh_main_proj_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "prrelh_main_proj_fk_samp_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "prrelh_main_proj_fk_space_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "prrelh_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "prty_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "prty_covo_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "prty_daty_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "prty_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "prty_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "quer_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "quer_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "queries",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "query_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "relationship_type_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "relationship_types",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "rety_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "rety_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "roas_ag_fk_i_grantee",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "roas_ag_space_project_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "roas_pe_space_project_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "roas_pers_fk_i_grantee",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "roas_pers_fk_i_registerer",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "roas_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "roas_project_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "roas_space_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "role_assignment_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "role_assignments",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_code_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_code_unique_check_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_del_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_expe_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_identifier_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_identifier_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_idfrz_c_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_idfrz_c_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_idfrz_ch_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_idfrz_ch_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_idfrz_d_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_idfrz_d_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_idfrz_p_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_idfrz_p_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_idfrz_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_idfrz_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_pi_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_proj_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_samp_fk_i_part_of",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_saty_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samp_subcode_unique_check_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "sample_code_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "v",
+      "name": "sample_history_view",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "sample_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "sample_properties",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "sample_properties_history",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sample_properties_search_index",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sample_properties_unique_cvte",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sample_properties_unique_samp",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sample_properties_unique_value",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "sample_property_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "sample_relationship_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "v",
+      "name": "sample_relationships",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "sample_relationships_all",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "sample_relationships_history",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "sample_relationships_history_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "sample_type_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "sample_type_property_types",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sample_type_property_types_unique",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "sample_type_type_groups",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sample_type_type_groups_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "sample_types",
+      "schema": "public"
+    },
+    {
+      "kind": "v",
+      "name": "samples",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "samples_all",
+      "schema": "public"
+    },
+    {
+      "kind": "v",
+      "name": "samples_deleted",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samprelh_data_id_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samprelh_main_samp_fk_data_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samprelh_main_samp_fk_expe_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samprelh_main_samp_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samprelh_main_samp_fk_proj_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samprelh_main_samp_fk_samp_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samprelh_main_samp_fk_space_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samprelh_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "samprelh_samp_id_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sapr_cvte_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sapr_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sapr_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sapr_samp_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sapr_sapr_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sapr_stpt_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "saprh_etpt_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "saprh_expe_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "saprh_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "saprh_vuts_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sare_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sare_data_fk_i_child",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sare_data_fk_i_parent",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sare_data_fk_i_relationship",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sare_del_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sare_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "saty_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "saty_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "scri_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "scri_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "script_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "script_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "scripts",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "semantic_annotation_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "semantic_annotations",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "semantic_annotations_perm_id_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "semantic_annotations_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "semantic_annotations_prty_id_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "semantic_annotations_saty_id_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "semantic_annotations_stpt_id_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "space_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "space_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "space_idfrz_p_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "space_idfrz_p_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "space_idfrz_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "space_idfrz_s_pk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "space_idfrz_s_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "space_idfrz_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "space_pers_registered_by_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "space_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "spaces",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "stpt_bk_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "stpt_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "stpt_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "stpt_pk",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "stpt_prty_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "stpt_saty_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sttg_pers_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sttg_saty_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "sttg_tg_fk_i",
+      "schema": "public"
+    },
+    {
+      "kind": "r",
+      "name": "type_groups",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "type_groups_code_uk",
+      "schema": "public"
+    },
+    {
+      "kind": "S",
+      "name": "type_groups_id_seq",
+      "schema": "public"
+    },
+    {
+      "kind": "i",
+      "name": "type_groups_pk",
+      "schema": "public"
+    }
+  ],
+  "control_test_configuration": "/home/pbenner/Env/openMIS/artifacts/fixtures/fencing control verified ü/private/test.env",
+  "compatibility_certified": false,
+  "legacy_schema_unchanged": true,
+  "rejected_databases_without_control_objects": true,
+  "control_tests": "passed",
+  "test_log": "/home/pbenner/Env/openMIS/artifacts/fixtures/fencing control verified ü/test-output.log",
+  "provider_tests": "passed",
+  "provider_test_log": "/home/pbenner/Env/openMIS/artifacts/fixtures/fencing control verified ü/provider-test-output.log",
+  "auth_http_tests": "passed",
+  "auth_http_test_log": "/home/pbenner/Env/openMIS/artifacts/fixtures/fencing control verified ü/auth-http-test-output.log"
+}

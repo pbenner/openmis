@@ -1,0 +1,2893 @@
+{
+  "version": 1,
+  "operations": [
+    {
+      "operation": {
+        "operation_id": "get_health",
+        "method": "get",
+        "path": "/health",
+        "result_kind": null
+      },
+      "owner": "foundation",
+      "stories": [
+        "US3",
+        "US5",
+        "US6",
+        "US7",
+        "foundation"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/mod.rs",
+        "symbol": "health"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "crates/server/src/http/tests.rs",
+          "symbol": "health_is_a_typed_liveness_response"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "crates/server/src/http/tests.rs",
+          "symbol": "bodies_without_content_length_are_still_bounded_and_methods_are_typed"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "get_capabilities",
+        "method": "get",
+        "path": "/capabilities",
+        "result_kind": null
+      },
+      "owner": "foundation",
+      "stories": [
+        "US3",
+        "US5",
+        "US6",
+        "US7",
+        "foundation"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/mod.rs",
+        "symbol": "capabilities"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "crates/server/src/http/tests.rs",
+          "symbol": "capabilities_require_a_verified_session_context"
+        },
+        {
+          "path": "tests/contracts/auth_http.rs",
+          "symbol": "shared_sessions_cookie_csrf_rotation_revocation_and_bearer_inspection"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "crates/server/src/http/tests.rs",
+          "symbol": "capabilities_require_a_verified_session_context"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "list_auth_providers",
+        "method": "get",
+        "path": "/auth/providers",
+        "result_kind": null
+      },
+      "owner": "foundation",
+      "stories": [
+        "US3",
+        "US5",
+        "US6",
+        "US7",
+        "foundation"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/auth.rs",
+        "symbol": "providers"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/auth_http.rs",
+          "symbol": "shared_sessions_cookie_csrf_rotation_revocation_and_bearer_inspection"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "crates/server/src/http/tests.rs",
+          "symbol": "provider_discovery_advertises_no_unconfigured_provider"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "create_session",
+        "method": "post",
+        "path": "/auth/sessions",
+        "result_kind": null
+      },
+      "owner": "foundation",
+      "stories": [
+        "US3",
+        "US5",
+        "US6",
+        "US7",
+        "foundation"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/auth.rs",
+        "symbol": "create"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/auth_http.rs",
+          "symbol": "shared_sessions_cookie_csrf_rotation_revocation_and_bearer_inspection"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/auth_http.rs",
+          "symbol": "login_rejects_unmapped_subject_unsafe_origin_and_unsupported_modes"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "complete_session",
+        "method": "post",
+        "path": "/auth/sessions/complete",
+        "result_kind": null
+      },
+      "owner": "foundation",
+      "stories": [
+        "US3",
+        "US5",
+        "US6",
+        "US7",
+        "foundation"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/auth.rs",
+        "symbol": "complete"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/auth_http.rs",
+          "symbol": "shared_sessions_cookie_csrf_rotation_revocation_and_bearer_inspection"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/auth_http.rs",
+          "symbol": "login_rejects_unmapped_subject_unsafe_origin_and_unsupported_modes"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "get_session",
+        "method": "get",
+        "path": "/auth/session",
+        "result_kind": null
+      },
+      "owner": "foundation",
+      "stories": [
+        "US3",
+        "US5",
+        "US6",
+        "US7",
+        "foundation"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/auth.rs",
+        "symbol": "inspect"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/auth_http.rs",
+          "symbol": "shared_sessions_cookie_csrf_rotation_revocation_and_bearer_inspection"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/auth_http.rs",
+          "symbol": "login_rejects_unmapped_subject_unsafe_origin_and_unsupported_modes"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "delete_session",
+        "method": "delete",
+        "path": "/auth/session",
+        "result_kind": null
+      },
+      "owner": "foundation",
+      "stories": [
+        "US3",
+        "US5",
+        "US6",
+        "US7",
+        "foundation"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/auth.rs",
+        "symbol": "delete"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/auth_http.rs",
+          "symbol": "shared_sessions_cookie_csrf_rotation_revocation_and_bearer_inspection"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/auth_http.rs",
+          "symbol": "shared_sessions_cookie_csrf_rotation_revocation_and_bearer_inspection"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "refresh_session",
+        "method": "post",
+        "path": "/auth/session/refresh",
+        "result_kind": null
+      },
+      "owner": "foundation",
+      "stories": [
+        "US3",
+        "US5",
+        "US6",
+        "US7",
+        "foundation"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/auth.rs",
+        "symbol": "refresh"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/auth_http.rs",
+          "symbol": "shared_sessions_cookie_csrf_rotation_revocation_and_bearer_inspection"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/auth_http.rs",
+          "symbol": "shared_sessions_cookie_csrf_rotation_revocation_and_bearer_inspection"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "list_entities",
+        "method": "get",
+        "path": "/entities/{kind}",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/entities.rs",
+        "symbol": "list"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "create_entity",
+        "method": "post",
+        "path": "/entities/{kind}",
+        "result_kind": "entity"
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/entities.rs",
+        "symbol": "create"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "get_entity",
+        "method": "get",
+        "path": "/entities/{kind}/{entity_id}",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/entities.rs",
+        "symbol": "get"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "update_entity",
+        "method": "patch",
+        "path": "/entities/{kind}/{entity_id}",
+        "result_kind": "entity"
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/entities.rs",
+        "symbol": "update"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "delete_entity",
+        "method": "delete",
+        "path": "/entities/{kind}/{entity_id}",
+        "result_kind": "deletion"
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/entities.rs",
+        "symbol": "delete"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "restore_entity",
+        "method": "post",
+        "path": "/entities/{kind}/{entity_id}/restore",
+        "result_kind": "entity"
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/entities.rs",
+        "symbol": "restore"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "change_entity_lifecycle",
+        "method": "post",
+        "path": "/entities/{kind}/{entity_id}/lifecycle",
+        "result_kind": "entity"
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/entities.rs",
+        "symbol": "lifecycle"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "list_relations",
+        "method": "get",
+        "path": "/entities/{kind}/{entity_id}/relations",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/relations.rs",
+        "symbol": "list"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "create_relation",
+        "method": "post",
+        "path": "/relations",
+        "result_kind": "relation"
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/relations.rs",
+        "symbol": "create"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "delete_relation",
+        "method": "delete",
+        "path": "/relations/{relation_id}",
+        "result_kind": "deletion"
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/relations.rs",
+        "symbol": "delete"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        },
+        {
+          "path": "tests/compatibility/native_dispatch/main.rs",
+          "symbol": "native_dispatch_returns_typed_published_results_and_rejects_stale_requests"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "list_history",
+        "method": "get",
+        "path": "/entities/{kind}/{entity_id}/history",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/history.rs",
+        "symbol": "list"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/records_http.rs",
+          "symbol": "canonical_http_reads_use_shared_cursors_etags_visibility_and_exact_native_values"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "list_entity_types",
+        "method": "get",
+        "path": "/types/{kind}",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/definitions.rs",
+        "symbol": "types"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "get_entity_type",
+        "method": "get",
+        "path": "/types/{kind}/{type_code}",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/definitions.rs",
+        "symbol": "entity_type"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "list_property_definitions",
+        "method": "get",
+        "path": "/property-definitions",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/definitions.rs",
+        "symbol": "properties"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "get_property_definition",
+        "method": "get",
+        "path": "/property-definitions/{property_code}",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/definitions.rs",
+        "symbol": "property"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "list_vocabularies",
+        "method": "get",
+        "path": "/vocabularies",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/definitions.rs",
+        "symbol": "vocabularies"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "get_vocabulary",
+        "method": "get",
+        "path": "/vocabularies/{vocabulary_code}",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/definitions.rs",
+        "symbol": "vocabulary"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "list_vocabulary_terms",
+        "method": "get",
+        "path": "/vocabularies/{vocabulary_code}/terms",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/definitions.rs",
+        "symbol": "terms"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/definitions_http.rs",
+          "symbol": "native_definition_routes_preserve_guided_form_metadata_visibility_and_paging"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "list_models",
+        "method": "get",
+        "path": "/models",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "get_model",
+        "method": "get",
+        "path": "/models/{model_id}",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "export_model_bundle",
+        "method": "get",
+        "path": "/models/{model_id}/bundle",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "preview_model",
+        "method": "post",
+        "path": "/model-previews",
+        "result_kind": "model_preview"
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "get_model_preview",
+        "method": "get",
+        "path": "/model-previews/{preview_id}",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "apply_model_preview",
+        "method": "post",
+        "path": "/model-previews/{preview_id}/apply",
+        "result_kind": "model_application"
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "list_model_applications",
+        "method": "get",
+        "path": "/model-applications",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "list_identities",
+        "method": "get",
+        "path": "/identities",
+        "result_kind": null
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "create_identity",
+        "method": "post",
+        "path": "/identities",
+        "result_kind": "identity"
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "get_identity",
+        "method": "get",
+        "path": "/identities/{identity_id}",
+        "result_kind": null
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "update_identity",
+        "method": "patch",
+        "path": "/identities/{identity_id}",
+        "result_kind": "identity"
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "delete_identity",
+        "method": "delete",
+        "path": "/identities/{identity_id}",
+        "result_kind": "deletion"
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "list_groups",
+        "method": "get",
+        "path": "/groups",
+        "result_kind": null
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "create_group",
+        "method": "post",
+        "path": "/groups",
+        "result_kind": "group"
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "get_group",
+        "method": "get",
+        "path": "/groups/{group_id}",
+        "result_kind": null
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "update_group",
+        "method": "patch",
+        "path": "/groups/{group_id}",
+        "result_kind": "group"
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "delete_group",
+        "method": "delete",
+        "path": "/groups/{group_id}",
+        "result_kind": "deletion"
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "list_memberships",
+        "method": "get",
+        "path": "/groups/{group_id}/memberships",
+        "result_kind": null
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "create_membership",
+        "method": "post",
+        "path": "/groups/{group_id}/memberships",
+        "result_kind": "membership"
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "delete_membership",
+        "method": "delete",
+        "path": "/memberships/{membership_id}",
+        "result_kind": "deletion"
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "list_roles",
+        "method": "get",
+        "path": "/roles",
+        "result_kind": null
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "list_grants",
+        "method": "get",
+        "path": "/grants",
+        "result_kind": null
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "create_grant",
+        "method": "post",
+        "path": "/grants",
+        "result_kind": "grant"
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "delete_grant",
+        "method": "delete",
+        "path": "/grants/{grant_id}",
+        "result_kind": "deletion"
+      },
+      "owner": "US7",
+      "stories": [
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "get_compatibility",
+        "method": "get",
+        "path": "/compatibility",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/compatibility.rs",
+        "symbol": "report"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "assessments_and_handover_actions_are_atomic_replayable_and_never_grant_host_authority"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "management_routes_require_native_instance_administration"
+        },
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "assessments_and_handover_actions_are_atomic_replayable_and_never_grant_host_authority"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "create_compatibility_assessment",
+        "method": "post",
+        "path": "/compatibility/assessments",
+        "result_kind": "compatibility_report"
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/compatibility.rs",
+        "symbol": "assess"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "assessments_and_handover_actions_are_atomic_replayable_and_never_grant_host_authority"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "management_routes_require_native_instance_administration"
+        },
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "assessments_and_handover_actions_are_atomic_replayable_and_never_grant_host_authority"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "create_handover",
+        "method": "post",
+        "path": "/handovers",
+        "result_kind": "handover"
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/compatibility.rs",
+        "symbol": "create"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "assessments_and_handover_actions_are_atomic_replayable_and_never_grant_host_authority"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "management_routes_require_native_instance_administration"
+        },
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "assessments_and_handover_actions_are_atomic_replayable_and_never_grant_host_authority"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "get_handover",
+        "method": "get",
+        "path": "/handovers/{handover_id}",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/compatibility.rs",
+        "symbol": "handover"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "assessments_and_handover_actions_are_atomic_replayable_and_never_grant_host_authority"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "management_routes_require_native_instance_administration"
+        },
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "assessments_and_handover_actions_are_atomic_replayable_and_never_grant_host_authority"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "update_handover",
+        "method": "patch",
+        "path": "/handovers/{handover_id}",
+        "result_kind": "handover"
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/compatibility.rs",
+        "symbol": "update"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "assessments_and_handover_actions_are_atomic_replayable_and_never_grant_host_authority"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "management_routes_require_native_instance_administration"
+        },
+        {
+          "path": "tests/contracts/compatibility_http.rs",
+          "symbol": "assessments_and_handover_actions_are_atomic_replayable_and_never_grant_host_authority"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "list_operations",
+        "method": "get",
+        "path": "/operations",
+        "result_kind": null
+      },
+      "owner": "foundation",
+      "stories": [
+        "US3",
+        "US5",
+        "US6",
+        "US7",
+        "foundation"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/operations.rs",
+        "symbol": "list"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/operations_http.rs",
+          "symbol": "receipts_filter_current_access_cancel_idempotently_and_return_typed_pruned_results"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/operations_http.rs",
+          "symbol": "receipts_filter_current_access_cancel_idempotently_and_return_typed_pruned_results"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "get_operation",
+        "method": "get",
+        "path": "/operations/{operation_id}",
+        "result_kind": null
+      },
+      "owner": "foundation",
+      "stories": [
+        "US3",
+        "US5",
+        "US6",
+        "US7",
+        "foundation"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/operations.rs",
+        "symbol": "get"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/operations_http.rs",
+          "symbol": "receipts_filter_current_access_cancel_idempotently_and_return_typed_pruned_results"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/operations_http.rs",
+          "symbol": "receipts_filter_current_access_cancel_idempotently_and_return_typed_pruned_results"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "cancel_operation",
+        "method": "post",
+        "path": "/operations/{operation_id}/cancel",
+        "result_kind": "operation_status"
+      },
+      "owner": "foundation",
+      "stories": [
+        "US3",
+        "US5",
+        "US6",
+        "US7",
+        "foundation"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/operations.rs",
+        "symbol": "cancel"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/operations_http.rs",
+          "symbol": "receipts_filter_current_access_cancel_idempotently_and_return_typed_pruned_results"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/operations_http.rs",
+          "symbol": "receipts_filter_current_access_cancel_idempotently_and_return_typed_pruned_results"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "list_dataset_files",
+        "method": "get",
+        "path": "/datasets/{dataset_id}/files",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/dataset_files.rs",
+        "symbol": "list"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/dataset_files_http.rs",
+          "symbol": "native_file_http_pages_ranges_and_streams_preserve_bytes_and_current_access"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/dataset_files_http.rs",
+          "symbol": "file_routes_require_authentication_before_resolving_storage"
+        },
+        {
+          "path": "tests/contracts/dataset_files_http.rs",
+          "symbol": "native_file_http_pages_ranges_and_streams_preserve_bytes_and_current_access"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "download_dataset_file",
+        "method": "get",
+        "path": "/datasets/{dataset_id}/files/{file_id}/content",
+        "result_kind": null
+      },
+      "owner": "US1",
+      "stories": [
+        "US1",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": {
+        "path": "crates/server/src/http/dataset_files.rs",
+        "symbol": "download"
+      },
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [
+        {
+          "path": "tests/contracts/dataset_files_http.rs",
+          "symbol": "native_file_http_pages_ranges_and_streams_preserve_bytes_and_current_access"
+        }
+      ],
+      "negative_cases": [
+        {
+          "path": "tests/contracts/dataset_files_http.rs",
+          "symbol": "file_routes_require_authentication_before_resolving_storage"
+        },
+        {
+          "path": "tests/contracts/dataset_files_http.rs",
+          "symbol": "native_file_http_pages_ranges_and_streams_preserve_bytes_and_current_access"
+        }
+      ]
+    },
+    {
+      "operation": {
+        "operation_id": "list_entity_files",
+        "method": "get",
+        "path": "/entities/{kind}/{entity_id}/files",
+        "result_kind": null
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "create_directory",
+        "method": "post",
+        "path": "/entity-files/directories",
+        "result_kind": "entity_file"
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "get_entity_file",
+        "method": "get",
+        "path": "/entity-files/{file_id}",
+        "result_kind": null
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "update_entity_file",
+        "method": "patch",
+        "path": "/entity-files/{file_id}",
+        "result_kind": "entity_file"
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "trash_entity_file",
+        "method": "delete",
+        "path": "/entity-files/{file_id}",
+        "result_kind": "entity_file"
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "download_entity_file",
+        "method": "get",
+        "path": "/entity-files/{file_id}/content",
+        "result_kind": null
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "move_entity_file",
+        "method": "post",
+        "path": "/entity-files/{file_id}/move",
+        "result_kind": "entity_file"
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "copy_entity_file",
+        "method": "post",
+        "path": "/entity-files/{file_id}/copy",
+        "result_kind": "entity_file"
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "restore_entity_file",
+        "method": "post",
+        "path": "/entity-files/{file_id}/restore",
+        "result_kind": "entity_file"
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "purge_entity_file",
+        "method": "delete",
+        "path": "/entity-files/{file_id}/trash",
+        "result_kind": "deletion"
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "list_snapshots",
+        "method": "get",
+        "path": "/entities/{kind}/{entity_id}/snapshots",
+        "result_kind": null
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "create_snapshot",
+        "method": "post",
+        "path": "/entities/{kind}/{entity_id}/snapshots",
+        "result_kind": "snapshot"
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "get_snapshot",
+        "method": "get",
+        "path": "/snapshots/{snapshot_id}",
+        "result_kind": null
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "delete_snapshot",
+        "method": "delete",
+        "path": "/snapshots/{snapshot_id}",
+        "result_kind": "deletion"
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "list_snapshot_entries",
+        "method": "get",
+        "path": "/snapshots/{snapshot_id}/entries",
+        "result_kind": null
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "create_transfer",
+        "method": "post",
+        "path": "/transfers",
+        "result_kind": "transfer"
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "get_transfer",
+        "method": "get",
+        "path": "/transfers/{transfer_id}",
+        "result_kind": null
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "cancel_transfer",
+        "method": "delete",
+        "path": "/transfers/{transfer_id}",
+        "result_kind": "transfer"
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "list_transfer_chunks",
+        "method": "get",
+        "path": "/transfers/{transfer_id}/chunks",
+        "result_kind": null
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "put_transfer_chunk",
+        "method": "put",
+        "path": "/transfers/{transfer_id}/chunks/{index}",
+        "result_kind": null
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "finalize_transfer",
+        "method": "post",
+        "path": "/transfers/{transfer_id}/finalize",
+        "result_kind": "transfer"
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "search_entities",
+        "method": "post",
+        "path": "/search",
+        "result_kind": null
+      },
+      "owner": "US4",
+      "stories": [
+        "US3",
+        "US4",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "list_schema_catalog",
+        "method": "get",
+        "path": "/schema-catalog",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "get_schema_release",
+        "method": "get",
+        "path": "/schema-catalog/{schema_release_id}",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "list_processes",
+        "method": "get",
+        "path": "/processes",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "create_process",
+        "method": "post",
+        "path": "/processes",
+        "result_kind": "process"
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "get_process",
+        "method": "get",
+        "path": "/processes/{process_id}",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "update_process",
+        "method": "patch",
+        "path": "/processes/{process_id}",
+        "result_kind": "process"
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "get_process_revision",
+        "method": "get",
+        "path": "/processes/{process_id}/revisions/{revision}",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "publish_process",
+        "method": "post",
+        "path": "/processes/{process_id}/publish",
+        "result_kind": "process"
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "list_schema_proposals",
+        "method": "get",
+        "path": "/schema-proposals",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "create_schema_proposal",
+        "method": "post",
+        "path": "/schema-proposals",
+        "result_kind": "schema_proposal"
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "get_schema_proposal",
+        "method": "get",
+        "path": "/schema-proposals/{proposal_id}",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "update_schema_proposal",
+        "method": "patch",
+        "path": "/schema-proposals/{proposal_id}",
+        "result_kind": "schema_proposal"
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "export_schema_review_package",
+        "method": "get",
+        "path": "/schema-proposals/{proposal_id}/review-package",
+        "result_kind": null
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    },
+    {
+      "operation": {
+        "operation_id": "check_schema_proposal_review",
+        "method": "post",
+        "path": "/schema-proposals/{proposal_id}/review-checks",
+        "result_kind": "schema_proposal"
+      },
+      "owner": "US2",
+      "stories": [
+        "US2",
+        "US3",
+        "US5",
+        "US6",
+        "US7"
+      ],
+      "handler": null,
+      "clients": {
+        "rust_async": null,
+        "rust_blocking": null,
+        "python_sync": null,
+        "python_async": null
+      },
+      "positive_cases": [],
+      "negative_cases": []
+    }
+  ]
+}

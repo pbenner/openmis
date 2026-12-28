@@ -1,0 +1,89 @@
+name: openmis-reference
+
+# T010 pins verified Java 21 / PostgreSQL 18.7 images in reference.env.example.
+# T011 supplies the pinned release installation, launcher and native settings.
+# Required substitutions keep an unprepared profile from claiming a runnable fixture.
+services:
+  legacy-db:
+    image: ${OPENMIS_LEGACY_POSTGRES_IMAGE:?Set the verified PostgreSQL image digest}
+    profiles: [openbis-7.0.0]
+    environment:
+      POSTGRES_USER: fixture_owner
+      POSTGRES_PASSWORD: ${OPENMIS_LEGACY_DB_PASSWORD:?Set a local fixture credential}
+      POSTGRES_DB: ${OPENMIS_LEGACY_DB_NAME:?Set the installer-derived native database name}
+    command: [postgres, -c, max_prepared_transactions=64]
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: [legacy-db:/var/lib/postgresql]
+    networks: [reference]
+
+  control-db:
+    image: ${OPENMIS_CONTROL_POSTGRES_IMAGE:?Set the pinned control PostgreSQL image digest}
+    profiles: [openbis-7.0.0]
+    environment:
+      POSTGRES_USER: control_owner
+      POSTGRES_PASSWORD: ${OPENMIS_CONTROL_DB_PASSWORD:?Set a separate local control credential}
+      POSTGRES_DB: openmis_control
+    ports: ["127.0.0.1:55433:5432"]
+    volumes: [control-db:/var/lib/postgresql]
+    networks: [reference]
+
+  legacy-as:
+    image: ${OPENMIS_AS_IMAGE:?Set the verified AS image digest}
+    profiles: [openbis-7.0.0]
+    restart: "no"
+    depends_on: [legacy-db]
+    env_file: [local/as.env]
+    entrypoint: [/bin/bash, /reference/launch.sh, as]
+    volumes:
+      - ${OPENMIS_REFERENCE_INSTALL_ROOT:?Run fixture prepare}:/reference/openbis
+      - ${OPENMIS_REFERENCE_LAUNCHER:?Run fixture prepare}:/reference/launch.sh:ro
+      - ./local/as:/openmis-reference/config:ro
+    ports: ["127.0.0.1:58443:8443"]
+    networks: [reference]
+
+  legacy-dss:
+    image: ${OPENMIS_DSS_IMAGE:?Set the verified DSS image digest}
+    profiles: [openbis-7.0.0]
+    restart: "no"
+    depends_on: [legacy-as]
+    env_file: [local/dss.env]
+    entrypoint: [/bin/bash, /reference/launch.sh, dss]
+    volumes:
+      - ${OPENMIS_REFERENCE_INSTALL_ROOT:?Run fixture prepare}:/reference/openbis
+      - ${OPENMIS_REFERENCE_LAUNCHER:?Run fixture prepare}:/reference/launch.sh:ro
+      - ./local/dss:/openmis-reference/config:ro
+      - legacy-content:/openmis-reference/content
+    networks: [reference]
+
+  legacy-afs:
+    image: ${OPENMIS_AFS_IMAGE:?Set the verified AFS image digest}
+    profiles: [openbis-7.0.0]
+    restart: "no"
+    depends_on: [legacy-as]
+    env_file: [local/afs.env]
+    entrypoint: [/bin/bash, /reference/launch.sh, afs]
+    volumes:
+      - ${OPENMIS_REFERENCE_INSTALL_ROOT:?Run fixture prepare}:/reference/openbis
+      - ${OPENMIS_REFERENCE_LAUNCHER:?Run fixture prepare}:/reference/launch.sh:ro
+      - ./local/afs:/openmis-reference/config:ro
+      - legacy-content:/openmis-reference/content
+    networks: [reference]
+
+  identity:
+    image: ${OPENMIS_IDENTITY_IMAGE:?Set the pinned test identity provider image digest}
+    profiles: [openbis-7.0.0]
+    env_file: [local/identity.env]
+    volumes:
+      - ./local/identity:/openmis-reference/config:ro
+    networks: [reference]
+
+networks:
+  reference:
+    internal: true
+
+volumes:
+  legacy-db:
+  control-db:
+  legacy-content:
+  openmis-staging:
+

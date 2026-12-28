@@ -1,0 +1,34 @@
+{
+  "format": "openmis.native-storage-observations/1",
+  "source_artifact": "/home/pbenner/Env/openMIS/artifacts/fixtures/native storage \u00fc/native_storage_observation.py",
+  "source_sha256": "fdb3b5669fba6e9fc12ec54948e3450f352828cc72bf32d8099b68c56ff3a9ea",
+  "message_library_sha256": "3221a4ad37927f1b84ec2ed6d589f19712fb3868ff2d881b170a40d7b9ca6ba0",
+  "seed_sha256": "0d2d19cc7b8ee3eb4043282e1ac10f977ce63b0a10c6553395b9e6f1b663190e",
+  "compatibility_certified": false,
+  "complete": true,
+  "observations_sha256": "fcca1c059788827953ec781e6611c058da6bdbb8c2d0cf10279366874122c4f5",
+  "observations_artifact": "artifacts/fixtures/native storage \u00fc/observations.json",
+  "frozen_observations": "fixtures/openbis-7.0.0/storage-observations.json",
+  "committed_storage_snapshot": "artifacts/fixtures/openbis-7.0.0/evidence/observations/20261228T004025176489Z/storage.json",
+  "native_file_oracle": "artifacts/fixtures/openbis-7.0.0/evidence/observations/20261228T004025176489Z/seed-progress.json",
+  "afs_hidden_file_source": {
+    "installed_artifact": "artifacts/fixtures/openbis-7.0.0/installed/servers/afs-server/lib/lib-transactional-file-system.jar",
+    "sha256": "abed033b97b0c9610e25adee0c90bbcfb230e57c67897c9d9b7b1b3fdb17fcf4",
+    "pack_member": {
+      "pack": "resources/packs/pack-AFS Server",
+      "index": 92,
+      "target": "$INSTALL_PATH/servers/afs-server/lib/lib-transactional-file-system.jar",
+      "bytes": 165988,
+      "sha256": "abed033b97b0c9610e25adee0c90bbcfb230e57c67897c9d9b7b1b3fdb17fcf4",
+      "blob": "pack-0/000092.bin"
+    },
+    "class": "ch.ethz.sis.shared.io.IOUtils",
+    "method": "isAfsHiddenFile"
+  },
+  "copied_committed_bytes": {
+    "path": "fixtures/openbis-7.0.0/native-files.json",
+    "sha256": "a2096f9677f672cdac98994c689abef7e9deb7b751e2897379c4c647e154626d",
+    "files": 4,
+    "verified_against_frozen_storage": true
+  }
+}

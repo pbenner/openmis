@@ -1,0 +1,83 @@
+{
+  "installation": "replace-with-registered-installation",
+  "epoch": 1,
+  "control": {
+    "url_file": "private/control-runtime.url",
+    "database": "openmis_control",
+    "role": "openmis_runtime"
+  },
+  "databases": [
+    {
+      "resource": "postgres-openbis",
+      "connection": {
+        "url_file": "private/openbis-controller.url",
+        "database": "openbis_prod",
+        "role": "openmis_fencing_admin"
+      },
+      "system_identifier": "replace-with-verified-cluster-identifier",
+      "retired_roles": [
+        "openmis_writer_e1"
+      ],
+      "recovery_role": "openmis_recovery"
+    },
+    {
+      "resource": "postgres-messages",
+      "connection": {
+        "url_file": "private/messages-controller.url",
+        "database": "messages_prod",
+        "role": "openmis_fencing_admin"
+      },
+      "system_identifier": "replace-with-verified-cluster-identifier",
+      "retired_roles": [
+        "openmis_writer_e1"
+      ],
+      "recovery_role": "openmis_recovery"
+    },
+    {
+      "resource": "postgres-pathinfo",
+      "connection": {
+        "url_file": "private/pathinfo-controller.url",
+        "database": "pathinfo_prod",
+        "role": "openmis_fencing_admin"
+      },
+      "system_identifier": "replace-with-verified-cluster-identifier",
+      "retired_roles": [
+        "openmis_writer_e1"
+      ],
+      "recovery_role": "openmis_recovery"
+    }
+  ],
+  "workers": [
+    {
+      "resource": "mutation-worker",
+      "container_id": "0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "mutation",
+      "writable_roots": [],
+      "readonly_files": [
+        "bin/openmis-worker"
+      ]
+    },
+    {
+      "resource": "storage-main",
+      "container_id": "1111111111111111111111111111111111111111111111111111111111111111",
+      "kind": "storage",
+      "writable_roots": [
+        "volumes/storage-main"
+      ],
+      "readonly_files": [
+        "bin/openmis-storage-worker"
+      ],
+      "storage": {
+        "native": "volumes/storage-main/native",
+        "staging": "volumes/storage-main/staging",
+        "state": "volumes/storage-main/state"
+      }
+    }
+  ],
+  "engine": [
+    "bin/podman"
+  ],
+  "engine_environment": {},
+  "timeout_seconds": 15,
+  "report": "evidence/fence-attempt-1.json"
+}

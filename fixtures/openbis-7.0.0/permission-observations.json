@@ -1,0 +1,81 @@
+[ {
+  "id" : "space-create",
+  "kind" : "space",
+  "action" : "Create",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.space.SpaceAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "SPACE_ADMIN", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "SPACE_ADMIN", "SPACE_ETL_SERVER" ]
+}, {
+  "id" : "space-update",
+  "kind" : "space",
+  "action" : "Update",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.space.SpaceAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "SPACE_ADMIN", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "SPACE_ADMIN", "SPACE_ETL_SERVER" ]
+}, {
+  "id" : "project-create",
+  "kind" : "project",
+  "action" : "Create",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.project.ProjectAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "SPACE_ETL_SERVER", "SPACE_POWER_USER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER" ]
+}, {
+  "id" : "project-update",
+  "kind" : "project",
+  "action" : "Update",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.project.ProjectAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER" ]
+}, {
+  "id" : "experiment-create",
+  "kind" : "experiment",
+  "action" : "Create",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.experiment.ExperimentAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_USER", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "PROJECT_POWER_USER", "PROJECT_USER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER", "SPACE_USER" ]
+}, {
+  "id" : "experiment-update",
+  "kind" : "experiment",
+  "action" : "Update",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.experiment.ExperimentAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_USER", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "PROJECT_POWER_USER", "PROJECT_USER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER", "SPACE_USER" ]
+}, {
+  "id" : "sample-create",
+  "kind" : "sample",
+  "action" : "Create",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.sample.SampleAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_USER", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "PROJECT_POWER_USER", "PROJECT_USER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER", "SPACE_USER" ]
+}, {
+  "id" : "sample-update",
+  "kind" : "sample",
+  "action" : "Update",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.sample.SampleAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_USER", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "PROJECT_POWER_USER", "PROJECT_USER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER", "SPACE_USER" ]
+}, {
+  "id" : "dataset-create",
+  "kind" : "dataset",
+  "action" : "Create",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.dataset.DataSetAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_USER", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "PROJECT_POWER_USER", "PROJECT_USER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER", "SPACE_USER" ]
+}, {
+  "id" : "dataset-update",
+  "kind" : "dataset",
+  "action" : "Update",
+  "native_class" : "ch.ethz.sis.openbis.generic.server.asapi.v3.executor.dataset.DataSetAuthorizationExecutor",
+  "accepted" : true,
+  "declared_roles" : [ "PROJECT_POWER_USER", "SPACE_ETL_SERVER" ],
+  "expanded_roles" : [ "INSTANCE_ADMIN", "INSTANCE_ETL_SERVER", "PROJECT_ADMIN", "PROJECT_POWER_USER", "SPACE_ADMIN", "SPACE_ETL_SERVER", "SPACE_POWER_USER" ]
+} ]

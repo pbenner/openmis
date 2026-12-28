@@ -1,0 +1,86 @@
+{
+  "recorded_at": "2026-12-27T23:52:49.679420+00:00",
+  "release": "7.0.0",
+  "state": "runtime_prerequisites_verified_native_fixture_not_started",
+  "observed_build": "7.0.0:1782999440:clean",
+  "build_evidence": "references/openbis/.downloads/inspected-7.0.0/as-war/WEB-INF/classes/BUILD-openbis.INFO",
+  "source_commit": null,
+  "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+  "installer_jar": {
+    "path": "references/openbis/.downloads/inspected-7.0.0/installer/openbis-installer-7.0.0+1782999440/openBIS-installer.jar",
+    "bytes": 1722215675,
+    "sha256": "c439a332169dce084358a30612f0023f6c56596acc48c94c87514e61f6ac86ef",
+    "format": "zip"
+  },
+  "java": {
+    "required_major": 21,
+    "class_file_major": 65,
+    "tested_version": "Temurin 21.0.13.1+2-LTS",
+    "image": "docker.io/library/eclipse-temurin@sha256:c862c5db428391582017756c09c9940070d33932830a4f6cc37ac2785077b52e",
+    "probe_log": ".cache/logs/java-runtime-probe.log",
+    "image_id": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5",
+    "probe_log_sha256": "8a710a5f14701a0b8dd97ae64ae9e2e7951078fe036190b0b59d37a51fb9ef7c"
+  },
+  "postgresql": {
+    "selected_major": 18,
+    "tested_version": "18.7 (Debian 18.7-1.pgdg12+5)",
+    "image": "docker.io/library/postgres@sha256:6cac465fdb2d06f43c6ea5460c735aeab0040349dde4999a13b5f50ac48cf774",
+    "default_accepted_majors": [
+      11,
+      15,
+      18
+    ],
+    "probe_log": ".cache/logs/postgres-runtime-probe.log",
+    "probe": "Fresh temporary cluster initialized, started, queried and stopped with no network; no openBIS database created",
+    "version_override_used": false,
+    "image_pgdata": "/var/lib/postgresql/18/docker",
+    "image_id": "5b9bcddf45e758327235af3257ad7bab2dcccd904a35e8e3c1028d1b5238aafa",
+    "probe_log_sha256": "37dd992cf505df7e865172b23579d4a808ab1b663d50aa29ddbe3c0248fd7082"
+  },
+  "version_check_evidence": {
+    "archive": "references/openbis/.downloads/inspected-7.0.0/as-war/WEB-INF/lib/lib-dbmigration-7.0.0+1782999440.jar",
+    "archive_sha256": "d71d08f042345e89301c2348afe7cd667505ee60fedf6d883d2ad420146c2e65",
+    "member": "ch/systemsx/cisd/dbmigration/postgresql/PostgreSQLDAOFactory.class",
+    "member_sha256": "454bb824820503282a67db472398bbed6ea9db8b2d987c52dd19f7c10bdc7952",
+    "default_valid_versions": "11 15 18",
+    "inspection": "javap -constants and -c: assertValidVersion uses DEFAULT_VALID_VERSIONS when validVersions is null",
+    "local_disassembly": ".cache/PostgreSQLDAOFactory.txt"
+  },
+  "server_jar": {
+    "path": "references/openbis/.downloads/inspected-7.0.0/as-war/WEB-INF/lib/server-application-server-7.0.0+1782999440.jar",
+    "sha256": "a44883f0dc2fb8805c4b5816eae4948ea4826c91ce61314733a5eac54c591e5c"
+  },
+  "images": [
+    {
+      "repository": "library/postgres",
+      "observed_tag": "18.7-bookworm",
+      "index_digest": "sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0",
+      "amd64_digest": "sha256:6cac465fdb2d06f43c6ea5460c735aeab0040349dde4999a13b5f50ac48cf774",
+      "config_digest": "sha256:5b9bcddf45e758327235af3257ad7bab2dcccd904a35e8e3c1028d1b5238aafa"
+    },
+    {
+      "repository": "library/eclipse-temurin",
+      "observed_tag": "21-jre-noble",
+      "index_digest": "sha256:24993b031606539deb2743c4623a63285995177fcabbf8f99378a241dddab5f7",
+      "amd64_digest": "sha256:c862c5db428391582017756c09c9940070d33932830a4f6cc37ac2785077b52e",
+      "config_digest": "sha256:27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+    }
+  ],
+  "container_probe_environment": {
+    "engine": "Podman 4.9.3",
+    "runtime": "crun 1.14.1",
+    "rootless": true,
+    "subordinate_id_ranges": false,
+    "mode": "Single outer mapping; unprivileged nested user namespace maps the process to the image service UID",
+    "storage": "workspace-local vfs with ownership flattening; probe only, not filesystem-fencing acceptance",
+    "cgroups": "disabled for runtime probes",
+    "scope": "Java executable and isolated PostgreSQL runtime only"
+  },
+  "native_services_started": false,
+  "compatibility_certified": false,
+  "remaining": [
+    "T011 must assemble the native installation from the pinned pack inventory, generate service settings/launcher and start AS/DSS/AFS.",
+    "T011 must inventory actual databases, schema and storage.",
+    "Production-style ownership/fencing and Q01-Q08 are not certified by these runtime probes."
+  ]
+}

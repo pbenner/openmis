@@ -1,0 +1,65 @@
+[ {
+  "id" : "epoch",
+  "epoch_millis" : 0,
+  "sequence" : 1,
+  "zone" : "UTC",
+  "accepted" : true,
+  "normalized" : "19700101000000000-1",
+  "native_queries" : [ "select nextval('PERM_ID_SEQ')" ]
+}, {
+  "id" : "millisecond",
+  "epoch_millis" : 1,
+  "sequence" : 2,
+  "zone" : "UTC",
+  "accepted" : true,
+  "normalized" : "19700101000000001-2",
+  "native_queries" : [ "select nextval('PERM_ID_SEQ')" ]
+}, {
+  "id" : "last-millisecond",
+  "epoch_millis" : 999,
+  "sequence" : 3,
+  "zone" : "UTC",
+  "accepted" : true,
+  "normalized" : "19700101000000999-3",
+  "native_queries" : [ "select nextval('PERM_ID_SEQ')" ]
+}, {
+  "id" : "first-second",
+  "epoch_millis" : 1000,
+  "sequence" : 4,
+  "zone" : "UTC",
+  "accepted" : true,
+  "normalized" : "19700101000001000-4",
+  "native_queries" : [ "select nextval('PERM_ID_SEQ')" ]
+}, {
+  "id" : "leap-day",
+  "epoch_millis" : 1709164800000,
+  "sequence" : 12345,
+  "zone" : "UTC",
+  "accepted" : true,
+  "normalized" : "20240229000000000-12345",
+  "native_queries" : [ "select nextval('PERM_ID_SEQ')" ]
+}, {
+  "id" : "year-end",
+  "epoch_millis" : 1735689599999,
+  "sequence" : 9007199254740993,
+  "zone" : "UTC",
+  "accepted" : true,
+  "normalized" : "20241231235959999-9007199254740993",
+  "native_queries" : [ "select nextval('PERM_ID_SEQ')" ]
+}, {
+  "id" : "year-start",
+  "epoch_millis" : 1735689600000,
+  "sequence" : 2147483648,
+  "zone" : "UTC",
+  "accepted" : true,
+  "normalized" : "20250101000000000-2147483648",
+  "native_queries" : [ "select nextval('PERM_ID_SEQ')" ]
+}, {
+  "id" : "long-sequence",
+  "epoch_millis" : 1798452000123,
+  "sequence" : 9223372036854775807,
+  "zone" : "UTC",
+  "accepted" : true,
+  "normalized" : "20261228100000123-9223372036854775807",
+  "native_queries" : [ "select nextval('PERM_ID_SEQ')" ]
+} ]

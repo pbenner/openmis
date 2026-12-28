@@ -1,0 +1,20 @@
+{
+  "release": "7.0.0",
+  "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+  "format": "QueuePersister",
+  "magic": -123456789,
+  "first_record": 2007,
+  "last_record": 2007,
+  "bytes": 2007,
+  "queue_sha256": "76ceb802fcd2f1832ef0489250f97253306d6cca78f0cebf3221eb5ad4928c09",
+  "status": "empty_with_consumed_records_retained",
+  "jar_sha256": "e921ef73a6366e4fdd7d396528d092faccd2fc15c37e71f4976f2aafec4a3696",
+  "class_sha256": "96093ab21213ea2abf93db27ee78f9157458cef1246401104e30c1c6d3bd1a79",
+  "methods": [
+    "writeFullHeader",
+    "load",
+    "removeFromHead",
+    "fillNewQueueFile"
+  ],
+  "observation": "read-only; command payloads were not deserialized"
+}

@@ -1,0 +1,2570 @@
+[
+  {
+    "name": "adduser",
+    "version": "3.137ubuntu1",
+    "architecture": "all",
+    "sha256": "542aff2395eb912a56833e11a78076342779689d8fede7adcf08d1d6b0d0cd8b"
+  },
+  {
+    "name": "adwaita-icon-theme",
+    "version": "46.0-1",
+    "architecture": "all",
+    "sha256": "530d1991a87ffda50f35f9a6d23712ed04c10b742c3e434097840fed50b1eb4e"
+  },
+  {
+    "name": "at-spi2-common",
+    "version": "2.52.0-1build1",
+    "architecture": "all",
+    "sha256": "7e05959b067031468f21ae46c6653a6813f1dccd994ef12a0b5f75de0ed346b6"
+  },
+  {
+    "name": "bubblewrap",
+    "version": "0.9.0-1ubuntu0.3",
+    "architecture": "amd64",
+    "sha256": "2461f1beee9cb04c8942739fe1a2b37e7b7c2a3d518f0779dc75f9245baa3094"
+  },
+  {
+    "name": "dbus-bin",
+    "version": "1.14.10-4ubuntu4.2",
+    "architecture": "amd64",
+    "sha256": "fcbebb290c2c4fce6526f063f962a955d7ac7719d1fa7be64bf8a9e49479cf73"
+  },
+  {
+    "name": "dbus-daemon",
+    "version": "1.14.10-4ubuntu4.2",
+    "architecture": "amd64",
+    "sha256": "586884fbc41a5aaadbb90ceb32ce9acce926d32c4eec25e0481bf83009a97d88"
+  },
+  {
+    "name": "dbus-session-bus-common",
+    "version": "1.14.10-4ubuntu4.2",
+    "architecture": "all",
+    "sha256": "1fbd715084efc91786122ad8f54f89c20c9176aa5d884a4825b83e238bdbe25e"
+  },
+  {
+    "name": "dbus-system-bus-common",
+    "version": "1.14.10-4ubuntu4.2",
+    "architecture": "all",
+    "sha256": "e4b4ff997176ef6658bfcdf96ce3de7cb8bb1d1565332ec7f3a75397a2a06849"
+  },
+  {
+    "name": "dbus-user-session",
+    "version": "1.14.10-4ubuntu4.2",
+    "architecture": "amd64",
+    "sha256": "9e40ea6535445b2f70e66c59a03a49f5dbf98cd56f0d42d04750ca877ad5774e"
+  },
+  {
+    "name": "dbus",
+    "version": "1.14.10-4ubuntu4.2",
+    "architecture": "amd64",
+    "sha256": "9355743823371bcc2ab90e5f456bd6fb95f9fb82667ee9eb74ba1d9fab838a2d"
+  },
+  {
+    "name": "dconf-gsettings-backend",
+    "version": "0.40.0-4ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "2e6801f955d5960380b6240be3886162343e770b1c17c919674cbcb3d13be732"
+  },
+  {
+    "name": "dconf-service",
+    "version": "0.40.0-4ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "49bf5473474228d48373da639bbe3e77157b03d4467bfa2deb56168c2c03cd81"
+  },
+  {
+    "name": "debconf",
+    "version": "1.5.86ubuntu1",
+    "architecture": "all",
+    "sha256": "bb390da466a7461bfc87aa3e6b7cd145dae84af3e26bf437f2c0c218ba226294"
+  },
+  {
+    "name": "dictionaries-common",
+    "version": "1.29.7",
+    "architecture": "all",
+    "sha256": "601e7cb4d662aca433785eaafd8094e51b1386aab5f5aef6572a1a565b80f21e"
+  },
+  {
+    "name": "dpkg",
+    "version": "1.22.6ubuntu6.7",
+    "architecture": "amd64",
+    "sha256": "50bac6c36952bc5cef45d6c1feb6d103569d823560e2668dab3d7594eb684c7b"
+  },
+  {
+    "name": "emacsen-common",
+    "version": "3.0.5",
+    "architecture": "all",
+    "sha256": "d802bbf9167ad1d8aa633b65684439e08672379f15bf752662d7fd7b9798dce1"
+  },
+  {
+    "name": "fontconfig-config",
+    "version": "2.15.0-1.1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "9df0579cd298a1f2b7a40efd519c849745aecd193a09733cf4d1032284a62bbf"
+  },
+  {
+    "name": "fontconfig",
+    "version": "2.15.0-1.1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "ddf0aace42b13a5bc38904e848b145b787ea254cddf5213d150254bd654db6e5"
+  },
+  {
+    "name": "fonts-dejavu-core",
+    "version": "2.37-8",
+    "architecture": "all",
+    "sha256": "40049660c194f3b8a2541fc7369efebb10e9f94bdac836a2f38fafedd10fa73a"
+  },
+  {
+    "name": "fonts-dejavu-mono",
+    "version": "2.37-8",
+    "architecture": "all",
+    "sha256": "8a599d6553307db7ecb795d2f0e5a301e03234afc75c7358b0ba43466454c89a"
+  },
+  {
+    "name": "gcc-14-base",
+    "version": "14.2.0-4ubuntu2~24.04.2",
+    "architecture": "amd64",
+    "sha256": "321fb3847214e0995bd59b833993bc6295cf9c9019eaeb09d31b540e12c7c69a"
+  },
+  {
+    "name": "gir1.2-atk-1.0",
+    "version": "2.52.0-1build1",
+    "architecture": "amd64",
+    "sha256": "7181a43bc2d250f260872d322357896f5e4840aff3eee44f56936a0d2f8f369d"
+  },
+  {
+    "name": "gir1.2-atspi-2.0",
+    "version": "2.52.0-1build1",
+    "architecture": "amd64",
+    "sha256": "a30c955c8d81e3d2a2f74d52c3447e412117cc514560fcf7acae74d8b09f05cb"
+  },
+  {
+    "name": "gir1.2-freedesktop-dev",
+    "version": "1.80.1-1",
+    "architecture": "amd64",
+    "sha256": "c3dc412291b8aa46072271458bf6c2b416e59deae2506e0dc70350ec76cdc29e"
+  },
+  {
+    "name": "gir1.2-freedesktop",
+    "version": "1.80.1-1",
+    "architecture": "amd64",
+    "sha256": "49944f1fc427b839b55b01c3764ea1c01affa44cacdafdd67f30d31363b178e7"
+  },
+  {
+    "name": "gir1.2-gdkpixbuf-2.0",
+    "version": "2.42.10+dfsg-3ubuntu3.4",
+    "architecture": "amd64",
+    "sha256": "67877a4154f7acb3766660a4cde0da53b0e8c407e10ee9b28ea7704aef7295b5"
+  },
+  {
+    "name": "gir1.2-glib-2.0-dev",
+    "version": "2.80.0-6ubuntu3.10",
+    "architecture": "amd64",
+    "sha256": "9642845f8eccc5bed1280a7313a5d97c21917a3800041a153fe5189254416996"
+  },
+  {
+    "name": "gir1.2-glib-2.0",
+    "version": "2.80.0-6ubuntu3.10",
+    "architecture": "amd64",
+    "sha256": "8fea23cc31ce22d9623049b966a1c6cda2c08da7ef7fedc9b51ffcb9602fdd3d"
+  },
+  {
+    "name": "gir1.2-gtk-3.0",
+    "version": "3.24.41-4ubuntu1.3",
+    "architecture": "amd64",
+    "sha256": "2eafb3b246cafd0ab14183ee1f520a1733a2ca990327d5486259a23e392c713a"
+  },
+  {
+    "name": "gir1.2-harfbuzz-0.0",
+    "version": "8.3.0-2ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "dc7f6c2c48df2038d2a67e5f208d50896b0ba386a2cc5180263d295b6a7cf474"
+  },
+  {
+    "name": "gir1.2-javascriptcoregtk-4.1",
+    "version": "2.52.6-0ubuntu0.24.04.2",
+    "architecture": "amd64",
+    "sha256": "11a7441773e779a96e5ede93016206b744982d2c110f2b5a49f35b8bac94a018"
+  },
+  {
+    "name": "gir1.2-pango-1.0",
+    "version": "1.52.1+ds-1ubuntu0.24.04.1",
+    "architecture": "amd64",
+    "sha256": "e3bdc6d80b775c2cf560c7b3945e345237f9ddeeb3e71bba1d99bf3ba386f16c"
+  },
+  {
+    "name": "gir1.2-rsvg-2.0",
+    "version": "2.58.0+dfsg-1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "3fdd86808e14382f57de473e08042557dbcde4ab45ae07de6e22484c3a90a5fc"
+  },
+  {
+    "name": "gir1.2-soup-3.0",
+    "version": "3.4.4-5ubuntu0.11",
+    "architecture": "amd64",
+    "sha256": "a81988177608f7be3b3e4c3d535c92d82591d428d32321a6c598abd2108516a3"
+  },
+  {
+    "name": "gir1.2-webkit2-4.1",
+    "version": "2.52.6-0ubuntu0.24.04.2",
+    "architecture": "amd64",
+    "sha256": "8590cd52304398aab4296dcb2629711249eba1bd285b151e447cc3ea27664522"
+  },
+  {
+    "name": "glib-networking-common",
+    "version": "2.80.0-1build1",
+    "architecture": "all",
+    "sha256": "c9bc3b5c3dc8a75e752efcf246e5ef2d3b9e80cd1301fd37fcb0c36562062931"
+  },
+  {
+    "name": "glib-networking-services",
+    "version": "2.80.0-1build1",
+    "architecture": "amd64",
+    "sha256": "a8387f789fa6de0aaae9e09f56f07896a5820188ef82ee267c132b01c8a4859e"
+  },
+  {
+    "name": "glib-networking",
+    "version": "2.80.0-1build1",
+    "architecture": "amd64",
+    "sha256": "25b32675dd3f8bc258cd204e9010876ed03422ab627dd7e39a5a52226e2ada98"
+  },
+  {
+    "name": "gsettings-desktop-schemas",
+    "version": "46.1-0ubuntu1",
+    "architecture": "all",
+    "sha256": "4d15441e9197f95b29c0d2845d8fcdbf63fa4ac0c68fb221820ccd24131e3436"
+  },
+  {
+    "name": "gstreamer1.0-plugins-base",
+    "version": "1.24.2-1ubuntu0.9",
+    "architecture": "amd64",
+    "sha256": "e26dbcd262a2690dc557b818fd8eadd45833e91b5b342a6e854f24f34f69ac44"
+  },
+  {
+    "name": "gstreamer1.0-plugins-good",
+    "version": "1.24.2-1ubuntu1.11",
+    "architecture": "amd64",
+    "sha256": "5e50113948b45763611e618c5cd08f400d5eb4bd663b4d4815d791d6e49cc942"
+  },
+  {
+    "name": "gtk-update-icon-cache",
+    "version": "3.24.41-4ubuntu1.3",
+    "architecture": "amd64",
+    "sha256": "bd59cdd3d08524cfbf291efa5f9bed68916375e89476cc04ac5af515eb10e33c"
+  },
+  {
+    "name": "hicolor-icon-theme",
+    "version": "0.17-2",
+    "architecture": "all",
+    "sha256": "9000eb98868252261978ff49501c0ace3124cb369c395e9f5015ddc556fe2ba6"
+  },
+  {
+    "name": "humanity-icon-theme",
+    "version": "0.6.16",
+    "architecture": "all",
+    "sha256": "a9bb76c7eb926bd97e50455a79f266de826a246b2250e1ac4aebcda013dd51c7"
+  },
+  {
+    "name": "hunspell-en-us",
+    "version": "1:2020.12.07-2",
+    "architecture": "all",
+    "sha256": "d231c94b54792215038a4f719c562deafe8efe0a7710c0c7218974cab513330c"
+  },
+  {
+    "name": "icu-devtools",
+    "version": "74.2-1ubuntu3.3",
+    "architecture": "amd64",
+    "sha256": "a700b7f36d53cfd5dfcab2701c35537736229dab4490e02c30d781881c9092f7"
+  },
+  {
+    "name": "init-system-helpers",
+    "version": "1.66ubuntu1",
+    "architecture": "all",
+    "sha256": "8eb801f9ce084dab9bf4cbc3ec0ee5ac75516a4cc1f25e3f92298c632e75b700"
+  },
+  {
+    "name": "iso-codes",
+    "version": "4.16.0-1",
+    "architecture": "all",
+    "sha256": "cafca0a3a1f07b44fbba53ab7a1f1d9755e6b80cc041173afe2b52e53bed97a7"
+  },
+  {
+    "name": "libaa1",
+    "version": "1.4p5-51.1",
+    "architecture": "amd64",
+    "sha256": "2648b362b9338770ba73382575859c38f49c35b5d23bd08a517b5cccfc226f57"
+  },
+  {
+    "name": "libacl1",
+    "version": "2.3.2-1build1.1",
+    "architecture": "amd64",
+    "sha256": "f2bfd3f8f00413d5f1f04fc723063803c56ac0f1e0efae3bc41f2d7276972ec3"
+  },
+  {
+    "name": "libapparmor1",
+    "version": "4.0.1really4.0.1-0ubuntu0.24.04.9",
+    "architecture": "amd64",
+    "sha256": "75b570d7517e24c3693c4503b4691ac1fd82934d93faa91460309f22104c5617"
+  },
+  {
+    "name": "libargon2-1",
+    "version": "0~20190702+dfsg-4build1",
+    "architecture": "amd64",
+    "sha256": "e2c50cb5c50ca598585397f4d4ce43e6f0b5e3ddc212c23b30bdb34ca4a61f66"
+  },
+  {
+    "name": "libaspell15",
+    "version": "0.60.8.1-1build1",
+    "architecture": "amd64",
+    "sha256": "3461b6c567898d90d2b66cb2910b24cfd46e8c27d1fbcb81a1af1f44a3c99a8f"
+  },
+  {
+    "name": "libasyncns0",
+    "version": "0.8-6build4",
+    "architecture": "amd64",
+    "sha256": "f8483917fd216e248143eba1c80dfc9384b94fb4dac402194a98c11505674269"
+  },
+  {
+    "name": "libatk-bridge2.0-0t64",
+    "version": "2.52.0-1build1",
+    "architecture": "amd64",
+    "sha256": "22b7d47e3c0f7953a78d3cfd309d1b20771085de9220fbe610c0989b9e808c9b"
+  },
+  {
+    "name": "libatk-bridge2.0-dev",
+    "version": "2.52.0-1build1",
+    "architecture": "amd64",
+    "sha256": "1247a182616a575e1adaf91fff884a4138ebdb57daa12da041fee757e874d50b"
+  },
+  {
+    "name": "libatk1.0-0t64",
+    "version": "2.52.0-1build1",
+    "architecture": "amd64",
+    "sha256": "42c5d4b00954f17c2c3c4b866844f691eb8b6d57bf08b59203e65f12dc84a4f9"
+  },
+  {
+    "name": "libatk1.0-dev",
+    "version": "2.52.0-1build1",
+    "architecture": "amd64",
+    "sha256": "ee13ff1d9b222874992cec38c9172efe79ac81bdf69b3aaf0c0153df5a2ef222"
+  },
+  {
+    "name": "libatomic1",
+    "version": "14.2.0-4ubuntu2~24.04.2",
+    "architecture": "amd64",
+    "sha256": "a03c174318368723a3fe1d0425af58f823e87faf8a34570f098c18314317adf3"
+  },
+  {
+    "name": "libatspi2.0-0t64",
+    "version": "2.52.0-1build1",
+    "architecture": "amd64",
+    "sha256": "d686ace4080eca9c2d6ce8de69392a5ac56c846701894c0858922d4ce341a1d7"
+  },
+  {
+    "name": "libatspi2.0-dev",
+    "version": "2.52.0-1build1",
+    "architecture": "amd64",
+    "sha256": "3a7b1c81bf8763db10dc8050a9a1feafe5742c9ab7fa7f61a99f08c6e11af41b"
+  },
+  {
+    "name": "libaudit-common",
+    "version": "1:3.1.2-2.1ubuntu0.1",
+    "architecture": "all",
+    "sha256": "b1b6fca3f7ed86db971c073352a6741f1f60f4a94eeb2c1eb0aca8a7e4b11660"
+  },
+  {
+    "name": "libaudit1",
+    "version": "1:3.1.2-2.1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "326a55fce45a620f12b98baf581fb037eb0fcea1ab3969c54cf177f51be8abfe"
+  },
+  {
+    "name": "libavahi-client3",
+    "version": "0.8-13ubuntu6.3",
+    "architecture": "amd64",
+    "sha256": "64229bd0b56b65350e39f2620187ca6ac4918eb2447d778678cd019052c241cc"
+  },
+  {
+    "name": "libavahi-common-data",
+    "version": "0.8-13ubuntu6.3",
+    "architecture": "amd64",
+    "sha256": "1e919996473552f5201310fe5058f0ad8b18d87275ee7adea7f4710d6412351f"
+  },
+  {
+    "name": "libavahi-common3",
+    "version": "0.8-13ubuntu6.3",
+    "architecture": "amd64",
+    "sha256": "9ad180755ba07adf9f4da0b68890261b6c74524bc0b560521426ed0cdbbab93d"
+  },
+  {
+    "name": "libavc1394-0",
+    "version": "0.5.4-5build3",
+    "architecture": "amd64",
+    "sha256": "28141f0e1a2011deef364a931b4a0fb9ab053416320ed7fd0b8747f251e6e5d7"
+  },
+  {
+    "name": "libblkid-dev",
+    "version": "2.39.3-9ubuntu6.7",
+    "architecture": "amd64",
+    "sha256": "2f4c9baf67f89ca5d19a4b84ea5c3a58559a0512119130666f10390bc5e95836"
+  },
+  {
+    "name": "libblkid1",
+    "version": "2.39.3-9ubuntu6.7",
+    "architecture": "amd64",
+    "sha256": "fc5c1719f0ab587554d299f8362523257fb1033aed987168d50697b95cf50562"
+  },
+  {
+    "name": "libbrotli-dev",
+    "version": "1.1.0-2ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "eeb4af4ba21b8203007e4440c9e770d5c8031c52d0cc75e3f78d6154b8abf170"
+  },
+  {
+    "name": "libbrotli1",
+    "version": "1.1.0-2ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "70b188a86d81f30d7510aab30e25d638ed5037dded6691af1533952b71ac61de"
+  },
+  {
+    "name": "libbsd0",
+    "version": "0.12.1-1build1.1",
+    "architecture": "amd64",
+    "sha256": "f3857b0863ac5cfd4263e9bf6cfb1d4be88d5321e4070d5bc2b62b0949e6c86f"
+  },
+  {
+    "name": "libbz2-1.0",
+    "version": "1.0.8-5.1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "36ee08b00b1ee5018b2fce02881b7d2d73c9b4e32990bde3388400d86c48126a"
+  },
+  {
+    "name": "libbz2-dev",
+    "version": "1.0.8-5.1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "f055bb5cb47117020a76dc40fcdb8164f4fa529df2b7f485faacc0b0f5083614"
+  },
+  {
+    "name": "libc-dev-bin",
+    "version": "2.39-0ubuntu8.14",
+    "architecture": "amd64",
+    "sha256": "432948a6c0af8e7fb8b08a6b1452fd6a26cfbcd95efdadd9a960e566bddbb749"
+  },
+  {
+    "name": "libc6-dev",
+    "version": "2.39-0ubuntu8.14",
+    "architecture": "amd64",
+    "sha256": "1ee6a7cef6d2ee9afb84dad70f68723ec749110503d0ea70485beec2d1487d54"
+  },
+  {
+    "name": "libc6",
+    "version": "2.39-0ubuntu8.14",
+    "architecture": "amd64",
+    "sha256": "d8a19cfaa7f524f8027ba84763c984c2ca1667cc73f22c8bf9b9f8160e1019b6"
+  },
+  {
+    "name": "libcaca0",
+    "version": "0.99.beta20-4ubuntu0.3",
+    "architecture": "amd64",
+    "sha256": "732f3a5a41e1e57e484b62166635d62253be77b3c636643d0f8dcce65c24ccf7"
+  },
+  {
+    "name": "libcairo-gobject2",
+    "version": "1.18.0-3build1",
+    "architecture": "amd64",
+    "sha256": "f5483cbe43455fc9e9cba7f0e166bd0a731c02db2902ba562719848f72e8c403"
+  },
+  {
+    "name": "libcairo-script-interpreter2",
+    "version": "1.18.0-3build1",
+    "architecture": "amd64",
+    "sha256": "e104466e7d816672a711db42746af528d210197231f12e3c712c06ac9a79b214"
+  },
+  {
+    "name": "libcairo2-dev",
+    "version": "1.18.0-3build1",
+    "architecture": "amd64",
+    "sha256": "05d0ccb271a557d30a665d9f5f1420e9e60df02f49cfe4f8917674e218e5bb3c"
+  },
+  {
+    "name": "libcairo2",
+    "version": "1.18.0-3build1",
+    "architecture": "amd64",
+    "sha256": "96950b306889ff6e4248bb937b0a3b56e72dacf643fe732214ce375f0f6bbb36"
+  },
+  {
+    "name": "libcap-ng0",
+    "version": "0.8.4-2build2",
+    "architecture": "amd64",
+    "sha256": "cf1e9437ac7ddf6539dbe87b68858cbdef84d78c6aac243ab3b6e564a52ed930"
+  },
+  {
+    "name": "libcap2-bin",
+    "version": "1:2.66-5ubuntu2.4",
+    "architecture": "amd64",
+    "sha256": "a8c875e1711a7a101e995814e6500c826cb658551660ef967ec15fbda79a3997"
+  },
+  {
+    "name": "libcap2",
+    "version": "1:2.66-5ubuntu2.4",
+    "architecture": "amd64",
+    "sha256": "23c627c77c66552a658e62852f244f4946dc543898e0ec5428d5dc6bffde2d6a"
+  },
+  {
+    "name": "libcdparanoia0",
+    "version": "3.10.2+debian-14build3",
+    "architecture": "amd64",
+    "sha256": "b49131a4784d7a4b4f955071d36ea6caff73229c9821977b3f895e8ea16b820a"
+  },
+  {
+    "name": "libcolord2",
+    "version": "1.4.7-1build2",
+    "architecture": "amd64",
+    "sha256": "ef148eb22d566506302a133516594e455e59307aa0dc9874c15a8618268e3355"
+  },
+  {
+    "name": "libcom-err2",
+    "version": "1.47.0-2.4~exp1ubuntu4.1",
+    "architecture": "amd64",
+    "sha256": "7ab24d3057dabf86db8f771ad6e43f073ed86b6b950d6e8ba22cb9fe6707bbc9"
+  },
+  {
+    "name": "libcrypt-dev",
+    "version": "1:4.4.36-4build1",
+    "architecture": "amd64",
+    "sha256": "2edff420ef80b4a3f3751e65c33423ef30e563122a58b759e4854ea8d84ba1b1"
+  },
+  {
+    "name": "libcrypt1",
+    "version": "1:4.4.36-4build1",
+    "architecture": "amd64",
+    "sha256": "9474785cd6f398512bf8c305c3901dbb111569dccb6f5832002373c0a8ac5832"
+  },
+  {
+    "name": "libcryptsetup12",
+    "version": "2:2.7.0-1ubuntu4.2",
+    "architecture": "amd64",
+    "sha256": "f6f6a7f35104da711997b52c92ab91ce1f47dd039d276d5beb797d713447c9f2"
+  },
+  {
+    "name": "libcups2t64",
+    "version": "2.4.7-1.2ubuntu7.17",
+    "architecture": "amd64",
+    "sha256": "9614999b81fd28d6f1f5d7d77a40b43a52f3053c455257b46bb79d597fcbc8c1"
+  },
+  {
+    "name": "libcurl3t64-gnutls",
+    "version": "8.5.0-2ubuntu10.17",
+    "architecture": "amd64",
+    "sha256": "778570a03489013d989636fd92c8658cffef8e2e5b477b7afdad7576e935c454"
+  },
+  {
+    "name": "libdatrie-dev",
+    "version": "0.2.13-3build1",
+    "architecture": "amd64",
+    "sha256": "74e7159ff83a99008dbc4c4545eed7dcb8b2a0844f08fe20439d531c86d6d3d8"
+  },
+  {
+    "name": "libdatrie1",
+    "version": "0.2.13-3build1",
+    "architecture": "amd64",
+    "sha256": "1ae164e40e413eac4fbd38ce1c6ef9591f7a03278ad9076d71fa29258727f447"
+  },
+  {
+    "name": "libdb5.3t64",
+    "version": "5.3.28+dfsg2-7",
+    "architecture": "amd64",
+    "sha256": "a78a25c8fad8fdd0b7bc6b297da5d5685579be1e57732aa47870830e4a13161e"
+  },
+  {
+    "name": "libdbus-1-3",
+    "version": "1.14.10-4ubuntu4.2",
+    "architecture": "amd64",
+    "sha256": "5542bd2ade4f6442c1d35f5d8e24ca15874dc656e7b5c48b181d4c736d32e898"
+  },
+  {
+    "name": "libdbus-1-dev",
+    "version": "1.14.10-4ubuntu4.2",
+    "architecture": "amd64",
+    "sha256": "1141efd15fba027554cee90ccdd4799057fe790ef7163e3eaa13cc03a25384bb"
+  },
+  {
+    "name": "libdconf1",
+    "version": "0.40.0-4ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "86bf3825fbaec0d5159c5e6bd88f10ade991a086c821aeef15631c510c6d9904"
+  },
+  {
+    "name": "libdeflate-dev",
+    "version": "1.19-1build1.1",
+    "architecture": "amd64",
+    "sha256": "78eed26d8875d0e5457d08c18d1ace9ba784f6cf84665cd2d4cba30530fb11c7"
+  },
+  {
+    "name": "libdeflate0",
+    "version": "1.19-1build1.1",
+    "architecture": "amd64",
+    "sha256": "8e7dfa9e63a9b5058071b84da48bb2e30dea07de169e80fbc759fe0e68639269"
+  },
+  {
+    "name": "libdevmapper1.02.1",
+    "version": "2:1.02.185-3ubuntu3.2",
+    "architecture": "amd64",
+    "sha256": "0d43a02b9030a50edbc49c9580f88f01eef2b043baad1c6200672c39643c0efe"
+  },
+  {
+    "name": "libdrm-amdgpu1",
+    "version": "2.4.125-1ubuntu0.1~24.04.2",
+    "architecture": "amd64",
+    "sha256": "aa29b7898bae596bf07e55ba178cf8d5ea698fe83688e1b34520d86010251a7a"
+  },
+  {
+    "name": "libdrm-common",
+    "version": "2.4.125-1ubuntu0.1~24.04.2",
+    "architecture": "all",
+    "sha256": "0b60996bc18fa1545e60a47bb0fe1a7f360ec06fe62ba35fb8d8ba2a54e62166"
+  },
+  {
+    "name": "libdrm-intel1",
+    "version": "2.4.125-1ubuntu0.1~24.04.2",
+    "architecture": "amd64",
+    "sha256": "847195765b9ef7e7886677aeae9987aa54e496758b4e6e5a4ed2cb580b252244"
+  },
+  {
+    "name": "libdrm2",
+    "version": "2.4.125-1ubuntu0.1~24.04.2",
+    "architecture": "amd64",
+    "sha256": "4d3e858dd57be617c49d87c5ddcdb35df744a4f0a559981256ae2ba174718584"
+  },
+  {
+    "name": "libduktape207",
+    "version": "2.7.0+tests-0ubuntu3",
+    "architecture": "amd64",
+    "sha256": "6b7df26e298b890ebe6ca7b0d87fcfddb103b728b8fd731469ba5135d0bac183"
+  },
+  {
+    "name": "libdv4t64",
+    "version": "1.0.0-17.1build1",
+    "architecture": "amd64",
+    "sha256": "7799a45a5e8a2139bb940c5db3f0b85e781a08210bf50ef148b28d8d3240a57c"
+  },
+  {
+    "name": "libdw1t64",
+    "version": "0.190-1.1ubuntu0.2",
+    "architecture": "amd64",
+    "sha256": "c800c13afd056e8338c0cc56f8b74fd48174d75758fb7c1bb97046b4fd9f3cdb"
+  },
+  {
+    "name": "libedit2",
+    "version": "3.1-20230828-1build1",
+    "architecture": "amd64",
+    "sha256": "3afbc8ddf835049dd4d88275b9d13680e4c4cdd59e191cbd63424152cc08e00e"
+  },
+  {
+    "name": "libegl-dev",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "3a0315216bb0d6fc4bbe7f689cf0168c2ffa3e62ac69bff06bbbe49679259990"
+  },
+  {
+    "name": "libegl-mesa0",
+    "version": "25.2.8-0ubuntu0.24.04.5",
+    "architecture": "amd64",
+    "sha256": "c04cdb8c4d29667ab9d2c3abac6bb38dc066f5cdb874d867f85f5e238d546f82"
+  },
+  {
+    "name": "libegl1-mesa-dev",
+    "version": "25.2.8-0ubuntu0.24.04.5",
+    "architecture": "amd64",
+    "sha256": "7debcf7ef1c36ffc5eba2a4f5314ff6f34006a5124071444d9f22bc6e943d421"
+  },
+  {
+    "name": "libegl1",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "e549f7776216f7bd3b1c216729fb40a97a562e2eb7c563cde632b4931f9a4e57"
+  },
+  {
+    "name": "libelf1t64",
+    "version": "0.190-1.1ubuntu0.2",
+    "architecture": "amd64",
+    "sha256": "5c801e4dcaa377b8d122f55551d9a1b846c75f126608ab053636c1472b44a008"
+  },
+  {
+    "name": "libenchant-2-2",
+    "version": "2.3.3-2build2",
+    "architecture": "amd64",
+    "sha256": "4faecb5cee57ff00649b3ea4d83c072d9da2670797b7d2854708ff60cef17426"
+  },
+  {
+    "name": "libepoxy-dev",
+    "version": "1.5.10-1build1",
+    "architecture": "amd64",
+    "sha256": "c8614377d7db70abdfc32588822b02b37cbb5d2bcdcdbe8f5e89e93636fe7957"
+  },
+  {
+    "name": "libepoxy0",
+    "version": "1.5.10-1build1",
+    "architecture": "amd64",
+    "sha256": "e2e754da4e7fb89021476b093cb5ebe9b1859a688fa37739809e529627d39f1f"
+  },
+  {
+    "name": "libevdev2",
+    "version": "1.13.1+dfsg-1build1",
+    "architecture": "amd64",
+    "sha256": "a14b1ea7b3220a063458590734920879cec8431b4fc5160eb0f044dfb8d76515"
+  },
+  {
+    "name": "libexpat1-dev",
+    "version": "2.6.1-2ubuntu0.10",
+    "architecture": "amd64",
+    "sha256": "18b419520f1da576074621c2e074a789f09b61c58d0392eace52b90d76969f3d"
+  },
+  {
+    "name": "libexpat1",
+    "version": "2.6.1-2ubuntu0.10",
+    "architecture": "amd64",
+    "sha256": "e059cb8b504046e381a472dbe5ae781c940f9cd0f2f958dfd819490b5e6ca942"
+  },
+  {
+    "name": "libfdisk1",
+    "version": "2.39.3-9ubuntu6.7",
+    "architecture": "amd64",
+    "sha256": "714f0511f9eb0205da91f368fff37466369f2ee4cdded5707befac3466a2a3c6"
+  },
+  {
+    "name": "libffi-dev",
+    "version": "3.4.6-1build1",
+    "architecture": "amd64",
+    "sha256": "7009959b8a3b77206325026917fb45150ac81bf6139468abc0841d5a29c8619d"
+  },
+  {
+    "name": "libffi8",
+    "version": "3.4.6-1build1",
+    "architecture": "amd64",
+    "sha256": "637e6a7744de08cd331a41f4efd0d24e6ea9064843dea9d1c6ca87bdb5f038a2"
+  },
+  {
+    "name": "libflac12t64",
+    "version": "1.4.3+ds-2.1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "f2396692573407b2fbc92cd83148342d4aec717d42d5e24ac64c471204a0b7a9"
+  },
+  {
+    "name": "libfontconfig-dev",
+    "version": "2.15.0-1.1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "7948f3037b39d8bc751dc6104ff490c2d2f1b145d2969227ba591ceb917f9f05"
+  },
+  {
+    "name": "libfontconfig1",
+    "version": "2.15.0-1.1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "a2bc05cfef021fdb84285036f98eda5ebec3c4b7a378f5aa2bdba5c4d3d8d586"
+  },
+  {
+    "name": "libfreetype-dev",
+    "version": "2.13.2+dfsg-1ubuntu0.2",
+    "architecture": "amd64",
+    "sha256": "dd512109d33b182387be40cfe2b68b912b14f0753ba2a0769ca1950de0713a28"
+  },
+  {
+    "name": "libfreetype6",
+    "version": "2.13.2+dfsg-1ubuntu0.2",
+    "architecture": "amd64",
+    "sha256": "8c6d3bac5a6197fa2f48b2d56f04f3ffecaa7082eeab91b0939f97a40adc88a6"
+  },
+  {
+    "name": "libfribidi-dev",
+    "version": "1.0.13-3build1",
+    "architecture": "amd64",
+    "sha256": "c6d3e5f737f56d86d441ed466db4ec78bee319e685024a624629a14470d5f4f3"
+  },
+  {
+    "name": "libfribidi0",
+    "version": "1.0.13-3build1",
+    "architecture": "amd64",
+    "sha256": "6cd50259d39ce0dfafee2632c6268538e6a02590e77161a133e9683af346dd1d"
+  },
+  {
+    "name": "libgbm1",
+    "version": "25.2.8-0ubuntu0.24.04.5",
+    "architecture": "amd64",
+    "sha256": "e841e7d681bec57ffff70df1a9950e5ff42b0f6def7d1a98d7e8671b180bbbe8"
+  },
+  {
+    "name": "libgcc-s1",
+    "version": "14.2.0-4ubuntu2~24.04.2",
+    "architecture": "amd64",
+    "sha256": "7f73898296df2842701361260233d9938c7d3b4a8bbdf358db315ad7f156f193"
+  },
+  {
+    "name": "libgcrypt20",
+    "version": "1.10.3-2ubuntu0.2",
+    "architecture": "amd64",
+    "sha256": "957b9eeaa83cf6f2d5d5d76dbb8aa31d3297e6781d8a02fa08dcc897ae650a0b"
+  },
+  {
+    "name": "libgdk-pixbuf-2.0-0",
+    "version": "2.42.10+dfsg-3ubuntu3.4",
+    "architecture": "amd64",
+    "sha256": "2c2bb5167f4e2de939eaaf01e6461e832e492ffb8cf4907d4a18cd09a018a569"
+  },
+  {
+    "name": "libgdk-pixbuf-2.0-dev",
+    "version": "2.42.10+dfsg-3ubuntu3.4",
+    "architecture": "amd64",
+    "sha256": "cb2b8547e0f43b03b4b27f5377d62fcf549127a60b2ee34ac9af6dae90b5b0a2"
+  },
+  {
+    "name": "libgdk-pixbuf2.0-bin",
+    "version": "2.42.10+dfsg-3ubuntu3.4",
+    "architecture": "amd64",
+    "sha256": "07162e76465e2c2c8bf9cadbc359368f7993e7e4a353886459f4a0a5274b3248"
+  },
+  {
+    "name": "libgdk-pixbuf2.0-common",
+    "version": "2.42.10+dfsg-3ubuntu3.4",
+    "architecture": "all",
+    "sha256": "d06bf4673ad7cea3484d308cfc9007bfa27cf463bbaf1a2fc897e2dd44bfc1ad"
+  },
+  {
+    "name": "libgirepository-2.0-0",
+    "version": "2.80.0-6ubuntu3.10",
+    "architecture": "amd64",
+    "sha256": "1acc58efe3413d76314aeeb7c42a84467a050cbd0e4d83689c96095cbe8e514d"
+  },
+  {
+    "name": "libgl-dev",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "b7145fd8f8abe20d5cb436d2eae9b3235bd91be6fbddac581620d16763bd9250"
+  },
+  {
+    "name": "libgl1-mesa-dri",
+    "version": "25.2.8-0ubuntu0.24.04.5",
+    "architecture": "amd64",
+    "sha256": "c7ed56ca57d9fd6bcc0f6d88ab98c00e22ffc55063bfcd5af726c8365c148e4c"
+  },
+  {
+    "name": "libgl1",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "e2b2fadeb883f073b566ad1d7874f6702397514d258473e96152a89d4d502a09"
+  },
+  {
+    "name": "libgles-dev",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "ee2ea529c20e28031230c5910281e5bbd7f2c2ca06a2e306ca15e985d4875eb2"
+  },
+  {
+    "name": "libgles1",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "3128deef59859a47cfca25244f035bdbedd223640209dcffdd11f1873ef71aff"
+  },
+  {
+    "name": "libgles2",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "9dec2d79a2eebb80522f7cce77995f7a8ded22f0e3916f13353d066c62f97fac"
+  },
+  {
+    "name": "libglib2.0-0t64",
+    "version": "2.80.0-6ubuntu3.10",
+    "architecture": "amd64",
+    "sha256": "ff1b650f655b36dfe202fdbae6bb02b363c7257b6dd23e4f95ab61f716190df3"
+  },
+  {
+    "name": "libglib2.0-bin",
+    "version": "2.80.0-6ubuntu3.10",
+    "architecture": "amd64",
+    "sha256": "0c60e75d4b5acadc44196bc9fd07eb15d6921c6d4f0a43406f028ed3c8aa458d"
+  },
+  {
+    "name": "libglib2.0-data",
+    "version": "2.80.0-6ubuntu3.10",
+    "architecture": "all",
+    "sha256": "f196e280e4286f6dfc5ddaaf8c09cc6e8502e0de77619385e3fde19ea2739122"
+  },
+  {
+    "name": "libglib2.0-dev-bin",
+    "version": "2.80.0-6ubuntu3.10",
+    "architecture": "amd64",
+    "sha256": "18c23eb263f0afdd9455dd52f9ef287f8203f1fe33ff4a97934ad636f8bbb522"
+  },
+  {
+    "name": "libglib2.0-dev",
+    "version": "2.80.0-6ubuntu3.10",
+    "architecture": "amd64",
+    "sha256": "6d1d88d68192256603c0de05d084b8ef06ed9b16753215ec2c1ef9ef5fa15014"
+  },
+  {
+    "name": "libglvnd-core-dev",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "75e04dcf89e27e604ccea8caa84c90e0ebf889e85fe25e88e34907e5e2912613"
+  },
+  {
+    "name": "libglvnd-dev",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "1aae88a70bca7a31b0ac70c2cbeaca349a640541ee713546b2a8661aa790e73e"
+  },
+  {
+    "name": "libglvnd0",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "33f5e07c74f73c2bfb44086ae0f9e6da52acd6c104d30ffe8fd768d8253d5e82"
+  },
+  {
+    "name": "libglx-dev",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "0e2654950a881c20b640a3af590add2e0b612b8c0fdd945761fc695e1b6eb797"
+  },
+  {
+    "name": "libglx-mesa0",
+    "version": "25.2.8-0ubuntu0.24.04.5",
+    "architecture": "amd64",
+    "sha256": "0bc964889cb24ecef3d241f8ee88540aea96b7dd1c811f6efcefdb04fc197129"
+  },
+  {
+    "name": "libglx0",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "aa4953182f30abde90cb5b072e83d7286b557b325769b8686196a7bd396d8795"
+  },
+  {
+    "name": "libgmp10",
+    "version": "2:6.3.0+dfsg-2ubuntu6.1",
+    "architecture": "amd64",
+    "sha256": "285f8a505dfa8e1b33f357a9d8d3477ad35bf18c0b34771a6df4c25923f3ae0d"
+  },
+  {
+    "name": "libgnutls30t64",
+    "version": "3.8.3-1.1ubuntu3.6",
+    "architecture": "amd64",
+    "sha256": "b8944756260c5ea6b7fac019745f931f905aa7a4df0763676b1b25c911b692e2"
+  },
+  {
+    "name": "libgpg-error0",
+    "version": "1.47-3build2.1",
+    "architecture": "amd64",
+    "sha256": "93654ee8180a73a0363f25c51dc673d67cbabcbecd164187b8a2deb54d007aef"
+  },
+  {
+    "name": "libgpm2",
+    "version": "1.20.7-11",
+    "architecture": "amd64",
+    "sha256": "158b9073bf5177286474dacb87cb60aac9ceb08613fdb5a1e1643ca5d07be7cf"
+  },
+  {
+    "name": "libgraphite2-3",
+    "version": "1.3.14-2ubuntu0.24.04.1",
+    "architecture": "amd64",
+    "sha256": "2413ea0f6670d6610ee7c2f550551d69fa341f4b9c78e20eb397f0d1bbe914cb"
+  },
+  {
+    "name": "libgraphite2-dev",
+    "version": "1.3.14-2ubuntu0.24.04.1",
+    "architecture": "amd64",
+    "sha256": "17d04c426a5074aa189794a6a75b0059faefb496da53bed60b05536ea4023f7a"
+  },
+  {
+    "name": "libgssapi-krb5-2",
+    "version": "1.20.1-6ubuntu2.13",
+    "architecture": "amd64",
+    "sha256": "5bb38941ee96cc3436a763375dfe68110fe82e22c7224c90c022a1e91d3bd70b"
+  },
+  {
+    "name": "libgstreamer-gl1.0-0",
+    "version": "1.24.2-1ubuntu0.9",
+    "architecture": "amd64",
+    "sha256": "eb20f47ca01e220e3e4171f34fc082e444ecc558e347281d0141a6ca17925caa"
+  },
+  {
+    "name": "libgstreamer-plugins-base1.0-0",
+    "version": "1.24.2-1ubuntu0.9",
+    "architecture": "amd64",
+    "sha256": "9f64e168317c3bf2e3177736dd7e9ef9d28b08179e3cd4400670e2315a82d521"
+  },
+  {
+    "name": "libgstreamer-plugins-good1.0-0",
+    "version": "1.24.2-1ubuntu1.11",
+    "architecture": "amd64",
+    "sha256": "b24815d47e636bc80b2d26c16f30338a5d46f3b972bb0c20897aae7fe8926e20"
+  },
+  {
+    "name": "libgstreamer1.0-0",
+    "version": "1.24.2-1ubuntu0.3",
+    "architecture": "amd64",
+    "sha256": "8332a3e54889a7c78ba1a69bf0d6604f59cafe8afade1fec4289f6767ee2cddc"
+  },
+  {
+    "name": "libgtk-3-0t64",
+    "version": "3.24.41-4ubuntu1.3",
+    "architecture": "amd64",
+    "sha256": "fd61e308234b12d243160798216d0efcb605d83af185bf3414ac99c2ed5166fc"
+  },
+  {
+    "name": "libgtk-3-common",
+    "version": "3.24.41-4ubuntu1.3",
+    "architecture": "all",
+    "sha256": "193be16ae51e14f6a209de012e61916761be866c6babaa48d7faa9e641567950"
+  },
+  {
+    "name": "libgtk-3-dev",
+    "version": "3.24.41-4ubuntu1.3",
+    "architecture": "amd64",
+    "sha256": "34dfb55e8b3dbaec5e17f42dc4084f81ebe0cadd6777163ab77e3f7fd5b1fdae"
+  },
+  {
+    "name": "libgudev-1.0-0",
+    "version": "1:238-5ubuntu1",
+    "architecture": "amd64",
+    "sha256": "8bdd42c584a8d18759df2311b126dc679d438e9780038743b792cf5315f248dc"
+  },
+  {
+    "name": "libharfbuzz-cairo0",
+    "version": "8.3.0-2ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "7098afab03e833eb52e0e6d81d65b9219bb6c8fc0418149b0cefdcc5f9b33e05"
+  },
+  {
+    "name": "libharfbuzz-dev",
+    "version": "8.3.0-2ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "01b6127c34e4282d3db0fdaef8cf26f98d722a6ca5c2725b980c4f93b6befa1a"
+  },
+  {
+    "name": "libharfbuzz-gobject0",
+    "version": "8.3.0-2ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "122c55d136b2fa28cea98e858608ad92d61c0765593d947bb228aaaac1c5c4a5"
+  },
+  {
+    "name": "libharfbuzz-icu0",
+    "version": "8.3.0-2ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "135ee692919d4411b548da8287b53967c4c28cff527c2f22db9976c6182159c4"
+  },
+  {
+    "name": "libharfbuzz-subset0",
+    "version": "8.3.0-2ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "b83fbc9d668987ce60d616d021928641f4480771fb639b0a0551d5026605ec2c"
+  },
+  {
+    "name": "libharfbuzz0b",
+    "version": "8.3.0-2ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "352f50b949965e8f7c3de8e68bd4b2145f593ea5c64bb304bed8b8fdd8d77ad5"
+  },
+  {
+    "name": "libhogweed6t64",
+    "version": "3.9.1-2.2build1.1",
+    "architecture": "amd64",
+    "sha256": "a9b5f7e9d49ba9060e1c933567046fbc6feab6096799cbf550b7214dc9b0f49b"
+  },
+  {
+    "name": "libhunspell-1.7-0",
+    "version": "1.7.2+really1.7.2-10build3",
+    "architecture": "amd64",
+    "sha256": "77849069ed487a16c1dcf71122cc9578f6610542e52a85fc259aa0932a13da22"
+  },
+  {
+    "name": "libhyphen0",
+    "version": "2.8.8-7build3",
+    "architecture": "amd64",
+    "sha256": "b508d3a5da168ddb2ae6e79ea0521ba64cd121285db0ece438d0bd56ba628556"
+  },
+  {
+    "name": "libice-dev",
+    "version": "2:1.0.10-1build3",
+    "architecture": "amd64",
+    "sha256": "120ee9cf7a5e635c33a6e82d1e846ab19d9cc3c6472fe4136fc066313239d542"
+  },
+  {
+    "name": "libice6",
+    "version": "2:1.0.10-1build3",
+    "architecture": "amd64",
+    "sha256": "ad1edb5303574fee154e487947177e5bd15363aa71b92f78f5a2a7145fdb81c5"
+  },
+  {
+    "name": "libicu-dev",
+    "version": "74.2-1ubuntu3.3",
+    "architecture": "amd64",
+    "sha256": "a004ed336d9505b49be4f2b02da1f0a4f624b19d64e4d0e6d5bac6c4f62de971"
+  },
+  {
+    "name": "libicu74",
+    "version": "74.2-1ubuntu3.3",
+    "architecture": "amd64",
+    "sha256": "8f7ffb2b03dbad52edd6244b80ea17a08c6ac72852a0755c799cfa0ad29548d0"
+  },
+  {
+    "name": "libidn2-0",
+    "version": "2.3.7-2build1.1",
+    "architecture": "amd64",
+    "sha256": "46bfd10df095a23b65f58115de47a547c9a2d14627749bd0423ae78c14be77d3"
+  },
+  {
+    "name": "libiec61883-0",
+    "version": "1.2.0-6build1",
+    "architecture": "amd64",
+    "sha256": "a47c6ec10068f1fc37a334949f6174f7ecbf0889bfde9d36baea8d403d76a727"
+  },
+  {
+    "name": "libjavascriptcoregtk-4.1-0",
+    "version": "2.52.6-0ubuntu0.24.04.2",
+    "architecture": "amd64",
+    "sha256": "ef4483cc2a26f0f9a432eb784a927f45a6f9efa5b48e9e1d187ffa8361a845f4"
+  },
+  {
+    "name": "libjavascriptcoregtk-4.1-dev",
+    "version": "2.52.6-0ubuntu0.24.04.2",
+    "architecture": "amd64",
+    "sha256": "aa39a3d140aa6663a1e3a5ce5594254cbe47ce162c2e295525101ce4a26e6cce"
+  },
+  {
+    "name": "libjbig-dev",
+    "version": "2.1-6.1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "26af03872b4b8b5be15bedf9658f73d4c8540a8c97228c6e016bd8c0e4f64302"
+  },
+  {
+    "name": "libjbig0",
+    "version": "2.1-6.1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "074a760a86213a1286ad60f56394c90885cf45af070626a88c480d90b78c175a"
+  },
+  {
+    "name": "libjpeg-dev",
+    "version": "8c-2ubuntu11",
+    "architecture": "amd64",
+    "sha256": "aaa7c65dd1a1712ffdebded6697c59d7de73107ef6fac88cb141363cbbbe72b4"
+  },
+  {
+    "name": "libjpeg-turbo8-dev",
+    "version": "2.1.5-2ubuntu2",
+    "architecture": "amd64",
+    "sha256": "839aec481a9f365c5f1a9e444975f4cc9e944843ff54a849b18161f5be9a963d"
+  },
+  {
+    "name": "libjpeg-turbo8",
+    "version": "2.1.5-2ubuntu2",
+    "architecture": "amd64",
+    "sha256": "f68b5b23bc8a1688fb787d2aed7e2cdf895a73022f6a5025e183162dac4500b2"
+  },
+  {
+    "name": "libjpeg8-dev",
+    "version": "8c-2ubuntu11",
+    "architecture": "amd64",
+    "sha256": "6663658711ef110552dbd427041a1bad791a5064af1574c88e6e9d50b3dfe0b4"
+  },
+  {
+    "name": "libjpeg8",
+    "version": "8c-2ubuntu11",
+    "architecture": "amd64",
+    "sha256": "4d6ed682972bddf62af158a06d68a0dda497e421423b7ca92fb450b3d9ceaac9"
+  },
+  {
+    "name": "libjson-c5",
+    "version": "0.17-1build1",
+    "architecture": "amd64",
+    "sha256": "3ac608d78e9e981e14ba7ceb141a46e3dd3ae8d6dbb3a7ecafd2698fe9930584"
+  },
+  {
+    "name": "libk5crypto3",
+    "version": "1.20.1-6ubuntu2.13",
+    "architecture": "amd64",
+    "sha256": "2abb8d4aefdb50dae8a0015ee982622e175532ccb02ea25ac8b966b6aadb0f4e"
+  },
+  {
+    "name": "libkeyutils1",
+    "version": "1.6.3-3build1",
+    "architecture": "amd64",
+    "sha256": "0679f198b0128179e46cdf956fb2022c23c758664c00bc8efa0382d509683a8a"
+  },
+  {
+    "name": "libkmod2",
+    "version": "31+20240202-2ubuntu7.2",
+    "architecture": "amd64",
+    "sha256": "a9cbdc424bc0a5c8af3d6445488a48de76df5ff4d76b7dab8aaf88f712358bbc"
+  },
+  {
+    "name": "libkrb5-3",
+    "version": "1.20.1-6ubuntu2.13",
+    "architecture": "amd64",
+    "sha256": "cea3315c6ad2ccc23082884a023cf6163a37ff6181521754238d6af14d18ff38"
+  },
+  {
+    "name": "libkrb5support0",
+    "version": "1.20.1-6ubuntu2.13",
+    "architecture": "amd64",
+    "sha256": "1e5bf53c5190b1074fe447d8fa2a8f2fffb2e0b625d55faf8ea76e2fa99f005a"
+  },
+  {
+    "name": "liblcms2-2",
+    "version": "2.14-2ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "f48368ce55ac35c4723a158c74f2c48f4398570d6f3207874e3a14e1cdada71d"
+  },
+  {
+    "name": "libldap2",
+    "version": "2.6.10+dfsg-0ubuntu0.24.04.1",
+    "architecture": "amd64",
+    "sha256": "7f3f8e565401256f21d5aa562c9f92dbb63537b73aaea6283e4db5264f1598f4"
+  },
+  {
+    "name": "liblerc-dev",
+    "version": "4.0.0+ds-4ubuntu2",
+    "architecture": "amd64",
+    "sha256": "16d4c55707cbfbcb846640f4853e904501700e96fcdd7d8a5e58ad31a6993c50"
+  },
+  {
+    "name": "liblerc4",
+    "version": "4.0.0+ds-4ubuntu2",
+    "architecture": "amd64",
+    "sha256": "f1b9dbfa28c56564f6b544f3757f5f3f4d549ce9962f39e897812c23b0a5d0e7"
+  },
+  {
+    "name": "libllvm20",
+    "version": "1:20.1.2-0ubuntu1~24.04.3",
+    "architecture": "amd64",
+    "sha256": "f018e71c72c7a4742fb1aff9dc98b45586f42e6ea464d4918af7e3772b7f0658"
+  },
+  {
+    "name": "liblz4-1",
+    "version": "1.9.4-1build1.1",
+    "architecture": "amd64",
+    "sha256": "319331270d5cc52d5ebffe51c941d7b01b432bc402c2924b557209a64d4ecbad"
+  },
+  {
+    "name": "liblzma-dev",
+    "version": "5.6.1+really5.4.5-1ubuntu0.4",
+    "architecture": "amd64",
+    "sha256": "a6af1ee2bd2d5c532465734f474d03d8e08977c881f10898eda0c88b70ff2e5d"
+  },
+  {
+    "name": "liblzma5",
+    "version": "5.6.1+really5.4.5-1ubuntu0.4",
+    "architecture": "amd64",
+    "sha256": "5bcf5da2339331e21d3f42a831e82c61c54c6b2f29804010e8d59abd0ae52167"
+  },
+  {
+    "name": "liblzo2-2",
+    "version": "2.10-2build4",
+    "architecture": "amd64",
+    "sha256": "e0d13be155013138b8db4cfe68212b866080af661c78302c2eab0d2f9d0d454e"
+  },
+  {
+    "name": "libmanette-0.2-0",
+    "version": "0.2.7-1build2",
+    "architecture": "amd64",
+    "sha256": "8fbb67e94abf563c01398ad7458df1a6824f19a0b4337f67d61c0889771805db"
+  },
+  {
+    "name": "libmd0",
+    "version": "1.1.0-2build1.1",
+    "architecture": "amd64",
+    "sha256": "e5ba01d3c41f256aaf57ec59aa0554857162e3e7f97cdfbff1ed2c0e8d720ee7"
+  },
+  {
+    "name": "libmount-dev",
+    "version": "2.39.3-9ubuntu6.7",
+    "architecture": "amd64",
+    "sha256": "2ac067b1ddf8a46d0f967a5b36a962e1840f64d0407b11b66833f2c5e8fc6a37"
+  },
+  {
+    "name": "libmount1",
+    "version": "2.39.3-9ubuntu6.7",
+    "architecture": "amd64",
+    "sha256": "ba2d9375c6464167172a07578e89ab7487ce2cfa8159a2fdae664563990bf47b"
+  },
+  {
+    "name": "libmp3lame0",
+    "version": "3.100-6build1",
+    "architecture": "amd64",
+    "sha256": "d739e9a3565f98b8b72a9e203a9a537bd1090af6cafb94c98adf8e27f9d3fb94"
+  },
+  {
+    "name": "libmpg123-0t64",
+    "version": "1.32.5-1ubuntu1.1",
+    "architecture": "amd64",
+    "sha256": "bbe32128e3358f141f9f58ef6e76a7bef3e07d09165203665d30fdc27372b418"
+  },
+  {
+    "name": "libncurses6",
+    "version": "6.4+20240113-1ubuntu2.2",
+    "architecture": "amd64",
+    "sha256": "59e8527dfd14473393960bfb7c69566f1ad9d576423421dcb8b8dcdbb3e7fca1"
+  },
+  {
+    "name": "libncursesw6",
+    "version": "6.4+20240113-1ubuntu2.2",
+    "architecture": "amd64",
+    "sha256": "579c9488755d1ddd70f66480cafd2f68776f68314d15d9cf4b5449d0de0fc968"
+  },
+  {
+    "name": "libnettle8t64",
+    "version": "3.9.1-2.2build1.1",
+    "architecture": "amd64",
+    "sha256": "6d97fbc1972633083f08f51ccab433606c97bbceb897c631c66495117ca3406f"
+  },
+  {
+    "name": "libnghttp2-14",
+    "version": "1.59.0-1ubuntu0.5",
+    "architecture": "amd64",
+    "sha256": "6df9ad33bf0962b5a1c290cf463920e5f1ca99a127e0084611faf8ddfa31d3c9"
+  },
+  {
+    "name": "libnghttp2-dev",
+    "version": "1.59.0-1ubuntu0.5",
+    "architecture": "amd64",
+    "sha256": "47f81acc65109430764fa5ccf55a20d36869c4fd6384db54e0e1774d919565ca"
+  },
+  {
+    "name": "libogg0",
+    "version": "1.3.5-3build1",
+    "architecture": "amd64",
+    "sha256": "fbdb2fedbafb02c3f07f2c2ddeb4018b5e94e13462f93fbececdcefc06fe2ac1"
+  },
+  {
+    "name": "libopengl-dev",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "da50e2804e80391e5c3d7f61af70b41ff6d0d20e4862136ceb8828000637c273"
+  },
+  {
+    "name": "libopengl0",
+    "version": "1.7.0-1build1",
+    "architecture": "amd64",
+    "sha256": "da36bd4d30c13b40b697fa8b72cc09d309ff36a5bd9750341ef78492bf3f3966"
+  },
+  {
+    "name": "libopus0",
+    "version": "1.4-1build1",
+    "architecture": "amd64",
+    "sha256": "6d8da32a832e655c9603543b47a0bc90c6f60bdee0c00fe7499bd50acad566cf"
+  },
+  {
+    "name": "liborc-0.4-0t64",
+    "version": "1:0.4.38-1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "a546ca6e237748693596ba469e84a2e0581bc39113abc62b718931df00a4c682"
+  },
+  {
+    "name": "libp11-kit0",
+    "version": "0.25.3-4ubuntu2.2",
+    "architecture": "amd64",
+    "sha256": "e7c58aeac19d89f5f1492dfaa52b8623bcd56edc40983f5243ad56d94f477bf2"
+  },
+  {
+    "name": "libpam-modules-bin",
+    "version": "1.5.3-5ubuntu5.7",
+    "architecture": "amd64",
+    "sha256": "e6753b038042cd007843cbc79a81e732d82d0d2415bcf78ff2120c50b5e54f82"
+  },
+  {
+    "name": "libpam-modules",
+    "version": "1.5.3-5ubuntu5.7",
+    "architecture": "amd64",
+    "sha256": "c8e86ef52e3a743dc67d90f4c6654f7f529deafa6a523fe9076e809785aeea18"
+  },
+  {
+    "name": "libpam-runtime",
+    "version": "1.5.3-5ubuntu5.7",
+    "architecture": "all",
+    "sha256": "879a23df25b1ba28801c9caf73f1ac36724bdff9834b5a0db7d0ac5ba6f8e191"
+  },
+  {
+    "name": "libpam-systemd",
+    "version": "255.4-1ubuntu8.19",
+    "architecture": "amd64",
+    "sha256": "13502b9312806056236adc9dee09be60f2d4cb47582a8f48d9389ad0848f551e"
+  },
+  {
+    "name": "libpam0g",
+    "version": "1.5.3-5ubuntu5.7",
+    "architecture": "amd64",
+    "sha256": "1d7f54e77f0455ab5e607cd5e78b576801d8efdc66115e02cf3c6e708d093667"
+  },
+  {
+    "name": "libpango-1.0-0",
+    "version": "1.52.1+ds-1ubuntu0.24.04.1",
+    "architecture": "amd64",
+    "sha256": "8f42990a2ca78b9e85f192543ad82e712b2885aa02dd470f074fccaf7e40ce0d"
+  },
+  {
+    "name": "libpango1.0-dev",
+    "version": "1.52.1+ds-1ubuntu0.24.04.1",
+    "architecture": "amd64",
+    "sha256": "c4c8316f63164997794fa3adf446421c5b4401d1d24aa662e35d9d25888838f0"
+  },
+  {
+    "name": "libpangocairo-1.0-0",
+    "version": "1.52.1+ds-1ubuntu0.24.04.1",
+    "architecture": "amd64",
+    "sha256": "371754dea09aca832437e07cb34572ca8f8b7f40ca9b846644ed9415775938d7"
+  },
+  {
+    "name": "libpangoft2-1.0-0",
+    "version": "1.52.1+ds-1ubuntu0.24.04.1",
+    "architecture": "amd64",
+    "sha256": "6431b069467e22849068f8df621246b2a6082a5067ade316fb7e194b33e8e9a6"
+  },
+  {
+    "name": "libpangoxft-1.0-0",
+    "version": "1.52.1+ds-1ubuntu0.24.04.1",
+    "architecture": "amd64",
+    "sha256": "089a1dd662c4e7c1bc4852455cc590f13862d14206a6c29395cd04fe3450eb3d"
+  },
+  {
+    "name": "libpciaccess0",
+    "version": "0.17-3ubuntu0.24.04.3",
+    "architecture": "amd64",
+    "sha256": "87a3b1c2a09f54d229e5e1f5424adc806e8f99bbb8aa8c8dea114b727f7a5a96"
+  },
+  {
+    "name": "libpcre2-16-0",
+    "version": "10.42-4ubuntu2.2",
+    "architecture": "amd64",
+    "sha256": "a6365e17d88d5fb6223fe2b8cb4c8c65425aeac056e1a212a0151c95e83edf38"
+  },
+  {
+    "name": "libpcre2-32-0",
+    "version": "10.42-4ubuntu2.2",
+    "architecture": "amd64",
+    "sha256": "8415cabfaad4fce8633538d93f81f22ee1cef7b74dd7b323741424d17b10d898"
+  },
+  {
+    "name": "libpcre2-8-0",
+    "version": "10.42-4ubuntu2.2",
+    "architecture": "amd64",
+    "sha256": "f41da7cb7e979d6b037ea92650c72ec8ec532ec3c93aa8d5b997207de56695ea"
+  },
+  {
+    "name": "libpcre2-dev",
+    "version": "10.42-4ubuntu2.2",
+    "architecture": "amd64",
+    "sha256": "572714fe3fbe1b49ffb4c5a483223c663a51948e0d8590add1620917326f3d21"
+  },
+  {
+    "name": "libpcre2-posix3",
+    "version": "10.42-4ubuntu2.2",
+    "architecture": "amd64",
+    "sha256": "90e4f67c2ce096716520ce190d7ae642714ddf692947bbe66e26272ace3cdf8d"
+  },
+  {
+    "name": "libpixman-1-0",
+    "version": "0.42.2-1build1",
+    "architecture": "amd64",
+    "sha256": "d9c2931c4c424615eeab9dd5ae08bfc608b84e803c1d3ccddf319270db213421"
+  },
+  {
+    "name": "libpixman-1-dev",
+    "version": "0.42.2-1build1",
+    "architecture": "amd64",
+    "sha256": "e2e8dca700dfa69f8b5f80df5ba5db2090b0cd5cd497a4351e82f5ada5dc94e8"
+  },
+  {
+    "name": "libpkgconf3",
+    "version": "1.8.1-2build1",
+    "architecture": "amd64",
+    "sha256": "fc3a57e8f931ec06cb7c51acc56878f1fec247ff02a7adcab26905c2faeb2792"
+  },
+  {
+    "name": "libpng-dev",
+    "version": "1.6.43-5ubuntu0.7",
+    "architecture": "amd64",
+    "sha256": "db0d4bc0054ae0061524d009f75bd4409b10f596274f3a9aa07d5e3212812263"
+  },
+  {
+    "name": "libpng16-16t64",
+    "version": "1.6.43-5ubuntu0.7",
+    "architecture": "amd64",
+    "sha256": "863d6abb089b2820ceba98e6b18f06eaacc55f9b05827001e7b4021a9a7b246c"
+  },
+  {
+    "name": "libproc2-0",
+    "version": "2:4.0.4-4ubuntu3.3",
+    "architecture": "amd64",
+    "sha256": "8a73e2656ddcdb078e06e20abb5a92b182145e12376a9a9282db8374da34d228"
+  },
+  {
+    "name": "libproxy1v5",
+    "version": "0.5.4-4build1",
+    "architecture": "amd64",
+    "sha256": "4fa847fdf40dfaf198d94b1534bbc616410647dd917bca95bd28aba79d3796ba"
+  },
+  {
+    "name": "libpsl-dev",
+    "version": "0.21.2-1.1build1",
+    "architecture": "amd64",
+    "sha256": "e2193234ed6300dbfcdd0635e0e0f69e05b3d3b0b6d00db8115cadfafef86ed0"
+  },
+  {
+    "name": "libpsl5t64",
+    "version": "0.21.2-1.1build1",
+    "architecture": "amd64",
+    "sha256": "a6c85d1303ae90b6a3209d73c4f047f82c27cdc963c48adfd95dd7abca64f039"
+  },
+  {
+    "name": "libpthread-stubs0-dev",
+    "version": "0.4-1build3",
+    "architecture": "amd64",
+    "sha256": "b8f278da7b1907d3014c01f9bc89748208a8cd3b770f0f55f1528afcc98dc6c0"
+  },
+  {
+    "name": "libpulse0",
+    "version": "1:16.1+dfsg1-2ubuntu10.1",
+    "architecture": "amd64",
+    "sha256": "b8d52aa6c2f74ae99e749c9f98d6ad2dbf924fd422371ac469725245cdd919fc"
+  },
+  {
+    "name": "libpython3-stdlib",
+    "version": "3.12.3-0ubuntu2.1",
+    "architecture": "amd64",
+    "sha256": "57ebb378c59d2f9ef479bee0abc933c560878cc10e2c3af8e05d6fdb2ed63da4"
+  },
+  {
+    "name": "libpython3.12-minimal",
+    "version": "3.12.3-1ubuntu0.19",
+    "architecture": "amd64",
+    "sha256": "f2dbc60ff8cbc3a6b956c0b2f5c43cc5138294e3859ad435dd926bb2064b0a2f"
+  },
+  {
+    "name": "libpython3.12-stdlib",
+    "version": "3.12.3-1ubuntu0.19",
+    "architecture": "amd64",
+    "sha256": "0c5aba8692e8c0367f0a9fa3ac47715771f078e6c82e4da1e8813fa4968958f4"
+  },
+  {
+    "name": "libraw1394-11",
+    "version": "2.1.2-2build3",
+    "architecture": "amd64",
+    "sha256": "0a6c9d979bd0301175340546a832c6dd4e94164eff9c4bcabcae97fb0dcf215b"
+  },
+  {
+    "name": "libreadline8t64",
+    "version": "8.2-4build1",
+    "architecture": "amd64",
+    "sha256": "563977a16df03b611f5239cc1e9a0426e86479fcc616b5c9e200ea32063119e5"
+  },
+  {
+    "name": "librsvg2-2",
+    "version": "2.58.0+dfsg-1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "47aa51a12ecc102b6dc867fe34319fcf6fa590c44bd8a3e22a2c473f3b8dd875"
+  },
+  {
+    "name": "librsvg2-common",
+    "version": "2.58.0+dfsg-1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "e9d3f20d5113d4b4cbeb2834d15d2bdc4b5bacb0767b743380e7afcd91ec7415"
+  },
+  {
+    "name": "librsvg2-dev",
+    "version": "2.58.0+dfsg-1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "f43b8598d25457adeef204a1c7027fb9b33413bf9b8a7ddec10a35482fd8690e"
+  },
+  {
+    "name": "librtmp1",
+    "version": "2.4+20151223.gitfa8646d.1-2build7",
+    "architecture": "amd64",
+    "sha256": "967a39dbc14236d1580ede01d80fd78444668572e716734e1ac66c175052594e"
+  },
+  {
+    "name": "libsasl2-2",
+    "version": "2.1.28+dfsg1-5ubuntu3.2",
+    "architecture": "amd64",
+    "sha256": "6e9e95a9ff7b71109f059d0521663b6057e588409d76953e964276a82e06c8cb"
+  },
+  {
+    "name": "libsasl2-modules-db",
+    "version": "2.1.28+dfsg1-5ubuntu3.2",
+    "architecture": "amd64",
+    "sha256": "1c45409d23646a2526f88ac894e415ea8a111e967a0f4904632b66262b3bb536"
+  },
+  {
+    "name": "libseccomp2",
+    "version": "2.5.5-1ubuntu3.1",
+    "architecture": "amd64",
+    "sha256": "33fc96f1e008d27c042a3db9bcd16f7f4d49e866f7a3141b758a799328dbdc3f"
+  },
+  {
+    "name": "libsecret-1-0",
+    "version": "0.21.4-1build3",
+    "architecture": "amd64",
+    "sha256": "7d7263ffc92c33042328f99c93433a846e8d9e549876dab18ba18606e6541ecd"
+  },
+  {
+    "name": "libsecret-common",
+    "version": "0.21.4-1build3",
+    "architecture": "all",
+    "sha256": "41866e9026e451fd25a4cbe887fa56c43219f9f3eda88d1831452ba6d6b8bb5b"
+  },
+  {
+    "name": "libselinux1-dev",
+    "version": "3.5-2ubuntu2.1",
+    "architecture": "amd64",
+    "sha256": "2cc37cb9251f49a11f9c34bc8605c2aace8ded76f50b951ad28ded42d6ab3f68"
+  },
+  {
+    "name": "libselinux1",
+    "version": "3.5-2ubuntu2.1",
+    "architecture": "amd64",
+    "sha256": "6abaa6c26f46ef17764c4a753e0e84de1cdadde5634fd2987621fdc617988d19"
+  },
+  {
+    "name": "libsemanage-common",
+    "version": "3.5-1build5",
+    "architecture": "all",
+    "sha256": "e10cd93f0b6941566de04b860b723df57ca3fe4a9255a73b2be0d1dc7df2850e"
+  },
+  {
+    "name": "libsemanage2",
+    "version": "3.5-1build5",
+    "architecture": "amd64",
+    "sha256": "56102dcbd410416d03c5ffb80958f54ac63936f4d9eb3f6a98964e680a82ce37"
+  },
+  {
+    "name": "libsensors-config",
+    "version": "1:3.6.0-9build1",
+    "architecture": "all",
+    "sha256": "148103a436fd273dabfe0fe41dc54873df46227b59b2c7ac7339d7e2ddfd033b"
+  },
+  {
+    "name": "libsensors5",
+    "version": "1:3.6.0-9build1",
+    "architecture": "amd64",
+    "sha256": "515ed1fbe2bc99926c44fe10b1beb9c3510068c344adda334303098d669ba1e5"
+  },
+  {
+    "name": "libsepol-dev",
+    "version": "3.5-2build1",
+    "architecture": "amd64",
+    "sha256": "85e47c1d7bcccbc059ea99d4c379659236f63b1716af8d796072875d418402bf"
+  },
+  {
+    "name": "libsepol2",
+    "version": "3.5-2build1",
+    "architecture": "amd64",
+    "sha256": "47272bab0c2fcc350431f9a8ae63afc49ce6d7e71e63c914639fbda6b1ca9f6a"
+  },
+  {
+    "name": "libsharpyuv-dev",
+    "version": "1.3.2-0.4build3",
+    "architecture": "amd64",
+    "sha256": "50fd7a62a400cecd8fb69839eb4713361ac5d7ad6d6dfdcd8d0e922823151952"
+  },
+  {
+    "name": "libsharpyuv0",
+    "version": "1.3.2-0.4build3",
+    "architecture": "amd64",
+    "sha256": "4e1763494e5b9d34192313aa88e38201fc67b3f13ea96ca268d26401a3002791"
+  },
+  {
+    "name": "libshout3",
+    "version": "2.4.6-1build2",
+    "architecture": "amd64",
+    "sha256": "b99146a88b414c828285435e10cb39e6ab10b299182b42c85727e2e8ec0eb156"
+  },
+  {
+    "name": "libslang2",
+    "version": "2.3.3-3ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "d4da4d8eabcd9d5acf5be877a2b743e7af5a7878dd2e9b6156cf26800cce3376"
+  },
+  {
+    "name": "libsm-dev",
+    "version": "2:1.2.3-1build3",
+    "architecture": "amd64",
+    "sha256": "cf0b806cb768eccdfd00419d35913e24e6bcf62bc60fced16e811384f1637eed"
+  },
+  {
+    "name": "libsm6",
+    "version": "2:1.2.3-1build3",
+    "architecture": "amd64",
+    "sha256": "1d27ebc381b499075a28c504be4d7d424c63b6866354736ac7f8d25813860cdf"
+  },
+  {
+    "name": "libsmartcols1",
+    "version": "2.39.3-9ubuntu6.7",
+    "architecture": "amd64",
+    "sha256": "d14cc8058ed0a3722294ea14019ac079b7040ab9e160bd67cb5cd04f2fd7d3ad"
+  },
+  {
+    "name": "libsndfile1",
+    "version": "1.2.2-1ubuntu5.24.04.3",
+    "architecture": "amd64",
+    "sha256": "ee0d03d217e5478154c559938160363dbc27218d69570c2b1954bc4c283d4f63"
+  },
+  {
+    "name": "libsoup-3.0-0",
+    "version": "3.4.4-5ubuntu0.11",
+    "architecture": "amd64",
+    "sha256": "9064c04e9cf76539b8d9e47a06ef0c7cdbed201e83c9d2f8a390498e07115a84"
+  },
+  {
+    "name": "libsoup-3.0-common",
+    "version": "3.4.4-5ubuntu0.11",
+    "architecture": "all",
+    "sha256": "69a9d7f10bfb61dbb1e8a299b77d9a3a5cff90d71dcad313b764e56efea1278f"
+  },
+  {
+    "name": "libsoup-3.0-dev",
+    "version": "3.4.4-5ubuntu0.11",
+    "architecture": "amd64",
+    "sha256": "c058d05f3ef6b69b28dfbf581522ea129a36b1942e226cb5a3287438d8db79dd"
+  },
+  {
+    "name": "libspeex1",
+    "version": "1.2.1-2ubuntu2.24.04.2",
+    "architecture": "amd64",
+    "sha256": "c9d8ed919facdac5f81664945a3437fd20bc4fcea3c45b51831e947405be2277"
+  },
+  {
+    "name": "libsqlite3-0",
+    "version": "3.45.1-1ubuntu2.12",
+    "architecture": "amd64",
+    "sha256": "37f8c86a04ede6f07344b78c1d8f49c5af06ceafd74f92f35e9db9275bef9ea4"
+  },
+  {
+    "name": "libsqlite3-dev",
+    "version": "3.45.1-1ubuntu2.12",
+    "architecture": "amd64",
+    "sha256": "64062a6050a3f00902d6e4289f81ccc602343c71757a4ee5a60f438f8e3e292d"
+  },
+  {
+    "name": "libssh-4",
+    "version": "0.10.6-2ubuntu0.6",
+    "architecture": "amd64",
+    "sha256": "f9b019abe7ccae2d618108305f2f14eec8e52377623cbee1bcb11494a93156e2"
+  },
+  {
+    "name": "libssl3t64",
+    "version": "3.0.13-0ubuntu3.18",
+    "architecture": "amd64",
+    "sha256": "c2c941886904b537c1ce781eb0f6a4ff212c57daa699a1c721863693422049b9"
+  },
+  {
+    "name": "libstdc++6",
+    "version": "14.2.0-4ubuntu2~24.04.2",
+    "architecture": "amd64",
+    "sha256": "6bbdae98df0b6ecaa52f552a6c09669f9b36421fa7f1062b364b08eef4caf82d"
+  },
+  {
+    "name": "libsysprof-capture-4-dev",
+    "version": "46.0-1build1",
+    "architecture": "amd64",
+    "sha256": "62b040ead6d4522339b4e3d6534e678d5b82b827ffa4364e7dd7892d8d33fb9d"
+  },
+  {
+    "name": "libsystemd-shared",
+    "version": "255.4-1ubuntu8.19",
+    "architecture": "amd64",
+    "sha256": "f1da40ee32321000740cabe5cb4fe339350b8e83f2e98d0568695011fd4ec3eb"
+  },
+  {
+    "name": "libsystemd0",
+    "version": "255.4-1ubuntu8.19",
+    "architecture": "amd64",
+    "sha256": "341983d7034366a9c2f34c2288805404802f2011032ffcdbcadb3194edbf161e"
+  },
+  {
+    "name": "libtag1v5-vanilla",
+    "version": "1.13.1-1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "866f1217d599c6c0a12700fe0b913073f82677a3feb7be80ac2a6420930454d8"
+  },
+  {
+    "name": "libtag1v5",
+    "version": "1.13.1-1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "f3696fd01181b7629fdc5fe79a963dc1407c162f142e7897162c0a1b55ab1c0f"
+  },
+  {
+    "name": "libtasn1-6",
+    "version": "4.19.0-3ubuntu0.24.04.2",
+    "architecture": "amd64",
+    "sha256": "f82c9ad142f952ea523bda5bfca7bb0802af3a50b8c0f0dd9ec18cdfa104bde7"
+  },
+  {
+    "name": "libtext-iconv-perl",
+    "version": "1.7-8build3",
+    "architecture": "amd64",
+    "sha256": "b5f873b2d90987a112107a17d0f91aa3234a16b78a0d48fd7b557a85c5606e08"
+  },
+  {
+    "name": "libthai-data",
+    "version": "0.1.29-2build1",
+    "architecture": "all",
+    "sha256": "6035d4a714290b97816bed7f3bf64921c6358ddb84d1dacdddccdc1cf39bffb7"
+  },
+  {
+    "name": "libthai-dev",
+    "version": "0.1.29-2build1",
+    "architecture": "amd64",
+    "sha256": "8d9a8c0fb6de5f7bdd798e2e6760c9768f1fbfbbc8f589e3fcfd5a1b0b8af05d"
+  },
+  {
+    "name": "libthai0",
+    "version": "0.1.29-2build1",
+    "architecture": "amd64",
+    "sha256": "5ada7045c5f84a4b774e6449151800aa6470e8d01dc9d6124ef4a44ae6af5508"
+  },
+  {
+    "name": "libtheora0",
+    "version": "1.1.1+dfsg.1-16.1build3",
+    "architecture": "amd64",
+    "sha256": "8514bf3bb1496516b3bd0b2a5fc3ac9ea061e36360dcdfde52d51fa01c437b05"
+  },
+  {
+    "name": "libtiff-dev",
+    "version": "4.5.1+git230720-4ubuntu2.7",
+    "architecture": "amd64",
+    "sha256": "493108f132935d5fc784c6b734b714c9598982f4575e999854e7efa1c9ab4bd3"
+  },
+  {
+    "name": "libtiff6",
+    "version": "4.5.1+git230720-4ubuntu2.7",
+    "architecture": "amd64",
+    "sha256": "dfe7b0f947c08295b57fb8115dac4a322ae738b9680fa522eacb216399ef0ade"
+  },
+  {
+    "name": "libtiffxx6",
+    "version": "4.5.1+git230720-4ubuntu2.7",
+    "architecture": "amd64",
+    "sha256": "2bde56fb98742b006cfda3bb7d23fd09329f5e283e831a5f585f152274035b6d"
+  },
+  {
+    "name": "libtinfo6",
+    "version": "6.4+20240113-1ubuntu2.2",
+    "architecture": "amd64",
+    "sha256": "b67a6df2bdab61d273eabebd208bb6a3fb12618a390a067e1ee305a409ff03d9"
+  },
+  {
+    "name": "libtwolame0",
+    "version": "0.4.0-2build3",
+    "architecture": "amd64",
+    "sha256": "0dc3f4ae19623d92eb2c7a131737355cc385047fb8891a6ae380e4884e3442c0"
+  },
+  {
+    "name": "libudev1",
+    "version": "255.4-1ubuntu8.19",
+    "architecture": "amd64",
+    "sha256": "bab9dc308d71f6a5d7b91a50503ff3de70d49bcdad5e3aacfcbf951c88bb9260"
+  },
+  {
+    "name": "libunistring5",
+    "version": "1.1-2build1.1",
+    "architecture": "amd64",
+    "sha256": "203d7657b5f54633fba1a9c9b784d556ef83c9f6787b3185ba55a88e07b865a3"
+  },
+  {
+    "name": "libunwind8",
+    "version": "1.6.2-3build1.1",
+    "architecture": "amd64",
+    "sha256": "825cb8724bb6b3389587e30c03ab3381f56a2422cafe3b1945f37e055c65e942"
+  },
+  {
+    "name": "libuuid1",
+    "version": "2.39.3-9ubuntu6.7",
+    "architecture": "amd64",
+    "sha256": "43c6f2ea80e8042f0635ba60e1d0aae78e83a07388ac6258befc938d492379a0"
+  },
+  {
+    "name": "libv4l-0t64",
+    "version": "1.26.1-4build3",
+    "architecture": "amd64",
+    "sha256": "0cafac8bb1fca1ae042cd11d40e06412a8958e1a6faf268df421f4762989a6d9"
+  },
+  {
+    "name": "libv4lconvert0t64",
+    "version": "1.26.1-4build3",
+    "architecture": "amd64",
+    "sha256": "67811cffddbf1e601f5630d733455a26c1cadb6bc28795e5b673be82b55113b4"
+  },
+  {
+    "name": "libvisual-0.4-0",
+    "version": "0.4.2-2build1",
+    "architecture": "amd64",
+    "sha256": "2d64a0df6994e18d4fa21af12acce6f09db69c437ac972c622c7801fe858419f"
+  },
+  {
+    "name": "libvorbis0a",
+    "version": "1.3.7-1build3",
+    "architecture": "amd64",
+    "sha256": "d704ac0a5dd7a9797a2f2dc86fc8333c9973023b98b3510dcd2f1cc00da3624d"
+  },
+  {
+    "name": "libvorbisenc2",
+    "version": "1.3.7-1build3",
+    "architecture": "amd64",
+    "sha256": "866c561fe81d4430a48c820f4e62f3cd138f4c8c7664f9203f02c1ced2eb55d4"
+  },
+  {
+    "name": "libvpx9",
+    "version": "1.14.0-1ubuntu2.3",
+    "architecture": "amd64",
+    "sha256": "a8555944c01f7308f3436b6f109328ebe680969e72066eab0a1f4c82a95e1740"
+  },
+  {
+    "name": "libvulkan1",
+    "version": "1.3.275.0-1build1",
+    "architecture": "amd64",
+    "sha256": "ccf4fe8f4461442f27ea2494c7ae650b60bd396fec2688b0c44a27d66a222f74"
+  },
+  {
+    "name": "libwavpack1",
+    "version": "5.6.0-1build1",
+    "architecture": "amd64",
+    "sha256": "20b3bf66bdeac236db7255139d8fd2460bca90ddb9155fa30411fb05b6dfd4ec"
+  },
+  {
+    "name": "libwayland-bin",
+    "version": "1.22.0-2.1build1",
+    "architecture": "amd64",
+    "sha256": "9562788fd1d795f703bac4c50187b08071521d58c113b18d598df82e0ebe7ff6"
+  },
+  {
+    "name": "libwayland-client0",
+    "version": "1.22.0-2.1build1",
+    "architecture": "amd64",
+    "sha256": "6af0aed41d75149bea22fa468f01eb058ffe3e35ef07ff2f13fb88a90387881d"
+  },
+  {
+    "name": "libwayland-cursor0",
+    "version": "1.22.0-2.1build1",
+    "architecture": "amd64",
+    "sha256": "29c20da27e8e37c984cf0518635c11cd0441f4cb6a2919a9f6eee1809171d327"
+  },
+  {
+    "name": "libwayland-dev",
+    "version": "1.22.0-2.1build1",
+    "architecture": "amd64",
+    "sha256": "7e03d8f017d364c7e08d3e294f53ec993e9ffd71e4975cbad11ad07f55047ebe"
+  },
+  {
+    "name": "libwayland-egl1",
+    "version": "1.22.0-2.1build1",
+    "architecture": "amd64",
+    "sha256": "76cd17d2776428e0a0551b8f8fd954eeb3d39ca8ed2f88a38a5e4ce3ce3b2f16"
+  },
+  {
+    "name": "libwayland-server0",
+    "version": "1.22.0-2.1build1",
+    "architecture": "amd64",
+    "sha256": "edbfa4b6857691ae922cc768a753fab230eee9e956aa2ce4f2eaa8d9ad777dca"
+  },
+  {
+    "name": "libwebkit2gtk-4.1-0",
+    "version": "2.52.6-0ubuntu0.24.04.2",
+    "architecture": "amd64",
+    "sha256": "0f0278776be4250283a2120e849f9d0d856d5f3e45e886e2ced92fa93f58a969"
+  },
+  {
+    "name": "libwebkit2gtk-4.1-dev",
+    "version": "2.52.6-0ubuntu0.24.04.2",
+    "architecture": "amd64",
+    "sha256": "5b50ac16e4478ead2a4573cb212e07b30cd008a008e4c40842a91e5b344ab5d0"
+  },
+  {
+    "name": "libwebp-dev",
+    "version": "1.3.2-0.4build3",
+    "architecture": "amd64",
+    "sha256": "7ba3a6f29d2656b89d5600322c959d6bc7841f1a88e1fa2770c60d639379effe"
+  },
+  {
+    "name": "libwebp7",
+    "version": "1.3.2-0.4build3",
+    "architecture": "amd64",
+    "sha256": "c86f6439f0bbc531f7199794654231f3b29327d6585958511b958795d51c2484"
+  },
+  {
+    "name": "libwebpdecoder3",
+    "version": "1.3.2-0.4build3",
+    "architecture": "amd64",
+    "sha256": "b1fa298b942141acec1cf14ef70870dd43393ba28c4409c8badb6ad681753548"
+  },
+  {
+    "name": "libwebpdemux2",
+    "version": "1.3.2-0.4build3",
+    "architecture": "amd64",
+    "sha256": "15e98f127e1fdbf0889cf4b2f5604b60a6da0b988f20bf34731c9a2307d490d6"
+  },
+  {
+    "name": "libwebpmux3",
+    "version": "1.3.2-0.4build3",
+    "architecture": "amd64",
+    "sha256": "0dd0f2de0fbbda7239209332ddfe512f4383d0489dd3f9fb25398f58c1621724"
+  },
+  {
+    "name": "libx11-6",
+    "version": "2:1.8.7-1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "9102f73477081a9a57994c80587ca9760341f644ed51bdfa46f2248083d418b3"
+  },
+  {
+    "name": "libx11-data",
+    "version": "2:1.8.7-1ubuntu0.1",
+    "architecture": "all",
+    "sha256": "5cb70f7a8e7178e0bae4fd49eee49feaed623d2d821caf6ea5862b66f9e9630b"
+  },
+  {
+    "name": "libx11-dev",
+    "version": "2:1.8.7-1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "467e28dafc2a51a59bf8615325e2e6bd42da63d3e346580a5baf14fdfde8a8e1"
+  },
+  {
+    "name": "libx11-xcb1",
+    "version": "2:1.8.7-1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "5ce7093e58aaaf753ed0904351a4e07f209e0c282ee8ef4f5f7988d0b40dccc1"
+  },
+  {
+    "name": "libxau-dev",
+    "version": "1:1.0.9-1build6",
+    "architecture": "amd64",
+    "sha256": "46783c6af2d87c06394d55dfaa21dac07396f13cfc5ea6afbd9313ab49fc0e50"
+  },
+  {
+    "name": "libxau6",
+    "version": "1:1.0.9-1build6",
+    "architecture": "amd64",
+    "sha256": "e40d29f1d1a62393bacaedebe0da3d9006084152a9f7e5e029293f08ce1c5c80"
+  },
+  {
+    "name": "libxcb-dri3-0",
+    "version": "1.15-1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "3d3d0e95e56ae16010a84883196b8153cba62d6831f9aaee2a68c46f20c7c004"
+  },
+  {
+    "name": "libxcb-glx0",
+    "version": "1.15-1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "d07cde26c70fe92df7c327928371e495cc4570fed2d6518758a5db5715cb34c1"
+  },
+  {
+    "name": "libxcb-present0",
+    "version": "1.15-1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "2e36e6557e87dbfd64df3143cbf81a4f75c3447501a545b4730511d228b0dd17"
+  },
+  {
+    "name": "libxcb-randr0",
+    "version": "1.15-1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "b5cb519823a05a617b543dc9b6a9289b7648b20048244abe021caa706309835a"
+  },
+  {
+    "name": "libxcb-render0-dev",
+    "version": "1.15-1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "73eebcba4a6366cd3b1088f7c1f36d136cfbb3d5f396a2955f3929c6f3a995cc"
+  },
+  {
+    "name": "libxcb-render0",
+    "version": "1.15-1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "7d83a0668b1a693b5ea2e496206e8371fb6beda4c54a2b4b3902005915c272c5"
+  },
+  {
+    "name": "libxcb-shm0-dev",
+    "version": "1.15-1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "e1417055e2b1c252180288f016b67470e33228c00cdc9f841eaca0fe21204c23"
+  },
+  {
+    "name": "libxcb-shm0",
+    "version": "1.15-1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "229d1280d459f1ba44c22939d3f9b61d9d20932d9a646b3fe4ce50be4cdf2325"
+  },
+  {
+    "name": "libxcb-sync1",
+    "version": "1.15-1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "14286795a258593259923619073e50c15345673befae2733f7b0577b07359aa8"
+  },
+  {
+    "name": "libxcb-xfixes0",
+    "version": "1.15-1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "0b2ab64af92a71e3d1a35e3c819880ee28d04bfac81360df68ae8d8e9663ebd2"
+  },
+  {
+    "name": "libxcb1-dev",
+    "version": "1.15-1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "1bafe3432feafc9e57f858721da524dfb3ee1f6fc4ef6b0c73023e79eadb9c28"
+  },
+  {
+    "name": "libxcb1",
+    "version": "1.15-1ubuntu2",
+    "architecture": "amd64",
+    "sha256": "e1c6611d11ad7398326f1bf028afc34c3b14c51d917a3426b966ed4b9687fa58"
+  },
+  {
+    "name": "libxcomposite-dev",
+    "version": "1:0.4.5-1build3",
+    "architecture": "amd64",
+    "sha256": "5d149d3b08d4f74379f3b914ec78aa7b6a8f91e3c1f5fdc6ddba4c06a19c6cf9"
+  },
+  {
+    "name": "libxcomposite1",
+    "version": "1:0.4.5-1build3",
+    "architecture": "amd64",
+    "sha256": "a12d5d9ae70b798cbbf284080eae32b87367561fc9c24492f641b8860ac0f308"
+  },
+  {
+    "name": "libxcursor-dev",
+    "version": "1:1.2.1-1build1",
+    "architecture": "amd64",
+    "sha256": "f49821ee3023c74dd5a612881d44bcc0ed4f08723124e7e56b57ad615e8e240e"
+  },
+  {
+    "name": "libxcursor1",
+    "version": "1:1.2.1-1build1",
+    "architecture": "amd64",
+    "sha256": "1a4beee621454e42fe0d2f4e1633611126e43d891f0aec28e4a06744f6e9f04d"
+  },
+  {
+    "name": "libxdamage-dev",
+    "version": "1:1.1.6-1build1",
+    "architecture": "amd64",
+    "sha256": "63067acaa7248dd46e67496154a030f38c86aa1cc192116265a8039c358ee20a"
+  },
+  {
+    "name": "libxdamage1",
+    "version": "1:1.1.6-1build1",
+    "architecture": "amd64",
+    "sha256": "6891faf325e996ebd28ef53ebb9c043dc96f67327500490affc3e89d366d35ed"
+  },
+  {
+    "name": "libxdmcp-dev",
+    "version": "1:1.1.3-0ubuntu6",
+    "architecture": "amd64",
+    "sha256": "ba2f2230b391c292f5f399d6e04d48181be6b3100556f7870591ca95c9d00667"
+  },
+  {
+    "name": "libxdmcp6",
+    "version": "1:1.1.3-0ubuntu6",
+    "architecture": "amd64",
+    "sha256": "bcd336fce11ce2a45f34d0f95e6980af22529f22147e8f98c156e5cee8ee42bb"
+  },
+  {
+    "name": "libxdo-dev",
+    "version": "1:3.20160805.1-5build1",
+    "architecture": "amd64",
+    "sha256": "a69a2d9413791eec512a052570182bd515f75e52c7cf79f68b094580d85fb45c"
+  },
+  {
+    "name": "libxdo3",
+    "version": "1:3.20160805.1-5build1",
+    "architecture": "amd64",
+    "sha256": "3506c2824a74255439813f824a1629387452d52c6efd6d7916b8b54e458175e8"
+  },
+  {
+    "name": "libxext-dev",
+    "version": "2:1.3.4-1build2",
+    "architecture": "amd64",
+    "sha256": "b5bdb6724f228cb8eee8cf39cbbe1289dd3f8f06dd022748312df7844c94dcf2"
+  },
+  {
+    "name": "libxext6",
+    "version": "2:1.3.4-1build2",
+    "architecture": "amd64",
+    "sha256": "45783969a9ece9d7b7b733b8c60981584c53c6bc5ee3b42d295d2f80d1285679"
+  },
+  {
+    "name": "libxfixes-dev",
+    "version": "1:6.0.0-2build1",
+    "architecture": "amd64",
+    "sha256": "069723527566ef0fc12738f63b789110c211b85bf96c3dbe9a94d9e77f5c479b"
+  },
+  {
+    "name": "libxfixes3",
+    "version": "1:6.0.0-2build1",
+    "architecture": "amd64",
+    "sha256": "0ee1015cccd063249e01c0cd0bf45f513c8ac9a1e5e485070c12e69192455e4a"
+  },
+  {
+    "name": "libxft-dev",
+    "version": "2.3.6-1build1",
+    "architecture": "amd64",
+    "sha256": "c50b6489d22037e8e602fcf3b14c4b36b689923c1d0171eafbcae88426d1c3a9"
+  },
+  {
+    "name": "libxft2",
+    "version": "2.3.6-1build1",
+    "architecture": "amd64",
+    "sha256": "b4f4f3255c0b8773b260c61cbe20ee7c63799cfc0e4e389fa58375dd480b093a"
+  },
+  {
+    "name": "libxi-dev",
+    "version": "2:1.8.1-1ubuntu0.2",
+    "architecture": "amd64",
+    "sha256": "43f2b8f2ac91110b4608ed4f59ef14a37d3246fc0e0e103cce7dc1ea5134747e"
+  },
+  {
+    "name": "libxi6",
+    "version": "2:1.8.1-1ubuntu0.2",
+    "architecture": "amd64",
+    "sha256": "5820219e0392a945ca61fb9ba9ed404ea513b95f7141fd540decc88269dae54a"
+  },
+  {
+    "name": "libxinerama-dev",
+    "version": "2:1.1.4-3build1",
+    "architecture": "amd64",
+    "sha256": "13a73fa50f9c575a04f64c8fa3df590c9ad81f3227a12832fca5caf63c2304b3"
+  },
+  {
+    "name": "libxinerama1",
+    "version": "2:1.1.4-3build1",
+    "architecture": "amd64",
+    "sha256": "c8c93a3efdbb06e314f41bf48af4ca3652e4a3826bab5b9e00887660e619f239"
+  },
+  {
+    "name": "libxkbcommon-dev",
+    "version": "1.6.0-1build1",
+    "architecture": "amd64",
+    "sha256": "e0b2b61efbadc516303d3bf27ee7b397cfbff120a178f938dd6570d5b53bc359"
+  },
+  {
+    "name": "libxkbcommon0",
+    "version": "1.6.0-1build1",
+    "architecture": "amd64",
+    "sha256": "2b9caeb423efb540296a1cb20b872cc630c23908407ecb5c1c787a617622d664"
+  },
+  {
+    "name": "libxml2",
+    "version": "2.9.14+dfsg-1.3ubuntu3.10",
+    "architecture": "amd64",
+    "sha256": "c5a065f85c1e6f605741e365e40cad71c3ceb0e85e2791400bd35b8896e12ad1"
+  },
+  {
+    "name": "libxrandr-dev",
+    "version": "2:1.5.2-2build1",
+    "architecture": "amd64",
+    "sha256": "8c0ee697a9052f36103529ebe4ace096da845e2b517f39d206302f3c7709ec6f"
+  },
+  {
+    "name": "libxrandr2",
+    "version": "2:1.5.2-2build1",
+    "architecture": "amd64",
+    "sha256": "f2955a5e594f5724b58ad241d9231ea191cb36574a0d5e5ca6b661cd41d6256d"
+  },
+  {
+    "name": "libxrender-dev",
+    "version": "1:0.9.10-1.1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "578632df958873db12edfb2769116783c38e6c492d77f71a52a4c8f3bf8d0702"
+  },
+  {
+    "name": "libxrender1",
+    "version": "1:0.9.10-1.1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "6dfbda7f30bc5c77515622aed7b24e44e38a3c6a317d981894ab1eaafe55bd39"
+  },
+  {
+    "name": "libxshmfence1",
+    "version": "1.3-1build5",
+    "architecture": "amd64",
+    "sha256": "bc6de4bfaf9050a8ba83d4bcfb114131b081084a7972c03417f8523d52b5c742"
+  },
+  {
+    "name": "libxslt1.1",
+    "version": "1.1.39-0exp1ubuntu0.24.04.3",
+    "architecture": "amd64",
+    "sha256": "e716daf96ea2526cab92e5cc4708739d5f2f4b89fb76782dfda7f49283eeeb40"
+  },
+  {
+    "name": "libxtst-dev",
+    "version": "2:1.2.3-1.1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "a59f1bb1522be2fde29d6b676b860f66c8af1c4f21e8d677ae112fd9dbdfb538"
+  },
+  {
+    "name": "libxtst6",
+    "version": "2:1.2.3-1.1ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "2340688e034d5dd3f5ec180b1bed32407de16db1679ce85cec3e2d34625f50dd"
+  },
+  {
+    "name": "libxxf86vm1",
+    "version": "1:1.1.4-1build4",
+    "architecture": "amd64",
+    "sha256": "48b2799f52b86505d2bc91dcb1bfa6536545635b9849cb693d274d934116a8da"
+  },
+  {
+    "name": "libzstd-dev",
+    "version": "1.5.5+dfsg2-2ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "9c5d4428904e88e691e82ee4a810161c1ded1037a139b7c4aabeeb6742ad6faa"
+  },
+  {
+    "name": "libzstd1",
+    "version": "1.5.5+dfsg2-2ubuntu0.1",
+    "architecture": "amd64",
+    "sha256": "e1fde746dfc7e66f0606c2d4e2c55c8f1f430f37ac3a634680ba77e73c114bdb"
+  },
+  {
+    "name": "linux-libc-dev",
+    "version": "6.8.0-163.163",
+    "architecture": "amd64",
+    "sha256": "6d0ad16587ae547de7a777b27e41ad0f90e981c36e6cf9b5b99da8714d032834"
+  },
+  {
+    "name": "lsb-base",
+    "version": "11.6",
+    "architecture": "all",
+    "sha256": "08a563e3c1984acdb295f12b77b4ec18d2ccf52fd03280a5bea29e506a3350ee"
+  },
+  {
+    "name": "media-types",
+    "version": "10.1.0",
+    "architecture": "all",
+    "sha256": "31bfb7eec55ab6d34a50ba995150e1498d4cb897714085d8025e330d3b529747"
+  },
+  {
+    "name": "mesa-libgallium",
+    "version": "25.2.8-0ubuntu0.24.04.5",
+    "architecture": "amd64",
+    "sha256": "36a2813f4dc26c713a716a776fab407e49e831706960b19fd7007ef907da38eb"
+  },
+  {
+    "name": "mount",
+    "version": "2.39.3-9ubuntu6.7",
+    "architecture": "amd64",
+    "sha256": "240ce50f6385da193e7d0b622e40b3b780bf2ba1755bf88ee6cf4709a1c53cd7"
+  },
+  {
+    "name": "netbase",
+    "version": "6.4",
+    "architecture": "all",
+    "sha256": "8cdbc9c3dca01e660759bf9d840f72e45ac72faf5d19ca1faecacaf6a60c1a87"
+  },
+  {
+    "name": "pango1.0-tools",
+    "version": "1.52.1+ds-1ubuntu0.24.04.1",
+    "architecture": "amd64",
+    "sha256": "5c51107597ca5b392aa217e8939b3aa5079dfa0dc1513a39e759cd8c798d2842"
+  },
+  {
+    "name": "passwd",
+    "version": "1:4.13+dfsg1-4ubuntu3.4",
+    "architecture": "amd64",
+    "sha256": "58a25490f051a4e0d40407d908d619c60c0dfecf23fa6bc1fb8af3c93227a892"
+  },
+  {
+    "name": "patchelf",
+    "version": "0.18.0-1.1build1",
+    "architecture": "amd64",
+    "sha256": "962a43e33cd56061522554898557a038ccbb8aa4e1e0f421b2d6f6adf1f80c60"
+  },
+  {
+    "name": "perl-base",
+    "version": "5.38.2-3.2ubuntu0.9",
+    "architecture": "amd64",
+    "sha256": "ce5c683479917ff4b70b0b2f772820a80cbe4ac6860a84091d05a4cf5921eba7"
+  },
+  {
+    "name": "pkgconf-bin",
+    "version": "1.8.1-2build1",
+    "architecture": "amd64",
+    "sha256": "7a812f05ee1610154b433e2ad54f6e4163fcbb306b9fb31afe959afb2e5e1545"
+  },
+  {
+    "name": "pkgconf",
+    "version": "1.8.1-2build1",
+    "architecture": "amd64",
+    "sha256": "834a58031069d97d7cfb8b2f5bfd5effc69cecf7f30cc362071875f1f8dc1828"
+  },
+  {
+    "name": "procps",
+    "version": "2:4.0.4-4ubuntu3.3",
+    "architecture": "amd64",
+    "sha256": "08d7baeff0285804178a8ed99b49514f210d38881bd118157cd9e222646c17a5"
+  },
+  {
+    "name": "python3-minimal",
+    "version": "3.12.3-0ubuntu2.1",
+    "architecture": "amd64",
+    "sha256": "9ba5dd55cdcf6121c147dc5cb87403169b5933e3a56da0de57774f2ce819cf06"
+  },
+  {
+    "name": "python3-packaging",
+    "version": "24.0-1",
+    "architecture": "all",
+    "sha256": "decc936e9512c2de78fcf9e8d8459ce58952c40bf8bd1f06e62556d7fe887db6"
+  },
+  {
+    "name": "python3.12-minimal",
+    "version": "3.12.3-1ubuntu0.19",
+    "architecture": "amd64",
+    "sha256": "88a2a37ce8d1d0bbf3a55728ece8c93b79542b9cbcac267a5431d766075498cd"
+  },
+  {
+    "name": "python3.12",
+    "version": "3.12.3-1ubuntu0.19",
+    "architecture": "amd64",
+    "sha256": "c24a9c2ad1185acaaec0850920d8c99c15180bda1d61c7f70144c3533060e5a4"
+  },
+  {
+    "name": "python3",
+    "version": "3.12.3-0ubuntu2.1",
+    "architecture": "amd64",
+    "sha256": "e691b9cc40841c41bbdc50bd794c876cb1b1801306ea27b06e9a1458180df1e9"
+  },
+  {
+    "name": "readline-common",
+    "version": "8.2-4build1",
+    "architecture": "all",
+    "sha256": "879bfd7f8a9bc4c0f7cdc777cdd8bc6de5f8c4a2ac80c060322a1b22f13504bb"
+  },
+  {
+    "name": "rpcsvc-proto",
+    "version": "1.4.2-0ubuntu7",
+    "architecture": "amd64",
+    "sha256": "7eb710fe148d224c159ddec1ceb0ba53ead52a80a6793dcdae1474acf20d8f71"
+  },
+  {
+    "name": "sed",
+    "version": "4.9-2ubuntu0.24.04.1",
+    "architecture": "amd64",
+    "sha256": "5406c0950df2653be3d4acaf9f169c51d30cf4a617b63423e64d2853b0d72b5c"
+  },
+  {
+    "name": "session-migration",
+    "version": "0.3.9build1",
+    "architecture": "amd64",
+    "sha256": "b8be9382fba445a345d8d311240f68d7772deea6a7f6a57c2a04db8492617728"
+  },
+  {
+    "name": "sgml-base",
+    "version": "1.31",
+    "architecture": "all",
+    "sha256": "b112268e2feca483398805e92e29e31b07592ddbc4bb021bd5f8f64f8042ca86"
+  },
+  {
+    "name": "shared-mime-info",
+    "version": "2.4-4",
+    "architecture": "amd64",
+    "sha256": "7a774ea291ab99bfa987866c6b68e825531eeea7c8a732dd47d14cf480453fda"
+  },
+  {
+    "name": "systemd-dev",
+    "version": "255.4-1ubuntu8.19",
+    "architecture": "all",
+    "sha256": "f476e942684b1dc5a17ddfc5f375047bcdfe50f9ef57a43dcd74a18c93906622"
+  },
+  {
+    "name": "systemd-sysv",
+    "version": "255.4-1ubuntu8.19",
+    "architecture": "amd64",
+    "sha256": "c6da1bf58ab2999ffd3d244204c85bdbc0f996e5a2fa4c2b03147d6641c5aac4"
+  },
+  {
+    "name": "systemd",
+    "version": "255.4-1ubuntu8.19",
+    "architecture": "amd64",
+    "sha256": "40d77b8e62d3d2524ca1c4a9dbcfcd946c11ee730d859207d290b988952bcce7"
+  },
+  {
+    "name": "sysvinit-utils",
+    "version": "3.08-6ubuntu3",
+    "architecture": "amd64",
+    "sha256": "03cf5c9c28a5d186fb7f5214e464f831ff28177695cbb61e66083237267a047e"
+  },
+  {
+    "name": "tar",
+    "version": "1.35+dfsg-3ubuntu0.5",
+    "architecture": "amd64",
+    "sha256": "179af9f65a1823b510bd298b4007b7948b339c939e5e2bd48c1d441051c4d8ef"
+  },
+  {
+    "name": "tzdata",
+    "version": "2026f-0ubuntu0.24.04.1",
+    "architecture": "all",
+    "sha256": "9e6592d18ebbe2ac04f931089bb1d01836fc9702eb2514e3ad4a65eac5b50ca3"
+  },
+  {
+    "name": "ubuntu-mono",
+    "version": "24.04-0ubuntu1",
+    "architecture": "all",
+    "sha256": "3a58114f10170b253d2a574db854fa1c4399565888c78f28bbe53ce889894cdb"
+  },
+  {
+    "name": "uuid-dev",
+    "version": "2.39.3-9ubuntu6.7",
+    "architecture": "amd64",
+    "sha256": "38ff39f3068ff67149cc6e1a8dd2361a65cb930b46d38adfaa0928d5d1c1b7d7"
+  },
+  {
+    "name": "wayland-protocols",
+    "version": "1.45-1~ubuntu0.24.04.2",
+    "architecture": "all",
+    "sha256": "e4fa5eb09a9f3eee12a863718badfc51a986cda32e53e37e841b76756e5caebc"
+  },
+  {
+    "name": "x11-common",
+    "version": "1:7.7+23ubuntu3",
+    "architecture": "all",
+    "sha256": "b545fa5196dd7467ba3770d6ce575abcd7941071961ea9f7535a319d9d20fd46"
+  },
+  {
+    "name": "x11proto-dev",
+    "version": "2023.2-1",
+    "architecture": "all",
+    "sha256": "3bf13a2ffb79ecd4014d438936014e5863f79eb59ebf76e8f43356271c90e7ce"
+  },
+  {
+    "name": "xdg-dbus-proxy",
+    "version": "0.1.5-1ubuntu0.3",
+    "architecture": "amd64",
+    "sha256": "526570f52d59eb75f592f20a4bf4dff52f3f8a1e83aa76f5a05aea48072b9efe"
+  },
+  {
+    "name": "xkb-data",
+    "version": "2.41-2ubuntu1.1",
+    "architecture": "all",
+    "sha256": "e99f2a0b4c56cdf35dec489e56b6a8418826cab8ce6306ec6d0bd98e2cd0014a"
+  },
+  {
+    "name": "xml-core",
+    "version": "0.19",
+    "architecture": "all",
+    "sha256": "0775fdd720d5ed81250da73a1d825a863be7a997122ae11077c89db37d82cb6d"
+  },
+  {
+    "name": "xorg-sgml-doctools",
+    "version": "1:1.11-1.1",
+    "architecture": "all",
+    "sha256": "277f662c6d94606c22078f2af82ac1b6e01386d5a4dec6ca7487bca4c5b23c07"
+  },
+  {
+    "name": "xtrans-dev",
+    "version": "1.4.0-1",
+    "architecture": "all",
+    "sha256": "45277c51d5d83db351b61859314b59595c9626ac372fbb2fc0d5542e169d9086"
+  },
+  {
+    "name": "zlib1g-dev",
+    "version": "1:1.3.dfsg-3.1ubuntu2.3",
+    "architecture": "amd64",
+    "sha256": "419902a649e1078f24596cdf31ced9c839519828790f59888056fcdcd58e8a28"
+  },
+  {
+    "name": "zlib1g",
+    "version": "1:1.3.dfsg-3.1ubuntu2.3",
+    "architecture": "amd64",
+    "sha256": "376249c8de139568221dbb242318cc8cb8f02299e3a62b7432948e1754fbddf9"
+  }
+]

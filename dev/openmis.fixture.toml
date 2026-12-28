@@ -1,0 +1,51 @@
+# File-relative example; create/select the explicit owned directories before startup.
+# Service credentials are read
+# through named environment variables and are never committed in this file.
+[installation]
+profile_id = "openbis-7.0.0"
+manifest = "../fixtures/manifests/openbis-7.0.0.json"
+write_admission = false
+
+[http]
+bind = "127.0.0.1:8080"
+active_requests = 128
+file_streams = 16
+request_timeout_seconds = 30
+max_request_bytes = 16777216
+
+[legacy]
+read_url_env = "OPENMIS_LEGACY_READ_DATABASE_URL"
+max_connections = 12
+
+[control]
+url_env = "OPENMIS_CONTROL_DATABASE_URL"
+database_name = "openmis_control"
+max_connections = 8
+
+[worker]
+mutation_url_env = "OPENMIS_WORKER_DATABASE_URL"
+max_connections = 8
+max_concurrent_jobs = 8
+max_pending_jobs = 1024
+max_running_jobs = 64
+lease_seconds = 30
+heartbeat_interval_seconds = 10
+poll_interval_ms = 100
+max_job_seconds = 300
+shutdown_grace_seconds = 30
+
+[storage]
+committed_root = "../artifacts/fixtures/openbis-7.0.0/content"
+state_root = "local/openmis/state"
+cache_root = "local/openmis/cache"
+temporary_root = "local/openmis/temporary"
+staging_root = "local/openmis/staging"
+chunk_bytes = 8388608
+max_payload_buffer_bytes = 16777216
+
+[resources]
+# Set static_assets_root to the packaged UI directory, relative to this file.
+api_base = "/api/v1/"
+login_redirect_path = "/login/callback"
+allow_loopback_http = false
+

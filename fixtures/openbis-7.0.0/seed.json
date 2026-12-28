@@ -1,0 +1,31 @@
+{
+  "profile": "acceptance",
+  "release": "7.0.0",
+  "namespace": "OM_FIXTURE",
+  "seed": 7000,
+  "timestamp": "2026-01-01 12:00:00 +0000",
+  "dataset_kinds": ["PHYSICAL", "CONTAINER", "LINK"],
+  "values": {
+    "VARCHAR": "Unicode ü and spaces",
+    "MULTILINE_VARCHAR": "First line\nSecond line",
+    "INTEGER": 9007199254740993,
+    "REAL": 1.25,
+    "BOOLEAN": true,
+    "TIMESTAMP": "2026-01-01 12:00:00 +0000",
+    "CONTROLLEDVOCABULARY": "ONE",
+    "HYPERLINK": "https://example.invalid/reference",
+    "XML": "<measurement unit=\"K\">273.15</measurement>",
+    "SAMPLE": "@reference_sample",
+    "DATE": "2026-01-01",
+    "JSON": "{\"integer\":9007199254740993,\"nested\":[true,null,\"ü\"]}",
+    "ARRAY_INTEGER": [1, -2, 9007199254740993],
+    "ARRAY_REAL": [1.25, -2.5],
+    "ARRAY_STRING": ["alpha", "ü", "with spaces"],
+    "ARRAY_TIMESTAMP": ["2026-01-01 12:00:00 +0000", "2026-01-02 12:00:00 +0000"]
+  },
+  "required_cases": [
+    "metadata", "values", "placements", "relations", "history", "deletion_restore",
+    "authorization", "protected_types", "dss_files", "afs_files",
+    "unavailable_files", "unchanged_observations"
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "recorded_at": "2026-12-27T23:03:33.897250+00:00",
+  "scope": "Workspace setup and dependency smoke builds only; no application, native compatibility, GUI runtime or performance certification.",
+  "platform": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "os_release": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n"
+  },
+  "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+  "uv": "uv 0.13.7 (x86_64-unknown-linux-gnu)",
+  "python": "3.14.7",
+  "desktop_libraries": {
+    "gtk": "3.24.41",
+    "webkit": "2.52.6",
+    "installation": "workspace-local extracted Ubuntu packages; maintainer scripts not executed",
+    "inventory": "desktop-packages.json"
+  },
+  "dependency_declarations": {
+    "openmis-domain": {
+      "path": "crates/domain"
+    },
+    "openmis-contracts": {
+      "path": "crates/contracts"
+    },
+    "openmis-compatibility": {
+      "path": "crates/compatibility"
+    },
+    "openmis-coordination": {
+      "path": "crates/coordination"
+    },
+    "axum": "=0.8.9",
+    "tokio": {
+      "version": "=1.55.0",
+      "features": [
+        "macros",
+        "rt-multi-thread",
+        "signal"
+      ]
+    },
+    "sqlx": {
+      "version": "=0.9.1",
+      "default-features": false,
+      "features": [
+        "postgres",
+        "runtime-tokio",
+        "tls-rustls-ring-native-roots",
+        "migrate",
+        "json"
+      ]
+    },
+    "leptos": {
+      "version": "=0.8.23",
+      "default-features": false,
+      "features": [
+        "csr"
+      ]
+    },
+    "tauri": {
+      "version": "=2.13.1",
+      "default-features": false,
+      "features": [
+        "wry",
+        "x11"
+      ]
+    },
+    "reqwest": {
+      "version": "=0.13.5",
+      "default-features": false,
+      "features": [
+        "rustls",
+        "json",
+        "stream",
+        "query"
+      ]
+    },
+    "serde": {
+      "version": "=1.0.230",
+      "features": [
+        "derive"
+      ]
+    },
+    "serde_json": {
+      "version": "=1.0.157",
+      "features": [
+        "arbitrary_precision",
+        "raw_value"
+      ]
+    },
+    "clap": {
+      "version": "=4.6.10",
+      "features": [
+        "derive"
+      ]
+    },
+    "toml": "=1.2.3"
+  },
+  "lockfiles": {
+    "Cargo.lock": "d0ca111a25b34d91250b7a0ef7634311482745aa551a6c1483d74f5196747f6b",
+    "uv.lock": "49d7e45fc304fcacd1b618f0da1ef450e8bdca8b0a884c8ee041eaf3214f5764"
+  },
+  "checks": [
+    {
+      "command": "cargo build --locked --workspace --exclude openmis-desktop",
+      "exit_code": 0,
+      "log": ".cache/logs/native-build.log",
+      "log_sha256": "af415e12f51ed332a7c8b187857e322673264f42619ae57135d8d1b4fe4438f0"
+    },
+    {
+      "command": "cargo build --locked -p openmis-ui --target wasm32-unknown-unknown",
+      "exit_code": 0,
+      "log": ".cache/logs/wasm-build.log",
+      "log_sha256": "e0b4f61f2a7e8f09c0d18d45c47fcdb210eecc97051e5169acaccd970cdbf7a7"
+    },
+    {
+      "command": "cargo build --locked -p openmis-desktop",
+      "exit_code": 0,
+      "log": ".cache/logs/desktop-build.log",
+      "log_sha256": "779d2933461581de501861ae05c92bc40fd23df8085e7739b096257d6d3ec980"
+    },
+    {
+      "command": "make check",
+      "exit_code": 0,
+      "log": ".cache/logs/setup-checks.log",
+      "log_sha256": "cd23c18de8dd00fa7bf68d399df6891d7f62ebebb6a2fd222f83ac31c0ca0110"
+    }
+  ],
+  "behavioral_tests": {
+    "rust_cli_passed": 3,
+    "python_setup_passed": 7
+  },
+  "native_integration": {
+    "state": "unavailable",
+    "reason": "No verified OPENMIS_FIXTURE_MANIFEST/reference deployment; Python integration prerequisite fails explicitly."
+  },
+  "warnings": [
+    "Cargo reports unused dependencies in scaffold crates whose product implementations are assigned to later tasks."
+  ]
+}

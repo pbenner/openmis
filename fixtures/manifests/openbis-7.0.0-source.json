@@ -1,0 +1,94 @@
+{
+  "recorded_at": "2026-12-27T23:08:32.690976+00:00",
+  "release": "7.0.0",
+  "source_commit": null,
+  "expected_directory": "d336a82aecd26cbf4aeb25437997661341035fb8",
+  "state": "release_bundle_and_bundled_sources_inspected",
+  "verified_source_tree": null,
+  "official_host": "connection timed out on the current retry",
+  "software_heritage": {
+    "fetch_url": "https://archive.softwareheritage.org/api/1/vault/flat/swh:1:dir:d336a82aecd26cbf4aeb25437997661341035fb8/raw/",
+    "progress_message": "Processing...",
+    "id": 423156540,
+    "status": "pending",
+    "swhid": "swh:1:dir:d336a82aecd26cbf4aeb25437997661341035fb8"
+  },
+  "tooling_validation": "16 archive-inspection tests plus the existing setup/tooling suite passed; verified real installer read successfully with Java 21. All seven pack payloads were hashed and stored by index without executing installer actions.",
+  "updated_at": "2026-12-27T23:43:18.807923+00:00",
+  "expected_source_commit": "48c5cfca9c0b251828ba08535e542beb70f5c6e0",
+  "implementation_baseline": "release_bundle",
+  "complete_source_tree_required": false,
+  "release_bundle": {
+    "path": "references/openbis/.downloads/openbis-release-7.0.0+1782999440.tar.gz",
+    "url": "https://mirror.openbis.ch/pub/release/7.x/2026-07-02-7.0.0/openbis-release-7.0.0+1782999440.tar.gz",
+    "sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+    "bytes": 1985907759
+  },
+  "bundled_source_inventory": "references/openbis/api-sources.json",
+  "installer_payload_state": "all_seven_service_packs_inventoried",
+  "optional_source_status_note": "Host and Software Heritage observations are from recorded_at; no new fetch was performed. The expected upstream commit is not a verified release-build association.",
+  "inventories": [
+    {
+      "path": "references/openbis/.downloads/inspected-7.0.0/installer-jar-inventory.json",
+      "sha256": "e37a0cd21d16fc7fc4ebeb3ebd2eedf9387f840f633fa5643a0d1b908f90acd0",
+      "bytes": 13502265,
+      "file_count": 62277
+    },
+    {
+      "path": "references/openbis/.downloads/inspected-7.0.0/installer-tar-inventory.json",
+      "sha256": "2943cb974c309dee36346cc7cc5b41ec33ddfd0b70f753f70a858bd88e497b55",
+      "bytes": 1633,
+      "file_count": 5
+    },
+    {
+      "path": "references/openbis/.downloads/inspected-7.0.0/java-source-inventory.json",
+      "sha256": "849d48afba5c71d910217542c91e3cdc9343a88c4017a56492b7dbcbe62cc8bd",
+      "bytes": 1270314,
+      "file_count": 3378
+    },
+    {
+      "path": "references/openbis/.downloads/inspected-7.0.0/openbis-java-api-7.0.0-inventory.json",
+      "sha256": "f76f3b044d4b5565deece16f25644569a09bd7e055deb0ea1e72dbfd551c43b4",
+      "bytes": 7130,
+      "file_count": 37
+    },
+    {
+      "path": "references/openbis/.downloads/inspected-7.0.0/openbis-javascript-api-7.0.0-esm-inventory.json",
+      "sha256": "6be99f2c3de6239603b3f0b7812d28de6295a3fb36f976a212ac790d1935e06f",
+      "bytes": 293301,
+      "file_count": 1032
+    },
+    {
+      "path": "references/openbis/.downloads/inspected-7.0.0/openbis-python3-api-7.0.0-inventory.json",
+      "sha256": "e863538ffdf45cc0fc1b7c9e54bf0502b59b44dbf35ac4211dd890d53043f205",
+      "bytes": 18031,
+      "file_count": 86
+    },
+    {
+      "path": "references/openbis/.downloads/inspected-7.0.0/pack-inventory.json",
+      "sha256": "fb61fc9a7b787e8943c017140ba55b190c6a1e5ff4232f915928aecfc9eaabc5",
+      "bytes": 884903,
+      "file_count": 2683
+    },
+    {
+      "path": "references/openbis/.downloads/inspected-7.0.0/release-inventory.json",
+      "sha256": "d88d4969e042d3cf02f0f5d7676fe8507e73a1d0e0848e90cafd15bef8330787",
+      "bytes": 4663,
+      "file_count": 22
+    }
+  ],
+  "tools": [
+    "tools/inspect_reference_archive.py",
+    "tools/InspectOpenbisPacks.java"
+  ],
+  "license_retention": {
+    "installer_metadata_root": "references/openbis/.downloads/inspected-7.0.0/installer-metadata",
+    "python_license": "references/openbis/.downloads/inspected-7.0.0/openbis-python3-api-7.0.0/python/LICENSE",
+    "javascript_source_root": "references/openbis/.downloads/inspected-7.0.0/openbis-javascript-api-7.0.0-esm",
+    "archived_upstream_license": "references/openbis/.downloads/openbis-7.0.0.LICENSE"
+  },
+  "coverage_gaps": [
+    "Full upstream repository/tree identity is unverified and optional.",
+    "Nested server WAR/JAR runtime behavior and database schema require T010/T011 inspection and a running native fixture."
+  ]
+}

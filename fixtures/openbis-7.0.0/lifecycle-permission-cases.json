@@ -1,0 +1,42 @@
+[
+  {
+    "id": "space-delete",
+    "kind": "space",
+    "action": "Delete"
+  },
+  {
+    "id": "project-delete",
+    "kind": "project",
+    "action": "Delete"
+  },
+  {
+    "id": "experiment-delete",
+    "kind": "experiment",
+    "action": "Delete"
+  },
+  {
+    "id": "sample-delete",
+    "kind": "sample",
+    "action": "Delete"
+  },
+  {
+    "id": "dataset-delete",
+    "kind": "dataset",
+    "action": "Delete"
+  },
+  {
+    "id": "deletion-revert",
+    "kind": "deletion",
+    "action": "Revert"
+  },
+  {
+    "id": "dataset-archive",
+    "kind": "dataset",
+    "action": "Archive"
+  },
+  {
+    "id": "dataset-unarchive",
+    "kind": "dataset",
+    "action": "Unarchive"
+  }
+]

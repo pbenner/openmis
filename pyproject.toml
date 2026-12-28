@@ -1,0 +1,50 @@
+[project]
+name = "openmis-workspace"
+version = "0.1.0"
+description = "Development tooling for OpenMIS"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "hatchling==1.33.0",
+  "jsonschema[format]==4.26.0",
+  "mypy==2.5.0",
+  "playwright==1.66.1",
+  "pytest==9.2.0",
+  "pyyaml==6.0.5",
+  "ruff==0.17.8",
+  "specify-cli",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["python/openmis", "tools/bam_prepare"]
+
+[tool.uv.sources]
+specify-cli = { git = "https://github.com/github/spec-kit.git", rev = "571736d35db0f0611f2faf90bc0703f2eb632670" }
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["references", ".agents", ".specify", ".cache", "artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["python/openmis/src", "tools/bam_prepare/src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "--strict-markers --strict-config"
+markers = [
+  "integration: requires a verified manifest and running isolated reference services",
+]
+

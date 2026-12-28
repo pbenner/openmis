@@ -1,0 +1,60 @@
+{
+  "format": "openmis.local-openbis-patch/1",
+  "patch_id": "openbis-7.0.0-openmis-null-array-history-1",
+  "status": "native_api_verified",
+  "user_authorized": true,
+  "upstream_release": "7.0.0",
+  "upstream_build": "7.0.0:1782999440:clean",
+  "effective_reference": "7.0.0 + local null-array-history patch 1",
+  "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+  "source_commit": null,
+  "upstream_server_sha256": "a44883f0dc2fb8805c4b5816eae4948ea4826c91ce61314733a5eac54c591e5c",
+  "patched_server_sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+  "changed_entries": [
+    "ch/systemsx/cisd/openbis/generic/server/business/bo/common/HistoryPropertyRecordDataObjectBinding.class"
+  ],
+  "changed_method": "convertToArray",
+  "compiler": "javac 21.0.13.1",
+  "native_runtime_unchanged": true,
+  "sources": {
+    "tools/patch_openbis_history.py": "84f9d053112914330f86425585ab74e177050242b9962cd1cb64344277f468ee",
+    "references/openbis/patches/null-array-history/PatchHistoryArrays.java": "cc7dbb13950b04f1cf5eea95c3c978dd4306c886c2352771642f86dfabdb79ac",
+    "references/openbis/patches/null-array-history/HistoryPropertyRecordDataObjectBinding.java": "d87830133b0eb3f2944042f4f8ee7b7bd6ddf8708adf36a9da0db467a6f3f028",
+    "references/openbis/patches/null-array-history/HistoryArrayRegression.java": "ea910203684b155a0127e49f63c462d8c50dea8fb94fab49d5db6f2e0a7e7363"
+  },
+  "asm_inputs": {
+    "asm-9.9.1.jar": "6f3828a215c920059a5efa2fb55c233d6c54ec5cadca99ce1b1bdd10077c7ddd",
+    "asm-commons-9.9.1.jar": "c2319e014ce7199f2b7f7d56d6bb991863168c3f4b6cd6c9f542a4937ef7ef88",
+    "asm-tree-9.9.1.jar": "0f3555096b720b820bbacab0b515589bee0200bee099bda14c561738ae837ba1"
+  },
+  "build_manifest": "references/openbis/.downloads/patched-null-array-history-final/manifest.json",
+  "build_manifest_sha256": "abe6b23fe816cf47083b86d94d9f8fe2791f33b810128604ed8ee052376093b7",
+  "patched_jar": "references/openbis/.downloads/patched-null-array-history-final/server-application-server-7.0.0+1782999440.jar",
+  "original_jar_backup": "references/openbis/.downloads/patched-null-array-history-final/upstream-original.jar",
+  "installed_fixture": "artifacts/fixtures/native cycle prepared ü/fixture.json",
+  "installation_evidence": "artifacts/openbis-null-history-patch/installation/installation.json",
+  "native_api_evidence": "artifacts/openbis-null-history-patch/native-api-final/results.json",
+  "candidate_profile": "fixtures/openbis-7.0.0/compatibility-profile.patched.json",
+  "regression": {
+    "original_passed": 10,
+    "original_failed": 8,
+    "patched_passed": 18,
+    "patched_failed": 0
+  },
+  "reproducible_jar_bytes": true,
+  "native_types_verified": [
+    "ARRAY_STRING",
+    "ARRAY_INTEGER",
+    "ARRAY_REAL",
+    "ARRAY_TIMESTAMP"
+  ],
+  "compatibility_certified": false,
+  "original_reference_instance_preserved": true,
+  "downloaded_release_preserved": true,
+  "verification_receipt": "artifacts/acceptance/openbis-null-array-history-patch.json",
+  "verification_receipt_sha256": "bbd7600399f0155740f46be1df79e67770178a0390c499cf2b20b3174e64ae79",
+  "native_api_evidence_sha256": "0c52598c7925533ede3fca93bf2cf3b752e4bdaa6c6f9a5a20093ac315b2aeac",
+  "installation_evidence_sha256": "0b227b8a1d6951057b1403e0ae25609fd6b0d992f7ad9e44991cabd41e8d8d0e",
+  "full_differential": "artifacts/openbis-null-history-patch/full-differential/result.json",
+  "full_differential_sha256": "e705591b6fe09bf5dcef4643cedf4d9bb3cb0c1bde600126e3174d8d0aba7633"
+}

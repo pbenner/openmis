@@ -1,0 +1,5002 @@
+[
+  {
+    "id": "real-edge-0",
+    "datatype": "REAL",
+    "value": "0"
+  },
+  {
+    "id": "real-edge-1",
+    "datatype": "REAL",
+    "value": "-0.0"
+  },
+  {
+    "id": "real-edge-2",
+    "datatype": "REAL",
+    "value": "4.9e-324"
+  },
+  {
+    "id": "real-edge-3",
+    "datatype": "REAL",
+    "value": "9.9e-324"
+  },
+  {
+    "id": "real-edge-4",
+    "datatype": "REAL",
+    "value": "1e-323"
+  },
+  {
+    "id": "real-edge-5",
+    "datatype": "REAL",
+    "value": "1.7976931348623157e308"
+  },
+  {
+    "id": "real-edge-6",
+    "datatype": "REAL",
+    "value": "1e-323"
+  },
+  {
+    "id": "real-edge-7",
+    "datatype": "REAL",
+    "value": "-1e-323"
+  },
+  {
+    "id": "real-edge-8",
+    "datatype": "REAL",
+    "value": "1e-320"
+  },
+  {
+    "id": "real-edge-9",
+    "datatype": "REAL",
+    "value": "-1e-320"
+  },
+  {
+    "id": "real-edge-10",
+    "datatype": "REAL",
+    "value": "1e-317"
+  },
+  {
+    "id": "real-edge-11",
+    "datatype": "REAL",
+    "value": "-1e-317"
+  },
+  {
+    "id": "real-edge-12",
+    "datatype": "REAL",
+    "value": "1e-314"
+  },
+  {
+    "id": "real-edge-13",
+    "datatype": "REAL",
+    "value": "-1e-314"
+  },
+  {
+    "id": "real-edge-14",
+    "datatype": "REAL",
+    "value": "1e-311"
+  },
+  {
+    "id": "real-edge-15",
+    "datatype": "REAL",
+    "value": "-1e-311"
+  },
+  {
+    "id": "real-edge-16",
+    "datatype": "REAL",
+    "value": "1e-308"
+  },
+  {
+    "id": "real-edge-17",
+    "datatype": "REAL",
+    "value": "-1e-308"
+  },
+  {
+    "id": "real-edge-18",
+    "datatype": "REAL",
+    "value": "1e-305"
+  },
+  {
+    "id": "real-edge-19",
+    "datatype": "REAL",
+    "value": "-1e-305"
+  },
+  {
+    "id": "real-edge-20",
+    "datatype": "REAL",
+    "value": "1e-302"
+  },
+  {
+    "id": "real-edge-21",
+    "datatype": "REAL",
+    "value": "-1e-302"
+  },
+  {
+    "id": "real-edge-22",
+    "datatype": "REAL",
+    "value": "1e-299"
+  },
+  {
+    "id": "real-edge-23",
+    "datatype": "REAL",
+    "value": "-1e-299"
+  },
+  {
+    "id": "real-edge-24",
+    "datatype": "REAL",
+    "value": "1e-296"
+  },
+  {
+    "id": "real-edge-25",
+    "datatype": "REAL",
+    "value": "-1e-296"
+  },
+  {
+    "id": "real-edge-26",
+    "datatype": "REAL",
+    "value": "1e-293"
+  },
+  {
+    "id": "real-edge-27",
+    "datatype": "REAL",
+    "value": "-1e-293"
+  },
+  {
+    "id": "real-edge-28",
+    "datatype": "REAL",
+    "value": "1e-290"
+  },
+  {
+    "id": "real-edge-29",
+    "datatype": "REAL",
+    "value": "-1e-290"
+  },
+  {
+    "id": "real-edge-30",
+    "datatype": "REAL",
+    "value": "1e-287"
+  },
+  {
+    "id": "real-edge-31",
+    "datatype": "REAL",
+    "value": "-1e-287"
+  },
+  {
+    "id": "real-edge-32",
+    "datatype": "REAL",
+    "value": "1e-284"
+  },
+  {
+    "id": "real-edge-33",
+    "datatype": "REAL",
+    "value": "-1e-284"
+  },
+  {
+    "id": "real-edge-34",
+    "datatype": "REAL",
+    "value": "1e-281"
+  },
+  {
+    "id": "real-edge-35",
+    "datatype": "REAL",
+    "value": "-1e-281"
+  },
+  {
+    "id": "real-edge-36",
+    "datatype": "REAL",
+    "value": "1e-278"
+  },
+  {
+    "id": "real-edge-37",
+    "datatype": "REAL",
+    "value": "-1e-278"
+  },
+  {
+    "id": "real-edge-38",
+    "datatype": "REAL",
+    "value": "1e-275"
+  },
+  {
+    "id": "real-edge-39",
+    "datatype": "REAL",
+    "value": "-1e-275"
+  },
+  {
+    "id": "real-edge-40",
+    "datatype": "REAL",
+    "value": "1e-272"
+  },
+  {
+    "id": "real-edge-41",
+    "datatype": "REAL",
+    "value": "-1e-272"
+  },
+  {
+    "id": "real-edge-42",
+    "datatype": "REAL",
+    "value": "1e-269"
+  },
+  {
+    "id": "real-edge-43",
+    "datatype": "REAL",
+    "value": "-1e-269"
+  },
+  {
+    "id": "real-edge-44",
+    "datatype": "REAL",
+    "value": "1e-266"
+  },
+  {
+    "id": "real-edge-45",
+    "datatype": "REAL",
+    "value": "-1e-266"
+  },
+  {
+    "id": "real-edge-46",
+    "datatype": "REAL",
+    "value": "1e-263"
+  },
+  {
+    "id": "real-edge-47",
+    "datatype": "REAL",
+    "value": "-1e-263"
+  },
+  {
+    "id": "real-edge-48",
+    "datatype": "REAL",
+    "value": "1e-260"
+  },
+  {
+    "id": "real-edge-49",
+    "datatype": "REAL",
+    "value": "-1e-260"
+  },
+  {
+    "id": "real-edge-50",
+    "datatype": "REAL",
+    "value": "1e-257"
+  },
+  {
+    "id": "real-edge-51",
+    "datatype": "REAL",
+    "value": "-1e-257"
+  },
+  {
+    "id": "real-edge-52",
+    "datatype": "REAL",
+    "value": "1e-254"
+  },
+  {
+    "id": "real-edge-53",
+    "datatype": "REAL",
+    "value": "-1e-254"
+  },
+  {
+    "id": "real-edge-54",
+    "datatype": "REAL",
+    "value": "1e-251"
+  },
+  {
+    "id": "real-edge-55",
+    "datatype": "REAL",
+    "value": "-1e-251"
+  },
+  {
+    "id": "real-edge-56",
+    "datatype": "REAL",
+    "value": "1e-248"
+  },
+  {
+    "id": "real-edge-57",
+    "datatype": "REAL",
+    "value": "-1e-248"
+  },
+  {
+    "id": "real-edge-58",
+    "datatype": "REAL",
+    "value": "1e-245"
+  },
+  {
+    "id": "real-edge-59",
+    "datatype": "REAL",
+    "value": "-1e-245"
+  },
+  {
+    "id": "real-edge-60",
+    "datatype": "REAL",
+    "value": "1e-242"
+  },
+  {
+    "id": "real-edge-61",
+    "datatype": "REAL",
+    "value": "-1e-242"
+  },
+  {
+    "id": "real-edge-62",
+    "datatype": "REAL",
+    "value": "1e-239"
+  },
+  {
+    "id": "real-edge-63",
+    "datatype": "REAL",
+    "value": "-1e-239"
+  },
+  {
+    "id": "real-edge-64",
+    "datatype": "REAL",
+    "value": "1e-236"
+  },
+  {
+    "id": "real-edge-65",
+    "datatype": "REAL",
+    "value": "-1e-236"
+  },
+  {
+    "id": "real-edge-66",
+    "datatype": "REAL",
+    "value": "1e-233"
+  },
+  {
+    "id": "real-edge-67",
+    "datatype": "REAL",
+    "value": "-1e-233"
+  },
+  {
+    "id": "real-edge-68",
+    "datatype": "REAL",
+    "value": "1e-230"
+  },
+  {
+    "id": "real-edge-69",
+    "datatype": "REAL",
+    "value": "-1e-230"
+  },
+  {
+    "id": "real-edge-70",
+    "datatype": "REAL",
+    "value": "1e-227"
+  },
+  {
+    "id": "real-edge-71",
+    "datatype": "REAL",
+    "value": "-1e-227"
+  },
+  {
+    "id": "real-edge-72",
+    "datatype": "REAL",
+    "value": "1e-224"
+  },
+  {
+    "id": "real-edge-73",
+    "datatype": "REAL",
+    "value": "-1e-224"
+  },
+  {
+    "id": "real-edge-74",
+    "datatype": "REAL",
+    "value": "1e-221"
+  },
+  {
+    "id": "real-edge-75",
+    "datatype": "REAL",
+    "value": "-1e-221"
+  },
+  {
+    "id": "real-edge-76",
+    "datatype": "REAL",
+    "value": "1e-218"
+  },
+  {
+    "id": "real-edge-77",
+    "datatype": "REAL",
+    "value": "-1e-218"
+  },
+  {
+    "id": "real-edge-78",
+    "datatype": "REAL",
+    "value": "1e-215"
+  },
+  {
+    "id": "real-edge-79",
+    "datatype": "REAL",
+    "value": "-1e-215"
+  },
+  {
+    "id": "real-edge-80",
+    "datatype": "REAL",
+    "value": "1e-212"
+  },
+  {
+    "id": "real-edge-81",
+    "datatype": "REAL",
+    "value": "-1e-212"
+  },
+  {
+    "id": "real-edge-82",
+    "datatype": "REAL",
+    "value": "1e-209"
+  },
+  {
+    "id": "real-edge-83",
+    "datatype": "REAL",
+    "value": "-1e-209"
+  },
+  {
+    "id": "real-edge-84",
+    "datatype": "REAL",
+    "value": "1e-206"
+  },
+  {
+    "id": "real-edge-85",
+    "datatype": "REAL",
+    "value": "-1e-206"
+  },
+  {
+    "id": "real-edge-86",
+    "datatype": "REAL",
+    "value": "1e-203"
+  },
+  {
+    "id": "real-edge-87",
+    "datatype": "REAL",
+    "value": "-1e-203"
+  },
+  {
+    "id": "real-edge-88",
+    "datatype": "REAL",
+    "value": "1e-200"
+  },
+  {
+    "id": "real-edge-89",
+    "datatype": "REAL",
+    "value": "-1e-200"
+  },
+  {
+    "id": "real-edge-90",
+    "datatype": "REAL",
+    "value": "1e-197"
+  },
+  {
+    "id": "real-edge-91",
+    "datatype": "REAL",
+    "value": "-1e-197"
+  },
+  {
+    "id": "real-edge-92",
+    "datatype": "REAL",
+    "value": "1e-194"
+  },
+  {
+    "id": "real-edge-93",
+    "datatype": "REAL",
+    "value": "-1e-194"
+  },
+  {
+    "id": "real-edge-94",
+    "datatype": "REAL",
+    "value": "1e-191"
+  },
+  {
+    "id": "real-edge-95",
+    "datatype": "REAL",
+    "value": "-1e-191"
+  },
+  {
+    "id": "real-edge-96",
+    "datatype": "REAL",
+    "value": "1e-188"
+  },
+  {
+    "id": "real-edge-97",
+    "datatype": "REAL",
+    "value": "-1e-188"
+  },
+  {
+    "id": "real-edge-98",
+    "datatype": "REAL",
+    "value": "1e-185"
+  },
+  {
+    "id": "real-edge-99",
+    "datatype": "REAL",
+    "value": "-1e-185"
+  },
+  {
+    "id": "real-edge-100",
+    "datatype": "REAL",
+    "value": "1e-182"
+  },
+  {
+    "id": "real-edge-101",
+    "datatype": "REAL",
+    "value": "-1e-182"
+  },
+  {
+    "id": "real-edge-102",
+    "datatype": "REAL",
+    "value": "1e-179"
+  },
+  {
+    "id": "real-edge-103",
+    "datatype": "REAL",
+    "value": "-1e-179"
+  },
+  {
+    "id": "real-edge-104",
+    "datatype": "REAL",
+    "value": "1e-176"
+  },
+  {
+    "id": "real-edge-105",
+    "datatype": "REAL",
+    "value": "-1e-176"
+  },
+  {
+    "id": "real-edge-106",
+    "datatype": "REAL",
+    "value": "1e-173"
+  },
+  {
+    "id": "real-edge-107",
+    "datatype": "REAL",
+    "value": "-1e-173"
+  },
+  {
+    "id": "real-edge-108",
+    "datatype": "REAL",
+    "value": "1e-170"
+  },
+  {
+    "id": "real-edge-109",
+    "datatype": "REAL",
+    "value": "-1e-170"
+  },
+  {
+    "id": "real-edge-110",
+    "datatype": "REAL",
+    "value": "1e-167"
+  },
+  {
+    "id": "real-edge-111",
+    "datatype": "REAL",
+    "value": "-1e-167"
+  },
+  {
+    "id": "real-edge-112",
+    "datatype": "REAL",
+    "value": "1e-164"
+  },
+  {
+    "id": "real-edge-113",
+    "datatype": "REAL",
+    "value": "-1e-164"
+  },
+  {
+    "id": "real-edge-114",
+    "datatype": "REAL",
+    "value": "1e-161"
+  },
+  {
+    "id": "real-edge-115",
+    "datatype": "REAL",
+    "value": "-1e-161"
+  },
+  {
+    "id": "real-edge-116",
+    "datatype": "REAL",
+    "value": "1e-158"
+  },
+  {
+    "id": "real-edge-117",
+    "datatype": "REAL",
+    "value": "-1e-158"
+  },
+  {
+    "id": "real-edge-118",
+    "datatype": "REAL",
+    "value": "1e-155"
+  },
+  {
+    "id": "real-edge-119",
+    "datatype": "REAL",
+    "value": "-1e-155"
+  },
+  {
+    "id": "real-edge-120",
+    "datatype": "REAL",
+    "value": "1e-152"
+  },
+  {
+    "id": "real-edge-121",
+    "datatype": "REAL",
+    "value": "-1e-152"
+  },
+  {
+    "id": "real-edge-122",
+    "datatype": "REAL",
+    "value": "1e-149"
+  },
+  {
+    "id": "real-edge-123",
+    "datatype": "REAL",
+    "value": "-1e-149"
+  },
+  {
+    "id": "real-edge-124",
+    "datatype": "REAL",
+    "value": "1e-146"
+  },
+  {
+    "id": "real-edge-125",
+    "datatype": "REAL",
+    "value": "-1e-146"
+  },
+  {
+    "id": "real-edge-126",
+    "datatype": "REAL",
+    "value": "1e-143"
+  },
+  {
+    "id": "real-edge-127",
+    "datatype": "REAL",
+    "value": "-1e-143"
+  },
+  {
+    "id": "real-edge-128",
+    "datatype": "REAL",
+    "value": "1e-140"
+  },
+  {
+    "id": "real-edge-129",
+    "datatype": "REAL",
+    "value": "-1e-140"
+  },
+  {
+    "id": "real-edge-130",
+    "datatype": "REAL",
+    "value": "1e-137"
+  },
+  {
+    "id": "real-edge-131",
+    "datatype": "REAL",
+    "value": "-1e-137"
+  },
+  {
+    "id": "real-edge-132",
+    "datatype": "REAL",
+    "value": "1e-134"
+  },
+  {
+    "id": "real-edge-133",
+    "datatype": "REAL",
+    "value": "-1e-134"
+  },
+  {
+    "id": "real-edge-134",
+    "datatype": "REAL",
+    "value": "1e-131"
+  },
+  {
+    "id": "real-edge-135",
+    "datatype": "REAL",
+    "value": "-1e-131"
+  },
+  {
+    "id": "real-edge-136",
+    "datatype": "REAL",
+    "value": "1e-128"
+  },
+  {
+    "id": "real-edge-137",
+    "datatype": "REAL",
+    "value": "-1e-128"
+  },
+  {
+    "id": "real-edge-138",
+    "datatype": "REAL",
+    "value": "1e-125"
+  },
+  {
+    "id": "real-edge-139",
+    "datatype": "REAL",
+    "value": "-1e-125"
+  },
+  {
+    "id": "real-edge-140",
+    "datatype": "REAL",
+    "value": "1e-122"
+  },
+  {
+    "id": "real-edge-141",
+    "datatype": "REAL",
+    "value": "-1e-122"
+  },
+  {
+    "id": "real-edge-142",
+    "datatype": "REAL",
+    "value": "1e-119"
+  },
+  {
+    "id": "real-edge-143",
+    "datatype": "REAL",
+    "value": "-1e-119"
+  },
+  {
+    "id": "real-edge-144",
+    "datatype": "REAL",
+    "value": "1e-116"
+  },
+  {
+    "id": "real-edge-145",
+    "datatype": "REAL",
+    "value": "-1e-116"
+  },
+  {
+    "id": "real-edge-146",
+    "datatype": "REAL",
+    "value": "1e-113"
+  },
+  {
+    "id": "real-edge-147",
+    "datatype": "REAL",
+    "value": "-1e-113"
+  },
+  {
+    "id": "real-edge-148",
+    "datatype": "REAL",
+    "value": "1e-110"
+  },
+  {
+    "id": "real-edge-149",
+    "datatype": "REAL",
+    "value": "-1e-110"
+  },
+  {
+    "id": "real-edge-150",
+    "datatype": "REAL",
+    "value": "1e-107"
+  },
+  {
+    "id": "real-edge-151",
+    "datatype": "REAL",
+    "value": "-1e-107"
+  },
+  {
+    "id": "real-edge-152",
+    "datatype": "REAL",
+    "value": "1e-104"
+  },
+  {
+    "id": "real-edge-153",
+    "datatype": "REAL",
+    "value": "-1e-104"
+  },
+  {
+    "id": "real-edge-154",
+    "datatype": "REAL",
+    "value": "1e-101"
+  },
+  {
+    "id": "real-edge-155",
+    "datatype": "REAL",
+    "value": "-1e-101"
+  },
+  {
+    "id": "real-edge-156",
+    "datatype": "REAL",
+    "value": "1e-98"
+  },
+  {
+    "id": "real-edge-157",
+    "datatype": "REAL",
+    "value": "-1e-98"
+  },
+  {
+    "id": "real-edge-158",
+    "datatype": "REAL",
+    "value": "1e-95"
+  },
+  {
+    "id": "real-edge-159",
+    "datatype": "REAL",
+    "value": "-1e-95"
+  },
+  {
+    "id": "real-edge-160",
+    "datatype": "REAL",
+    "value": "1e-92"
+  },
+  {
+    "id": "real-edge-161",
+    "datatype": "REAL",
+    "value": "-1e-92"
+  },
+  {
+    "id": "real-edge-162",
+    "datatype": "REAL",
+    "value": "1e-89"
+  },
+  {
+    "id": "real-edge-163",
+    "datatype": "REAL",
+    "value": "-1e-89"
+  },
+  {
+    "id": "real-edge-164",
+    "datatype": "REAL",
+    "value": "1e-86"
+  },
+  {
+    "id": "real-edge-165",
+    "datatype": "REAL",
+    "value": "-1e-86"
+  },
+  {
+    "id": "real-edge-166",
+    "datatype": "REAL",
+    "value": "1e-83"
+  },
+  {
+    "id": "real-edge-167",
+    "datatype": "REAL",
+    "value": "-1e-83"
+  },
+  {
+    "id": "real-edge-168",
+    "datatype": "REAL",
+    "value": "1e-80"
+  },
+  {
+    "id": "real-edge-169",
+    "datatype": "REAL",
+    "value": "-1e-80"
+  },
+  {
+    "id": "real-edge-170",
+    "datatype": "REAL",
+    "value": "1e-77"
+  },
+  {
+    "id": "real-edge-171",
+    "datatype": "REAL",
+    "value": "-1e-77"
+  },
+  {
+    "id": "real-edge-172",
+    "datatype": "REAL",
+    "value": "1e-74"
+  },
+  {
+    "id": "real-edge-173",
+    "datatype": "REAL",
+    "value": "-1e-74"
+  },
+  {
+    "id": "real-edge-174",
+    "datatype": "REAL",
+    "value": "1e-71"
+  },
+  {
+    "id": "real-edge-175",
+    "datatype": "REAL",
+    "value": "-1e-71"
+  },
+  {
+    "id": "real-edge-176",
+    "datatype": "REAL",
+    "value": "1e-68"
+  },
+  {
+    "id": "real-edge-177",
+    "datatype": "REAL",
+    "value": "-1e-68"
+  },
+  {
+    "id": "real-edge-178",
+    "datatype": "REAL",
+    "value": "1e-65"
+  },
+  {
+    "id": "real-edge-179",
+    "datatype": "REAL",
+    "value": "-1e-65"
+  },
+  {
+    "id": "real-edge-180",
+    "datatype": "REAL",
+    "value": "1e-62"
+  },
+  {
+    "id": "real-edge-181",
+    "datatype": "REAL",
+    "value": "-1e-62"
+  },
+  {
+    "id": "real-edge-182",
+    "datatype": "REAL",
+    "value": "1e-59"
+  },
+  {
+    "id": "real-edge-183",
+    "datatype": "REAL",
+    "value": "-1e-59"
+  },
+  {
+    "id": "real-edge-184",
+    "datatype": "REAL",
+    "value": "1e-56"
+  },
+  {
+    "id": "real-edge-185",
+    "datatype": "REAL",
+    "value": "-1e-56"
+  },
+  {
+    "id": "real-edge-186",
+    "datatype": "REAL",
+    "value": "1e-53"
+  },
+  {
+    "id": "real-edge-187",
+    "datatype": "REAL",
+    "value": "-1e-53"
+  },
+  {
+    "id": "real-edge-188",
+    "datatype": "REAL",
+    "value": "1e-50"
+  },
+  {
+    "id": "real-edge-189",
+    "datatype": "REAL",
+    "value": "-1e-50"
+  },
+  {
+    "id": "real-edge-190",
+    "datatype": "REAL",
+    "value": "1e-47"
+  },
+  {
+    "id": "real-edge-191",
+    "datatype": "REAL",
+    "value": "-1e-47"
+  },
+  {
+    "id": "real-edge-192",
+    "datatype": "REAL",
+    "value": "1e-44"
+  },
+  {
+    "id": "real-edge-193",
+    "datatype": "REAL",
+    "value": "-1e-44"
+  },
+  {
+    "id": "real-edge-194",
+    "datatype": "REAL",
+    "value": "1e-41"
+  },
+  {
+    "id": "real-edge-195",
+    "datatype": "REAL",
+    "value": "-1e-41"
+  },
+  {
+    "id": "real-edge-196",
+    "datatype": "REAL",
+    "value": "1e-38"
+  },
+  {
+    "id": "real-edge-197",
+    "datatype": "REAL",
+    "value": "-1e-38"
+  },
+  {
+    "id": "real-edge-198",
+    "datatype": "REAL",
+    "value": "1e-35"
+  },
+  {
+    "id": "real-edge-199",
+    "datatype": "REAL",
+    "value": "-1e-35"
+  },
+  {
+    "id": "real-edge-200",
+    "datatype": "REAL",
+    "value": "1e-32"
+  },
+  {
+    "id": "real-edge-201",
+    "datatype": "REAL",
+    "value": "-1e-32"
+  },
+  {
+    "id": "real-edge-202",
+    "datatype": "REAL",
+    "value": "1e-29"
+  },
+  {
+    "id": "real-edge-203",
+    "datatype": "REAL",
+    "value": "-1e-29"
+  },
+  {
+    "id": "real-edge-204",
+    "datatype": "REAL",
+    "value": "1e-26"
+  },
+  {
+    "id": "real-edge-205",
+    "datatype": "REAL",
+    "value": "-1e-26"
+  },
+  {
+    "id": "real-edge-206",
+    "datatype": "REAL",
+    "value": "1e-23"
+  },
+  {
+    "id": "real-edge-207",
+    "datatype": "REAL",
+    "value": "-1e-23"
+  },
+  {
+    "id": "real-edge-208",
+    "datatype": "REAL",
+    "value": "1e-20"
+  },
+  {
+    "id": "real-edge-209",
+    "datatype": "REAL",
+    "value": "-1e-20"
+  },
+  {
+    "id": "real-edge-210",
+    "datatype": "REAL",
+    "value": "1e-17"
+  },
+  {
+    "id": "real-edge-211",
+    "datatype": "REAL",
+    "value": "-1e-17"
+  },
+  {
+    "id": "real-edge-212",
+    "datatype": "REAL",
+    "value": "1e-14"
+  },
+  {
+    "id": "real-edge-213",
+    "datatype": "REAL",
+    "value": "-1e-14"
+  },
+  {
+    "id": "real-edge-214",
+    "datatype": "REAL",
+    "value": "1e-11"
+  },
+  {
+    "id": "real-edge-215",
+    "datatype": "REAL",
+    "value": "-1e-11"
+  },
+  {
+    "id": "real-edge-216",
+    "datatype": "REAL",
+    "value": "1e-8"
+  },
+  {
+    "id": "real-edge-217",
+    "datatype": "REAL",
+    "value": "-1e-8"
+  },
+  {
+    "id": "real-edge-218",
+    "datatype": "REAL",
+    "value": "1e-5"
+  },
+  {
+    "id": "real-edge-219",
+    "datatype": "REAL",
+    "value": "-1e-5"
+  },
+  {
+    "id": "real-edge-220",
+    "datatype": "REAL",
+    "value": "1e-2"
+  },
+  {
+    "id": "real-edge-221",
+    "datatype": "REAL",
+    "value": "-1e-2"
+  },
+  {
+    "id": "real-edge-222",
+    "datatype": "REAL",
+    "value": "1e1"
+  },
+  {
+    "id": "real-edge-223",
+    "datatype": "REAL",
+    "value": "-1e1"
+  },
+  {
+    "id": "real-edge-224",
+    "datatype": "REAL",
+    "value": "1e4"
+  },
+  {
+    "id": "real-edge-225",
+    "datatype": "REAL",
+    "value": "-1e4"
+  },
+  {
+    "id": "real-edge-226",
+    "datatype": "REAL",
+    "value": "1e7"
+  },
+  {
+    "id": "real-edge-227",
+    "datatype": "REAL",
+    "value": "-1e7"
+  },
+  {
+    "id": "real-edge-228",
+    "datatype": "REAL",
+    "value": "1e10"
+  },
+  {
+    "id": "real-edge-229",
+    "datatype": "REAL",
+    "value": "-1e10"
+  },
+  {
+    "id": "real-edge-230",
+    "datatype": "REAL",
+    "value": "1e13"
+  },
+  {
+    "id": "real-edge-231",
+    "datatype": "REAL",
+    "value": "-1e13"
+  },
+  {
+    "id": "real-edge-232",
+    "datatype": "REAL",
+    "value": "1e16"
+  },
+  {
+    "id": "real-edge-233",
+    "datatype": "REAL",
+    "value": "-1e16"
+  },
+  {
+    "id": "real-edge-234",
+    "datatype": "REAL",
+    "value": "1e19"
+  },
+  {
+    "id": "real-edge-235",
+    "datatype": "REAL",
+    "value": "-1e19"
+  },
+  {
+    "id": "real-edge-236",
+    "datatype": "REAL",
+    "value": "1e22"
+  },
+  {
+    "id": "real-edge-237",
+    "datatype": "REAL",
+    "value": "-1e22"
+  },
+  {
+    "id": "real-edge-238",
+    "datatype": "REAL",
+    "value": "1e25"
+  },
+  {
+    "id": "real-edge-239",
+    "datatype": "REAL",
+    "value": "-1e25"
+  },
+  {
+    "id": "real-edge-240",
+    "datatype": "REAL",
+    "value": "1e28"
+  },
+  {
+    "id": "real-edge-241",
+    "datatype": "REAL",
+    "value": "-1e28"
+  },
+  {
+    "id": "real-edge-242",
+    "datatype": "REAL",
+    "value": "1e31"
+  },
+  {
+    "id": "real-edge-243",
+    "datatype": "REAL",
+    "value": "-1e31"
+  },
+  {
+    "id": "real-edge-244",
+    "datatype": "REAL",
+    "value": "1e34"
+  },
+  {
+    "id": "real-edge-245",
+    "datatype": "REAL",
+    "value": "-1e34"
+  },
+  {
+    "id": "real-edge-246",
+    "datatype": "REAL",
+    "value": "1e37"
+  },
+  {
+    "id": "real-edge-247",
+    "datatype": "REAL",
+    "value": "-1e37"
+  },
+  {
+    "id": "real-edge-248",
+    "datatype": "REAL",
+    "value": "1e40"
+  },
+  {
+    "id": "real-edge-249",
+    "datatype": "REAL",
+    "value": "-1e40"
+  },
+  {
+    "id": "real-edge-250",
+    "datatype": "REAL",
+    "value": "1e43"
+  },
+  {
+    "id": "real-edge-251",
+    "datatype": "REAL",
+    "value": "-1e43"
+  },
+  {
+    "id": "real-edge-252",
+    "datatype": "REAL",
+    "value": "1e46"
+  },
+  {
+    "id": "real-edge-253",
+    "datatype": "REAL",
+    "value": "-1e46"
+  },
+  {
+    "id": "real-edge-254",
+    "datatype": "REAL",
+    "value": "1e49"
+  },
+  {
+    "id": "real-edge-255",
+    "datatype": "REAL",
+    "value": "-1e49"
+  },
+  {
+    "id": "real-edge-256",
+    "datatype": "REAL",
+    "value": "1e52"
+  },
+  {
+    "id": "real-edge-257",
+    "datatype": "REAL",
+    "value": "-1e52"
+  },
+  {
+    "id": "real-edge-258",
+    "datatype": "REAL",
+    "value": "1e55"
+  },
+  {
+    "id": "real-edge-259",
+    "datatype": "REAL",
+    "value": "-1e55"
+  },
+  {
+    "id": "real-edge-260",
+    "datatype": "REAL",
+    "value": "1e58"
+  },
+  {
+    "id": "real-edge-261",
+    "datatype": "REAL",
+    "value": "-1e58"
+  },
+  {
+    "id": "real-edge-262",
+    "datatype": "REAL",
+    "value": "1e61"
+  },
+  {
+    "id": "real-edge-263",
+    "datatype": "REAL",
+    "value": "-1e61"
+  },
+  {
+    "id": "real-edge-264",
+    "datatype": "REAL",
+    "value": "1e64"
+  },
+  {
+    "id": "real-edge-265",
+    "datatype": "REAL",
+    "value": "-1e64"
+  },
+  {
+    "id": "real-edge-266",
+    "datatype": "REAL",
+    "value": "1e67"
+  },
+  {
+    "id": "real-edge-267",
+    "datatype": "REAL",
+    "value": "-1e67"
+  },
+  {
+    "id": "real-edge-268",
+    "datatype": "REAL",
+    "value": "1e70"
+  },
+  {
+    "id": "real-edge-269",
+    "datatype": "REAL",
+    "value": "-1e70"
+  },
+  {
+    "id": "real-edge-270",
+    "datatype": "REAL",
+    "value": "1e73"
+  },
+  {
+    "id": "real-edge-271",
+    "datatype": "REAL",
+    "value": "-1e73"
+  },
+  {
+    "id": "real-edge-272",
+    "datatype": "REAL",
+    "value": "1e76"
+  },
+  {
+    "id": "real-edge-273",
+    "datatype": "REAL",
+    "value": "-1e76"
+  },
+  {
+    "id": "real-edge-274",
+    "datatype": "REAL",
+    "value": "1e79"
+  },
+  {
+    "id": "real-edge-275",
+    "datatype": "REAL",
+    "value": "-1e79"
+  },
+  {
+    "id": "real-edge-276",
+    "datatype": "REAL",
+    "value": "1e82"
+  },
+  {
+    "id": "real-edge-277",
+    "datatype": "REAL",
+    "value": "-1e82"
+  },
+  {
+    "id": "real-edge-278",
+    "datatype": "REAL",
+    "value": "1e85"
+  },
+  {
+    "id": "real-edge-279",
+    "datatype": "REAL",
+    "value": "-1e85"
+  },
+  {
+    "id": "real-edge-280",
+    "datatype": "REAL",
+    "value": "1e88"
+  },
+  {
+    "id": "real-edge-281",
+    "datatype": "REAL",
+    "value": "-1e88"
+  },
+  {
+    "id": "real-edge-282",
+    "datatype": "REAL",
+    "value": "1e91"
+  },
+  {
+    "id": "real-edge-283",
+    "datatype": "REAL",
+    "value": "-1e91"
+  },
+  {
+    "id": "real-edge-284",
+    "datatype": "REAL",
+    "value": "1e94"
+  },
+  {
+    "id": "real-edge-285",
+    "datatype": "REAL",
+    "value": "-1e94"
+  },
+  {
+    "id": "real-edge-286",
+    "datatype": "REAL",
+    "value": "1e97"
+  },
+  {
+    "id": "real-edge-287",
+    "datatype": "REAL",
+    "value": "-1e97"
+  },
+  {
+    "id": "real-edge-288",
+    "datatype": "REAL",
+    "value": "1e100"
+  },
+  {
+    "id": "real-edge-289",
+    "datatype": "REAL",
+    "value": "-1e100"
+  },
+  {
+    "id": "real-edge-290",
+    "datatype": "REAL",
+    "value": "1e103"
+  },
+  {
+    "id": "real-edge-291",
+    "datatype": "REAL",
+    "value": "-1e103"
+  },
+  {
+    "id": "real-edge-292",
+    "datatype": "REAL",
+    "value": "1e106"
+  },
+  {
+    "id": "real-edge-293",
+    "datatype": "REAL",
+    "value": "-1e106"
+  },
+  {
+    "id": "real-edge-294",
+    "datatype": "REAL",
+    "value": "1e109"
+  },
+  {
+    "id": "real-edge-295",
+    "datatype": "REAL",
+    "value": "-1e109"
+  },
+  {
+    "id": "real-edge-296",
+    "datatype": "REAL",
+    "value": "1e112"
+  },
+  {
+    "id": "real-edge-297",
+    "datatype": "REAL",
+    "value": "-1e112"
+  },
+  {
+    "id": "real-edge-298",
+    "datatype": "REAL",
+    "value": "1e115"
+  },
+  {
+    "id": "real-edge-299",
+    "datatype": "REAL",
+    "value": "-1e115"
+  },
+  {
+    "id": "real-edge-300",
+    "datatype": "REAL",
+    "value": "1e118"
+  },
+  {
+    "id": "real-edge-301",
+    "datatype": "REAL",
+    "value": "-1e118"
+  },
+  {
+    "id": "real-edge-302",
+    "datatype": "REAL",
+    "value": "1e121"
+  },
+  {
+    "id": "real-edge-303",
+    "datatype": "REAL",
+    "value": "-1e121"
+  },
+  {
+    "id": "real-edge-304",
+    "datatype": "REAL",
+    "value": "1e124"
+  },
+  {
+    "id": "real-edge-305",
+    "datatype": "REAL",
+    "value": "-1e124"
+  },
+  {
+    "id": "real-edge-306",
+    "datatype": "REAL",
+    "value": "1e127"
+  },
+  {
+    "id": "real-edge-307",
+    "datatype": "REAL",
+    "value": "-1e127"
+  },
+  {
+    "id": "real-edge-308",
+    "datatype": "REAL",
+    "value": "1e130"
+  },
+  {
+    "id": "real-edge-309",
+    "datatype": "REAL",
+    "value": "-1e130"
+  },
+  {
+    "id": "real-edge-310",
+    "datatype": "REAL",
+    "value": "1e133"
+  },
+  {
+    "id": "real-edge-311",
+    "datatype": "REAL",
+    "value": "-1e133"
+  },
+  {
+    "id": "real-edge-312",
+    "datatype": "REAL",
+    "value": "1e136"
+  },
+  {
+    "id": "real-edge-313",
+    "datatype": "REAL",
+    "value": "-1e136"
+  },
+  {
+    "id": "real-edge-314",
+    "datatype": "REAL",
+    "value": "1e139"
+  },
+  {
+    "id": "real-edge-315",
+    "datatype": "REAL",
+    "value": "-1e139"
+  },
+  {
+    "id": "real-edge-316",
+    "datatype": "REAL",
+    "value": "1e142"
+  },
+  {
+    "id": "real-edge-317",
+    "datatype": "REAL",
+    "value": "-1e142"
+  },
+  {
+    "id": "real-edge-318",
+    "datatype": "REAL",
+    "value": "1e145"
+  },
+  {
+    "id": "real-edge-319",
+    "datatype": "REAL",
+    "value": "-1e145"
+  },
+  {
+    "id": "real-edge-320",
+    "datatype": "REAL",
+    "value": "1e148"
+  },
+  {
+    "id": "real-edge-321",
+    "datatype": "REAL",
+    "value": "-1e148"
+  },
+  {
+    "id": "real-edge-322",
+    "datatype": "REAL",
+    "value": "1e151"
+  },
+  {
+    "id": "real-edge-323",
+    "datatype": "REAL",
+    "value": "-1e151"
+  },
+  {
+    "id": "real-edge-324",
+    "datatype": "REAL",
+    "value": "1e154"
+  },
+  {
+    "id": "real-edge-325",
+    "datatype": "REAL",
+    "value": "-1e154"
+  },
+  {
+    "id": "real-edge-326",
+    "datatype": "REAL",
+    "value": "1e157"
+  },
+  {
+    "id": "real-edge-327",
+    "datatype": "REAL",
+    "value": "-1e157"
+  },
+  {
+    "id": "real-edge-328",
+    "datatype": "REAL",
+    "value": "1e160"
+  },
+  {
+    "id": "real-edge-329",
+    "datatype": "REAL",
+    "value": "-1e160"
+  },
+  {
+    "id": "real-edge-330",
+    "datatype": "REAL",
+    "value": "1e163"
+  },
+  {
+    "id": "real-edge-331",
+    "datatype": "REAL",
+    "value": "-1e163"
+  },
+  {
+    "id": "real-edge-332",
+    "datatype": "REAL",
+    "value": "1e166"
+  },
+  {
+    "id": "real-edge-333",
+    "datatype": "REAL",
+    "value": "-1e166"
+  },
+  {
+    "id": "real-edge-334",
+    "datatype": "REAL",
+    "value": "1e169"
+  },
+  {
+    "id": "real-edge-335",
+    "datatype": "REAL",
+    "value": "-1e169"
+  },
+  {
+    "id": "real-edge-336",
+    "datatype": "REAL",
+    "value": "1e172"
+  },
+  {
+    "id": "real-edge-337",
+    "datatype": "REAL",
+    "value": "-1e172"
+  },
+  {
+    "id": "real-edge-338",
+    "datatype": "REAL",
+    "value": "1e175"
+  },
+  {
+    "id": "real-edge-339",
+    "datatype": "REAL",
+    "value": "-1e175"
+  },
+  {
+    "id": "real-edge-340",
+    "datatype": "REAL",
+    "value": "1e178"
+  },
+  {
+    "id": "real-edge-341",
+    "datatype": "REAL",
+    "value": "-1e178"
+  },
+  {
+    "id": "real-edge-342",
+    "datatype": "REAL",
+    "value": "1e181"
+  },
+  {
+    "id": "real-edge-343",
+    "datatype": "REAL",
+    "value": "-1e181"
+  },
+  {
+    "id": "real-edge-344",
+    "datatype": "REAL",
+    "value": "1e184"
+  },
+  {
+    "id": "real-edge-345",
+    "datatype": "REAL",
+    "value": "-1e184"
+  },
+  {
+    "id": "real-edge-346",
+    "datatype": "REAL",
+    "value": "1e187"
+  },
+  {
+    "id": "real-edge-347",
+    "datatype": "REAL",
+    "value": "-1e187"
+  },
+  {
+    "id": "real-edge-348",
+    "datatype": "REAL",
+    "value": "1e190"
+  },
+  {
+    "id": "real-edge-349",
+    "datatype": "REAL",
+    "value": "-1e190"
+  },
+  {
+    "id": "real-edge-350",
+    "datatype": "REAL",
+    "value": "1e193"
+  },
+  {
+    "id": "real-edge-351",
+    "datatype": "REAL",
+    "value": "-1e193"
+  },
+  {
+    "id": "real-edge-352",
+    "datatype": "REAL",
+    "value": "1e196"
+  },
+  {
+    "id": "real-edge-353",
+    "datatype": "REAL",
+    "value": "-1e196"
+  },
+  {
+    "id": "real-edge-354",
+    "datatype": "REAL",
+    "value": "1e199"
+  },
+  {
+    "id": "real-edge-355",
+    "datatype": "REAL",
+    "value": "-1e199"
+  },
+  {
+    "id": "real-edge-356",
+    "datatype": "REAL",
+    "value": "1e202"
+  },
+  {
+    "id": "real-edge-357",
+    "datatype": "REAL",
+    "value": "-1e202"
+  },
+  {
+    "id": "real-edge-358",
+    "datatype": "REAL",
+    "value": "1e205"
+  },
+  {
+    "id": "real-edge-359",
+    "datatype": "REAL",
+    "value": "-1e205"
+  },
+  {
+    "id": "real-edge-360",
+    "datatype": "REAL",
+    "value": "1e208"
+  },
+  {
+    "id": "real-edge-361",
+    "datatype": "REAL",
+    "value": "-1e208"
+  },
+  {
+    "id": "real-edge-362",
+    "datatype": "REAL",
+    "value": "1e211"
+  },
+  {
+    "id": "real-edge-363",
+    "datatype": "REAL",
+    "value": "-1e211"
+  },
+  {
+    "id": "real-edge-364",
+    "datatype": "REAL",
+    "value": "1e214"
+  },
+  {
+    "id": "real-edge-365",
+    "datatype": "REAL",
+    "value": "-1e214"
+  },
+  {
+    "id": "real-edge-366",
+    "datatype": "REAL",
+    "value": "1e217"
+  },
+  {
+    "id": "real-edge-367",
+    "datatype": "REAL",
+    "value": "-1e217"
+  },
+  {
+    "id": "real-edge-368",
+    "datatype": "REAL",
+    "value": "1e220"
+  },
+  {
+    "id": "real-edge-369",
+    "datatype": "REAL",
+    "value": "-1e220"
+  },
+  {
+    "id": "real-edge-370",
+    "datatype": "REAL",
+    "value": "1e223"
+  },
+  {
+    "id": "real-edge-371",
+    "datatype": "REAL",
+    "value": "-1e223"
+  },
+  {
+    "id": "real-edge-372",
+    "datatype": "REAL",
+    "value": "1e226"
+  },
+  {
+    "id": "real-edge-373",
+    "datatype": "REAL",
+    "value": "-1e226"
+  },
+  {
+    "id": "real-edge-374",
+    "datatype": "REAL",
+    "value": "1e229"
+  },
+  {
+    "id": "real-edge-375",
+    "datatype": "REAL",
+    "value": "-1e229"
+  },
+  {
+    "id": "real-edge-376",
+    "datatype": "REAL",
+    "value": "1e232"
+  },
+  {
+    "id": "real-edge-377",
+    "datatype": "REAL",
+    "value": "-1e232"
+  },
+  {
+    "id": "real-edge-378",
+    "datatype": "REAL",
+    "value": "1e235"
+  },
+  {
+    "id": "real-edge-379",
+    "datatype": "REAL",
+    "value": "-1e235"
+  },
+  {
+    "id": "real-edge-380",
+    "datatype": "REAL",
+    "value": "1e238"
+  },
+  {
+    "id": "real-edge-381",
+    "datatype": "REAL",
+    "value": "-1e238"
+  },
+  {
+    "id": "real-edge-382",
+    "datatype": "REAL",
+    "value": "1e241"
+  },
+  {
+    "id": "real-edge-383",
+    "datatype": "REAL",
+    "value": "-1e241"
+  },
+  {
+    "id": "real-edge-384",
+    "datatype": "REAL",
+    "value": "1e244"
+  },
+  {
+    "id": "real-edge-385",
+    "datatype": "REAL",
+    "value": "-1e244"
+  },
+  {
+    "id": "real-edge-386",
+    "datatype": "REAL",
+    "value": "1e247"
+  },
+  {
+    "id": "real-edge-387",
+    "datatype": "REAL",
+    "value": "-1e247"
+  },
+  {
+    "id": "real-edge-388",
+    "datatype": "REAL",
+    "value": "1e250"
+  },
+  {
+    "id": "real-edge-389",
+    "datatype": "REAL",
+    "value": "-1e250"
+  },
+  {
+    "id": "real-edge-390",
+    "datatype": "REAL",
+    "value": "1e253"
+  },
+  {
+    "id": "real-edge-391",
+    "datatype": "REAL",
+    "value": "-1e253"
+  },
+  {
+    "id": "real-edge-392",
+    "datatype": "REAL",
+    "value": "1e256"
+  },
+  {
+    "id": "real-edge-393",
+    "datatype": "REAL",
+    "value": "-1e256"
+  },
+  {
+    "id": "real-edge-394",
+    "datatype": "REAL",
+    "value": "1e259"
+  },
+  {
+    "id": "real-edge-395",
+    "datatype": "REAL",
+    "value": "-1e259"
+  },
+  {
+    "id": "real-edge-396",
+    "datatype": "REAL",
+    "value": "1e262"
+  },
+  {
+    "id": "real-edge-397",
+    "datatype": "REAL",
+    "value": "-1e262"
+  },
+  {
+    "id": "real-edge-398",
+    "datatype": "REAL",
+    "value": "1e265"
+  },
+  {
+    "id": "real-edge-399",
+    "datatype": "REAL",
+    "value": "-1e265"
+  },
+  {
+    "id": "real-edge-400",
+    "datatype": "REAL",
+    "value": "1e268"
+  },
+  {
+    "id": "real-edge-401",
+    "datatype": "REAL",
+    "value": "-1e268"
+  },
+  {
+    "id": "real-edge-402",
+    "datatype": "REAL",
+    "value": "1e271"
+  },
+  {
+    "id": "real-edge-403",
+    "datatype": "REAL",
+    "value": "-1e271"
+  },
+  {
+    "id": "real-edge-404",
+    "datatype": "REAL",
+    "value": "1e274"
+  },
+  {
+    "id": "real-edge-405",
+    "datatype": "REAL",
+    "value": "-1e274"
+  },
+  {
+    "id": "real-edge-406",
+    "datatype": "REAL",
+    "value": "1e277"
+  },
+  {
+    "id": "real-edge-407",
+    "datatype": "REAL",
+    "value": "-1e277"
+  },
+  {
+    "id": "real-edge-408",
+    "datatype": "REAL",
+    "value": "1e280"
+  },
+  {
+    "id": "real-edge-409",
+    "datatype": "REAL",
+    "value": "-1e280"
+  },
+  {
+    "id": "real-edge-410",
+    "datatype": "REAL",
+    "value": "1e283"
+  },
+  {
+    "id": "real-edge-411",
+    "datatype": "REAL",
+    "value": "-1e283"
+  },
+  {
+    "id": "real-edge-412",
+    "datatype": "REAL",
+    "value": "1e286"
+  },
+  {
+    "id": "real-edge-413",
+    "datatype": "REAL",
+    "value": "-1e286"
+  },
+  {
+    "id": "real-edge-414",
+    "datatype": "REAL",
+    "value": "1e289"
+  },
+  {
+    "id": "real-edge-415",
+    "datatype": "REAL",
+    "value": "-1e289"
+  },
+  {
+    "id": "real-edge-416",
+    "datatype": "REAL",
+    "value": "1e292"
+  },
+  {
+    "id": "real-edge-417",
+    "datatype": "REAL",
+    "value": "-1e292"
+  },
+  {
+    "id": "real-edge-418",
+    "datatype": "REAL",
+    "value": "1e295"
+  },
+  {
+    "id": "real-edge-419",
+    "datatype": "REAL",
+    "value": "-1e295"
+  },
+  {
+    "id": "real-edge-420",
+    "datatype": "REAL",
+    "value": "1e298"
+  },
+  {
+    "id": "real-edge-421",
+    "datatype": "REAL",
+    "value": "-1e298"
+  },
+  {
+    "id": "real-edge-422",
+    "datatype": "REAL",
+    "value": "1e301"
+  },
+  {
+    "id": "real-edge-423",
+    "datatype": "REAL",
+    "value": "-1e301"
+  },
+  {
+    "id": "real-edge-424",
+    "datatype": "REAL",
+    "value": "1e304"
+  },
+  {
+    "id": "real-edge-425",
+    "datatype": "REAL",
+    "value": "-1e304"
+  },
+  {
+    "id": "real-edge-426",
+    "datatype": "REAL",
+    "value": "1e307"
+  },
+  {
+    "id": "real-edge-427",
+    "datatype": "REAL",
+    "value": "-1e307"
+  },
+  {
+    "id": "real-edge-428",
+    "datatype": "REAL",
+    "value": "-2.7646531440171995e+188"
+  },
+  {
+    "id": "real-edge-429",
+    "datatype": "REAL",
+    "value": "4.944486878517743e+244"
+  },
+  {
+    "id": "real-edge-430",
+    "datatype": "REAL",
+    "value": "1.2754165491062592e-43"
+  },
+  {
+    "id": "real-edge-431",
+    "datatype": "REAL",
+    "value": "-1.3723609658787426e-270"
+  },
+  {
+    "id": "real-edge-432",
+    "datatype": "REAL",
+    "value": "-7.235852443514069e+51"
+  },
+  {
+    "id": "real-edge-433",
+    "datatype": "REAL",
+    "value": "-1.743747269494452e+124"
+  },
+  {
+    "id": "real-edge-434",
+    "datatype": "REAL",
+    "value": "-6.050740211025558e-177"
+  },
+  {
+    "id": "real-edge-435",
+    "datatype": "REAL",
+    "value": "-2.3804103071426885e-245"
+  },
+  {
+    "id": "real-edge-436",
+    "datatype": "REAL",
+    "value": "-1.0274602013450824e-202"
+  },
+  {
+    "id": "real-edge-437",
+    "datatype": "REAL",
+    "value": "-7.948340108856826e+92"
+  },
+  {
+    "id": "real-edge-438",
+    "datatype": "REAL",
+    "value": "-5.821763107645565e+110"
+  },
+  {
+    "id": "real-edge-439",
+    "datatype": "REAL",
+    "value": "-2.8126411206854744e-140"
+  },
+  {
+    "id": "real-edge-440",
+    "datatype": "REAL",
+    "value": "-1.8689171984647577e+189"
+  },
+  {
+    "id": "real-edge-441",
+    "datatype": "REAL",
+    "value": "2.86191293296016e-89"
+  },
+  {
+    "id": "real-edge-442",
+    "datatype": "REAL",
+    "value": "-1.6328454815490536e+229"
+  },
+  {
+    "id": "real-edge-443",
+    "datatype": "REAL",
+    "value": "2.9386685454456716e+54"
+  },
+  {
+    "id": "real-edge-444",
+    "datatype": "REAL",
+    "value": "-4.639818991259343e-30"
+  },
+  {
+    "id": "real-edge-445",
+    "datatype": "REAL",
+    "value": "-2.2106101402305623e-56"
+  },
+  {
+    "id": "real-edge-446",
+    "datatype": "REAL",
+    "value": "1.872536952174773e-14"
+  },
+  {
+    "id": "real-edge-447",
+    "datatype": "REAL",
+    "value": "-1.1831175701154936e+219"
+  },
+  {
+    "id": "real-edge-448",
+    "datatype": "REAL",
+    "value": "5.507183312801442e-195"
+  },
+  {
+    "id": "real-edge-449",
+    "datatype": "REAL",
+    "value": "1.0697518296362785e+141"
+  },
+  {
+    "id": "real-edge-450",
+    "datatype": "REAL",
+    "value": "1.5008794186365496e+184"
+  },
+  {
+    "id": "real-edge-451",
+    "datatype": "REAL",
+    "value": "-1.761065814141011e-09"
+  },
+  {
+    "id": "real-edge-452",
+    "datatype": "REAL",
+    "value": "-1.1003785188804671e-98"
+  },
+  {
+    "id": "real-edge-453",
+    "datatype": "REAL",
+    "value": "2.839670118693053e-267"
+  },
+  {
+    "id": "real-edge-454",
+    "datatype": "REAL",
+    "value": "4.478371665918139e-234"
+  },
+  {
+    "id": "real-edge-455",
+    "datatype": "REAL",
+    "value": "-6.736771156977922e-122"
+  },
+  {
+    "id": "real-edge-456",
+    "datatype": "REAL",
+    "value": "4.9691007837774105e-211"
+  },
+  {
+    "id": "real-edge-457",
+    "datatype": "REAL",
+    "value": "-3.42851224770034e+204"
+  },
+  {
+    "id": "real-edge-458",
+    "datatype": "REAL",
+    "value": "-9.513070935287993e-278"
+  },
+  {
+    "id": "real-edge-459",
+    "datatype": "REAL",
+    "value": "1.302529966469973e+223"
+  },
+  {
+    "id": "real-edge-460",
+    "datatype": "REAL",
+    "value": "1.6885899884461926e-178"
+  },
+  {
+    "id": "real-edge-461",
+    "datatype": "REAL",
+    "value": "1.453396785861997e-248"
+  },
+  {
+    "id": "real-edge-462",
+    "datatype": "REAL",
+    "value": "-1.1395089191761385e+50"
+  },
+  {
+    "id": "real-edge-463",
+    "datatype": "REAL",
+    "value": "8.928122759887983e+194"
+  },
+  {
+    "id": "real-edge-464",
+    "datatype": "REAL",
+    "value": "-1.6686973775598501e+227"
+  },
+  {
+    "id": "real-edge-465",
+    "datatype": "REAL",
+    "value": "6.109114243434059e-40"
+  },
+  {
+    "id": "real-edge-466",
+    "datatype": "REAL",
+    "value": "-2.7403045148968075e-215"
+  },
+  {
+    "id": "real-edge-467",
+    "datatype": "REAL",
+    "value": "4.7936384289659696e+148"
+  },
+  {
+    "id": "real-edge-468",
+    "datatype": "REAL",
+    "value": "6.4108985887986995e-236"
+  },
+  {
+    "id": "real-edge-469",
+    "datatype": "REAL",
+    "value": "1.0781466026925168e+64"
+  },
+  {
+    "id": "real-edge-470",
+    "datatype": "REAL",
+    "value": "-3.5077086129828337e+298"
+  },
+  {
+    "id": "real-edge-471",
+    "datatype": "REAL",
+    "value": "2.1721153666272654e+294"
+  },
+  {
+    "id": "real-edge-472",
+    "datatype": "REAL",
+    "value": "7.485236717308841e-118"
+  },
+  {
+    "id": "real-edge-473",
+    "datatype": "REAL",
+    "value": "-1.7387260897521487e-173"
+  },
+  {
+    "id": "real-edge-474",
+    "datatype": "REAL",
+    "value": "2.0938281849053414e+181"
+  },
+  {
+    "id": "real-edge-475",
+    "datatype": "REAL",
+    "value": "-6.443889885381493e-243"
+  },
+  {
+    "id": "real-edge-476",
+    "datatype": "REAL",
+    "value": "6.642758092099376e+206"
+  },
+  {
+    "id": "real-edge-477",
+    "datatype": "REAL",
+    "value": "2.782322394669045e+226"
+  },
+  {
+    "id": "real-edge-478",
+    "datatype": "REAL",
+    "value": "7.550261890252955e-283"
+  },
+  {
+    "id": "real-edge-479",
+    "datatype": "REAL",
+    "value": "3.124404984005874e+171"
+  },
+  {
+    "id": "real-edge-480",
+    "datatype": "REAL",
+    "value": "-1.973554222855792e-247"
+  },
+  {
+    "id": "real-edge-481",
+    "datatype": "REAL",
+    "value": "-6.396781246854273e+247"
+  },
+  {
+    "id": "real-edge-482",
+    "datatype": "REAL",
+    "value": "8.350045933174792e+229"
+  },
+  {
+    "id": "real-edge-483",
+    "datatype": "REAL",
+    "value": "-1.9925509631496412e-131"
+  },
+  {
+    "id": "real-edge-484",
+    "datatype": "REAL",
+    "value": "-5.82948095873041e+214"
+  },
+  {
+    "id": "real-edge-485",
+    "datatype": "REAL",
+    "value": "2.057547029524567e-68"
+  },
+  {
+    "id": "real-edge-486",
+    "datatype": "REAL",
+    "value": "1.1650457931958537e-50"
+  },
+  {
+    "id": "real-edge-487",
+    "datatype": "REAL",
+    "value": "-3.485167528812316e-141"
+  },
+  {
+    "id": "real-edge-488",
+    "datatype": "REAL",
+    "value": "5.776542782324539e-126"
+  },
+  {
+    "id": "real-edge-489",
+    "datatype": "REAL",
+    "value": "-1.895168140846883e+209"
+  },
+  {
+    "id": "real-edge-490",
+    "datatype": "REAL",
+    "value": "7.2888743798161306e-292"
+  },
+  {
+    "id": "real-edge-491",
+    "datatype": "REAL",
+    "value": "6.675071620700197e-217"
+  },
+  {
+    "id": "real-edge-492",
+    "datatype": "REAL",
+    "value": "3.0421553549446393e+184"
+  },
+  {
+    "id": "real-edge-493",
+    "datatype": "REAL",
+    "value": "7.074225762601551e+47"
+  },
+  {
+    "id": "real-edge-494",
+    "datatype": "REAL",
+    "value": "2.8639120466611985e+166"
+  },
+  {
+    "id": "real-edge-495",
+    "datatype": "REAL",
+    "value": "4.131194447407089e-101"
+  },
+  {
+    "id": "real-edge-496",
+    "datatype": "REAL",
+    "value": "4.973450517728273e+286"
+  },
+  {
+    "id": "real-edge-497",
+    "datatype": "REAL",
+    "value": "1.3164521744779245e+117"
+  },
+  {
+    "id": "real-edge-498",
+    "datatype": "REAL",
+    "value": "6.2326356913639e-303"
+  },
+  {
+    "id": "real-edge-499",
+    "datatype": "REAL",
+    "value": "4.105174301291812e+223"
+  },
+  {
+    "id": "real-edge-500",
+    "datatype": "REAL",
+    "value": "-9.06494160356814e-170"
+  },
+  {
+    "id": "real-edge-501",
+    "datatype": "REAL",
+    "value": "6.618613107457371e-165"
+  },
+  {
+    "id": "real-edge-502",
+    "datatype": "REAL",
+    "value": "6.1703738339653815e-254"
+  },
+  {
+    "id": "real-edge-503",
+    "datatype": "REAL",
+    "value": "-1.0775729365866423e-47"
+  },
+  {
+    "id": "real-edge-504",
+    "datatype": "REAL",
+    "value": "1.3351296188055856e-223"
+  },
+  {
+    "id": "real-edge-505",
+    "datatype": "REAL",
+    "value": "-1.2794565857835127e-29"
+  },
+  {
+    "id": "real-edge-506",
+    "datatype": "REAL",
+    "value": "2.771680868214282e+94"
+  },
+  {
+    "id": "real-edge-507",
+    "datatype": "REAL",
+    "value": "1.52351282682487e+243"
+  },
+  {
+    "id": "real-edge-508",
+    "datatype": "REAL",
+    "value": "-1.673205692612347e+234"
+  },
+  {
+    "id": "real-edge-509",
+    "datatype": "REAL",
+    "value": "6.774871386968062e+273"
+  },
+  {
+    "id": "real-edge-510",
+    "datatype": "REAL",
+    "value": "-8.821702040737599e-232"
+  },
+  {
+    "id": "real-edge-511",
+    "datatype": "REAL",
+    "value": "6.461151690326647e-10"
+  },
+  {
+    "id": "real-edge-512",
+    "datatype": "REAL",
+    "value": "5.842883222256711e+201"
+  },
+  {
+    "id": "real-edge-513",
+    "datatype": "REAL",
+    "value": "9.165485374931326e-147"
+  },
+  {
+    "id": "real-edge-514",
+    "datatype": "REAL",
+    "value": "-5.824454513747449e+171"
+  },
+  {
+    "id": "real-edge-515",
+    "datatype": "REAL",
+    "value": "3449930438706.8623"
+  },
+  {
+    "id": "real-edge-516",
+    "datatype": "REAL",
+    "value": "-4.9113770718897796e-83"
+  },
+  {
+    "id": "real-edge-517",
+    "datatype": "REAL",
+    "value": "7.841253506469898e-204"
+  },
+  {
+    "id": "real-edge-518",
+    "datatype": "REAL",
+    "value": "3.444311791281432e+215"
+  },
+  {
+    "id": "real-edge-519",
+    "datatype": "REAL",
+    "value": "-9.48456411833905e-103"
+  },
+  {
+    "id": "real-edge-520",
+    "datatype": "REAL",
+    "value": "-9.747708160913947e+242"
+  },
+  {
+    "id": "real-edge-521",
+    "datatype": "REAL",
+    "value": "-7.187026453902822e+232"
+  },
+  {
+    "id": "real-edge-522",
+    "datatype": "REAL",
+    "value": "1.9029924096787443e-300"
+  },
+  {
+    "id": "real-edge-523",
+    "datatype": "REAL",
+    "value": "-3.9108321362705986e+121"
+  },
+  {
+    "id": "real-edge-524",
+    "datatype": "REAL",
+    "value": "-8.475157248477121e+296"
+  },
+  {
+    "id": "real-edge-525",
+    "datatype": "REAL",
+    "value": "-7.557776865922922e+83"
+  },
+  {
+    "id": "real-edge-526",
+    "datatype": "REAL",
+    "value": "-1.6826488218569863e-261"
+  },
+  {
+    "id": "real-edge-527",
+    "datatype": "REAL",
+    "value": "-1.5640329524389847e+277"
+  },
+  {
+    "id": "real-edge-528",
+    "datatype": "REAL",
+    "value": "-4.317098317140642e-256"
+  },
+  {
+    "id": "real-edge-529",
+    "datatype": "REAL",
+    "value": "1.545431912547975e+76"
+  },
+  {
+    "id": "real-edge-530",
+    "datatype": "REAL",
+    "value": "5.359650936303118e+267"
+  },
+  {
+    "id": "real-edge-531",
+    "datatype": "REAL",
+    "value": "5.288783975204914e-141"
+  },
+  {
+    "id": "real-edge-532",
+    "datatype": "REAL",
+    "value": "5.974177258741058e+219"
+  },
+  {
+    "id": "real-edge-533",
+    "datatype": "REAL",
+    "value": "-1.4529718174027802e-142"
+  },
+  {
+    "id": "real-edge-534",
+    "datatype": "REAL",
+    "value": "5.8248462849387225e-115"
+  },
+  {
+    "id": "real-edge-535",
+    "datatype": "REAL",
+    "value": "4.068987246552767e-89"
+  },
+  {
+    "id": "real-edge-536",
+    "datatype": "REAL",
+    "value": "5.821403194995241e+282"
+  },
+  {
+    "id": "real-edge-537",
+    "datatype": "REAL",
+    "value": "3.735248565332299e+159"
+  },
+  {
+    "id": "real-edge-538",
+    "datatype": "REAL",
+    "value": "4.9227773546423375e+57"
+  },
+  {
+    "id": "real-edge-539",
+    "datatype": "REAL",
+    "value": "-3.0416798998668392e-46"
+  },
+  {
+    "id": "real-edge-540",
+    "datatype": "REAL",
+    "value": "6.142545148331014e+148"
+  },
+  {
+    "id": "real-edge-541",
+    "datatype": "REAL",
+    "value": "-1.4460648935158576e-247"
+  },
+  {
+    "id": "real-edge-542",
+    "datatype": "REAL",
+    "value": "2.2579556730164094e-138"
+  },
+  {
+    "id": "real-edge-543",
+    "datatype": "REAL",
+    "value": "-1.9179947765712628e+202"
+  },
+  {
+    "id": "real-edge-544",
+    "datatype": "REAL",
+    "value": "1.8059025270536465e-10"
+  },
+  {
+    "id": "real-edge-545",
+    "datatype": "REAL",
+    "value": "-1.4733321684631384e+249"
+  },
+  {
+    "id": "real-edge-546",
+    "datatype": "REAL",
+    "value": "-1.3289429346858257e+271"
+  },
+  {
+    "id": "real-edge-547",
+    "datatype": "REAL",
+    "value": "4.719105454986772e+148"
+  },
+  {
+    "id": "real-edge-548",
+    "datatype": "REAL",
+    "value": "-2.8880176032473013e-05"
+  },
+  {
+    "id": "real-edge-549",
+    "datatype": "REAL",
+    "value": "3.287077872343833e+232"
+  },
+  {
+    "id": "real-edge-550",
+    "datatype": "REAL",
+    "value": "1.2758818528066176e+56"
+  },
+  {
+    "id": "real-edge-551",
+    "datatype": "REAL",
+    "value": "2.6481264115375986e-189"
+  },
+  {
+    "id": "real-edge-552",
+    "datatype": "REAL",
+    "value": "-7.691704760548055e+197"
+  },
+  {
+    "id": "real-edge-553",
+    "datatype": "REAL",
+    "value": "1.2377816214747387e-83"
+  },
+  {
+    "id": "real-edge-554",
+    "datatype": "REAL",
+    "value": "3.4557733512191953e+47"
+  },
+  {
+    "id": "real-edge-555",
+    "datatype": "REAL",
+    "value": "-6.7236983629341786e-93"
+  },
+  {
+    "id": "real-edge-556",
+    "datatype": "REAL",
+    "value": "-8.220734197661918e-279"
+  },
+  {
+    "id": "real-edge-557",
+    "datatype": "REAL",
+    "value": "-1.6169259999454555e-12"
+  },
+  {
+    "id": "real-edge-558",
+    "datatype": "REAL",
+    "value": "-1.2850029103433162e+87"
+  },
+  {
+    "id": "real-edge-559",
+    "datatype": "REAL",
+    "value": "5.822247800667461e-30"
+  },
+  {
+    "id": "real-edge-560",
+    "datatype": "REAL",
+    "value": "1.0422883779980416e-299"
+  },
+  {
+    "id": "real-edge-561",
+    "datatype": "REAL",
+    "value": "7.592466227161454e+133"
+  },
+  {
+    "id": "real-edge-562",
+    "datatype": "REAL",
+    "value": "-2.6600890954902978e+250"
+  },
+  {
+    "id": "real-edge-563",
+    "datatype": "REAL",
+    "value": "-7.132056745771378e+249"
+  },
+  {
+    "id": "real-edge-564",
+    "datatype": "REAL",
+    "value": "2.323167940801876e+150"
+  },
+  {
+    "id": "real-edge-565",
+    "datatype": "REAL",
+    "value": "2.4516877422483014e-147"
+  },
+  {
+    "id": "real-edge-566",
+    "datatype": "REAL",
+    "value": "8.273023779197789e-181"
+  },
+  {
+    "id": "real-edge-567",
+    "datatype": "REAL",
+    "value": "-1.5426776232885338e+171"
+  },
+  {
+    "id": "real-edge-568",
+    "datatype": "REAL",
+    "value": "-1.4695059152152787e+32"
+  },
+  {
+    "id": "real-edge-569",
+    "datatype": "REAL",
+    "value": "3.957825018229431e-116"
+  },
+  {
+    "id": "real-edge-570",
+    "datatype": "REAL",
+    "value": "-1.185893721996473e-96"
+  },
+  {
+    "id": "real-edge-571",
+    "datatype": "REAL",
+    "value": "8.151074797122591e+98"
+  },
+  {
+    "id": "real-edge-572",
+    "datatype": "REAL",
+    "value": "-1.6653516856505007e-231"
+  },
+  {
+    "id": "real-edge-573",
+    "datatype": "REAL",
+    "value": "4.356966453777998e-199"
+  },
+  {
+    "id": "real-edge-574",
+    "datatype": "REAL",
+    "value": "9.725088562222847e-267"
+  },
+  {
+    "id": "real-edge-575",
+    "datatype": "REAL",
+    "value": "-3.2642460779639212e+277"
+  },
+  {
+    "id": "real-edge-576",
+    "datatype": "REAL",
+    "value": "-9.427537937390433e-28"
+  },
+  {
+    "id": "real-edge-577",
+    "datatype": "REAL",
+    "value": "-1.1579538645460536e+51"
+  },
+  {
+    "id": "real-edge-578",
+    "datatype": "REAL",
+    "value": "-1.2435948306684165e-195"
+  },
+  {
+    "id": "real-edge-579",
+    "datatype": "REAL",
+    "value": "3.297040568583053e-183"
+  },
+  {
+    "id": "real-edge-580",
+    "datatype": "REAL",
+    "value": "-3.6485351344743888e+87"
+  },
+  {
+    "id": "real-edge-581",
+    "datatype": "REAL",
+    "value": "2190.924588739855"
+  },
+  {
+    "id": "real-edge-582",
+    "datatype": "REAL",
+    "value": "-3.3469737892273505e-163"
+  },
+  {
+    "id": "real-edge-583",
+    "datatype": "REAL",
+    "value": "2.523098830891348e+196"
+  },
+  {
+    "id": "real-edge-584",
+    "datatype": "REAL",
+    "value": "2.3410455083568184e-45"
+  },
+  {
+    "id": "real-edge-585",
+    "datatype": "REAL",
+    "value": "4.2679943568767035e+302"
+  },
+  {
+    "id": "real-edge-586",
+    "datatype": "REAL",
+    "value": "3.26209954993389e-295"
+  },
+  {
+    "id": "real-edge-587",
+    "datatype": "REAL",
+    "value": "-8.301345262860952e+301"
+  },
+  {
+    "id": "real-edge-588",
+    "datatype": "REAL",
+    "value": "4.5648913739243126e-86"
+  },
+  {
+    "id": "real-edge-589",
+    "datatype": "REAL",
+    "value": "8.547655943074411e+194"
+  },
+  {
+    "id": "real-edge-590",
+    "datatype": "REAL",
+    "value": "-3.504049590569311e-243"
+  },
+  {
+    "id": "real-edge-591",
+    "datatype": "REAL",
+    "value": "1.9132612643428863e+87"
+  },
+  {
+    "id": "real-edge-592",
+    "datatype": "REAL",
+    "value": "3.383534562947103e+101"
+  },
+  {
+    "id": "real-edge-593",
+    "datatype": "REAL",
+    "value": "-2.8558772684363334e-213"
+  },
+  {
+    "id": "real-edge-594",
+    "datatype": "REAL",
+    "value": "1.8799054018196772e-174"
+  },
+  {
+    "id": "real-edge-595",
+    "datatype": "REAL",
+    "value": "-6.913915794305609e-109"
+  },
+  {
+    "id": "real-edge-596",
+    "datatype": "REAL",
+    "value": "2.737794583460495e-134"
+  },
+  {
+    "id": "real-edge-597",
+    "datatype": "REAL",
+    "value": "-6.582802787247348e-184"
+  },
+  {
+    "id": "real-edge-598",
+    "datatype": "REAL",
+    "value": "6.196830151224838e+79"
+  },
+  {
+    "id": "real-edge-599",
+    "datatype": "REAL",
+    "value": "8.961165803659906e+209"
+  },
+  {
+    "id": "real-edge-600",
+    "datatype": "REAL",
+    "value": "2.102815578111138e+62"
+  },
+  {
+    "id": "real-edge-601",
+    "datatype": "REAL",
+    "value": "1.412401313625923e-282"
+  },
+  {
+    "id": "real-edge-602",
+    "datatype": "REAL",
+    "value": "-1.689162759273236e+112"
+  },
+  {
+    "id": "real-edge-603",
+    "datatype": "REAL",
+    "value": "4.436290676365227e-220"
+  },
+  {
+    "id": "real-edge-604",
+    "datatype": "REAL",
+    "value": "1.220870239431854e-294"
+  },
+  {
+    "id": "real-edge-605",
+    "datatype": "REAL",
+    "value": "-1.8699618490698274e-19"
+  },
+  {
+    "id": "real-edge-606",
+    "datatype": "REAL",
+    "value": "3.420475473108253e+227"
+  },
+  {
+    "id": "real-edge-607",
+    "datatype": "REAL",
+    "value": "-2.7500398611068717e+75"
+  },
+  {
+    "id": "real-edge-608",
+    "datatype": "REAL",
+    "value": "6.469233336510902e+289"
+  },
+  {
+    "id": "real-edge-609",
+    "datatype": "REAL",
+    "value": "8.712118540432164e+125"
+  },
+  {
+    "id": "real-edge-610",
+    "datatype": "REAL",
+    "value": "4.4334586394711236e+252"
+  },
+  {
+    "id": "real-edge-611",
+    "datatype": "REAL",
+    "value": "2.5332250313317924e-259"
+  },
+  {
+    "id": "real-edge-612",
+    "datatype": "REAL",
+    "value": "-1.1786093156121882e+289"
+  },
+  {
+    "id": "real-edge-613",
+    "datatype": "REAL",
+    "value": "-1.0085907141806634e+234"
+  },
+  {
+    "id": "real-edge-614",
+    "datatype": "REAL",
+    "value": "-4.1449552785339695e+151"
+  },
+  {
+    "id": "real-edge-615",
+    "datatype": "REAL",
+    "value": "-2.05360248531469e-231"
+  },
+  {
+    "id": "real-edge-616",
+    "datatype": "REAL",
+    "value": "2.8131617339805456e+114"
+  },
+  {
+    "id": "real-edge-617",
+    "datatype": "REAL",
+    "value": "2.767762574237813e+170"
+  },
+  {
+    "id": "real-edge-618",
+    "datatype": "REAL",
+    "value": "-8.81897383866876e+269"
+  },
+  {
+    "id": "real-edge-619",
+    "datatype": "REAL",
+    "value": "-1.5506440350992316e-52"
+  },
+  {
+    "id": "real-edge-620",
+    "datatype": "REAL",
+    "value": "-9.379820145147291e+257"
+  },
+  {
+    "id": "real-edge-621",
+    "datatype": "REAL",
+    "value": "4.850352102840864e-232"
+  },
+  {
+    "id": "real-edge-622",
+    "datatype": "REAL",
+    "value": "-9.379332310058881e-14"
+  },
+  {
+    "id": "real-edge-623",
+    "datatype": "REAL",
+    "value": "-3.8878294678916697e+177"
+  },
+  {
+    "id": "real-edge-624",
+    "datatype": "REAL",
+    "value": "-4.354011089983477e-156"
+  },
+  {
+    "id": "real-edge-625",
+    "datatype": "REAL",
+    "value": "-7.410479798776069e-274"
+  },
+  {
+    "id": "real-edge-626",
+    "datatype": "REAL",
+    "value": "-1.1622168358887877e-294"
+  },
+  {
+    "id": "real-edge-627",
+    "datatype": "REAL",
+    "value": "-4.912674655041822e-150"
+  },
+  {
+    "id": "real-edge-628",
+    "datatype": "REAL",
+    "value": "-5.130157988988827e+162"
+  },
+  {
+    "id": "real-edge-629",
+    "datatype": "REAL",
+    "value": "6.288664850098997e+157"
+  },
+  {
+    "id": "real-edge-630",
+    "datatype": "REAL",
+    "value": "-5.137498768792807e-14"
+  },
+  {
+    "id": "real-edge-631",
+    "datatype": "REAL",
+    "value": "6.775973661536949e+196"
+  },
+  {
+    "id": "real-edge-632",
+    "datatype": "REAL",
+    "value": "7.890188683115957e-220"
+  },
+  {
+    "id": "real-edge-633",
+    "datatype": "REAL",
+    "value": "2.789136767468086e+151"
+  },
+  {
+    "id": "real-edge-634",
+    "datatype": "REAL",
+    "value": "-9.686534997355792e+48"
+  },
+  {
+    "id": "real-edge-635",
+    "datatype": "REAL",
+    "value": "3.202265446085776e-173"
+  },
+  {
+    "id": "real-edge-636",
+    "datatype": "REAL",
+    "value": "8.685894613292703e-88"
+  },
+  {
+    "id": "real-edge-637",
+    "datatype": "REAL",
+    "value": "5.048755036580425e-104"
+  },
+  {
+    "id": "real-edge-638",
+    "datatype": "REAL",
+    "value": "2.2567248967478366e+230"
+  },
+  {
+    "id": "real-edge-639",
+    "datatype": "REAL",
+    "value": "1.3458001937439313e-176"
+  },
+  {
+    "id": "real-edge-640",
+    "datatype": "REAL",
+    "value": "1.4274929988878858e-156"
+  },
+  {
+    "id": "real-edge-641",
+    "datatype": "REAL",
+    "value": "-1.9797994734204555e-245"
+  },
+  {
+    "id": "real-edge-642",
+    "datatype": "REAL",
+    "value": "-1.4462309993415382e+196"
+  },
+  {
+    "id": "real-edge-643",
+    "datatype": "REAL",
+    "value": "1.489302179539484e-119"
+  },
+  {
+    "id": "real-edge-644",
+    "datatype": "REAL",
+    "value": "4.87168900538145e-49"
+  },
+  {
+    "id": "real-edge-645",
+    "datatype": "REAL",
+    "value": "-4.6934806304781544e-194"
+  },
+  {
+    "id": "real-edge-646",
+    "datatype": "REAL",
+    "value": "-5846487633703.879"
+  },
+  {
+    "id": "real-edge-647",
+    "datatype": "REAL",
+    "value": "8.125213069441768e+72"
+  },
+  {
+    "id": "real-edge-648",
+    "datatype": "REAL",
+    "value": "4.35490123074776e-147"
+  },
+  {
+    "id": "real-edge-649",
+    "datatype": "REAL",
+    "value": "3.2917965878685046e-25"
+  },
+  {
+    "id": "real-edge-650",
+    "datatype": "REAL",
+    "value": "-7.669556919117412e+23"
+  },
+  {
+    "id": "real-edge-651",
+    "datatype": "REAL",
+    "value": "3.638239766822097e+49"
+  },
+  {
+    "id": "real-edge-652",
+    "datatype": "REAL",
+    "value": "2.335403776920179e-128"
+  },
+  {
+    "id": "real-edge-653",
+    "datatype": "REAL",
+    "value": "-4.1420741638997205e-56"
+  },
+  {
+    "id": "real-edge-654",
+    "datatype": "REAL",
+    "value": "-2.0094185739828609e-137"
+  },
+  {
+    "id": "real-edge-655",
+    "datatype": "REAL",
+    "value": "-3.7493412785487356e-112"
+  },
+  {
+    "id": "real-edge-656",
+    "datatype": "REAL",
+    "value": "1.8485138448745504e+124"
+  },
+  {
+    "id": "real-edge-657",
+    "datatype": "REAL",
+    "value": "-4.726115289960193e+83"
+  },
+  {
+    "id": "real-edge-658",
+    "datatype": "REAL",
+    "value": "6.361517761036345e+292"
+  },
+  {
+    "id": "real-edge-659",
+    "datatype": "REAL",
+    "value": "-2.800176639052345e+193"
+  },
+  {
+    "id": "real-edge-660",
+    "datatype": "REAL",
+    "value": "-1.6056714902187674e-72"
+  },
+  {
+    "id": "real-edge-661",
+    "datatype": "REAL",
+    "value": "2.2010230636063208e+35"
+  },
+  {
+    "id": "real-edge-662",
+    "datatype": "REAL",
+    "value": "-1.0441661124546854e+265"
+  },
+  {
+    "id": "real-edge-663",
+    "datatype": "REAL",
+    "value": "-1.903139870483936e-256"
+  },
+  {
+    "id": "real-edge-664",
+    "datatype": "REAL",
+    "value": "-9.432662998956492e-255"
+  },
+  {
+    "id": "real-edge-665",
+    "datatype": "REAL",
+    "value": "2.4117613893854378e+41"
+  },
+  {
+    "id": "real-edge-666",
+    "datatype": "REAL",
+    "value": "-5.215226803714147e+254"
+  },
+  {
+    "id": "real-edge-667",
+    "datatype": "REAL",
+    "value": "-1.764755365022432e+274"
+  },
+  {
+    "id": "real-edge-668",
+    "datatype": "REAL",
+    "value": "-6.322191581747665e-206"
+  },
+  {
+    "id": "real-edge-669",
+    "datatype": "REAL",
+    "value": "-4.6426002503826436e+253"
+  },
+  {
+    "id": "real-edge-670",
+    "datatype": "REAL",
+    "value": "1.9490061961758112e-98"
+  },
+  {
+    "id": "real-edge-671",
+    "datatype": "REAL",
+    "value": "2.1266157217346737e-44"
+  },
+  {
+    "id": "real-edge-672",
+    "datatype": "REAL",
+    "value": "3.0796712863223263e+249"
+  },
+  {
+    "id": "real-edge-673",
+    "datatype": "REAL",
+    "value": "-4.354257275646351e+296"
+  },
+  {
+    "id": "real-edge-674",
+    "datatype": "REAL",
+    "value": "-1.7743170055742274e+232"
+  },
+  {
+    "id": "real-edge-675",
+    "datatype": "REAL",
+    "value": "2.5095493413992518e-225"
+  },
+  {
+    "id": "real-edge-676",
+    "datatype": "REAL",
+    "value": "-2.0488555847505992e+65"
+  },
+  {
+    "id": "real-edge-677",
+    "datatype": "REAL",
+    "value": "-1.3144515405583887e+184"
+  },
+  {
+    "id": "real-edge-678",
+    "datatype": "REAL",
+    "value": "1.109261827846369e-91"
+  },
+  {
+    "id": "real-edge-679",
+    "datatype": "REAL",
+    "value": "-1.9371703625787993e-231"
+  },
+  {
+    "id": "real-edge-680",
+    "datatype": "REAL",
+    "value": "2.6958609860264637e-90"
+  },
+  {
+    "id": "real-edge-681",
+    "datatype": "REAL",
+    "value": "1.7262373471181865e+144"
+  },
+  {
+    "id": "real-edge-682",
+    "datatype": "REAL",
+    "value": "4.235858289184802e-82"
+  },
+  {
+    "id": "real-edge-683",
+    "datatype": "REAL",
+    "value": "1.7724033756171066e-239"
+  },
+  {
+    "id": "real-edge-684",
+    "datatype": "REAL",
+    "value": "-1.5924109560217122e+29"
+  },
+  {
+    "id": "real-edge-685",
+    "datatype": "REAL",
+    "value": "-2.286852868827461e-296"
+  },
+  {
+    "id": "real-edge-686",
+    "datatype": "REAL",
+    "value": "3.1524561022454946e+96"
+  },
+  {
+    "id": "real-edge-687",
+    "datatype": "REAL",
+    "value": "-2.838904783348166e+42"
+  },
+  {
+    "id": "real-edge-688",
+    "datatype": "REAL",
+    "value": "2.730054542979586e+51"
+  },
+  {
+    "id": "real-edge-689",
+    "datatype": "REAL",
+    "value": "3.534707451328951e+158"
+  },
+  {
+    "id": "real-edge-690",
+    "datatype": "REAL",
+    "value": "-1.3692720578599281e-15"
+  },
+  {
+    "id": "real-edge-691",
+    "datatype": "REAL",
+    "value": "3.821565173861946e+137"
+  },
+  {
+    "id": "real-edge-692",
+    "datatype": "REAL",
+    "value": "2.1344749520935228e+188"
+  },
+  {
+    "id": "real-edge-693",
+    "datatype": "REAL",
+    "value": "-2.7643760505459684e-201"
+  },
+  {
+    "id": "real-edge-694",
+    "datatype": "REAL",
+    "value": "1.4435469948581398e+218"
+  },
+  {
+    "id": "real-edge-695",
+    "datatype": "REAL",
+    "value": "1.0319907545307842e+34"
+  },
+  {
+    "id": "real-edge-696",
+    "datatype": "REAL",
+    "value": "9.005901687103734e+60"
+  },
+  {
+    "id": "real-edge-697",
+    "datatype": "REAL",
+    "value": "-6.813358668986396e+85"
+  },
+  {
+    "id": "real-edge-698",
+    "datatype": "REAL",
+    "value": "-3.889062333638008e+290"
+  },
+  {
+    "id": "real-edge-699",
+    "datatype": "REAL",
+    "value": "-1.3380342606956298e+160"
+  },
+  {
+    "id": "real-edge-700",
+    "datatype": "REAL",
+    "value": "-1.9415992482968322e-190"
+  },
+  {
+    "id": "real-edge-701",
+    "datatype": "REAL",
+    "value": "-5.424399096960361e-135"
+  },
+  {
+    "id": "real-edge-702",
+    "datatype": "REAL",
+    "value": "1.8805566033769503e+75"
+  },
+  {
+    "id": "real-edge-703",
+    "datatype": "REAL",
+    "value": "-8.488923177585851e-206"
+  },
+  {
+    "id": "real-edge-704",
+    "datatype": "REAL",
+    "value": "2.6171994859114623e+280"
+  },
+  {
+    "id": "real-edge-705",
+    "datatype": "REAL",
+    "value": "8.889455553513e-84"
+  },
+  {
+    "id": "real-edge-706",
+    "datatype": "REAL",
+    "value": "8.925424644763014e+83"
+  },
+  {
+    "id": "real-edge-707",
+    "datatype": "REAL",
+    "value": "-1.0246504284854684e-105"
+  },
+  {
+    "id": "real-edge-708",
+    "datatype": "REAL",
+    "value": "1.0360727757684245e+307"
+  },
+  {
+    "id": "real-edge-709",
+    "datatype": "REAL",
+    "value": "1.1009155097047394e+287"
+  },
+  {
+    "id": "real-edge-710",
+    "datatype": "REAL",
+    "value": "-4.446209080349833e-184"
+  },
+  {
+    "id": "real-edge-711",
+    "datatype": "REAL",
+    "value": "-2.6169901732639328e+75"
+  },
+  {
+    "id": "real-edge-712",
+    "datatype": "REAL",
+    "value": "-1.0661933949830307e+206"
+  },
+  {
+    "id": "real-edge-713",
+    "datatype": "REAL",
+    "value": "2.545269928616838e-28"
+  },
+  {
+    "id": "real-edge-714",
+    "datatype": "REAL",
+    "value": "1.2424954175890798e+61"
+  },
+  {
+    "id": "real-edge-715",
+    "datatype": "REAL",
+    "value": "-8.240663841883183e+218"
+  },
+  {
+    "id": "real-edge-716",
+    "datatype": "REAL",
+    "value": "-1.4566453923805063e-243"
+  },
+  {
+    "id": "real-edge-717",
+    "datatype": "REAL",
+    "value": "-3.0239133394325484e-287"
+  },
+  {
+    "id": "real-edge-718",
+    "datatype": "REAL",
+    "value": "-1.0107591910864758e+241"
+  },
+  {
+    "id": "real-edge-719",
+    "datatype": "REAL",
+    "value": "-3.3494267806753366e+299"
+  },
+  {
+    "id": "real-edge-720",
+    "datatype": "REAL",
+    "value": "1.655933677688549e+38"
+  },
+  {
+    "id": "real-edge-721",
+    "datatype": "REAL",
+    "value": "1.0378474097603714e-130"
+  },
+  {
+    "id": "real-edge-722",
+    "datatype": "REAL",
+    "value": "1.180938549381121e-43"
+  },
+  {
+    "id": "real-edge-723",
+    "datatype": "REAL",
+    "value": "-2.2885015111192968e-107"
+  },
+  {
+    "id": "real-edge-724",
+    "datatype": "REAL",
+    "value": "-2.617551907896487e+220"
+  },
+  {
+    "id": "real-edge-725",
+    "datatype": "REAL",
+    "value": "3.906471817762957e+221"
+  },
+  {
+    "id": "real-edge-726",
+    "datatype": "REAL",
+    "value": "-3.897296588620523e+270"
+  },
+  {
+    "id": "real-edge-727",
+    "datatype": "REAL",
+    "value": "1.2827135020630656e+162"
+  },
+  {
+    "id": "real-edge-728",
+    "datatype": "REAL",
+    "value": "2.086503794976774e+303"
+  },
+  {
+    "id": "real-edge-729",
+    "datatype": "REAL",
+    "value": "-0.029291454260993093"
+  },
+  {
+    "id": "real-edge-730",
+    "datatype": "REAL",
+    "value": "-3.1539647310640076e+280"
+  },
+  {
+    "id": "real-edge-731",
+    "datatype": "REAL",
+    "value": "1.0953880566059876e+43"
+  },
+  {
+    "id": "real-edge-732",
+    "datatype": "REAL",
+    "value": "3.0612938505906953e-188"
+  },
+  {
+    "id": "real-edge-733",
+    "datatype": "REAL",
+    "value": "-5.322272090290141e+297"
+  },
+  {
+    "id": "real-edge-734",
+    "datatype": "REAL",
+    "value": "-9.093883788094077e+299"
+  },
+  {
+    "id": "real-edge-735",
+    "datatype": "REAL",
+    "value": "9.557929397558994e-189"
+  },
+  {
+    "id": "real-edge-736",
+    "datatype": "REAL",
+    "value": "-1.8232814573736107e-42"
+  },
+  {
+    "id": "real-edge-737",
+    "datatype": "REAL",
+    "value": "-2.8131833733598017e+71"
+  },
+  {
+    "id": "real-edge-738",
+    "datatype": "REAL",
+    "value": "-7.868288760773316e-212"
+  },
+  {
+    "id": "real-edge-739",
+    "datatype": "REAL",
+    "value": "6883994931.863187"
+  },
+  {
+    "id": "real-edge-740",
+    "datatype": "REAL",
+    "value": "3.1341256122265286e-179"
+  },
+  {
+    "id": "real-edge-741",
+    "datatype": "REAL",
+    "value": "-2.1663097226157097e-207"
+  },
+  {
+    "id": "real-edge-742",
+    "datatype": "REAL",
+    "value": "-5.954864757313604e-118"
+  },
+  {
+    "id": "real-edge-743",
+    "datatype": "REAL",
+    "value": "1.5608853141389875e+34"
+  },
+  {
+    "id": "real-edge-744",
+    "datatype": "REAL",
+    "value": "1.2061350461388196e+19"
+  },
+  {
+    "id": "real-edge-745",
+    "datatype": "REAL",
+    "value": "-2.6266848568784028e-86"
+  },
+  {
+    "id": "real-edge-746",
+    "datatype": "REAL",
+    "value": "-3.6171795179769616e-137"
+  },
+  {
+    "id": "real-edge-747",
+    "datatype": "REAL",
+    "value": "-1.2911528250507168e-05"
+  },
+  {
+    "id": "real-edge-748",
+    "datatype": "REAL",
+    "value": "-2.7611821123521465e-247"
+  },
+  {
+    "id": "real-edge-749",
+    "datatype": "REAL",
+    "value": "9.607896916070291e-99"
+  },
+  {
+    "id": "real-edge-750",
+    "datatype": "REAL",
+    "value": "-1.1282960871151073e+296"
+  },
+  {
+    "id": "real-edge-751",
+    "datatype": "REAL",
+    "value": "9.788686427764885e-51"
+  },
+  {
+    "id": "real-edge-752",
+    "datatype": "REAL",
+    "value": "-2.636760627825441e-149"
+  },
+  {
+    "id": "real-edge-753",
+    "datatype": "REAL",
+    "value": "1.7830049786962487e+152"
+  },
+  {
+    "id": "real-edge-754",
+    "datatype": "REAL",
+    "value": "-1.2715869112731382e-161"
+  },
+  {
+    "id": "real-edge-755",
+    "datatype": "REAL",
+    "value": "-1.7640849716756258e-53"
+  },
+  {
+    "id": "real-edge-756",
+    "datatype": "REAL",
+    "value": "-6.853347789137503e+274"
+  },
+  {
+    "id": "real-edge-757",
+    "datatype": "REAL",
+    "value": "-4.760663305560217e+49"
+  },
+  {
+    "id": "real-edge-758",
+    "datatype": "REAL",
+    "value": "-6.983407828082911e+298"
+  },
+  {
+    "id": "real-edge-759",
+    "datatype": "REAL",
+    "value": "-2.9137828981590145e+244"
+  },
+  {
+    "id": "real-edge-760",
+    "datatype": "REAL",
+    "value": "3.1216385102074575e+168"
+  },
+  {
+    "id": "real-edge-761",
+    "datatype": "REAL",
+    "value": "3.7451338140812884e-77"
+  },
+  {
+    "id": "real-edge-762",
+    "datatype": "REAL",
+    "value": "-7.983838185371607e-76"
+  },
+  {
+    "id": "real-edge-763",
+    "datatype": "REAL",
+    "value": "1.4926319787499875e-199"
+  },
+  {
+    "id": "real-edge-764",
+    "datatype": "REAL",
+    "value": "7.15968702099314e-77"
+  },
+  {
+    "id": "real-edge-765",
+    "datatype": "REAL",
+    "value": "-6.637710682280445e-62"
+  },
+  {
+    "id": "real-edge-766",
+    "datatype": "REAL",
+    "value": "2.48351079808195e-166"
+  },
+  {
+    "id": "real-edge-767",
+    "datatype": "REAL",
+    "value": "2.121388718177622e-190"
+  },
+  {
+    "id": "real-edge-768",
+    "datatype": "REAL",
+    "value": "-2.280918341549423e-142"
+  },
+  {
+    "id": "real-edge-769",
+    "datatype": "REAL",
+    "value": "-1.4039063967493251e-174"
+  },
+  {
+    "id": "real-edge-770",
+    "datatype": "REAL",
+    "value": "-9.588890203424194e-162"
+  },
+  {
+    "id": "real-edge-771",
+    "datatype": "REAL",
+    "value": "-3.0304456704194823e+113"
+  },
+  {
+    "id": "real-edge-772",
+    "datatype": "REAL",
+    "value": "9.755019369825654e+23"
+  },
+  {
+    "id": "real-edge-773",
+    "datatype": "REAL",
+    "value": "-6.79166948063216e+247"
+  },
+  {
+    "id": "real-edge-774",
+    "datatype": "REAL",
+    "value": "-9.013780648673966e+282"
+  },
+  {
+    "id": "real-edge-775",
+    "datatype": "REAL",
+    "value": "1.5163877754501907e+55"
+  },
+  {
+    "id": "real-edge-776",
+    "datatype": "REAL",
+    "value": "1.863046075099046e+251"
+  },
+  {
+    "id": "real-edge-777",
+    "datatype": "REAL",
+    "value": "-5.377963795093896e-143"
+  },
+  {
+    "id": "real-edge-778",
+    "datatype": "REAL",
+    "value": "-1.2363159524296782e+135"
+  },
+  {
+    "id": "real-edge-779",
+    "datatype": "REAL",
+    "value": "1.1642518521310131e-256"
+  },
+  {
+    "id": "real-edge-780",
+    "datatype": "REAL",
+    "value": "-6.8877130487929995e-164"
+  },
+  {
+    "id": "real-edge-781",
+    "datatype": "REAL",
+    "value": "1.6399446013108696e+93"
+  },
+  {
+    "id": "real-edge-782",
+    "datatype": "REAL",
+    "value": "3.98863295814808e+242"
+  },
+  {
+    "id": "real-edge-783",
+    "datatype": "REAL",
+    "value": "5.524003075364987e-222"
+  },
+  {
+    "id": "real-edge-784",
+    "datatype": "REAL",
+    "value": "1.8285051034114876e-127"
+  },
+  {
+    "id": "real-edge-785",
+    "datatype": "REAL",
+    "value": "-0.007732924680784782"
+  },
+  {
+    "id": "real-edge-786",
+    "datatype": "REAL",
+    "value": "1.7530304173196646e-57"
+  },
+  {
+    "id": "real-edge-787",
+    "datatype": "REAL",
+    "value": "1.160559588704132e-197"
+  },
+  {
+    "id": "real-edge-788",
+    "datatype": "REAL",
+    "value": "-3.2321289145895544e-91"
+  },
+  {
+    "id": "real-edge-789",
+    "datatype": "REAL",
+    "value": "-6.10013187906241e-30"
+  },
+  {
+    "id": "real-edge-790",
+    "datatype": "REAL",
+    "value": "-1.1417999038902677e+61"
+  },
+  {
+    "id": "real-edge-791",
+    "datatype": "REAL",
+    "value": "3.5952783228792407e-127"
+  },
+  {
+    "id": "real-edge-792",
+    "datatype": "REAL",
+    "value": "-1.5727669972200055e-78"
+  },
+  {
+    "id": "real-edge-793",
+    "datatype": "REAL",
+    "value": "1.9234845972302812e-88"
+  },
+  {
+    "id": "real-edge-794",
+    "datatype": "REAL",
+    "value": "-3.6697791729894716e+23"
+  },
+  {
+    "id": "real-edge-795",
+    "datatype": "REAL",
+    "value": "-9.81583036173194e-205"
+  },
+  {
+    "id": "real-edge-796",
+    "datatype": "REAL",
+    "value": "-1.2368763012236322e+204"
+  },
+  {
+    "id": "real-edge-797",
+    "datatype": "REAL",
+    "value": "2.646494296975324e+193"
+  },
+  {
+    "id": "real-edge-798",
+    "datatype": "REAL",
+    "value": "-6.703733498274674e-168"
+  },
+  {
+    "id": "real-edge-799",
+    "datatype": "REAL",
+    "value": "7.751782556169678e-249"
+  },
+  {
+    "id": "real-edge-800",
+    "datatype": "REAL",
+    "value": "5.8020252899774005e-179"
+  },
+  {
+    "id": "real-edge-801",
+    "datatype": "REAL",
+    "value": "1.3323536703085097e-163"
+  },
+  {
+    "id": "real-edge-802",
+    "datatype": "REAL",
+    "value": "-3.7362977147605325e+215"
+  },
+  {
+    "id": "real-edge-803",
+    "datatype": "REAL",
+    "value": "-5.25809473040664e-191"
+  },
+  {
+    "id": "real-edge-804",
+    "datatype": "REAL",
+    "value": "-9.686051973633752e-112"
+  },
+  {
+    "id": "real-edge-805",
+    "datatype": "REAL",
+    "value": "9.640061951737597e-88"
+  },
+  {
+    "id": "real-edge-806",
+    "datatype": "REAL",
+    "value": "-3.8600902458552348e-193"
+  },
+  {
+    "id": "real-edge-807",
+    "datatype": "REAL",
+    "value": "1.1960597473749987e-111"
+  },
+  {
+    "id": "real-edge-808",
+    "datatype": "REAL",
+    "value": "-1.3873781770692514e+258"
+  },
+  {
+    "id": "real-edge-809",
+    "datatype": "REAL",
+    "value": "-1.0930463288985937e-98"
+  },
+  {
+    "id": "real-edge-810",
+    "datatype": "REAL",
+    "value": "-4.055229366253001e+50"
+  },
+  {
+    "id": "real-edge-811",
+    "datatype": "REAL",
+    "value": "3.2796666888215386e+281"
+  },
+  {
+    "id": "real-edge-812",
+    "datatype": "REAL",
+    "value": "1281493642137570.8"
+  },
+  {
+    "id": "real-edge-813",
+    "datatype": "REAL",
+    "value": "2.995204074557691e-123"
+  },
+  {
+    "id": "real-edge-814",
+    "datatype": "REAL",
+    "value": "-6.211759379537329e-260"
+  },
+  {
+    "id": "real-edge-815",
+    "datatype": "REAL",
+    "value": "-1.168394651134271e+304"
+  },
+  {
+    "id": "real-edge-816",
+    "datatype": "REAL",
+    "value": "2.8593510751044987e+231"
+  },
+  {
+    "id": "real-edge-817",
+    "datatype": "REAL",
+    "value": "-1.182100548770494e+96"
+  },
+  {
+    "id": "real-edge-818",
+    "datatype": "REAL",
+    "value": "6.776881269537052e+90"
+  },
+  {
+    "id": "real-edge-819",
+    "datatype": "REAL",
+    "value": "-1.6242906483877298e+75"
+  },
+  {
+    "id": "real-edge-820",
+    "datatype": "REAL",
+    "value": "4.809929486500563e-154"
+  },
+  {
+    "id": "real-edge-821",
+    "datatype": "REAL",
+    "value": "-1.006295511352982e-64"
+  },
+  {
+    "id": "real-edge-822",
+    "datatype": "REAL",
+    "value": "1.1517754902523086e+110"
+  },
+  {
+    "id": "real-edge-823",
+    "datatype": "REAL",
+    "value": "6.342502223397748e-250"
+  },
+  {
+    "id": "real-edge-824",
+    "datatype": "REAL",
+    "value": "-9.633910565473514e+75"
+  },
+  {
+    "id": "real-edge-825",
+    "datatype": "REAL",
+    "value": "6.186103090389129e+303"
+  },
+  {
+    "id": "real-edge-826",
+    "datatype": "REAL",
+    "value": "-2.4088139801353826e-53"
+  },
+  {
+    "id": "real-edge-827",
+    "datatype": "REAL",
+    "value": "71990589295.84697"
+  },
+  {
+    "id": "real-edge-828",
+    "datatype": "REAL",
+    "value": "-5.452323806418429e-54"
+  },
+  {
+    "id": "real-edge-829",
+    "datatype": "REAL",
+    "value": "3.3855556833008463e-237"
+  },
+  {
+    "id": "real-edge-830",
+    "datatype": "REAL",
+    "value": "-2.1749489389266868e+105"
+  },
+  {
+    "id": "real-edge-831",
+    "datatype": "REAL",
+    "value": "-6.080524819733813e-286"
+  },
+  {
+    "id": "real-edge-832",
+    "datatype": "REAL",
+    "value": "-1.0577202329495102e+266"
+  },
+  {
+    "id": "real-edge-833",
+    "datatype": "REAL",
+    "value": "-37367511.34412603"
+  },
+  {
+    "id": "real-edge-834",
+    "datatype": "REAL",
+    "value": "7.483044544436528e-132"
+  },
+  {
+    "id": "real-edge-835",
+    "datatype": "REAL",
+    "value": "1.8277307272172504e-214"
+  },
+  {
+    "id": "real-edge-836",
+    "datatype": "REAL",
+    "value": "1.652955345257752e-50"
+  },
+  {
+    "id": "real-edge-837",
+    "datatype": "REAL",
+    "value": "-1.444197784592208e-166"
+  },
+  {
+    "id": "real-edge-838",
+    "datatype": "REAL",
+    "value": "-4439066890447152.0"
+  },
+  {
+    "id": "real-edge-839",
+    "datatype": "REAL",
+    "value": "-6.2237751406363365e-06"
+  },
+  {
+    "id": "real-edge-840",
+    "datatype": "REAL",
+    "value": "4.293932385606548e+54"
+  },
+  {
+    "id": "real-edge-841",
+    "datatype": "REAL",
+    "value": "-2.0192437442724837e+93"
+  },
+  {
+    "id": "real-edge-842",
+    "datatype": "REAL",
+    "value": "-5.551898969273803e-234"
+  },
+  {
+    "id": "real-edge-843",
+    "datatype": "REAL",
+    "value": "-8.144869935822368e-76"
+  },
+  {
+    "id": "real-edge-844",
+    "datatype": "REAL",
+    "value": "-4.448692307237143e-283"
+  },
+  {
+    "id": "real-edge-845",
+    "datatype": "REAL",
+    "value": "-4.518896743648645e+257"
+  },
+  {
+    "id": "real-edge-846",
+    "datatype": "REAL",
+    "value": "5.751562014237011e+122"
+  },
+  {
+    "id": "real-edge-847",
+    "datatype": "REAL",
+    "value": "-3.3703577090912678e-65"
+  },
+  {
+    "id": "real-edge-848",
+    "datatype": "REAL",
+    "value": "2.0907044774703352e+157"
+  },
+  {
+    "id": "real-edge-849",
+    "datatype": "REAL",
+    "value": "-2.2601205632066934e-145"
+  },
+  {
+    "id": "real-edge-850",
+    "datatype": "REAL",
+    "value": "-1.1249581357732851e+279"
+  },
+  {
+    "id": "real-edge-851",
+    "datatype": "REAL",
+    "value": "1.0810990952246188e-149"
+  },
+  {
+    "id": "real-edge-852",
+    "datatype": "REAL",
+    "value": "3.616986259829542e+32"
+  },
+  {
+    "id": "real-edge-853",
+    "datatype": "REAL",
+    "value": "-1.492293330414723e+273"
+  },
+  {
+    "id": "real-edge-854",
+    "datatype": "REAL",
+    "value": "1022515037618.2837"
+  },
+  {
+    "id": "real-edge-855",
+    "datatype": "REAL",
+    "value": "1.3511837398127047e-243"
+  },
+  {
+    "id": "real-edge-856",
+    "datatype": "REAL",
+    "value": "9.183289457916183e-127"
+  },
+  {
+    "id": "real-edge-857",
+    "datatype": "REAL",
+    "value": "1.5945248919545845e+301"
+  },
+  {
+    "id": "real-edge-858",
+    "datatype": "REAL",
+    "value": "3.453494706535142e+95"
+  },
+  {
+    "id": "real-edge-859",
+    "datatype": "REAL",
+    "value": "1.8455148367280644e-130"
+  },
+  {
+    "id": "real-edge-860",
+    "datatype": "REAL",
+    "value": "-5.162840439062291e+150"
+  },
+  {
+    "id": "real-edge-861",
+    "datatype": "REAL",
+    "value": "-8.924907619477921e-98"
+  },
+  {
+    "id": "real-edge-862",
+    "datatype": "REAL",
+    "value": "2.642599663483813e-16"
+  },
+  {
+    "id": "real-edge-863",
+    "datatype": "REAL",
+    "value": "-2.3430262408582274e-42"
+  },
+  {
+    "id": "real-edge-864",
+    "datatype": "REAL",
+    "value": "9.866277583142297e+144"
+  },
+  {
+    "id": "real-edge-865",
+    "datatype": "REAL",
+    "value": "1.6078646669975784e+130"
+  },
+  {
+    "id": "real-edge-866",
+    "datatype": "REAL",
+    "value": "-1.1065700632301466e-149"
+  },
+  {
+    "id": "real-edge-867",
+    "datatype": "REAL",
+    "value": "-7.08598388225612e+55"
+  },
+  {
+    "id": "real-edge-868",
+    "datatype": "REAL",
+    "value": "-7.001074551831302e-293"
+  },
+  {
+    "id": "real-edge-869",
+    "datatype": "REAL",
+    "value": "5.65692696877351e+162"
+  },
+  {
+    "id": "real-edge-870",
+    "datatype": "REAL",
+    "value": "2.0460517200817714e+169"
+  },
+  {
+    "id": "real-edge-871",
+    "datatype": "REAL",
+    "value": "-5.346704240147579e+296"
+  },
+  {
+    "id": "real-edge-872",
+    "datatype": "REAL",
+    "value": "-3.199273372545553e+60"
+  },
+  {
+    "id": "real-edge-873",
+    "datatype": "REAL",
+    "value": "1.9623328170622625e-255"
+  },
+  {
+    "id": "real-edge-874",
+    "datatype": "REAL",
+    "value": "-7.983954930804992e+166"
+  },
+  {
+    "id": "real-edge-875",
+    "datatype": "REAL",
+    "value": "7.486388743995487e-24"
+  },
+  {
+    "id": "real-edge-876",
+    "datatype": "REAL",
+    "value": "-1.9950200666930283e+74"
+  },
+  {
+    "id": "real-edge-877",
+    "datatype": "REAL",
+    "value": "1.8088938693518007e+95"
+  },
+  {
+    "id": "real-edge-878",
+    "datatype": "REAL",
+    "value": "1.5285344936021573e-130"
+  },
+  {
+    "id": "real-edge-879",
+    "datatype": "REAL",
+    "value": "-4.134597656852777e+180"
+  },
+  {
+    "id": "real-edge-880",
+    "datatype": "REAL",
+    "value": "4.8050771800156253e+76"
+  },
+  {
+    "id": "real-edge-881",
+    "datatype": "REAL",
+    "value": "3.3103928427145076e-304"
+  },
+  {
+    "id": "real-edge-882",
+    "datatype": "REAL",
+    "value": "-2.5319983295702437e+150"
+  },
+  {
+    "id": "real-edge-883",
+    "datatype": "REAL",
+    "value": "-1.7867281179499167e-34"
+  },
+  {
+    "id": "real-edge-884",
+    "datatype": "REAL",
+    "value": "7.676492790526932e+212"
+  },
+  {
+    "id": "real-edge-885",
+    "datatype": "REAL",
+    "value": "-3.2350662178359404e-53"
+  },
+  {
+    "id": "real-edge-886",
+    "datatype": "REAL",
+    "value": "1.0508790973742113e+183"
+  },
+  {
+    "id": "real-edge-887",
+    "datatype": "REAL",
+    "value": "-1.6090911313340851e-208"
+  },
+  {
+    "id": "real-edge-888",
+    "datatype": "REAL",
+    "value": "-1.618962782561386e+135"
+  },
+  {
+    "id": "real-edge-889",
+    "datatype": "REAL",
+    "value": "-5.512505780407783e-167"
+  },
+  {
+    "id": "real-edge-890",
+    "datatype": "REAL",
+    "value": "-1.137517343020254e+63"
+  },
+  {
+    "id": "real-edge-891",
+    "datatype": "REAL",
+    "value": "-1.4039922170025932e+179"
+  },
+  {
+    "id": "real-edge-892",
+    "datatype": "REAL",
+    "value": "3.9402892116339773e+96"
+  },
+  {
+    "id": "real-edge-893",
+    "datatype": "REAL",
+    "value": "-4.599230916224983e+48"
+  },
+  {
+    "id": "real-edge-894",
+    "datatype": "REAL",
+    "value": "9.170300044303392e-20"
+  },
+  {
+    "id": "real-edge-895",
+    "datatype": "REAL",
+    "value": "-3.1419029941387266e-180"
+  },
+  {
+    "id": "real-edge-896",
+    "datatype": "REAL",
+    "value": "-1.2532893882985299e+221"
+  },
+  {
+    "id": "real-edge-897",
+    "datatype": "REAL",
+    "value": "-5.134177966270549e+105"
+  },
+  {
+    "id": "real-edge-898",
+    "datatype": "REAL",
+    "value": "-2.4576647175181224e-303"
+  },
+  {
+    "id": "real-edge-899",
+    "datatype": "REAL",
+    "value": "-4.0190329712581954e+222"
+  },
+  {
+    "id": "real-edge-900",
+    "datatype": "REAL",
+    "value": "7.436817900510646e-164"
+  },
+  {
+    "id": "real-edge-901",
+    "datatype": "REAL",
+    "value": "8.916359618785552e-172"
+  },
+  {
+    "id": "real-edge-902",
+    "datatype": "REAL",
+    "value": "3.866473942231114e+208"
+  },
+  {
+    "id": "real-edge-903",
+    "datatype": "REAL",
+    "value": "-6.748711732092264e-135"
+  },
+  {
+    "id": "real-edge-904",
+    "datatype": "REAL",
+    "value": "-4.138483556106962e+213"
+  },
+  {
+    "id": "real-edge-905",
+    "datatype": "REAL",
+    "value": "4.870127866171511e-11"
+  },
+  {
+    "id": "real-edge-906",
+    "datatype": "REAL",
+    "value": "-6.672077716886468e-20"
+  },
+  {
+    "id": "real-edge-907",
+    "datatype": "REAL",
+    "value": "2.0974712797949e-81"
+  },
+  {
+    "id": "real-edge-908",
+    "datatype": "REAL",
+    "value": "-3.1569206853878325e-26"
+  },
+  {
+    "id": "real-edge-909",
+    "datatype": "REAL",
+    "value": "9.261646504093094e+264"
+  },
+  {
+    "id": "real-edge-910",
+    "datatype": "REAL",
+    "value": "7.808389455397174e-68"
+  },
+  {
+    "id": "real-edge-911",
+    "datatype": "REAL",
+    "value": "-1.643798815266768e-15"
+  },
+  {
+    "id": "real-edge-912",
+    "datatype": "REAL",
+    "value": "1.0648801860866801e+279"
+  },
+  {
+    "id": "real-edge-913",
+    "datatype": "REAL",
+    "value": "-1.9307060672855115e+128"
+  },
+  {
+    "id": "real-edge-914",
+    "datatype": "REAL",
+    "value": "1.6092873113669554e-31"
+  },
+  {
+    "id": "real-edge-915",
+    "datatype": "REAL",
+    "value": "-1.9119618846201844e-59"
+  },
+  {
+    "id": "real-edge-916",
+    "datatype": "REAL",
+    "value": "6.773426925394704e-118"
+  },
+  {
+    "id": "real-edge-917",
+    "datatype": "REAL",
+    "value": "-2.926945232824153e+255"
+  },
+  {
+    "id": "real-edge-918",
+    "datatype": "REAL",
+    "value": "-2.783800822223737e-302"
+  },
+  {
+    "id": "real-edge-919",
+    "datatype": "REAL",
+    "value": "6.7401285705700475e+196"
+  },
+  {
+    "id": "real-edge-920",
+    "datatype": "REAL",
+    "value": "-1.154653110662012e-126"
+  },
+  {
+    "id": "real-edge-921",
+    "datatype": "REAL",
+    "value": "-1.1825491455539413e+229"
+  },
+  {
+    "id": "real-edge-922",
+    "datatype": "REAL",
+    "value": "-1.0496778191467657e+220"
+  },
+  {
+    "id": "real-edge-923",
+    "datatype": "REAL",
+    "value": "-7.351247517491867e-189"
+  },
+  {
+    "id": "real-edge-924",
+    "datatype": "REAL",
+    "value": "1.0491119493340875e-107"
+  },
+  {
+    "id": "real-edge-925",
+    "datatype": "REAL",
+    "value": "1.0167082818514229e+113"
+  },
+  {
+    "id": "real-edge-926",
+    "datatype": "REAL",
+    "value": "900154128986209.9"
+  },
+  {
+    "id": "real-edge-927",
+    "datatype": "REAL",
+    "value": "6.148847049651066e+272"
+  },
+  {
+    "id": "real-edge-928",
+    "datatype": "REAL",
+    "value": "-2.683247328462076e-229"
+  },
+  {
+    "id": "real-edge-929",
+    "datatype": "REAL",
+    "value": "2.994955358455766e-67"
+  },
+  {
+    "id": "real-edge-930",
+    "datatype": "REAL",
+    "value": "2.2358541532623773e+128"
+  },
+  {
+    "id": "real-edge-931",
+    "datatype": "REAL",
+    "value": "2.210512327235028e-210"
+  },
+  {
+    "id": "real-edge-932",
+    "datatype": "REAL",
+    "value": "4.4684055546641997e+154"
+  },
+  {
+    "id": "real-edge-933",
+    "datatype": "REAL",
+    "value": "-5.701784953094814e+303"
+  },
+  {
+    "id": "real-edge-934",
+    "datatype": "REAL",
+    "value": "-7.814000966301362e-119"
+  },
+  {
+    "id": "real-edge-935",
+    "datatype": "REAL",
+    "value": "2.2805318524959763e-138"
+  },
+  {
+    "id": "real-edge-936",
+    "datatype": "REAL",
+    "value": "4.714646952017123e+23"
+  },
+  {
+    "id": "real-edge-937",
+    "datatype": "REAL",
+    "value": "-7.475724933068278e-41"
+  },
+  {
+    "id": "real-edge-938",
+    "datatype": "REAL",
+    "value": "-1.4333440492729612e+233"
+  },
+  {
+    "id": "real-edge-939",
+    "datatype": "REAL",
+    "value": "-1.8202164445501068e-11"
+  },
+  {
+    "id": "real-edge-940",
+    "datatype": "REAL",
+    "value": "5.4154356716335205e-196"
+  },
+  {
+    "id": "real-edge-941",
+    "datatype": "REAL",
+    "value": "7.13886345854763e+257"
+  },
+  {
+    "id": "real-edge-942",
+    "datatype": "REAL",
+    "value": "6.627620938179349e+187"
+  },
+  {
+    "id": "real-edge-943",
+    "datatype": "REAL",
+    "value": "3.4077922063644508e+100"
+  },
+  {
+    "id": "real-edge-944",
+    "datatype": "REAL",
+    "value": "-2.285031639666548e+215"
+  },
+  {
+    "id": "real-edge-945",
+    "datatype": "REAL",
+    "value": "2.3755829665275597e-241"
+  },
+  {
+    "id": "real-edge-946",
+    "datatype": "REAL",
+    "value": "9.323063886613992e+252"
+  },
+  {
+    "id": "real-edge-947",
+    "datatype": "REAL",
+    "value": "-1.2857568863299127e-124"
+  },
+  {
+    "id": "real-edge-948",
+    "datatype": "REAL",
+    "value": "7.530418038267414e-97"
+  },
+  {
+    "id": "real-edge-949",
+    "datatype": "REAL",
+    "value": "-6.563107091348612e+105"
+  },
+  {
+    "id": "real-edge-950",
+    "datatype": "REAL",
+    "value": "1.3504520716602352e+58"
+  },
+  {
+    "id": "real-edge-951",
+    "datatype": "REAL",
+    "value": "7.40477113977361e-30"
+  },
+  {
+    "id": "real-edge-952",
+    "datatype": "REAL",
+    "value": "6.14080584467072e-239"
+  },
+  {
+    "id": "real-edge-953",
+    "datatype": "REAL",
+    "value": "-1.85607039302506e-136"
+  },
+  {
+    "id": "real-edge-954",
+    "datatype": "REAL",
+    "value": "1.073871542015017e+168"
+  },
+  {
+    "id": "real-edge-955",
+    "datatype": "REAL",
+    "value": "-1.4137805498358656e+249"
+  },
+  {
+    "id": "real-edge-956",
+    "datatype": "REAL",
+    "value": "-1.245884139181192e-207"
+  },
+  {
+    "id": "real-edge-957",
+    "datatype": "REAL",
+    "value": "-3.6251873296987234e-66"
+  },
+  {
+    "id": "real-edge-958",
+    "datatype": "REAL",
+    "value": "-5.571314576437261e-211"
+  },
+  {
+    "id": "real-edge-959",
+    "datatype": "REAL",
+    "value": "1.9232910875925958e+204"
+  },
+  {
+    "id": "real-edge-960",
+    "datatype": "REAL",
+    "value": "-2.3155344426369284e+124"
+  },
+  {
+    "id": "real-edge-961",
+    "datatype": "REAL",
+    "value": "-3.016442464256046e+203"
+  },
+  {
+    "id": "real-edge-962",
+    "datatype": "REAL",
+    "value": "-6.902997310766254e+33"
+  },
+  {
+    "id": "real-edge-963",
+    "datatype": "REAL",
+    "value": "9.428656453442674e-46"
+  },
+  {
+    "id": "real-edge-964",
+    "datatype": "REAL",
+    "value": "6.507325797883442e+99"
+  },
+  {
+    "id": "real-edge-965",
+    "datatype": "REAL",
+    "value": "-3.0978935898137136e-100"
+  },
+  {
+    "id": "real-edge-966",
+    "datatype": "REAL",
+    "value": "-4.964879095405227e-37"
+  },
+  {
+    "id": "real-edge-967",
+    "datatype": "REAL",
+    "value": "-4.5720153118459214e+72"
+  },
+  {
+    "id": "real-edge-968",
+    "datatype": "REAL",
+    "value": "5.596796757540025e-82"
+  },
+  {
+    "id": "real-edge-969",
+    "datatype": "REAL",
+    "value": "-1.1831876222171748e+48"
+  },
+  {
+    "id": "real-edge-970",
+    "datatype": "REAL",
+    "value": "-1.2008975180852883e-21"
+  },
+  {
+    "id": "real-edge-971",
+    "datatype": "REAL",
+    "value": "-7.09456905919343e+291"
+  },
+  {
+    "id": "real-edge-972",
+    "datatype": "REAL",
+    "value": "1.5111058840709027e+249"
+  },
+  {
+    "id": "real-edge-973",
+    "datatype": "REAL",
+    "value": "-3.462499153943275e-62"
+  },
+  {
+    "id": "real-edge-974",
+    "datatype": "REAL",
+    "value": "1.0356297672173815e-161"
+  },
+  {
+    "id": "real-edge-975",
+    "datatype": "REAL",
+    "value": "-4.9044839004939606e+129"
+  },
+  {
+    "id": "real-edge-976",
+    "datatype": "REAL",
+    "value": "-4.884885570215807e-210"
+  },
+  {
+    "id": "real-edge-977",
+    "datatype": "REAL",
+    "value": "8.650052551146702e+290"
+  },
+  {
+    "id": "real-edge-978",
+    "datatype": "REAL",
+    "value": "1.6627194305628396e+106"
+  },
+  {
+    "id": "real-edge-979",
+    "datatype": "REAL",
+    "value": "9.636717692735973e+200"
+  },
+  {
+    "id": "real-edge-980",
+    "datatype": "REAL",
+    "value": "7.45658011763949e+101"
+  },
+  {
+    "id": "real-edge-981",
+    "datatype": "REAL",
+    "value": "2.9760354311482653e-46"
+  },
+  {
+    "id": "real-edge-982",
+    "datatype": "REAL",
+    "value": "9.505275239126909e-272"
+  },
+  {
+    "id": "real-edge-983",
+    "datatype": "REAL",
+    "value": "-9.161825154937406e+30"
+  },
+  {
+    "id": "real-edge-984",
+    "datatype": "REAL",
+    "value": "-1.3812696848199658e-280"
+  },
+  {
+    "id": "real-edge-985",
+    "datatype": "REAL",
+    "value": "1.1389023789850048e+303"
+  },
+  {
+    "id": "real-edge-986",
+    "datatype": "REAL",
+    "value": "-1.9525876711325547e+217"
+  },
+  {
+    "id": "real-edge-987",
+    "datatype": "REAL",
+    "value": "1.1753236404479863e-250"
+  },
+  {
+    "id": "real-edge-988",
+    "datatype": "REAL",
+    "value": "1.4323597337623027e-182"
+  },
+  {
+    "id": "real-edge-989",
+    "datatype": "REAL",
+    "value": "5.478789365111129e+202"
+  },
+  {
+    "id": "real-edge-990",
+    "datatype": "REAL",
+    "value": "-1.6644355856649507e-255"
+  },
+  {
+    "id": "real-edge-991",
+    "datatype": "REAL",
+    "value": "3.853559913231755e-70"
+  },
+  {
+    "id": "real-edge-992",
+    "datatype": "REAL",
+    "value": "9.68679852883177e+95"
+  },
+  {
+    "id": "real-edge-993",
+    "datatype": "REAL",
+    "value": "1.1074301835521008e-277"
+  },
+  {
+    "id": "real-edge-994",
+    "datatype": "REAL",
+    "value": "-1.9889948041343918e+26"
+  },
+  {
+    "id": "real-edge-995",
+    "datatype": "REAL",
+    "value": "-9.035258017428818e-275"
+  },
+  {
+    "id": "real-edge-996",
+    "datatype": "REAL",
+    "value": "9.97016318157287e-96"
+  },
+  {
+    "id": "real-edge-997",
+    "datatype": "REAL",
+    "value": "-1.1769219839517124e-144"
+  },
+  {
+    "id": "real-edge-998",
+    "datatype": "REAL",
+    "value": "-2.9936970547037835e+42"
+  },
+  {
+    "id": "real-edge-999",
+    "datatype": "REAL",
+    "value": "1.6805331420540573e-205"
+  }
+]

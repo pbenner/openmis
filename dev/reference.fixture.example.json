@@ -1,0 +1,16 @@
+{
+  "release_archive": "../references/openbis/.downloads/openbis-release-7.0.0+1782999440.tar.gz",
+  "source_manifest": "../fixtures/manifests/openbis-7.0.0-source.json",
+  "runtime_manifest": "../fixtures/manifests/openbis-7.0.0-runtime.json",
+  "pack_inventory": "../references/openbis/.downloads/inspected-7.0.0/pack-inventory.json",
+  "pack_root": "../references/openbis/.downloads/inspected-7.0.0/pack-blobs",
+  "output_root": "../artifacts/fixtures/openbis-7.0.0",
+  "manifest_path": "../fixtures/manifests/openbis-7.0.0.json",
+  "container_command": ["podman"],
+  "container_env": {},
+  "container_name": "openmis-reference",
+  "native_mount": "/reference",
+  "namespace_mode": "standard",
+  "unzip": "/usr/bin/unzip",
+  "zipinfo": "/usr/bin/zipinfo"
+}

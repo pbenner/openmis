@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-12-27T23:43:18.807923+00:00",
+  "java_version": "OpenJDK 21.0.13.1+2-1-24.04.1-Ubuntu",
+  "java_root": ".cache/java-sysroot/usr/lib/jvm/java-21-openjdk-amd64",
+  "installation": "APT-verified packages extracted locally; no system package changes or maintainer scripts",
+  "packages": [
+    {
+      "file": ".cache/apt/archives/openjdk-21-jre-headless_21.0.13.1+2-1~24.04.1_amd64.deb",
+      "sha256": "18d6aabaf7232290322d53afff075e412d93832253dd9fc2c769d5579362e9ba"
+    },
+    {
+      "file": ".cache/apt/archives/openjdk-21-jdk-headless_21.0.13.1+2-1~24.04.1_amd64.deb",
+      "sha256": "db23fc27acd8e3931a94a1bd0ce3f6c9cdac0f0f5fd2ff655529b35b858b4bbb"
+    },
+    {
+      "file": ".cache/apt/archives/libnspr4_2%3a4.35-1.1build1_amd64.deb",
+      "sha256": "e579e72d091f6c7a13f5a756c31065b15aae5b81840d61b069355aa2283c07b4"
+    },
+    {
+      "file": ".cache/apt/archives/libnss3_2%3a3.98-1ubuntu0.3_amd64.deb",
+      "sha256": "e11fdf8c09a068d0f0c3fd90ed971253dfed7227cc20d3d487fd615d4771f1bb"
+    },
+    {
+      "file": ".cache/apt/archives/libpcsclite1_2.0.3-1build1_amd64.deb",
+      "sha256": "703bacc9204a7ecc24486ac8c96d15d0b9e2c91c385388e132ad4fd8f56f035a"
+    }
+  ]
+}

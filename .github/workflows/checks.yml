@@ -1,0 +1,28 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  source-checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: "0.13.7"
+          python-version: "3.14"
+      - name: Install Linux desktop build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev librsvg2-dev patchelf
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.101.0 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown
+      - run: make setup
+      # Includes the same architecture and schema/coverage-inventory gates as local checks.
+      # Full operation coverage remains a separate release gate and currently fails honestly.
+      - run: make check
+      - run: make build-ui
+      - run: cargo clippy --locked -p openmis-ui --target wasm32-unknown-unknown --all-features -- -D warnings
+      # Reference integration is a separate required acceptance gate once T011 supplies
+      # the verified deployment. This job does not claim database compatibility.
+

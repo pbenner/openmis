@@ -1,0 +1,588 @@
+{
+  "stores": [
+    {
+      "code": "DSS1",
+      "uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB"
+    },
+    {
+      "code": "AFS",
+      "uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB"
+    }
+  ],
+  "physical": [
+    {
+      "code": "20261228003609751-11",
+      "uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+      "store": "AFS",
+      "del_id": null,
+      "format": "PROPRIETARY",
+      "status": "AVAILABLE",
+      "locator": "RELATIVE_LOCATION",
+      "afs_data": true,
+      "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/9a/31/df/20261228003609751-11",
+      "share_id": "1"
+    },
+    {
+      "code": "20261228003622077-20",
+      "uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+      "store": "DSS1",
+      "del_id": null,
+      "format": "PROPRIETARY",
+      "status": "AVAILABLE",
+      "locator": "RELATIVE_LOCATION",
+      "afs_data": false,
+      "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/48/bf/7d/20261228003622077-20",
+      "share_id": "1"
+    }
+  ],
+  "indexed_datasets": [
+    {
+      "id": 1,
+      "code": "20261228003622077-20",
+      "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/48/bf/7d/20261228003622077-20"
+    }
+  ],
+  "indexed_files": [
+    {
+      "id": 1,
+      "dase_id": 1,
+      "checksum": null,
+      "file_name": "20261228003622077-20",
+      "parent_id": null,
+      "is_directory": true,
+      "last_modified": "2026-12-28T00:36:25.24+00:00",
+      "relative_path": "",
+      "size_in_bytes": 25,
+      "checksum_crc32": null
+    },
+    {
+      "id": 2,
+      "dase_id": 1,
+      "checksum": null,
+      "file_name": "original",
+      "parent_id": 1,
+      "is_directory": true,
+      "last_modified": "2026-12-28T00:36:24.177+00:00",
+      "relative_path": "original",
+      "size_in_bytes": 25,
+      "checksum_crc32": null
+    },
+    {
+      "id": 3,
+      "dase_id": 1,
+      "checksum": null,
+      "file_name": "native.bin",
+      "parent_id": 2,
+      "is_directory": false,
+      "last_modified": "2026-12-28T00:36:21.729+00:00",
+      "relative_path": "original/native.bin",
+      "size_in_bytes": 25,
+      "checksum_crc32": -118145056
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "20261228003609751-11"
+          ]
+        ]
+      },
+      "process_id": "998fa428-5b90-447b-b125-4b28fecb81bc",
+      "description": "Created [20261228003609751-11] data sets",
+      "creation_timestamp": "2026-12-28T00:36:19.873344+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 2,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "20261228003622077-20"
+          ]
+        ]
+      },
+      "process_id": "f2a56770-2368-4673-8cdf-4923dc8c5beb",
+      "description": "Created [20261228003622077-20] data sets",
+      "creation_timestamp": "2026-12-28T00:36:24.330669+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 3,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "20261228003626089-21",
+            "20261228003626089-22"
+          ]
+        ]
+      },
+      "process_id": "2202bbfe-69e2-4cd6-90a5-49effa7c8e0f",
+      "description": "Created [20261228003626089-21, 20261228003626089-22] data sets",
+      "creation_timestamp": "2026-12-28T00:36:26.141561+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 4,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_ED75D6D04BFC3686_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "6a08f366-1505-43cf-bcdc-28340af7124c",
+      "description": "Created [OM_MUTATION_ED75D6D04BFC3686_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T08:12:32.962791+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 5,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_4C30F0C3ACA5D363_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "11ae4a78-27ad-40c8-8ad2-841a1053a4b2",
+      "description": "Created [OM_MUTATION_4C30F0C3ACA5D363_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T08:16:45.610621+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 6,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_BB28EEF06E42173E_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "6790641e-e453-4338-8231-eed730bd27a0",
+      "description": "Created [OM_MUTATION_BB28EEF06E42173E_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T08:32:36.026967+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 7,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_DFB1657E0C764F07_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "ab9e43b8-f5fd-4875-a2b1-4963688328d9",
+      "description": "Created [OM_MUTATION_DFB1657E0C764F07_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T08:35:54.462455+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 8,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_7CA2F5BCC7B9AA3A_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "0289032b-8847-4423-9982-f3c147d375d7",
+      "description": "Created [OM_MUTATION_7CA2F5BCC7B9AA3A_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T08:39:49.798969+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 9,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_3F3CAFA3552BE940_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "ec1a9506-cb26-4458-9958-4f2ff00b5a6d",
+      "description": "Created [OM_MUTATION_3F3CAFA3552BE940_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T09:00:14.182406+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 10,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_496C5CE2D937B9BE_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "36f8539c-7086-402b-813a-6b767bc10150",
+      "description": "Created [OM_MUTATION_496C5CE2D937B9BE_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T09:07:44.941491+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 11,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_55D35D2158756990_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "c813fcc3-0e55-4329-bae6-1213cca04438",
+      "description": "Created [OM_MUTATION_55D35D2158756990_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T09:21:46.504832+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 12,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_DCDA5889923A7F9D_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "06bf6710-5e2f-4d38-8ce6-e2c650fe682e",
+      "description": "Created [OM_MUTATION_DCDA5889923A7F9D_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T09:30:20.183691+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 13,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_4265E0E58F2015A7_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "8794c226-1e8e-4a5d-b400-df9a1ef58731",
+      "description": "Created [OM_MUTATION_4265E0E58F2015A7_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T09:45:13.000796+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 14,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_16C5FDF3D0162C41_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "c45ffc80-7234-407a-b8a7-9d45f5cd0044",
+      "description": "Created [OM_MUTATION_16C5FDF3D0162C41_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T09:50:28.130138+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 15,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_RELATION_638A3F407B53A9BB_A"
+          ]
+        ]
+      },
+      "process_id": "ff264e7b-9bbb-4ca2-aa7d-e07fac167a3e",
+      "description": "Created [OM_RELATION_638A3F407B53A9BB_A] data sets",
+      "creation_timestamp": "2026-12-28T10:01:40.281034+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 16,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_RELATION_638A3F407B53A9BB_B",
+            "OM_RELATION_638A3F407B53A9BB_C"
+          ]
+        ]
+      },
+      "process_id": "1835c09e-0422-4a8b-9bd6-9571bb57d31e",
+      "description": "Created [OM_RELATION_638A3F407B53A9BB_B, OM_RELATION_638A3F407B53A9BB_C] data sets",
+      "creation_timestamp": "2026-12-28T10:01:41.431119+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 17,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_LIFECYCLE_7AD665FE0F0848A3_A"
+          ]
+        ]
+      },
+      "process_id": "912e5768-dd83-4dd3-bc9b-5397d3e51238",
+      "description": "Created [OM_LIFECYCLE_7AD665FE0F0848A3_A] data sets",
+      "creation_timestamp": "2026-12-28T10:34:21.309132+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 18,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_LIFECYCLE_7AD665FE0F0848A3_B"
+          ]
+        ]
+      },
+      "process_id": "b3c8ce06-8a51-4b25-8497-b19f46f93053",
+      "description": "Created [OM_LIFECYCLE_7AD665FE0F0848A3_B] data sets",
+      "creation_timestamp": "2026-12-28T10:34:22.441393+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 19,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_LIFECYCLE_CDFA4D419504D966_A"
+          ]
+        ]
+      },
+      "process_id": "2315a497-ecab-4db5-ad0c-8a50e320106f",
+      "description": "Created [OM_LIFECYCLE_CDFA4D419504D966_A] data sets",
+      "creation_timestamp": "2026-12-28T10:36:47.286478+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 20,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_LIFECYCLE_CDFA4D419504D966_B",
+            "OM_LIFECYCLE_CDFA4D419504D966_C"
+          ]
+        ]
+      },
+      "process_id": "759bee12-0960-44a3-b6ea-60e34ca91457",
+      "description": "Created [OM_LIFECYCLE_CDFA4D419504D966_B, OM_LIFECYCLE_CDFA4D419504D966_C] data sets",
+      "creation_timestamp": "2026-12-28T10:36:48.492117+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 21,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_LIFECYCLE_7AA05622409D3305_A"
+          ]
+        ]
+      },
+      "process_id": "051fc19b-b0a9-46d0-8540-c25314fc2d0f",
+      "description": "Created [OM_LIFECYCLE_7AA05622409D3305_A] data sets",
+      "creation_timestamp": "2026-12-28T10:41:36.193178+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 22,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_LIFECYCLE_7AA05622409D3305_B",
+            "OM_LIFECYCLE_7AA05622409D3305_C"
+          ]
+        ]
+      },
+      "process_id": "e5353240-6303-41ed-9471-aed28f12b4e5",
+      "description": "Created [OM_LIFECYCLE_7AA05622409D3305_B, OM_LIFECYCLE_7AA05622409D3305_C] data sets",
+      "creation_timestamp": "2026-12-28T10:41:37.325097+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 23,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "20261228104234960-205"
+          ]
+        ]
+      },
+      "process_id": "4f5606f7-c3dd-4736-b90d-f90c62b74945",
+      "description": "Created [20261228104234960-205] data sets",
+      "creation_timestamp": "2026-12-28T10:42:37.011246+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 24,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_LIFECYCLE_222398F21721C608_A"
+          ]
+        ]
+      },
+      "process_id": "8f511e9e-b344-4ede-bf85-11f812ec9672",
+      "description": "Created [OM_LIFECYCLE_222398F21721C608_A] data sets",
+      "creation_timestamp": "2026-12-28T10:44:42.020131+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 25,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_LIFECYCLE_222398F21721C608_B",
+            "OM_LIFECYCLE_222398F21721C608_C"
+          ]
+        ]
+      },
+      "process_id": "c6eeeb49-2283-4bd9-9c8f-a4e55cd24431",
+      "description": "Created [OM_LIFECYCLE_222398F21721C608_B, OM_LIFECYCLE_222398F21721C608_C] data sets",
+      "creation_timestamp": "2026-12-28T10:44:43.187603+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 26,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "20261228104547344-212"
+          ]
+        ]
+      },
+      "process_id": "b6c54c1e-e36d-40b5-a6e5-b7a3f177694f",
+      "description": "Created [20261228104547344-212] data sets",
+      "creation_timestamp": "2026-12-28T10:45:49.475955+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 27,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_LIFECYCLE_1F879C5E9651CA0C_A"
+          ]
+        ]
+      },
+      "process_id": "f668913b-a642-4224-9083-14b20e2bebf3",
+      "description": "Created [OM_LIFECYCLE_1F879C5E9651CA0C_A] data sets",
+      "creation_timestamp": "2026-12-28T11:12:12.614059+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 28,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_LIFECYCLE_1F879C5E9651CA0C_B",
+            "OM_LIFECYCLE_1F879C5E9651CA0C_C"
+          ]
+        ]
+      },
+      "process_id": "a77518a4-c6ff-44e1-868f-93245a8e3425",
+      "description": "Created [OM_LIFECYCLE_1F879C5E9651CA0C_B, OM_LIFECYCLE_1F879C5E9651CA0C_C] data sets",
+      "creation_timestamp": "2026-12-28T11:12:13.696449+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 29,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "20261228111318263-220"
+          ]
+        ]
+      },
+      "process_id": "b0ecef75-eeeb-4a7b-9e41-c07c1ad29f80",
+      "description": "Created [20261228111318263-220] data sets",
+      "creation_timestamp": "2026-12-28T11:13:20.281902+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 30,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_DBCEFE320694AAC1_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "000f0cfb-2b2a-469c-8f97-a2d1eb7c93e1",
+      "description": "Created [OM_MUTATION_DBCEFE320694AAC1_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T11:32:05.876194+00:00",
+      "consumption_timestamp": null
+    },
+    {
+      "id": 31,
+      "type": "openbis.common.dataSetCreated",
+      "meta_data": {
+        "dataSetCodes": [
+          "java.util.ArrayList",
+          [
+            "OM_MUTATION_6D14DC016F407102_CONTAINER"
+          ]
+        ]
+      },
+      "process_id": "6a04ec54-a045-462d-a108-62d445a5ce4f",
+      "description": "Created [OM_MUTATION_6D14DC016F407102_CONTAINER] data sets",
+      "creation_timestamp": "2026-12-28T11:36:45.553084+00:00",
+      "consumption_timestamp": null
+    }
+  ],
+  "consumers": []
+}

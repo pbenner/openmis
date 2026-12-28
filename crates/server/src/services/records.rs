@@ -1,0 +1,242 @@
+//! Canonical read services. Persisted checkpoints bind every route argument;
+//! resumption still passes through fresh native authorization/publication checks.
+use super::representation;
+use openmis_compatibility::openbis_7_0::{
+    access::AccessDirectory,
+    history::{HistoryBrowse, HistoryReader},
+    records::{Browse, ReadError, ReadSettings, RecordKind, RecordReader},
+    relations::{Direction, RelationBrowse, RelationReader},
+};
+use openmis_contracts::{
+    dto,
+    values::{Nullable, Presence},
+};
+use openmis_coordination::{
+    control::ControlStore, operation::OperationError, publication::Publication,
+};
+use openmis_domain::relations::{Endpoint, RelationKind};
+use serde::{Serialize, de::DeserializeOwned};
+use serde_json::{Value, json};
+use sqlx::PgPool;
+
+pub struct RecordServices {
+    control: ControlStore,
+    access: AccessDirectory,
+    publication: Publication,
+    records: RecordReader<Publication>,
+    relations: RelationReader<Publication>,
+    history: HistoryReader<Publication>,
+}
+mod visibility;
+pub struct Page<T> {
+    pub value: T,
+    pub revision: String,
+}
+pub struct PageRequest {
+    pub limit: u32,
+    pub cursor: Option<String>,
+}
+pub(super) fn cursor_error(error: OperationError) -> ReadError {
+    match error {
+        OperationError::Invalid => ReadError::Invalid,
+        OperationError::Capacity => ReadError::Capacity,
+        _ => ReadError::Unavailable,
+    }
+}
+pub(super) fn page_info(next: Option<String>) -> dto::PageInfo {
+    dto::PageInfo {
+        has_more: next.is_some(),
+        next_cursor: next.map_or(Nullable::Null, Nullable::Value),
+        index_status: Presence::Missing,
+    }
+}
+impl RecordServices {
+    pub fn new(
+        pool: PgPool,
+        access: AccessDirectory,
+        publication: Publication,
+        control: ControlStore,
+        settings: ReadSettings,
+    ) -> Result<Self, ReadError> {
+        Ok(Self {
+            access: access.clone(),
+            publication: publication.clone(),
+            records: RecordReader::new(
+                pool.clone(),
+                access.clone(),
+                publication.clone(),
+                settings,
+            )?,
+            relations: RelationReader::new(
+                pool.clone(),
+                access.clone(),
+                publication.clone(),
+                settings,
+            )?,
+            history: HistoryReader::new(pool, access, publication, settings)?,
+            control,
+        })
+    }
+    async fn restore<T: DeserializeOwned>(
+        &self,
+        actor: &str,
+        query: &Value,
+        token: Option<&str>,
+    ) -> Result<Option<T>, ReadError> {
+        match token {
+            None => Ok(None),
+            Some(token) => serde_json::from_value(
+                self.control
+                    .resolve_read_cursor(actor, query, token)
+                    .await
+                    .map_err(cursor_error)?,
+            )
+            .map(Some)
+            .map_err(|_| ReadError::Unavailable),
+        }
+    }
+    async fn save<T: Serialize>(
+        &self,
+        actor: &str,
+        query: &Value,
+        next: Option<T>,
+    ) -> Result<Option<String>, ReadError> {
+        match next {
+            None => Ok(None),
+            Some(next) => self
+                .control
+                .save_read_cursor(
+                    actor,
+                    query,
+                    &serde_json::to_value(next).map_err(|_| ReadError::Unavailable)?,
+                )
+                .await
+                .map(Some)
+                .map_err(cursor_error),
+        }
+    }
+    pub async fn detail(
+        &self,
+        actor: &str,
+        now: i64,
+        kind: RecordKind,
+        id: &str,
+    ) -> Result<dto::Entity, ReadError> {
+        representation::entity(&self.records.detail(actor, now, kind, id).await?)
+            .map_err(|_| ReadError::Unavailable)
+    }
+    pub async fn entities(
+        &self,
+        actor: &str,
+        now: i64,
+        kind: RecordKind,
+        page: PageRequest,
+    ) -> Result<Page<dto::EntityPage>, ReadError> {
+        let query = json!({"route":"entities","kind":kind.name(),"limit":page.limit});
+        let after = self.restore(actor, &query, page.cursor.as_deref()).await?;
+        let native = self
+            .records
+            .list(
+                actor,
+                now,
+                kind,
+                Browse {
+                    after,
+                    limit: page.limit,
+                },
+            )
+            .await?;
+        let items = native
+            .items
+            .iter()
+            .map(representation::entity)
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|_| ReadError::Unavailable)?;
+        let next = self.save(actor, &query, native.next).await?;
+        Ok(Page {
+            value: dto::EntityPage {
+                items,
+                page: page_info(next),
+            },
+            revision: native.revision,
+        })
+    }
+    pub async fn relations(
+        &self,
+        actor: &str,
+        now: i64,
+        root: Endpoint,
+        direction: Direction,
+        kind: Option<RelationKind>,
+        page: PageRequest,
+    ) -> Result<Page<dto::RelationPage>, ReadError> {
+        let query = json!({"route":"relations","root_kind":format!("{:?}",root.kind),"root_id":root.id,"direction":format!("{direction:?}"),"kind":kind.map(|k|format!("{k:?}")),"limit":page.limit});
+        let after = self.restore(actor, &query, page.cursor.as_deref()).await?;
+        let native = self
+            .relations
+            .list(
+                actor,
+                now,
+                &root,
+                RelationBrowse {
+                    after,
+                    limit: page.limit,
+                    direction,
+                    kind,
+                },
+            )
+            .await?;
+        let items = native
+            .items
+            .iter()
+            .map(representation::relation)
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|_| ReadError::Unavailable)?;
+        let next = self.save(actor, &query, native.next).await?;
+        Ok(Page {
+            value: dto::RelationPage {
+                items,
+                page: page_info(next),
+            },
+            revision: native.revision,
+        })
+    }
+    pub async fn history(
+        &self,
+        actor: &str,
+        now: i64,
+        kind: RecordKind,
+        id: &str,
+        page: PageRequest,
+    ) -> Result<Page<dto::HistoryPage>, ReadError> {
+        let query = json!({"route":"history","kind":kind.name(),"id":id,"limit":page.limit});
+        let after = self.restore(actor, &query, page.cursor.as_deref()).await?;
+        let native = self
+            .history
+            .list(
+                actor,
+                now,
+                kind,
+                id,
+                HistoryBrowse {
+                    after,
+                    limit: page.limit,
+                },
+            )
+            .await?;
+        let items = native
+            .items
+            .iter()
+            .map(representation::history)
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|_| ReadError::Unavailable)?;
+        let next = self.save(actor, &query, native.next).await?;
+        Ok(Page {
+            value: dto::HistoryPage {
+                items,
+                page: page_info(next),
+            },
+            revision: native.revision,
+        })
+    }
+}
