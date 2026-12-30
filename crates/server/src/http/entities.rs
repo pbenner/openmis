@@ -74,6 +74,16 @@ pub(super) async fn list(
                 "filters",
             ],
         )?;
+        if state.search.is_some() {
+            let request = super::search::listing(kind.name(), &query)?;
+            return super::search::respond(
+                &state,
+                &auth.identity.identity.id,
+                auth.session.server_now,
+                &request,
+            )
+            .await;
+        }
         if query
             .keys()
             .any(|k| !matches!(k.as_str(), "limit" | "cursor"))

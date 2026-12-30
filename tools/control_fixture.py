@@ -8,6 +8,7 @@ import argparse
 import json
 import re
 import secrets
+import shlex
 import subprocess
 import time
 from pathlib import Path
@@ -19,6 +20,55 @@ SCHEMA_QUERY = "SELECT n.nspname AS schema,c.relname AS name,c.relkind::text AS 
 # Package, target, evidence filename, status key, log key. Keep suite registration
 # in one place so a new adapter test cannot pass and then lose its evidence.
 SUITES = {
+    "access-mutations": (
+        "openmis-coordination",
+        "native_access",
+        "native-access-mutations-test-output.log",
+        "native_access_mutation_tests",
+        "native_access_mutation_test_log",
+    ),
+    "search-projection": (
+        "openmis-coordination",
+        "search_projection",
+        "search-projection-test-output.log",
+        "search_projection_tests",
+        "search_projection_test_log",
+    ),
+    "process-submissions": (
+        "openmis-server",
+        "process_submissions",
+        "process-submissions-test-output.log",
+        "process_submission_tests",
+        "process_submission_test_log",
+    ),
+    "model-previews": (
+        "openmis-server",
+        "model_previews",
+        "model-previews-test-output.log",
+        "model_preview_tests",
+        "model_preview_test_log",
+    ),
+    "proposals": (
+        "openmis-server",
+        "proposals",
+        "proposals-test-output.log",
+        "proposal_tests",
+        "proposal_test_log",
+    ),
+    "processes": (
+        "openmis-server",
+        "processes",
+        "processes-test-output.log",
+        "process_tests",
+        "process_test_log",
+    ),
+    "catalog": (
+        "openmis-coordination",
+        "catalog",
+        "catalog-test-output.log",
+        "catalog_tests",
+        "catalog_test_log",
+    ),
     "native-dispatch": (
         "openmis-server",
         "native-dispatch",
@@ -249,6 +299,25 @@ def control_fixture(reference, root, name, mount):
     return Fixture(config)
 
 
+def database_command(mount, port, host_socket):
+    data = shlex.quote(mount + "/data")
+    password = shlex.quote(mount + "/private/admin-password")
+    log = shlex.quote(mount + "/initdb.log")
+    version = shlex.quote(mount + "/data/PG_VERSION")
+    # Retained per-test databases outgrow small container /dev/shm mounts. This
+    # fixture-only setting and restart guard never apply to the Java reference.
+    command = (
+        f"set -eu\nif [ ! -f {version} ]; then\n"
+        f"initdb -D {data} --username=control_admin --pwfile={password} "
+        f"--auth-local=trust --auth-host=scram-sha-256 >{log}\nfi\n"
+        f"exec postgres -D {data} -p {port} -h 127.0.0.1 "
+        "-c max_prepared_transactions=64 -c dynamic_shared_memory_type=mmap"
+    )
+    if host_socket:
+        command += " -c " + shlex.quote("unix_socket_directories=" + mount + "/socket")
+    return command
+
+
 def prepare(reference, args, *, legacy_binding=None):
     root = absolute(args.output)
     report = absolute(args.manifest)
@@ -281,12 +350,7 @@ def prepare(reference, args, *, legacy_binding=None):
         control.write_private(name + "-password", value)
     control.secret_values.extend(passwords.values())
     mount = control.mount
-    command = (
-        f"set -eu\ninitdb -D {mount}/data --username=control_admin "
-        f"--pwfile={mount}/private/admin-password --auth-local=trust --auth-host=scram-sha-256 >{mount}/initdb.log\n"
-        f"exec postgres -D {mount}/data -p {args.port} -h 127.0.0.1 -c max_prepared_transactions=64"
-        + (f" -c unix_socket_directories={mount}/socket" if args.host_socket else "")
-    )
+    command = database_command(mount, args.port, args.host_socket)
     network = "container:" + reference.prefix + "-db"
     control.run_container("db", ["/bin/sh", "-c", command], network=network)
     for _ in range(60):
@@ -593,6 +657,10 @@ def test(reference, args):
                 if password:
                     control.secret_values.append(password)
         command += ["--env-file", str(native_env)]
+    if args.suite == "process-submissions":
+        from process_submission_fixture import prepare as prepare_submission_participant
+
+        command += ["--env-file", str(prepare_submission_participant(control, metadata))]
     if control.config["namespace_mode"] == "single-id-namespace":
         command += [
             "--entrypoint",

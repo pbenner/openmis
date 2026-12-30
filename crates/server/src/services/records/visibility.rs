@@ -60,16 +60,17 @@ impl RecordServices {
     }
 }
 fn known(operation: &str) -> bool {
-    matches!(
-        operation,
-        "create_entity"
-            | "update_entity"
-            | "delete_entity"
-            | "restore_entity"
-            | "change_entity_lifecycle"
-            | "create_relation"
-            | "delete_relation"
-    )
+    openmis_coordination::file_mutations::OPERATIONS.contains(&operation)
+        || matches!(
+            operation,
+            "create_entity"
+                | "update_entity"
+                | "delete_entity"
+                | "restore_entity"
+                | "change_entity_lifecycle"
+                | "create_relation"
+                | "delete_relation"
+        )
 }
 impl OperationVisibility for RecordServices {
     fn visible<'a>(
@@ -106,6 +107,61 @@ impl OperationVisibility for RecordServices {
                 // Pending/failed receipts contain no result payload. Permanent
                 // deletion receipts retain validated scope because no row remains.
                 if operation.state != openmis_coordination::operation::OperationState::Completed {
+                    return Ok(true);
+                }
+                if openmis_coordination::file_mutations::OPERATIONS
+                    .contains(&operation.operation_id.as_str())
+                {
+                    let Some(mut targets) =
+                        super::super::native::visibility::retained_targets(evidence)
+                    else {
+                        return Ok(false);
+                    };
+                    let identity = operation.result_identity.as_ref();
+                    let binding = if identity.is_some_and(|i| i["kind"] == "entity_file") {
+                        let id = identity
+                            .and_then(|i| i["id"].as_str())
+                            .ok_or(VisibilityError)?;
+                        self.control
+                            .file_binding(id)
+                            .await
+                            .map_err(|_| VisibilityError)?
+                    } else {
+                        None
+                    };
+                    if let Some(binding) = &binding {
+                        let kind = match binding.owner.kind.as_str() {
+                            "objects" => RecordKind::Objects,
+                            "collections" => RecordKind::Collections,
+                            _ => return Ok(false),
+                        };
+                        targets.push(
+                            openmis_compatibility::openbis_7_0::records::record_resource(
+                                kind,
+                                &binding.owner.id,
+                            ),
+                        );
+                    }
+                    targets.sort();
+                    targets.dedup();
+                    if !self
+                        .visible_targets(context, now, &targets)
+                        .await
+                        .map_err(|_| VisibilityError)?
+                    {
+                        return Ok(false);
+                    }
+                    if let Some(binding) = &binding
+                        && self
+                            .control
+                            .file_binding(&binding.id)
+                            .await
+                            .map_err(|_| VisibilityError)?
+                            .as_ref()
+                            != Some(binding)
+                    {
+                        return Err(VisibilityError);
+                    }
                     return Ok(true);
                 }
                 if operation.operation_id == "delete_relation" {

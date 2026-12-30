@@ -1,11 +1,10 @@
 //! Bounded dispatch with durable leases. Local tasks are execution slots; the
 //! control queue alone owns request identity, claims, progress and completion.
+mod lease;
+pub use lease::maintain_claim;
 use openmis_coordination::jobs::{JobClaim, JobError, JobQueue};
 use std::{collections::BTreeSet, fmt, future::Future, sync::Arc, time::Duration};
-use tokio::{
-    task::JoinSet,
-    time::{Instant, MissedTickBehavior},
-};
+use tokio::{task::JoinSet, time::MissedTickBehavior};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WorkerError {
@@ -191,23 +190,15 @@ async fn run_claim<D: JobDispatcher>(
     dispatcher: Arc<D>,
     limits: WorkerLimits,
 ) -> Result<(), WorkerError> {
-    let mut dispatched = Box::pin(dispatcher.dispatch(queue.clone(), claim.clone()));
-    let mut heartbeat = tokio::time::interval(limits.heartbeat_interval);
-    heartbeat.set_missed_tick_behavior(MissedTickBehavior::Delay);
-    let until = Instant::now() + limits.job_deadline;
-    let deadline = tokio::time::sleep_until(until);
-    tokio::pin!(deadline);
-    let result = loop {
-        tokio::select! {
-            biased;
-            _=&mut deadline=>break Err(WorkerError::Deadline),
-            result=&mut dispatched=>break result,
-            _=heartbeat.tick()=>match tokio::time::timeout_at(until,queue_io(&queue,queue.heartbeat(&claim,None))).await {
-                Ok(Ok(_))=>{},Ok(Err(error))=>break Err(error.into()),Err(_)=>break Err(WorkerError::Deadline),
-            },
-        }
-    };
-    drop(dispatched);
+    let result = maintain_claim(
+        &queue,
+        &claim,
+        limits.heartbeat_interval,
+        limits.job_deadline,
+        dispatcher.dispatch(queue.clone(), claim.clone()),
+    )
+    .await
+    .and_then(std::convert::identity);
     let result = match result {
         Ok(DispatchOutcome::Completed) => queue_io(&queue, queue.finish(&claim))
             .await

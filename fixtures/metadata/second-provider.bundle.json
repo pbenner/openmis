@@ -1,0 +1,410 @@
+{
+  "format": "openmis.model/1",
+  "package": {
+    "id": "org.openmis.fixtures.quality",
+    "name": "Independent quality metadata fixture",
+    "version": "1.0.0",
+    "generation": "quality-v1",
+    "description": {
+      "default": "Controlled independent provider fixture; not a production catalog.",
+      "translations": {}
+    }
+  },
+  "provenance": {
+    "sourceUri": "https://example.invalid/openmis-fixtures/quality-model",
+    "sourceRelease": "fixture-1.0.0",
+    "sourceCommit": null,
+    "catalogPath": "models/quality.json",
+    "preparedAt": "2026-12-28T22:00:00Z",
+    "adapter": {
+      "name": "independent-declarative-fixture",
+      "version": "1.0.0"
+    },
+    "licenses": [
+      {
+        "expression": "CC0-1.0",
+        "notice": "Original synthetic OpenMIS test metadata"
+      }
+    ],
+    "sourceArchiveDigest": {
+      "algorithm": "sha256",
+      "value": "2d70fa50e6ffe1e6704a668c988875399214bb03c1bb2e2d1c5e539dbbc82234"
+    }
+  },
+  "requiredCapabilities": [
+    "openmis.model/base/1"
+  ],
+  "dependencies": [],
+  "inventory": {
+    "method": "independent-declarative-source",
+    "sourceCounts": {
+      "objectDefinitions": 1,
+      "collectionDefinitions": 0,
+      "datasetDefinitions": 0,
+      "vocabularyDefinitions": 1,
+      "declaredPropertyAssignments": 2,
+      "vocabularyTerms": 2
+    },
+    "normalizedCounts": {
+      "entityTypes": 1,
+      "propertyDefinitions": 2,
+      "propertyAssignments": 2,
+      "vocabularies": 1,
+      "vocabularyTerms": 2,
+      "behaviorReferences": 0
+    },
+    "sourceFiles": [
+      "models/quality.json"
+    ],
+    "mappings": [
+      {
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/types/0",
+          "line": null
+        },
+        "sourceKind": "entity_type",
+        "normalizedPointers": [
+          "/definitions/entityTypes/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/types/0/properties/0",
+          "line": null
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/0",
+          "/definitions/propertyAssignments/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/types/0/properties/1",
+          "line": null
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/1",
+          "/definitions/propertyAssignments/1"
+        ]
+      },
+      {
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/vocabularies/0",
+          "line": null
+        },
+        "sourceKind": "vocabulary",
+        "normalizedPointers": [
+          "/definitions/vocabularies/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/vocabularies/0/terms/0",
+          "line": null
+        },
+        "sourceKind": "vocabulary_term",
+        "normalizedPointers": [
+          "/definitions/vocabularyTerms/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/vocabularies/0/terms/1",
+          "line": null
+        },
+        "sourceKind": "vocabulary_term",
+        "normalizedPointers": [
+          "/definitions/vocabularyTerms/1"
+        ]
+      }
+    ],
+    "skippedDefinitions": [],
+    "unrecognizedRequiredSemantics": []
+  },
+  "definitions": {
+    "entityTypes": [
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "QUALITY_SPECIMEN",
+          "kind": "object"
+        },
+        "description": {
+          "default": "Independent quality-control specimen",
+          "translations": {}
+        },
+        "previousVersions": [],
+        "ontologyIris": [],
+        "ancestry": {
+          "declaredParents": [],
+          "linearization": [],
+          "declaredAssignments": [
+            "quality/QUALITY_SPECIMEN/QUALITY_SCORE",
+            "quality/QUALITY_SPECIMEN/QUALITY_STAGE"
+          ],
+          "effectiveAssignments": [
+            "quality/QUALITY_SPECIMEN/QUALITY_SCORE",
+            "quality/QUALITY_SPECIMEN/QUALITY_STAGE"
+          ]
+        },
+        "generatedCode": {
+          "autoGenerate": false,
+          "prefix": "QC",
+          "behavior": null
+        },
+        "validationBehavior": null,
+        "datasetPresentation": null,
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/types/0",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "propertyDefinitions": [
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "QUALITY_SCORE"
+        },
+        "label": {
+          "default": "Quality score",
+          "translations": {}
+        },
+        "description": {
+          "default": "Independent quality-control metadata",
+          "translations": {}
+        },
+        "dataType": "INTEGER",
+        "multiplicity": {
+          "mode": "single",
+          "minItems": null,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": false
+        },
+        "units": null,
+        "vocabulary": null,
+        "referenceTarget": null,
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/types/0/properties/0",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "QUALITY_STAGE"
+        },
+        "label": {
+          "default": "Quality stage",
+          "translations": {}
+        },
+        "description": {
+          "default": "Independent quality-control metadata",
+          "translations": {}
+        },
+        "dataType": "CONTROLLEDVOCABULARY",
+        "multiplicity": {
+          "mode": "single",
+          "minItems": null,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": false
+        },
+        "units": null,
+        "vocabulary": {
+          "namespace": "openbis",
+          "code": "QUALITY_STAGES"
+        },
+        "referenceTarget": null,
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/types/0/properties/1",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "propertyAssignments": [
+      {
+        "id": "quality/QUALITY_SPECIMEN/QUALITY_SCORE",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "QUALITY_SPECIMEN",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "QUALITY_SCORE"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "QUALITY_SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": true,
+        "visibleInEdit": true,
+        "section": {
+          "default": "Quality control",
+          "translations": {}
+        },
+        "ordinal": 1,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/types/0/properties/0",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "quality/QUALITY_SPECIMEN/QUALITY_STAGE",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "QUALITY_SPECIMEN",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "QUALITY_STAGE"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "QUALITY_SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "Quality control",
+          "translations": {}
+        },
+        "ordinal": 2,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/types/0/properties/1",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "vocabularies": [
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "QUALITY_STAGES"
+        },
+        "description": {
+          "default": "Independent laboratory review stages",
+          "translations": {}
+        },
+        "urlTemplate": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/vocabularies/0",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "vocabularyTerms": [
+      {
+        "vocabulary": {
+          "namespace": "openbis",
+          "code": "QUALITY_STAGES"
+        },
+        "code": "RECEIVED",
+        "label": {
+          "default": "Received",
+          "translations": {}
+        },
+        "description": {
+          "default": "",
+          "translations": {}
+        },
+        "official": true,
+        "ordinal": 1,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/vocabularies/0/terms/0",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "vocabulary": {
+          "namespace": "openbis",
+          "code": "QUALITY_STAGES"
+        },
+        "code": "REVIEWED",
+        "label": {
+          "default": "Reviewed",
+          "translations": {}
+        },
+        "description": {
+          "default": "",
+          "translations": {}
+        },
+        "official": true,
+        "ordinal": 2,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "source": {
+          "path": "models/quality.json",
+          "symbol": "/vocabularies/0/terms/1",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "behaviorReferences": []
+  },
+  "rawMetadata": []
+}

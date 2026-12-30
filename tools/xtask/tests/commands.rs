@@ -30,33 +30,7 @@ fn help_describes_the_planned_commands() {
 
 #[test]
 fn unimplemented_acceptance_commands_cannot_report_success() {
-    let cases: &[&[&str]] = &[
-        &["ui", "build"],
-        &["desktop", "build", "--format", "deb"],
-        &["test-ui", "--client", "browser", "--suite", "core"],
-        &[
-            "scenario",
-            "files",
-            "--size",
-            "10GiB",
-            "--include-afs-lifecycle",
-        ],
-        &[
-            "scenario",
-            "sdk-parity",
-            "--clients",
-            "rust-async,rust-blocking,python-sync,python-async",
-        ],
-        &[
-            "load",
-            "--profile",
-            "scaled",
-            "--api-replicas",
-            "4",
-            "--terminate-one-replica",
-        ],
-        &["acceptance-report"],
-    ];
+    let cases: &[&[&str]] = &[&["ui", "build"]];
     for args in cases {
         let output = xtask(args);
         assert!(!output.status.success(), "false success for {args:?}");
@@ -64,6 +38,62 @@ fn unimplemented_acceptance_commands_cannot_report_success() {
             String::from_utf8_lossy(&output.stderr).contains("not implemented"),
             "unsupported interface: {args:?}"
         );
+    }
+}
+
+#[test]
+fn acceptance_requires_a_fresh_report_and_explicit_incomplete_mode() {
+    let missing = xtask(&["acceptance-report"]);
+    assert!(!missing.status.success());
+    assert!(String::from_utf8_lossy(&missing.stderr).contains("--output"));
+    let help = xtask(&["acceptance-report", "--help"]);
+    assert!(help.status.success());
+    assert!(String::from_utf8_lossy(&help.stdout).contains("--allow-incomplete"));
+    let relative = xtask(&["acceptance-report", "--output", "relative.json"]);
+    assert!(!relative.status.success());
+    assert!(String::from_utf8_lossy(&relative.stderr).contains("fresh absolute"));
+}
+
+#[test]
+fn client_scenarios_require_explicit_private_fixture_bindings() {
+    for client in ["browser", "desktop"] {
+        let output = Command::new(env!("CARGO_BIN_EXE_xtask"))
+            .args(["test-ui", "--client", client, "--suite", "core"])
+            .env_remove("OPENMIS_DESKTOP_SETTINGS")
+            .output()
+            .unwrap();
+        assert!(!output.status.success());
+        assert!(String::from_utf8_lossy(&output.stderr).contains("OPENMIS_DESKTOP_SETTINGS"));
+        assert!(output.stdout.is_empty());
+    }
+    let output = Command::new(env!("CARGO_BIN_EXE_xtask"))
+        .args([
+            "scenario",
+            "sdk-parity",
+            "--clients",
+            "rust-async,rust-blocking,python-sync,python-async",
+        ])
+        .env_remove("OPENMIS_SDK_SETTINGS")
+        .output()
+        .unwrap();
+    assert!(!output.status.success());
+    assert!(String::from_utf8_lossy(&output.stderr).contains("OPENMIS_SDK_SETTINGS"));
+    assert!(output.stdout.is_empty());
+}
+
+#[test]
+fn desktop_build_requires_explicit_baseline_inputs_and_output() {
+    let result = xtask(&["desktop", "build", "--format", "deb"]);
+    assert!(!result.status.success());
+    let message = String::from_utf8_lossy(&result.stderr);
+    for required in [
+        "--root",
+        "--output",
+        "--ui-bundle",
+        "--build-directory",
+        "--tauri",
+    ] {
+        assert!(message.contains(required));
     }
 }
 
@@ -96,16 +126,19 @@ fn native_scenarios_require_explicit_bindings_and_mutation_scope() {
 }
 
 #[test]
-fn schema_scope_passes_but_unimplemented_release_coverage_fails() {
-    let schema = xtask(&["contract", "validate", "--scope", "schemas"]);
-    assert!(
-        schema.status.success(),
-        "{}",
-        String::from_utf8_lossy(&schema.stderr)
-    );
-    let full = xtask(&["contract", "validate"]);
-    assert!(!full.status.success());
-    assert!(String::from_utf8_lossy(&full.stderr).contains("Coverage incomplete"));
+fn complete_coverage_scopes_pass_without_claiming_execution_acceptance() {
+    for scope in ["schemas", "US7", "full"] {
+        let output = xtask(&["contract", "validate", "--scope", scope]);
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert!(
+            String::from_utf8_lossy(&output.stdout)
+                .contains("not execution or compatibility acceptance")
+        );
+    }
 }
 
 #[test]
@@ -301,5 +334,100 @@ fn handover_requires_a_private_local_operator_configuration() {
         let error = String::from_utf8_lossy(&output.stderr);
         assert!(error.contains(diagnostic));
         assert!(!error.contains("never-echo-private-handover-input"));
+    }
+}
+
+#[test]
+fn file_scenarios_require_private_bindings_and_reject_invalid_workloads() {
+    for args in [
+        vec![
+            "scenario",
+            "files",
+            "--size",
+            "10GiB",
+            "--include-afs-lifecycle",
+        ],
+        vec!["test-ui", "--client", "browser", "--suite", "search-files"],
+    ] {
+        let output = Command::new(env!("CARGO_BIN_EXE_xtask"))
+            .args(args)
+            .env_remove("OPENMIS_FILES_SETTINGS")
+            .output()
+            .unwrap();
+        assert!(!output.status.success());
+        assert!(String::from_utf8_lossy(&output.stderr).contains("OPENMIS_FILES_SETTINGS"));
+        assert!(output.stdout.is_empty());
+    }
+    for size in ["0GiB", "1XB", "18446744073709551615GiB", "1.5MiB"] {
+        let output = Command::new(env!("CARGO_BIN_EXE_xtask"))
+            .args([
+                "scenario",
+                "files",
+                "--size",
+                size,
+                "--include-afs-lifecycle",
+            ])
+            .env_remove("OPENMIS_FILES_SETTINGS")
+            .output()
+            .unwrap();
+        assert!(!output.status.success());
+        assert!(String::from_utf8_lossy(&output.stderr).contains("Invalid file scenario size"));
+        assert!(output.stdout.is_empty());
+    }
+}
+
+#[test]
+fn collaboration_and_public_recovery_require_explicit_private_fixture_bindings() {
+    let output = Command::new(env!("CARGO_BIN_EXE_xtask"))
+        .args(["scenario", "collaboration", "--fixture-only"])
+        .env_remove("OPENMIS_COLLABORATION_SETTINGS")
+        .output()
+        .unwrap();
+    assert!(!output.status.success());
+    assert!(String::from_utf8_lossy(&output.stderr).contains("OPENMIS_COLLABORATION_SETTINGS"));
+    for args in [
+        vec![
+            "scenario",
+            "recovery",
+            "--fault-points",
+            "configured",
+            "--public-settings",
+            "relative.json",
+            "--fixture-only",
+        ],
+        vec![
+            "scenario",
+            "stale-coordinator-and-writer-fencing",
+            "--public-settings",
+            "relative.json",
+            "--fixture-only",
+        ],
+    ] {
+        let output = xtask(&args);
+        assert!(!output.status.success());
+        assert!(
+            String::from_utf8_lossy(&output.stderr)
+                .contains("Absolute collaboration settings required")
+        );
+        assert!(output.stdout.is_empty());
+    }
+    for (scenario, selection) in [
+        ("recovery", "--fault-points"),
+        ("stale-coordinator-and-writer-fencing", "--case"),
+    ] {
+        let output = xtask(&[
+            "scenario",
+            scenario,
+            selection,
+            "after-decision",
+            "--public-settings",
+            "relative.json",
+            "--config",
+            "another-fixture.json",
+            "--fixture-only",
+        ]);
+        assert!(!output.status.success());
+        assert!(String::from_utf8_lossy(&output.stderr).contains("cannot be used with"));
+        assert!(output.stdout.is_empty());
     }
 }

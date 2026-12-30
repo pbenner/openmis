@@ -287,6 +287,9 @@ fn every_typed_dto_preserves_the_wire_corpus() {
             "openapi.json#/components/schemas/ProcessDraftRequest" => {
                 roundtrip::<dto::ProcessDraftRequest>(&text)
             }
+            "openapi.json#/components/schemas/ProcessSubmissionContext" => {
+                roundtrip::<dto::ProcessSubmissionContext>(&text)
+            }
             "openapi.json#/components/schemas/ProcessDefinition" => {
                 roundtrip::<dto::ProcessDefinition>(&text)
             }

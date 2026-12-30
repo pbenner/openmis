@@ -17,6 +17,21 @@ pub(super) async fn apply(
     action: ManagementAction,
 ) -> Result<ManagementEffect, ManagementError> {
     let id = match action {
+        ManagementAction::ModelPreview(input) => {
+            return Ok(ManagementEffect::ModelPreview(Box::new(
+                crate::model_previews::apply_in(connection, *input).await?,
+            )));
+        }
+        ManagementAction::Proposal(command) => {
+            return Ok(ManagementEffect::Proposal(Box::new(
+                crate::proposals::apply_in(connection, *command).await?,
+            )));
+        }
+        ManagementAction::Process(command) => {
+            return Ok(ManagementEffect::Process(
+                crate::processes::apply_in(connection, *command).await?,
+            ));
+        }
         ManagementAction::Assessment {
             profile_id,
             mut document,

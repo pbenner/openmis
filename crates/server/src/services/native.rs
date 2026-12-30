@@ -16,6 +16,10 @@ use openmis_compatibility::openbis_7_0::{
 use openmis_coordination::{coordinator::CoordinatorError, publication::Publication};
 use sqlx::PgPool;
 
+/// Assembly evidence: only native services with mandatory process enforcement
+/// can issue this marker. The HTTP replica still owns no native write handle.
+#[derive(Clone)]
+pub struct GuidedSubmissionSupport(());
 #[derive(Clone)]
 pub struct MessagesSettings {
     pub resource: String,
@@ -32,10 +36,11 @@ pub struct NativeSettings {
 }
 #[derive(Clone)]
 pub struct NativeServices {
-    pool: PgPool,
-    access: AccessDirectory,
-    publication: Publication,
-    settings: NativeSettings,
+    pub(super) pool: PgPool,
+    pub(super) access: AccessDirectory,
+    pub(super) publication: Publication,
+    pub(super) settings: NativeSettings,
+    pub(super) guidance: Option<super::process_guidance::ProcessGuidance>,
 }
 impl NativeServices {
     pub fn new(
@@ -62,11 +67,25 @@ impl NativeServices {
             access,
             publication,
             settings,
+            guidance: None,
         };
         result.reader(result.publication.clone())?;
         Ok(result)
     }
-    fn reader<B: ReadBarrier>(&self, barrier: B) -> Result<RecordReader<B>, CoordinatorError> {
+    pub fn with_process_guidance(
+        mut self,
+        guidance: super::process_guidance::ProcessGuidance,
+    ) -> Self {
+        self.guidance = Some(guidance);
+        self
+    }
+    pub fn guided_submission_support(&self) -> Option<GuidedSubmissionSupport> {
+        self.guidance.as_ref().map(|_| GuidedSubmissionSupport(()))
+    }
+    pub(super) fn reader<B: ReadBarrier>(
+        &self,
+        barrier: B,
+    ) -> Result<RecordReader<B>, CoordinatorError> {
         RecordReader::new(
             self.pool.clone(),
             self.access.clone(),
@@ -76,7 +95,7 @@ impl NativeServices {
         .map_err(read_failure)
     }
 }
-fn failure(error: MutationError) -> CoordinatorError {
+pub(super) fn failure(error: MutationError) -> CoordinatorError {
     match error {
         MutationError::Invalid => CoordinatorError::Business("invalid_request".into()),
         MutationError::NotFound => CoordinatorError::Business("not_found".into()),
@@ -91,7 +110,7 @@ fn failure(error: MutationError) -> CoordinatorError {
         MutationError::Unavailable => CoordinatorError::Unavailable,
     }
 }
-fn read_failure(error: ReadError) -> CoordinatorError {
+pub(super) fn read_failure(error: ReadError) -> CoordinatorError {
     match error {
         ReadError::NotFound => CoordinatorError::Business("not_found".into()),
         ReadError::Invalid => CoordinatorError::Invalid,

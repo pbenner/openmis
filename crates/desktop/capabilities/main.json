@@ -1,0 +1,30 @@
+{
+  "identifier": "main",
+  "description": "Packaged main webview: profile configuration and profile-confined public API requests. Credentials and file paths remain native.",
+  "local": true,
+  "windows": [
+    "main"
+  ],
+  "webviews": [
+    "main"
+  ],
+  "permissions": [
+    "allow-desktop-bootstrap",
+    "allow-desktop-save-profile",
+    "allow-desktop-select-profile",
+    "allow-desktop-request",
+    "allow-desktop-sign-in",
+    "allow-desktop-cancel-sign-in",
+    "allow-desktop-choose-files",
+    "allow-desktop-choose-destination",
+    "allow-desktop-begin-upload",
+    "allow-desktop-upload-progress",
+    "allow-desktop-pause-upload",
+    "allow-desktop-forget-upload",
+    "allow-desktop-download-step",
+    "allow-desktop-pause-download",
+    "allow-desktop-finish-download",
+    "allow-desktop-discard-selection",
+    "allow-desktop-export-metadata"
+  ]
+}

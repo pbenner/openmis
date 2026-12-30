@@ -6,6 +6,7 @@ mod enrollment;
 mod evidence;
 mod native_queue;
 mod records;
+mod recovery;
 mod settlement;
 mod storage_audit;
 use crate::control::ControlStore;

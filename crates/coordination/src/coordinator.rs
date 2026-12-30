@@ -125,6 +125,9 @@ pub struct MutationPlan {
     /// and relationship views. Direct target scopes are added automatically.
     pub publication_scopes: Vec<String>,
     pub storage: BTreeMap<String, Vec<StorageChange>>,
+    /// Complete inventories for resources requiring ordered overlapping effects.
+    /// Keys must be a subset of storage; omitted resources use disjoint effects.
+    pub storage_trees: BTreeMap<String, Vec<crate::storage_participant::StorageTree>>,
 }
 pub struct CommitResult {
     pub body: String,
@@ -174,6 +177,12 @@ pub struct WriteSet {
     transactions: BTreeMap<String, PgWriteTransaction>,
 }
 impl WriteSet {
+    pub fn operation_id(&self) -> &str {
+        &self.operation_id
+    }
+    pub fn epoch(&self) -> i64 {
+        self.epoch
+    }
     /// Forecasts the version released by this operation's eventual publication.
     /// It confers no public read permission and cannot bypass another operation.
     pub fn receipt_barrier(

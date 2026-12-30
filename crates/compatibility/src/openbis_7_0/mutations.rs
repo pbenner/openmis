@@ -1,9 +1,11 @@
 //! Native mutation primitives. The coordinator adapter supplies locked native
 //! transactions and durable intent; these primitives never grant write ownership.
+pub(crate) mod afs;
 pub mod identifiers;
 pub(crate) mod lifecycle;
 mod locking;
 mod native_rules;
+pub mod workspace;
 pub use native_rules::NativeMutationRules;
 mod organization;
 pub mod property_rows;
@@ -13,8 +15,9 @@ mod research;
 pub(crate) mod transaction;
 pub use organization::{OrganizationCommand, OrganizationWriter, PlannedOrganization};
 pub use research::{
-    CreatePlacement, CreationKind, DatasetOwner, Metadata, Movement, PlannedCreation,
-    PlannedResearch, PropertyPatch, ResearchCreation, ResearchUpdate, ResearchWriter,
+    CreatePlacement, CreationKind, DatasetOwner, Metadata, Movement, PhysicalRegistration,
+    PlannedCreation, PlannedResearch, PropertyPatch, ResearchCreation, ResearchUpdate,
+    ResearchWriter,
 };
 
 impl From<openmis_domain::metadata::validation::ValidationError> for MutationError {

@@ -242,7 +242,7 @@ impl ControlStore {
             return Err(DecisionError::StaleOwner);
         }
         crate::jobs::control::guard_operation(&mut tx, id, epoch).await?;
-        let old=sqlx::query("SELECT d.*,coalesce(o.intended_result_body,o.result_body) AS body FROM openmis_control.decision d JOIN openmis_control.operation o ON o.id=d.operation_id WHERE d.operation_id=$1").bind(id).fetch_optional(&mut *tx).await.map_err(|_|DecisionError::Unavailable)?;
+        let old=sqlx::query("SELECT d.*,coalesce(o.intended_result_body,o.result_body) AS body,to_char(d.decided_at AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') AS attribution_at FROM openmis_control.decision d JOIN openmis_control.operation o ON o.id=d.operation_id WHERE d.operation_id=$1").bind(id).fetch_optional(&mut *tx).await.map_err(|_|DecisionError::Unavailable)?;
         if op.cancel_requested {
             input.outcome = Outcome::Abort;
             input.result_body = None;
@@ -251,6 +251,26 @@ impl ControlStore {
             digest = None;
         }
         if let Some(old) = old {
+            if input.outcome == Outcome::Commit
+                && old.get::<&str, _>("outcome") == "commit"
+                && let Some(body) = crate::file_extensions::complete_receipt_in(
+                    &mut tx,
+                    &op,
+                    input.result_body.as_deref(),
+                    old.get("attribution_at"),
+                )
+                .await
+                .map_err(|e| {
+                    if e == crate::management::ManagementError::Unavailable {
+                        DecisionError::Unavailable
+                    } else {
+                        DecisionError::Conflict
+                    }
+                })?
+            {
+                input.result_body = Some(body);
+                digest = validate(&mut input)?;
+            }
             if old.get::<&str, _>("outcome") != input.outcome.as_str()
                 || old.get::<Option<Vec<u8>>, _>("result_digest") != digest
                 || old.get::<Option<Value>, _>("result_identity") != input.result_identity
@@ -266,6 +286,111 @@ impl ControlStore {
                 result_identity: input.result_identity,
                 error_code: input.error_code,
             });
+        }
+        if input.outcome == Outcome::Commit {
+            match crate::model_activation::check_commit_in(
+                &mut tx,
+                &op,
+                input.result_body.as_deref(),
+                input.result_identity.as_ref(),
+            )
+            .await
+            {
+                Ok(()) => {}
+                Err(crate::management::ManagementError::Unavailable) => {
+                    return Err(DecisionError::Unavailable);
+                }
+                Err(_) => {
+                    // Participants may already be prepared. Invalidated source
+                    // evidence gets a durable abort, never an undecided commit.
+                    input.outcome = Outcome::Abort;
+                    input.result_body = None;
+                    input.result_identity = None;
+                    input.error_code = Some("model_activation_invalidated".into());
+                    digest = None;
+                }
+            }
+        }
+        if input.outcome == Outcome::Commit {
+            match crate::process_submission::check_commit_in(
+                &mut tx,
+                &op,
+                input.result_body.as_deref(),
+                input.result_identity.as_ref(),
+            )
+            .await
+            {
+                Ok(()) => {}
+                Err(crate::management::ManagementError::Unavailable) => {
+                    return Err(DecisionError::Unavailable);
+                }
+                Err(_) => {
+                    input.outcome = Outcome::Abort;
+                    input.result_body = None;
+                    input.result_identity = None;
+                    input.error_code = Some("invalid_process_context".into());
+                    digest = None;
+                }
+            }
+        }
+        if input.outcome == Outcome::Commit {
+            match crate::file_extensions::check_commit_in(
+                &mut tx,
+                &op,
+                input.result_body.as_deref(),
+                input.result_identity.as_ref(),
+            )
+            .await
+            {
+                Ok(()) => {}
+                Err(crate::management::ManagementError::Unavailable) => {
+                    return Err(DecisionError::Unavailable);
+                }
+                Err(_) => {
+                    input.outcome = Outcome::Abort;
+                    input.result_body = None;
+                    input.result_identity = None;
+                    input.error_code = Some("invalid_file_extension".into());
+                    digest = None;
+                }
+            }
+        }
+        if input.outcome == Outcome::Commit {
+            match crate::transfers::check_commit_in(
+                &mut tx,
+                &op,
+                input.result_body.as_deref(),
+                input.result_identity.as_ref(),
+            )
+            .await
+            {
+                Ok(()) => {}
+                Err(crate::transfers::Error::Unavailable) => {
+                    return Err(DecisionError::Unavailable);
+                }
+                Err(_) => {
+                    input.outcome = Outcome::Abort;
+                    input.result_body = None;
+                    input.result_identity = None;
+                    input.error_code = Some("invalid_transfer_publication".into());
+                    digest = None;
+                }
+            }
+        }
+        if input.outcome == Outcome::Commit {
+            match crate::file_identities::check_commit_in(&mut tx, &op).await {
+                Ok(()) => {}
+                Err(crate::management::ManagementError::Unavailable) => {
+                    return Err(DecisionError::Unavailable);
+                }
+                Err(_) => {
+                    input.outcome = Outcome::Abort;
+                    input.result_body = None;
+                    input.result_identity = None;
+                    input.error_code = Some("invalid_file_identity".into());
+                    digest = None;
+                }
+            }
         }
         let declared: bool = sqlx::query_scalar(
             "SELECT participants_declared FROM openmis_control.operation WHERE id=$1",
@@ -283,6 +408,42 @@ impl ControlStore {
                 return Err(DecisionError::NotPrepared);
             }
         }
+        let decided_at: String = sqlx::query_scalar("SELECT to_char(clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')").fetch_one(&mut *tx).await.map_err(|_| DecisionError::Unavailable)?;
+        if input.outcome == Outcome::Commit {
+            match crate::file_extensions::complete_receipt_in(
+                &mut tx,
+                &op,
+                input.result_body.as_deref(),
+                &decided_at,
+            )
+            .await
+            {
+                Ok(Some(body)) => {
+                    input.result_body = Some(body);
+                    match validate(&mut input) {
+                        Ok(value) => digest = value,
+                        Err(_) => {
+                            input.outcome = Outcome::Abort;
+                            input.result_body = None;
+                            input.result_identity = None;
+                            input.error_code = Some("invalid_file_extension".into());
+                            digest = None;
+                        }
+                    }
+                }
+                Ok(None) => {}
+                Err(crate::management::ManagementError::Unavailable) => {
+                    return Err(DecisionError::Unavailable);
+                }
+                Err(_) => {
+                    input.outcome = Outcome::Abort;
+                    input.result_body = None;
+                    input.result_identity = None;
+                    input.error_code = Some("invalid_file_extension".into());
+                    digest = None;
+                }
+            }
+        }
         let next = match input.outcome {
             Outcome::Commit => OperationState::CommitDecided,
             Outcome::Abort => OperationState::AbortDecided,
@@ -298,7 +459,7 @@ impl ControlStore {
         if !op.state.allows(next) && !(control_only && op.state == OperationState::Accepted) {
             return Err(DecisionError::Conflict);
         }
-        sqlx::query("INSERT INTO openmis_control.decision(operation_id,outcome,fencing_epoch,result_digest,result_identity,error_code) VALUES($1,$2,$3,$4,$5,$6)").bind(id).bind(input.outcome.as_str()).bind(epoch).bind(digest).bind(&input.result_identity).bind(&input.error_code).execute(&mut *tx).await.map_err(|_|DecisionError::Unavailable)?;
+        sqlx::query("INSERT INTO openmis_control.decision(operation_id,outcome,fencing_epoch,result_digest,result_identity,error_code,decided_at) VALUES($1,$2,$3,$4,$5,$6,$7::text::timestamptz)").bind(id).bind(input.outcome.as_str()).bind(epoch).bind(digest).bind(&input.result_identity).bind(&input.error_code).bind(decided_at).execute(&mut *tx).await.map_err(|_|DecisionError::Unavailable)?;
         sqlx::query("UPDATE openmis_control.operation SET decision=$2,state=$3,intended_result_body=$4,revision=revision+1,updated_at=clock_timestamp() WHERE id=$1").bind(id).bind(input.outcome.as_str()).bind(next.as_str()).bind(&input.result_body).execute(&mut *tx).await.map_err(|_|DecisionError::Unavailable)?;
         tx.commit().await.map_err(|_| DecisionError::Unavailable)?;
         Ok(DecisionPermit {

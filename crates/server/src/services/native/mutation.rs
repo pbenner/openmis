@@ -20,6 +20,7 @@ pub(super) struct NativeMutation {
     pub request: OperationRequest,
     pub plan: Option<Plan>,
     pub notification: Option<DatasetCreatedNotification>,
+    pub guidance: Option<crate::services::process_guidance::Observation>,
     pub authorization: Option<serde_json::Value>,
 }
 impl NativeMutation {
@@ -27,7 +28,7 @@ impl NativeMutation {
         self.request.identity.operation_id == "create_entity"
             && self.request.identity.target == "records:datasets"
     }
-    async fn command(&self, v: &mut Validation) -> Result<commands::Command, CoordinatorError> {
+    async fn command(&mut self, v: &mut Validation) -> Result<commands::Command, CoordinatorError> {
         let s = &self.services;
         let target = commands::target(&self.request).map_err(failure)?;
         let c = v.connection(&s.settings.main_resource)?;
@@ -68,8 +69,43 @@ impl NativeMutation {
         } else {
             None
         };
+        let mut native_request = self.request.clone();
+        if self
+            .request
+            .identity
+            .payload
+            .get("process_context")
+            .is_some()
+        {
+            let guidance = s
+                .guidance
+                .as_ref()
+                .ok_or_else(|| CoordinatorError::Business("unsupported_process_context".into()))?;
+            let target = target.as_ref().ok_or(CoordinatorError::Invalid)?;
+            self.guidance = guidance
+                .observe(
+                    &self.request,
+                    target.kind,
+                    type_code.unwrap_or(""),
+                    c,
+                    &s.access,
+                )
+                .await?;
+            if self.guidance.is_none() {
+                return Err(CoordinatorError::Invalid);
+            }
+            // The context remains in the durable request identity. Only the
+            // native adapter payload omits this control-owned field, after the
+            // worker has installed mandatory commit validation and provenance.
+            native_request
+                .identity
+                .payload
+                .as_object_mut()
+                .ok_or(CoordinatorError::Invalid)?
+                .remove("process_context");
+        }
         commands::decode(
-            &self.request,
+            &native_request,
             current.as_ref(),
             definition.as_ref(),
             s.settings.default_datastore.as_deref(),
@@ -139,6 +175,19 @@ impl Mutation for NativeMutation {
                     .map_err(failure)?,
             )),
         };
+        if let Some(guidance) = &mut self.guidance {
+            guidance
+                .recheck(
+                    v.connection(&s.settings.main_resource)?,
+                    &s.access,
+                    actor,
+                    s.settings.reads.max_native_bytes,
+                )
+                .await?;
+            guidance
+                .restrict_field_feedback(v.connection(&s.settings.main_resource)?)
+                .await?;
+        }
         self.authorization =
             Some(visibility::capture(v.connection(&s.settings.main_resource)?, &plan).await?);
         let mut allocated_ids = plan.allocations();
@@ -164,6 +213,7 @@ impl Mutation for NativeMutation {
         let result = MutationPlan {
             allocated_ids,
             targets: vec![plan.target()],
+            storage_trees: Default::default(),
             publication_scopes: plan.scopes(),
             storage: BTreeMap::new(),
         };
@@ -189,6 +239,8 @@ impl Mutation for NativeMutation {
                 .await
                 .map_err(failure)?;
         }
+        let operation_id = writes.operation_id().to_owned();
+        let epoch = writes.epoch();
         let barrier = writes.receipt_barrier(&s.publication);
         let c = writes.connection(&s.settings.main_resource)?;
         let deleting = matches!(
@@ -207,6 +259,14 @@ impl Mutation for NativeMutation {
                 .transaction_record(c, &self.request.principal, kind, plan.id())
                 .await
                 .map_err(read_failure)?;
+            if let Some(observation) = &self.guidance {
+                observation.validate_result(&record)?;
+                s.guidance
+                    .as_ref()
+                    .ok_or(CoordinatorError::Invalid)?
+                    .seal(&operation_id, epoch, observation, &record)
+                    .await?;
+            }
             let entity =
                 representation::entity(&record).map_err(|_| CoordinatorError::Verification)?;
             (
@@ -243,6 +303,16 @@ impl Mutation for NativeMutation {
             .ok_or(CoordinatorError::Invalid)?
             .recheck(writes.connection(&s.settings.main_resource)?, &s.access)
             .await?;
+        if let Some(guidance) = &self.guidance {
+            guidance
+                .recheck(
+                    writes.connection(&s.settings.main_resource)?,
+                    &s.access,
+                    &self.request.principal,
+                    s.settings.reads.max_native_bytes,
+                )
+                .await?;
+        }
         if let Some(notification) = &self.notification {
             notification
                 .recheck_in(

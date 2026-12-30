@@ -15,12 +15,13 @@ serde.workspace = true
 serde_json.workspace = true
 url = "=2.5.9"
 percent-encoding = "=2.3.2"
+sha2 = "=0.10.9"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "=0.2.131"
 wasm-bindgen-futures = "=0.4.81"
 js-sys = "=0.3.108"
-web-sys = { version = "=0.3.108", features = ["Window", "Document", "Location", "History", "Storage", "Crypto", "Request", "RequestInit", "RequestCredentials", "RequestMode", "RequestRedirect", "Response", "Headers", "AbortController", "AbortSignal", "ReadableStream", "ReadableStreamDefaultReader"] }
+web-sys = { version = "=0.3.108", features = ["Window", "Document", "Location", "History", "Storage", "Crypto", "Request", "RequestInit", "RequestCredentials", "RequestMode", "RequestRedirect", "Response", "Headers", "AbortController", "AbortSignal", "Blob", "File", "FileList", "HtmlInputElement", "BlobPropertyBag", "Url", "HtmlAnchorElement", "ReadableStream", "ReadableStreamDefaultReader"] }
 
 [dev-dependencies]
 tokio.workspace = true
@@ -28,6 +29,10 @@ tokio.workspace = true
 [[test]]
 name = "foundation"
 path = "../../tests/ui/foundation.rs"
+
+[[test]]
+name = "form-view-models"
+path = "../../tests/contracts/form_view_models.rs"
 
 [lints]
 workspace = true

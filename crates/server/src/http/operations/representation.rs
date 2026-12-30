@@ -3,9 +3,15 @@ fn error_status(code: Option<&str>) -> u16 {
     match code {
         Some("invalid_request") => 400,
         Some("forbidden" | "protected") => 403,
-        Some("not_found") => 404,
+        Some("not_found" | "process_context_unavailable") => 404,
         Some("precondition_failed") => 412,
-        Some("unsupported_native_behavior") => 422,
+        Some(
+            "unsupported_native_behavior"
+            | "unsupported_process_context"
+            | "invalid_process_context"
+            | "process_context_incompatible"
+            | "validation_failed",
+        ) => 422,
         _ => 409,
     }
 }
@@ -106,7 +112,19 @@ pub(super) fn operation(
                     detail: "The operation ended without publishing a change.".into(),
                     code: code.clone(),
                     trace_id: trace.0.clone(),
-                    field_errors: vec![],
+                    field_errors: if code == "validation_failed" {
+                        record
+                            .validation_fields
+                            .iter()
+                            .map(|f| dto::FieldError {
+                                path: f.path.clone(),
+                                code: f.code.clone(),
+                                message: f.message.clone(),
+                            })
+                            .collect()
+                    } else {
+                        vec![]
+                    },
                     operation_id: Presence::Present(dto::Id(record.id.clone())),
                     current_revision: Presence::Missing,
                     retryable: Presence::Present(false),

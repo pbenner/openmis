@@ -3,6 +3,9 @@
 mod files;
 mod native_files;
 pub use native_files::NativeCommittedFiles;
+mod pinned;
+pub use pinned::PinnedFilePermit;
+mod file_identities;
 mod publisher;
 mod receipt;
 mod records;
@@ -111,10 +114,23 @@ impl Publication {
         Ok(resources)
     }
     async fn snapshot(&self, resources: &[String]) -> Result<ReadVersion, PublicationError> {
+        let mut connection = self
+            .store
+            .pool
+            .acquire()
+            .await
+            .map_err(|_| PublicationError::Unavailable)?;
+        self.snapshot_in(&mut connection, resources).await
+    }
+    async fn snapshot_in(
+        &self,
+        connection: &mut PgConnection,
+        resources: &[String],
+    ) -> Result<ReadVersion, PublicationError> {
         // One statement gives versions, barriers and installation ownership from
         // one PostgreSQL snapshot; no unlocked check/read gap is trusted.
         let rows=sqlx::query("SELECT i.id,i.epoch,i.active_family,i.mode,coalesce(v.version,0) AS version,EXISTS(SELECT 1 FROM openmis_control.publication_barrier b WHERE b.resource=q.resource) AS blocked FROM unnest($1::text[]) WITH ORDINALITY AS q(resource,ordinal) CROSS JOIN openmis_control.installation i LEFT JOIN openmis_control.publication_version v ON v.resource=q.resource WHERE i.singleton ORDER BY q.ordinal")
-            .bind(resources).fetch_all(&self.store.pool).await.map_err(|_|PublicationError::Unavailable)?;
+            .bind(resources).fetch_all(connection).await.map_err(|_|PublicationError::Unavailable)?;
         if rows.len() != resources.len()
             || rows.iter().any(|r| {
                 r.get::<bool, _>("blocked")

@@ -1,4 +1,17 @@
 use super::*;
+/// Verify the exact worker lease before expensive staging or recovery I/O.
+pub(crate) async fn check_claim(
+    store: &ControlStore,
+    claim: &JobClaim,
+) -> Result<(), OperationError> {
+    let valid: bool = sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM openmis_control.job WHERE id=$1 AND epoch=$2 AND owner=$3 AND attempt=$4 AND state IN ('running','recovering') AND lease_until>clock_timestamp() AND ($5::text IS NULL OR operation_id=$5))")
+        .bind(claim.id()).bind(claim.epoch()).bind(&claim.owner).bind(claim.attempt()).bind(claim.operation_id()).fetch_one(&store.pool).await.map_err(|_|OperationError::Unavailable)?;
+    if valid {
+        Ok(())
+    } else {
+        Err(OperationError::StaleOwner)
+    }
+}
 /// A draining job must still own its accepted request before native validation.
 /// attach() repeats this check under the final admission transaction.
 pub(crate) async fn guard_admission(

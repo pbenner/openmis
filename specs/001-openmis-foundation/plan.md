@@ -242,6 +242,15 @@ observations; obtain additional source only where needed to resolve specific gap
 Compare reads first; enable each mutation only after its upstream differential and
 round-trip cases pass. Do not equate compatible table names with compatible behavior.
 
+Pure file rules and snapshot manifests live in `domain::files` and `domain::snapshots`.
+The `openbis_7_0::afs` adapter owns native reserved paths, per-file snapshot locations
+and lifecycle effects, using the pinned AFS library and native API observations in
+`fixtures/manifests/openbis-7.0.0-afs-lifecycle.json`. Version tokens remain opaque;
+availability is separate from lifecycle. Copying a file and copying a directory have
+different native history effects. Coordinated I/O must preserve those differences,
+and native purge can make a previously retained version unavailable. Pure validation
+does not authorize storage access or complete a publication operation.
+
 All durable mutations follow the coordinator state machine in data-model.md. A legacy
 database transaction, control receipt and file movement are separate resources; the
 plan includes a real coordinator and file recovery participant. Resolve commit decisions
@@ -270,10 +279,50 @@ database can maintain derived search projections and indexes, driven by complete
 operation events. Check canonical authorization and predicates before returning matches.
 Rebuild after legacy activity; report indexing status rather than silently omit records.
 
+The pure domain search module owns expression limits, compatible typed predicates,
+exact decimal/JSON comparisons and stable scalar ordering. The server boundary uses
+the existing Chrono dependency to normalize dates and RFC3339 instants before domain
+comparison; no clock or transport dependency is added to the domain. Cursors use the
+existing shared opaque-token store and retain a projection identity/source revision
+within a generation. Changed anchors require restarting the page sequence, avoiding
+large text copies in bounded cursor records. See api-semantics.md for field mappings,
+null ordering and non-finite numeric semantics.
+
+Search and file-extension migrations append as `0028_search.sql` and
+`0029_file_extensions.sql`, followed by `0030_snapshot_deletions.sql` for immutable
+group retirement, then `0031_transfers.sql` for immutable transfer identities,
+chunk receipts and whole-file verification records. `0032_transfer_publication.sql`
+retains completed resource identities independently of expiring operation bodies, and
+`0033_transfer_result_intent.sql` retains immutable private recovery verification input.
+`0034_file_identities.sql` adds opaque mutable-file IDs, retained filesystem-object
+aliases and publication-controlled current bindings. Object identity requires native
+filesystem birth time in addition to filesystem/inode identity; unsupported mounts
+fail closed. Path reuse never transfers an existing description to a new file.
+`0035_transfer_stopping.sql` records immutable cancellation/expiry intent and permits
+the corresponding terminal transfer state only after verified ABORT publication.
+`0036_transfer_staging_lookup.sql` indexes private chunk tokens for fenced cleanup.
+`0037_snapshot_version_lookup.sql` indexes captured file-version references for bounded
+download resolution without fetching every full manifest.
+`0038_file_mutation_intent.sql` retains immutable private native verification input
+and receipt templates for mutable-file workers and restart recovery. Its runtime
+principal can insert/read intent but cannot update or delete it.
+Annotation events and snapshot manifests publish atomically
+with the completed operation receipt, using sealed pre-decision intent for recovery.
+The earlier planned numbers 0005/0006 are already used by coordinator decisions and
+outcomes; existing applied migrations must not be renamed or rewritten.
+
 Transfer sessions use 8 MiB chunks, bounded streaming and resumable offsets. Files are
 staged outside committed legacy paths, then published under a recorded storage transaction.
 Uploads, downloads, snapshots and cancellation are available through every client.
 Do not buffer a whole file or wrap a file transfer in a long-lived SQL transaction.
+
+AFS operation planning uses complete, bounded owner inventories and explicit version
+preconditions. Native snapshot/cache moves, trash collisions and directory merges
+are ordered effects of one coordinated operation. Recovery must preserve that order
+and recognize completed steps before replaying later changes to the same path.
+The verified 7.0.0 initial-owner placement convention uses the already locked
+`md-5` 0.11.0 library only for native path sharding; integrity verification remains
+SHA-256. Existing native locations are always read verbatim from the catalog.
 
 ### Authentication and deployment boundaries
 
@@ -330,6 +379,9 @@ approved definitions does not require upstream review.
 Store catalog manifests, immutable published process revisions, proposal revisions and
 verified review evidence in the control database. Governance is enforced at the service
 commit boundary and in every client. Raw bundles cannot enter the direct activation path.
+Provider withdrawal preserves existing published processes and their pinned approved
+artifacts, including new guided submissions and staged dataset finalization. Current
+native/access checks still apply; changed metadata definitions still require approval.
 See [schema-governance.md](contracts/schema-governance.md) for states, responsibilities,
 review evidence and acceptance cases. This adds process design, not an automation engine.
 

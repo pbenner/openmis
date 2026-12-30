@@ -35,16 +35,20 @@ Directory and unavailable-content requests never return successful file bodies.
 
 The strong content ETag and `X-Content-SHA256` identify the inspected whole file,
 including for a ranged response. A logical replacement does not change an already
-pinned download. Unexpected in-place changes fail the stream. Each bounded chunk
-rechecks the session and native permission/publication boundary; revocation, expired
-credentials, unavailable metadata or a changed inode abort the response. The declared
+pinned download. Unexpected in-place changes fail the stream. The server assembles at most 1 MiB per HTTP frame using positional reads of at most
+64 KiB. It checks session validity, native permissions and publication state before
+and after assembling each frame. A failed second check discards the buffered frame.
+Revocation, expired credentials, unavailable metadata or a changed inode abort the response. The declared
 content length lets clients distinguish truncation from successful completion.
 
 Stream slots and descriptor budgets remain held until completion or body drop. Chunk
 sizes, file sizes and lifetime/deadline limits are bounded. The HTTP request deadline
 covers initial admission and pinning; the pinned-file lifetime and chunk deadline
-cover the response body. Per-chunk authorization favors immediate access checks;
-large-file throughput remains subject to the later performance acceptance tasks.
+cover the response body. Storage identity is checked for each positional read, and
+HTTP backpressure bounds assembly to one frame and one scratch read. The frame limit
+is an implementation memory/authorization boundary, independent of upload chunk sizes;
+it does not require clients to read the response in matching chunks. Complete memory
+and throughput qualification remains subject to the later performance acceptance tasks.
 
 Trusted assembly constructs `StorageReader<Publication, NativeCommittedFiles>` with
 explicit bindings and attaches `DatasetFileServices`. The default executable advertises

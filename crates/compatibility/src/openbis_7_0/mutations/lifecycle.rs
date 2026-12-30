@@ -167,6 +167,17 @@ impl<B: ReadBarrier> LifecycleWriter<B> {
         if head != first {
             return Err(MutationError::Changed);
         }
+        let current = self
+            .reader
+            .transaction_record(c, actor, command.kind(), command.id())
+            .await
+            .map_err(|error| match error {
+                crate::openbis_7_0::records::ReadError::NotFound => MutationError::NotFound,
+                _ => MutationError::Unavailable,
+            })?;
+        if current.revision() != command.revision() {
+            return Err(MutationError::Precondition);
+        }
         let restore = command.change() == Change::Restore;
         let noop = matches!(command.change(), Change::Archive | Change::Unarchive);
         let state = if noop || permanent {
@@ -251,14 +262,6 @@ impl<B: ReadBarrier> LifecycleWriter<B> {
                 &heads,
                 &state.selection.members,
             )?;
-        }
-        let current = self
-            .reader
-            .detail(actor, now, command.kind(), command.id())
-            .await
-            .map_err(|_| MutationError::Unavailable)?;
-        if current.revision() != command.revision() {
-            return Err(MutationError::Precondition);
         }
         let allocation = if command.change() == Change::Delete && !permanent {
             Some(preview_sequence_in(c, NativeSequence::Deletion, 1).await?)

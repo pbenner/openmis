@@ -1,6 +1,7 @@
 use super::*;
+mod pinning;
 use crate::storage_participant::{
-    StorageError, StorageVersion,
+    StorageError, StorageTree, StorageVersion, capture_tree,
     filesystem::{Directory, pinned_version},
     manifest::{Binding, Kind},
 };
@@ -55,6 +56,58 @@ pub struct PinnedDownload {
     chunk_deadline: Duration,
 }
 impl CommittedFiles {
+    pub(super) async fn object_identity(
+        &self,
+        path: &str,
+        version: &StorageVersion,
+    ) -> Result<crate::storage_participant::ObjectIdentity, PublicationError> {
+        let budget = self
+            .budget
+            .clone()
+            .try_acquire_owned()
+            .map_err(|_| PublicationError::Capacity)?;
+        let root = self.root.clone();
+        let path = path.to_owned();
+        let version = version.clone();
+        let max = self.max_file_bytes;
+        tokio::task::spawn_blocking(move || {
+            let _budget = budget;
+            root.object_identity(&path, &version, max)
+        })
+        .await
+        .map_err(|_| PublicationError::Unavailable)?
+        .map_err(Into::into)
+    }
+    /// Metadata-only identities for an already bounded, version-pinned tree.
+    /// Native authorization and the publication permit remain the caller's duty.
+    pub async fn object_identities(
+        &self,
+        tree: &StorageTree,
+    ) -> Result<
+        std::collections::BTreeMap<String, crate::storage_participant::ObjectIdentity>,
+        PublicationError,
+    > {
+        let budget = self
+            .budget
+            .clone()
+            .try_acquire_owned()
+            .map_err(|_| PublicationError::Capacity)?;
+        let root = self.root.clone();
+        let tree = tree.clone();
+        let max = self.max_file_bytes;
+        tokio::task::spawn_blocking(move || {
+            let _budget = budget;
+            tree.entries()
+                .iter()
+                .map(|(path, version)| {
+                    Ok((path.clone(), root.object_identity(path, version, max)?))
+                })
+                .collect::<Result<_, StorageError>>()
+        })
+        .await
+        .map_err(|_| PublicationError::Unavailable)?
+        .map_err(Into::into)
+    }
     pub async fn open(
         store: ControlStore,
         settings: FileReadSettings,
@@ -112,6 +165,50 @@ impl CommittedFiles {
             let _budget = budget;
             root.version(&path, true, max)?
                 .ok_or(StorageError::Unavailable)
+        })
+        .await
+        .map_err(|_| PublicationError::Unavailable)?
+        .map_err(Into::into)
+    }
+    /// Bounded read-only inventory for retained-version resolution. Callers must
+    /// authorize the owner and surround capture and resolution with a publication
+    /// permit; this capability carries no staging or native-write access.
+    pub async fn inspect_tree(
+        &self,
+        path: &str,
+        max_entries: usize,
+        max_bytes: usize,
+    ) -> Result<StorageTree, PublicationError> {
+        self.inspect_tree_inner(path, max_entries, max_bytes, true)
+            .await
+    }
+    pub async fn inspect_tree_metadata(
+        &self,
+        path: &str,
+        max_entries: usize,
+        max_bytes: usize,
+    ) -> Result<StorageTree, PublicationError> {
+        self.inspect_tree_inner(path, max_entries, max_bytes, false)
+            .await
+    }
+    async fn inspect_tree_inner(
+        &self,
+        path: &str,
+        max_entries: usize,
+        max_bytes: usize,
+        hash: bool,
+    ) -> Result<StorageTree, PublicationError> {
+        let budget = self
+            .budget
+            .clone()
+            .try_acquire_owned()
+            .map_err(|_| PublicationError::Capacity)?;
+        let root = self.root.clone();
+        let path = path.to_owned();
+        let max_file = self.max_file_bytes;
+        tokio::task::spawn_blocking(move || {
+            let _budget = budget;
+            capture_tree(&root, &path, max_entries, max_bytes, max_file, hash)
         })
         .await
         .map_err(|_| PublicationError::Unavailable)?

@@ -5,6 +5,8 @@ mod files;
 mod layout;
 pub use files::{NativeDownload, NativeFile, NativeFiles, storage_resource};
 mod notifications;
+mod pathinfo;
+pub use pathinfo::{PathinfoEntry, PathinfoRegistration};
 mod read_types;
 mod reader;
 pub use catalog::{

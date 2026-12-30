@@ -61,3 +61,24 @@ fn q01_relative_environment_paths_use_the_selected_file_base() {
         fixture.root.join("other staging")
     );
 }
+
+#[test]
+fn catalog_resources_follow_explicit_configuration_and_stay_out_of_owned_storage() {
+    let fixture = Fixture::new();
+    fs::create_dir(fixture.root.join("catalog ü")).unwrap();
+    let mut input = fixture.input();
+    input
+        .environment
+        .insert("OPENMIS_RESOURCES_CATALOG_ROOT".into(), "catalog ü".into());
+    assert_eq!(
+        Config::load(input).unwrap().resources.catalog_root,
+        Some(fixture.root.join("catalog ü"))
+    );
+    for value in ["missing", "state", "native"] {
+        let mut input = fixture.input();
+        input
+            .overrides
+            .insert("resources.catalog_root".into(), value.into());
+        assert!(Config::load(input).is_err(), "{value}");
+    }
+}

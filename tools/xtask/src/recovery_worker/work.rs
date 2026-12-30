@@ -35,6 +35,7 @@ impl Mutation for Work {
             }
         }
         Ok(MutationPlan {
+            storage_trees: Default::default(),
             allocated_ids: vec![self.id.clone()],
             targets: vec![self.id.clone()],
             publication_scopes: vec!["fixture:all".into()],

@@ -17,6 +17,8 @@ tokio = { workspace = true, features = ["process", "io-util"] }
 serde_json.workspace = true
 serde.workspace = true
 sha2 = "=0.10.9"
+crc32fast = "=1.5.6"
+chrono = { version = "=0.4.46", default-features = false, features = ["std"] }
 url = "=2.5.9"
 rustix = { version = "=1.1.7", default-features = false, features = ["std", "fs", "process"] }
 

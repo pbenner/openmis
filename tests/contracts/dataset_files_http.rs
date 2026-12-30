@@ -294,8 +294,8 @@ async fn native_file_http_pages_ranges_and_streams_preserve_bytes_and_current_ac
     let held = response(&app, &large, &token).await;
     assert_eq!(held.status(), StatusCode::OK);
     let mut stream = held.into_body().into_data_stream();
-    assert_eq!(stream.next().await.unwrap().unwrap().len(), 65536);
-    fs::write(files.afs_root.join("large.bin"), vec![24_u8; 131072]).unwrap();
+    assert_eq!(stream.next().await.unwrap().unwrap().len(), 1_048_576);
+    fs::write(files.afs_root.join("large.bin"), vec![24_u8; 2_097_153]).unwrap();
     assert!(
         stream.next().await.unwrap().is_err(),
         "In-place changes abort the stream without a false complete body"

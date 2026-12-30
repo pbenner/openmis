@@ -131,6 +131,11 @@ fn files(root: &Path) -> Result<Vec<PathBuf>, String> {
             continue;
         }
         if path.is_dir() {
+            // Tauri writes dependency-owned schemas here during its build. The
+            // authored config and capabilities remain part of the source scan.
+            if path.ends_with("crates/desktop/gen") {
+                continue;
+            }
             if !["local", "__pycache__", ".venv", "target"]
                 .contains(&entry.file_name().to_string_lossy().as_ref())
             {

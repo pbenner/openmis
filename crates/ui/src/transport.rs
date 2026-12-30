@@ -8,32 +8,56 @@ use std::{
     collections::BTreeMap,
     future::Future,
     pin::Pin,
-    sync::{Arc, Mutex},
+    sync::{
+        Arc, Mutex,
+        atomic::{AtomicBool, Ordering},
+    },
 };
 use url::Url;
+pub mod files;
+mod snapshots;
+pub mod transfers;
 
 #[derive(Clone)]
 pub enum UiError {
     Configuration,
+    CredentialStore,
+    LoginCallbackConfiguration,
+    Cancelled,
+    LocalFile(String),
     Network,
     Timeout,
     Capacity,
     Busy,
     Protocol,
     SessionExpired,
+    LogoutIncomplete,
     Incompatible,
     Problem(Box<dto::Problem>),
 }
 impl UiError {
+    pub fn access_changed() -> Self {
+        Self::Problem(Box::new(dto::Problem {
+            r#type: "about:blank".into(), title: "Access changed".into(), status: 403.into(),
+            detail: "Access changed. Cached record information has been cleared. Reload to check current access, and inspect Operations before repeating an unresolved change.".into(),
+            code: "access_changed".into(), trace_id: "client-observation".into(), field_errors: vec![],
+            operation_id: Default::default(), current_revision: Default::default(), retryable: Default::default(),
+        }))
+    }
     pub fn code(&self) -> &str {
         match self {
             Self::Configuration => "invalid_ui_configuration",
+            Self::CredentialStore => "credential_store_unavailable",
+            Self::LoginCallbackConfiguration => "login_callback_configuration",
+            Self::Cancelled => "cancelled",
+            Self::LocalFile(_) => "local_file_action_failed",
             Self::Network => "connection_unavailable",
             Self::Timeout => "request_timeout",
             Self::Capacity => "response_too_large",
             Self::Busy => "request_capacity_exceeded",
             Self::Protocol => "invalid_server_response",
             Self::SessionExpired => "session_expired",
+            Self::LogoutIncomplete => "logout_incomplete",
             Self::Incompatible => "incompatible_api",
             Self::Problem(problem) => &problem.code,
         }
@@ -41,20 +65,31 @@ impl UiError {
     pub fn message(&self) -> &str {
         match self {
             Self::Configuration => "The application connection is not configured correctly.",
+            Self::CredentialStore => "Unlock your operating system credential store and try again.",
+            Self::LoginCallbackConfiguration => {
+                "Set the browser sign-in return address supplied by your administrator in this workspace's settings, and check that its local port is available."
+            }
+            Self::Cancelled => "The local action was cancelled.",
+            Self::LocalFile(message) => message,
             Self::Network => "The server could not be reached. Check the connection and try again.",
             Self::Timeout => {
                 "The server did not respond in time. The operation may still be running."
             }
-            Self::Capacity => "This response is too large to display. Use a smaller page.",
+            Self::Capacity => {
+                "This response is too large to display. Use a smaller page or contact your installation administrator."
+            }
             Self::Busy => "Other requests are still running. Wait a moment, then try again.",
             Self::Protocol => "The server returned a response this client cannot read.",
             Self::SessionExpired => "Your session has ended. Sign in again to continue.",
+            Self::LogoutIncomplete => {
+                "Signed out locally. The server or credential store could not confirm revocation. Check your connection and unlock the credential store before signing in again."
+            }
             Self::Incompatible => "This server needs a different version of the OpenMIS client.",
             Self::Problem(problem) => &problem.detail,
         }
     }
     pub fn unauthenticated(&self) -> bool {
-        matches!(self, Self::SessionExpired)
+        matches!(self, Self::SessionExpired | Self::LogoutIncomplete)
             || matches!(self,Self::Problem(problem) if problem.status.as_u64()==Some(401))
     }
 }
@@ -126,13 +161,66 @@ pub struct HttpRequest {
     pub url: String,
     pub headers: BTreeMap<String, String>,
     pub body: Option<String>,
+    pub response_budget: ResponseBudget,
+}
+/// Portable client limits owned by the public operation, not by server input.
+/// Catalog releases include the complete prepared artifact, including full BAM.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum ResponseBudget {
+    #[default]
+    Ordinary,
+    CatalogRelease,
+    ModelApplications,
+    SchemaProposal,
+    SchemaReviewPackage,
+    ProposalOperation,
+    Transfer,
+}
+impl ResponseBudget {
+    pub fn max_bytes(self) -> usize {
+        match self {
+            Self::Ordinary => 8 * 1024 * 1024,
+            Self::CatalogRelease | Self::ModelApplications => 64 * 1024 * 1024,
+            Self::SchemaProposal => 72 * 1024 * 1024,
+            Self::SchemaReviewPackage => 192 * 1024 * 1024,
+            Self::ProposalOperation => 76 * 1024 * 1024,
+            Self::Transfer => 16 * 1024 * 1024,
+        }
+    }
+    pub fn timeout_ms(self, ordinary: i32) -> i32 {
+        match self {
+            Self::Ordinary => ordinary,
+            Self::Transfer => 60_000,
+            Self::CatalogRelease | Self::ModelApplications => 60_000,
+            Self::SchemaProposal | Self::SchemaReviewPackage | Self::ProposalOperation => 120_000,
+        }
+    }
 }
 pub struct HttpResponse {
     pub status: u16,
     pub headers: BTreeMap<String, String>,
     pub body: String,
 }
+pub struct HttpBytesRequest {
+    pub method: &'static str,
+    pub url: String,
+    pub headers: BTreeMap<String, String>,
+    pub body: Option<Vec<u8>>,
+    pub success_status: u16,
+}
+pub struct HttpBytesResponse {
+    pub status: u16,
+    pub headers: BTreeMap<String, String>,
+    pub body: Vec<u8>,
+}
 pub trait Transport: Send + Sync {
+    fn send_bytes(
+        &self,
+        _request: HttpBytesRequest,
+    ) -> Pin<Box<dyn Future<Output = Result<HttpBytesResponse, UiError>>>> {
+        Box::pin(async { Err(UiError::Incompatible) })
+    }
+
     fn send(
         &self,
         request: HttpRequest,
@@ -143,6 +231,8 @@ pub struct Client {
     endpoint: Endpoint,
     transport: Arc<dyn Transport>,
     csrf: Arc<Mutex<Option<String>>>,
+    proposal_operations: Arc<AtomicBool>,
+    transfer_operations: Arc<AtomicBool>,
 }
 impl Client {
     pub fn new(endpoint: Endpoint, transport: Arc<dyn Transport>) -> Self {
@@ -150,9 +240,13 @@ impl Client {
             endpoint,
             transport,
             csrf: Arc::new(Mutex::new(None)),
+            proposal_operations: Arc::new(AtomicBool::new(false)),
+            transfer_operations: Arc::new(AtomicBool::new(false)),
         }
     }
     pub fn forget_session(&self) {
+        self.proposal_operations.store(false, Ordering::SeqCst);
+        self.transfer_operations.store(false, Ordering::SeqCst);
         if let Ok(mut csrf) = self.csrf.lock() {
             *csrf = None;
         }
@@ -174,6 +268,27 @@ impl Client {
             }
         }
         headers.insert("accept".into(), "application/json".into());
+        let response_budget = match (method, segments) {
+            ("GET", ["schema-catalog", _] | ["models", _, "bundle"]) => {
+                ResponseBudget::CatalogRelease
+            }
+            ("GET", ["model-applications"]) => ResponseBudget::ModelApplications,
+            ("GET", ["schema-proposals", _, "review-package"]) => {
+                ResponseBudget::SchemaReviewPackage
+            }
+            ("GET", ["schema-proposals"] | ["schema-proposals", _]) => {
+                ResponseBudget::SchemaProposal
+            }
+            ("POST" | "PATCH", ["schema-proposals", ..]) => ResponseBudget::ProposalOperation,
+            (_, ["operations", ..]) if self.proposal_operations.load(Ordering::SeqCst) => {
+                ResponseBudget::ProposalOperation
+            }
+            (_, ["transfers", ..]) => ResponseBudget::Transfer,
+            (_, ["operations", ..]) if self.transfer_operations.load(Ordering::SeqCst) => {
+                ResponseBudget::Transfer
+            }
+            _ => ResponseBudget::Ordinary,
+        };
         let response = self
             .transport
             .send(HttpRequest {
@@ -181,9 +296,10 @@ impl Client {
                 url: self.endpoint.resource(segments, query)?,
                 headers,
                 body,
+                response_budget,
             })
             .await?;
-        if response.body.len() > 8 * 1024 * 1024 {
+        if response.body.len() > response_budget.max_bytes() {
             return Err(UiError::Capacity);
         }
         if !(200..300).contains(&response.status) {
@@ -229,7 +345,22 @@ impl Client {
         self.get(&["auth", "session"], &[]).await
     }
     pub async fn get_capabilities(&self) -> Result<dto::Capabilities, UiError> {
-        self.get(&["capabilities"], &[]).await
+        let capabilities: dto::Capabilities = self.get(&["capabilities"], &[]).await?;
+        self.proposal_operations.store(
+            capabilities
+                .operations
+                .iter()
+                .any(|op| op == "get_schema_proposal"),
+            Ordering::SeqCst,
+        );
+        self.transfer_operations.store(
+            capabilities
+                .operations
+                .iter()
+                .any(|op| op == "get_transfer"),
+            Ordering::SeqCst,
+        );
+        Ok(capabilities)
     }
     pub async fn create_session(
         &self,
@@ -305,4 +436,14 @@ impl Client {
     }
 }
 
+mod catalog;
 mod management;
+mod processes;
+
+mod models;
+mod proposals;
+pub mod records;
+
+mod search;
+
+pub mod access;

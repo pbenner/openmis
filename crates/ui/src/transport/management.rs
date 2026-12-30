@@ -33,13 +33,30 @@ impl Client {
         self.management_request("PATCH", &["handovers", id], key, Some(revision), input)
             .await
     }
-    async fn management_request<T: Wire>(
+    pub(super) async fn management_request<T: Wire>(
         &self,
         method: &'static str,
         segments: &[&str],
         key: &str,
         revision: Option<&str>,
         input: &T,
+    ) -> Result<dto::Operation, UiError> {
+        self.management_body(
+            method,
+            segments,
+            key,
+            revision,
+            Some(input.to_json().map_err(|_| UiError::Protocol)?),
+        )
+        .await
+    }
+    pub(super) async fn management_body(
+        &self,
+        method: &'static str,
+        segments: &[&str],
+        key: &str,
+        revision: Option<&str>,
+        body: Option<String>,
     ) -> Result<dto::Operation, UiError> {
         if !(16..=128).contains(&key.len()) {
             return Err(UiError::Protocol);
@@ -53,15 +70,7 @@ impl Client {
                     .to_string(),
             );
         }
-        let response = self
-            .request(
-                method,
-                segments,
-                &[],
-                Some(input.to_json().map_err(|_| UiError::Protocol)?),
-                headers,
-            )
-            .await?;
+        let response = self.request(method, segments, &[], body, headers).await?;
         if response.status != 202 {
             return Err(UiError::Protocol);
         }

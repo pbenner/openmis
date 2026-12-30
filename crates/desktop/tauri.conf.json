@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "OpenMIS",
+  "version": "0.1.0",
+  "identifier": "org.openmis.desktop",
+  "build": {
+    "frontendDist": "../../dist/desktop"
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false,
+    "security": {
+      "capabilities": [
+        "main"
+      ],
+      "csp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'",
+      "assetProtocol": {
+        "enable": false,
+        "scope": []
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "appimage"
+    ],
+    "category": "Productivity",
+    "shortDescription": "OpenMIS research workspace",
+    "icon": [
+      "icons/icon.png"
+    ],
+    "linux": {
+      "deb": {
+        "desktopTemplate": "packaging/openmis.desktop",
+        "depends": [
+          "libgtk-3-0 (>= 3.24)",
+          "libwebkit2gtk-4.1-0 (>= 2.40)",
+          "libc-bin",
+          "libc6 (>= 2.35)"
+        ],
+        "recommends": [
+          "gnome-keyring | keepassxc",
+          "xdg-utils"
+        ],
+        "files": {
+          "/usr/bin/openmis": "packaging/openmis",
+          "/usr/share/openmis-desktop/runtime.json": "packaging/runtime.json"
+        }
+      },
+      "appimage": {
+        "files": {
+          "/usr/bin/openmis": "packaging/openmis",
+          "/usr/share/openmis-desktop/runtime.json": "packaging/runtime.json"
+        }
+      }
+    }
+  }
+}

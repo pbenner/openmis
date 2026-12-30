@@ -1,9 +1,23 @@
 //! Durable POSIX participant. The storage broker owns these roots; normal mutation
 //! workers receive neither native writable mounts nor arbitrary filesystem commands.
+mod cleanup;
+mod object_identity;
+mod projection;
+pub use cleanup::{CleanupCursor, CleanupPage};
+pub use projection::AdmittedProjection;
+mod transfers;
+pub use object_identity::ObjectIdentity;
+pub use transfers::{AssembledContent, StagedFile};
+mod staged_tree;
+pub use staged_tree::{StagedTree, StagedTreeEntry, TreePublication};
 pub(crate) mod control;
+mod copy;
 pub(crate) mod filesystem;
 mod inventory;
 mod journal;
+mod ordered;
+pub use ordered::StorageTree;
+pub(crate) use ordered::capture as capture_tree;
 pub(crate) mod manifest;
 use crate::{
     control::ControlStore,
@@ -83,6 +97,7 @@ pub enum StoragePoint {
     AfterImagePublished,
     OutcomeRecorded,
     ArtifactRemoved,
+    StepRecorded,
 }
 /// Optional trusted test/telemetry observer. It can interrupt work, never grant a
 /// decision, ownership or successful resolution. No public API exposes this hook.
@@ -102,6 +117,56 @@ struct Inner {
     observer: Option<Arc<dyn StorageObserver>>,
 }
 impl StorageParticipant {
+    /// Trusted finalizer check before receipt publication, including recovery
+    /// when the participant already recorded resolution. No effects are replayed.
+    pub async fn verify_publication(
+        &self,
+        operation_id: &str,
+        epoch: i64,
+        outcome: crate::operation::Outcome,
+    ) -> Result<(), StorageError> {
+        if epoch != self.epoch() {
+            return Err(StorageError::StaleOwner);
+        }
+        self.inner
+            .store
+            .storage_resolution_owner(operation_id, epoch, outcome)
+            .await?;
+        let tickets = self.inner.store.participants(operation_id, epoch).await?;
+        let ticket = tickets
+            .into_iter()
+            .find(|t| t.resource == self.resource())
+            .ok_or(StorageError::Invalid)?;
+        self.matches(&ticket)?;
+        let expected = match outcome {
+            crate::operation::Outcome::Commit => ParticipantState::Committed,
+            crate::operation::Outcome::Abort => ParticipantState::Aborted,
+        };
+        if ticket.state != expected {
+            return Err(StorageError::Conflict);
+        }
+        let manifest = self.inner.store.storage_intent(&ticket).await?;
+        self.blocking(move |inner| {
+            journal::verify_resolved(&inner.roots, &ticket, &manifest, outcome)
+        })
+        .await?;
+        self.inner
+            .store
+            .storage_resolution_owner(operation_id, epoch, outcome)
+            .await
+    }
+    pub fn installation(&self) -> &str {
+        &self.inner.settings.installation
+    }
+    pub fn epoch(&self) -> i64 {
+        self.inner.settings.epoch
+    }
+    pub fn max_file_bytes(&self) -> u64 {
+        self.inner.settings.max_file_bytes
+    }
+    pub fn resource(&self) -> &str {
+        &self.inner.settings.resource
+    }
     pub(crate) async fn validate_recovery_abort(
         &self,
         ticket: &ParticipantRecord,

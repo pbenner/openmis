@@ -7,6 +7,28 @@ use crate::{
 use std::collections::BTreeSet;
 
 impl Coordinator {
+    /// Resolve or replay accepted work before rebuilding any private input. A
+    /// missing result permits fresh staging; undecided work remains pending and
+    /// must pass fenced recovery rather than repeating business effects.
+    pub async fn resume_existing_job<V: ResultVerifier>(
+        &self,
+        claim: &crate::jobs::JobClaim,
+        verifier: &V,
+    ) -> Result<Option<Execution>, CoordinatorError> {
+        if claim.epoch() != self.epoch {
+            return Err(CoordinatorError::StaleOwner);
+        }
+        crate::jobs::control::check_claim(&self.store, claim).await?;
+        if let Some(id) = claim.operation_id() {
+            return self.resume_decided(id, verifier).await.map(Some);
+        }
+        let request = claim.request().map_err(|_| CoordinatorError::Invalid)?;
+        let Some(record) = self.store.lookup_operation_request(request).await? else {
+            return Ok(None);
+        };
+        crate::jobs::control::attach_replay(&self.store, claim, &record.id).await?;
+        self.resume_decided(&record.id, verifier).await.map(Some)
+    }
     /// Retry an already decided operation within this active generation. This
     /// entry point cannot apply business SQL or choose a missing decision.
     pub async fn resume_decided<V: ResultVerifier>(
@@ -166,7 +188,14 @@ impl Coordinator {
             transactions.insert(resource.clone(), driver.validation().await?);
         }
         let mut validation = Validation { transactions };
-        let plan = mutation.validate(&mut validation).await?;
+        let mut plan = mutation.validate(&mut validation).await?;
+        if plan
+            .storage_trees
+            .keys()
+            .any(|resource| !plan.storage.contains_key(resource))
+        {
+            return Err(CoordinatorError::Invalid);
+        }
         let mut participants = Vec::new();
         for tx in validation.transactions.values_mut() {
             participants.push(tx.admission().await?);
@@ -176,7 +205,10 @@ impl Coordinator {
                 .storage
                 .get(&resource)
                 .ok_or(CoordinatorError::Invalid)?;
-            participants.push(driver.admission(changes).await?);
+            participants.push(match plan.storage_trees.remove(&resource) {
+                Some(trees) => driver.admission_ordered(trees, changes).await?,
+                None => driver.admission(changes).await?,
+            });
         }
         Ok((
             validation,

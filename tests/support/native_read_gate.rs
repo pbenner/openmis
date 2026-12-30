@@ -15,6 +15,7 @@ pub struct Gate {
     pub reject_after: AtomicBool,
     pub generation: AtomicU64,
 }
+#[derive(Clone)]
 pub struct Barrier(pub Arc<Gate>);
 impl ReadBarrier for Barrier {
     type Permit = String;

@@ -11,8 +11,8 @@ use super::{
 use crate::openbis_7_0::{
     access::AccessDirectory,
     records::{
-        ACCESS_RESOURCE, ReadBarrier, RecordKind, RecordReader, query, query_resource,
-        record_resource,
+        ACCESS_RESOURCE, CanonicalRecord, ReadBarrier, RecordKind, RecordReader, query,
+        query_resource, record_resource,
     },
 };
 use openmis_domain::{
@@ -188,11 +188,11 @@ impl<B: ReadBarrier> OrganizationWriter<B> {
             if expected.is_empty() || expected.len() > 256 {
                 return Err(MutationError::Precondition);
             }
-            // These native row/access locks stay held throughout the independent
-            // publication-protected read and through the coordinator decision.
+            // Read the full canonical state in the same transaction that holds
+            // native row/access locks through the coordinator decision.
             let canonical = self
                 .reader
-                .detail(actor, now, record_kind(command.kind()), id)
+                .transaction_record(connection, actor, record_kind(command.kind()), id)
                 .await
                 .map_err(|e| match e {
                     crate::openbis_7_0::records::ReadError::NotFound => MutationError::NotFound,
@@ -200,6 +200,14 @@ impl<B: ReadBarrier> OrganizationWriter<B> {
                 })?;
             if canonical.revision() != expected {
                 return Err(MutationError::Precondition);
+            }
+            let frozen = match &canonical {
+                CanonicalRecord::Space(record) => record.entity.frozen,
+                CanonicalRecord::Project(record) => record.entity.frozen,
+                _ => return Err(MutationError::Invalid),
+            };
+            if frozen {
+                return Err(MutationError::Protected);
             }
             (id.clone(), target.key.ok_or(MutationError::NotFound)?)
         };
@@ -349,9 +357,6 @@ impl<B: ReadBarrier> OrganizationWriter<B> {
                 visible(context, &scope, now)?;
                 authorize_change(context, RecordClass::Space, Change::Update, &scope, now)
                     .map_err(|_| MutationError::Forbidden)?;
-                if row.get::<bool, _>("frozen") {
-                    return Err(MutationError::Protected);
-                }
                 Target {
                     key: Some(key),
                     parent: None,
@@ -381,9 +386,6 @@ impl<B: ReadBarrier> OrganizationWriter<B> {
                 visible(context, &scope, now)?;
                 authorize_change(context, RecordClass::Project, Change::Update, &scope, now)
                     .map_err(|_| MutationError::Forbidden)?;
-                if row.get::<bool, _>("frozen") {
-                    return Err(MutationError::Protected);
-                }
                 Target {
                     key: Some(key),
                     parent: Some(parent),

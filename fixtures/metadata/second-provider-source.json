@@ -1,0 +1,41 @@
+{
+  "format": "openmis.fixture-quality-source/1",
+  "types": [
+    {
+      "kind": "object",
+      "code": "QUALITY_SPECIMEN",
+      "description": "Independent quality-control specimen",
+      "properties": [
+        {
+          "code": "QUALITY_SCORE",
+          "data_type": "INTEGER",
+          "label": "Quality score",
+          "required": true
+        },
+        {
+          "code": "QUALITY_STAGE",
+          "data_type": "CONTROLLEDVOCABULARY",
+          "label": "Quality stage",
+          "required": false,
+          "vocabulary": "QUALITY_STAGES"
+        }
+      ]
+    }
+  ],
+  "vocabularies": [
+    {
+      "code": "QUALITY_STAGES",
+      "description": "Independent laboratory review stages",
+      "terms": [
+        {
+          "code": "RECEIVED",
+          "label": "Received"
+        },
+        {
+          "code": "REVIEWED",
+          "label": "Reviewed"
+        }
+      ]
+    }
+  ]
+}

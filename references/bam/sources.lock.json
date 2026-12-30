@@ -1,0 +1,22 @@
+{
+  "format": "openmis.bam-source-lock/1",
+  "repository": "https://github.com/BAMresearch/bam-masterdata",
+  "release": "v0.20.0",
+  "commit": "97ed0e97f6d0a257fd1654fbe2f6bc1244e44b14",
+  "catalog": "bam_masterdata/datamodel/v0",
+  "archive_url": "https://codeload.github.com/BAMresearch/bam-masterdata/tar.gz/97ed0e97f6d0a257fd1654fbe2f6bc1244e44b14",
+  "archive_sha256": "9c0aa65882d42c4d672df92b176f07daf8dcacb8177ca25ad81bd8f49a1d7221",
+  "upstream_uv_lock_sha256": "75c9eb73169c04f104cdf4051b06c1c7886a4f055a9a910c220960c601c5abaf",
+  "licenses": [
+    {
+      "path": "references/bam/LICENSE",
+      "expression": "MIT",
+      "sha256": "b8c608baa29c0fc1d5773277bd83e99ce7a07ee68b1fab4fbbe62f90eff5295e"
+    },
+    {
+      "path": "references/bam/LICENSE.datamodel",
+      "expression": "CC-BY-4.0",
+      "sha256": "cbd5af318286b74656f145dff5091907cc23d6d8c9ad09e0291ec2497792ba41"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "format": "openmis.bam-behavior-evidence/1",
+  "task": "T060",
+  "state": "verified_equivalent",
+  "rule": {
+    "name": "DEFAULT_EXPERIMENT.date_range_validation",
+    "entity_kind": "EXPERIMENT",
+    "plugin_type": "JYTHON",
+    "script_type": "ENTITY_VALIDATION",
+    "is_available": true,
+    "source_sha256": "f892833195a3a7001b40e41b42ade2563e8fd5d45008089c4aa2f49fbe4163da"
+  },
+  "capability": "openmis.bam/date-range-validation/1",
+  "source_archive": {
+    "target": "$INSTALL_TMPEXTRACT/openBIS-server/core-plugins.zip",
+    "sha256": "652685a6c84a3124fb9ffd25f413b2c4616e862315d404b435c1faa08cbd50b9",
+    "member": "core-plugins/eln-lims/src/as/master-data/scripts/date_range_validation.py",
+    "member_sha256": "f892833195a3a7001b40e41b42ade2563e8fd5d45008089c4aa2f49fbe4163da"
+  },
+  "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+  "patch_id": "openbis-7.0.0-openmis-null-array-history-1",
+  "server_sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+  "native_observations": {
+    "path": "artifacts/acceptance/t060-native-qualified \u00fc/observations.json",
+    "sha256": "7ae4bbc4b7d8a8191ab837e75545a533f0a5266c6e120c60ee65ba298a968c06",
+    "cases": 28,
+    "native_rejections": 6
+  },
+  "tracked_observations": {
+    "path": "fixtures/metadata/bam-date-range-observations.json",
+    "sha256": "02173e96ddade05a1d04c9b9ba6315f184a8bdd88ec449e301462395fd140d8f"
+  },
+  "rust_equivalent": {
+    "path": "crates/compatibility/src/openbis_7_0/bam_behaviors.rs",
+    "sha256": "f010a909337b4ab74aed5d222262c2e065281c3e4db93a0437ebfc1778731baa",
+    "differential_tests": 3,
+    "read_only_native_validator_test": 1
+  },
+  "full_checks": {
+    "rust_tests_passed": 113,
+    "python_tests_passed": 740,
+    "python_integration_deselected": 9
+  },
+  "scope": "Exact shipped ENTITY_VALIDATION/JYTHON experiment rule and scalar whole-second timestamp assignments; no general script execution, metadata approval or activation certification",
+  "metadata_activation_certified": false
+}

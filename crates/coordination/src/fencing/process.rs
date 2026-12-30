@@ -7,6 +7,9 @@ use serde_json::Value;
 use std::{collections::BTreeMap, path::PathBuf, process::Stdio, time::Duration};
 use tokio::{io::AsyncReadExt, process::Command};
 
+#[cfg(test)]
+mod tests;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum WorkerKind {
@@ -451,7 +454,20 @@ pub(crate) async fn verify_exclusive_roots(
         }
         let mut settings = first.clone();
         settings.container_id = id.into();
-        let value = inspect(&settings).await?;
+        let value = match inspect(&settings).await {
+            Ok(value) => value,
+            Err(FenceError::Unavailable) => {
+                // An unrelated installation can retire an immutable container
+                // between listing and inspection. Only independently confirmed
+                // absence makes that identity harmless; engine/inspection errors
+                // with an existing or unobservable container still fail closed.
+                if absent(&settings).await? {
+                    continue;
+                }
+                return Err(FenceError::Unavailable);
+            }
+            Err(error) => return Err(error),
+        };
         let mounts = value["Mounts"].as_array().ok_or(FenceError::Unavailable)?;
         for mount in mounts {
             if mount["RW"] != true {

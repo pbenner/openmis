@@ -138,5 +138,490 @@
     "path": "crates/compatibility/src/openbis_7_0/behaviors/normalization.rs",
     "literal": "https://",
     "rationale": "Protocol prefix accepted by the pinned native HyperlinkValidationHelper and measured by T040 API probes; contains no deployment host, port or filesystem root."
+  },
+  {
+    "path": "tools/bam_prepare/src/bam_prepare/model-bundle.schema.json",
+    "literal": "https://json-schema.org/draft/2020-12/schema",
+    "rationale": "JSON Schema dialect identity in a generated offline contract resource, not a deployment address; generator --check enforces equality with the authoritative contract."
+  },
+  {
+    "path": "tools/bam_prepare/src/bam_prepare/model-bundle.schema.json",
+    "literal": "https://example.org/models/minimal",
+    "rationale": "Non-fetched documentation provenance in the authoritative schema example, copied into the installed wheel and checked for byte equality by the generator."
+  },
+  {
+    "path": "crates/server/tests/proposals.rs",
+    "literal": "https://example.invalid/openmis-fixtures/overlapping-model",
+    "rationale": "Reserved non-routable source identity for controlled overlapping-authority tests; never fetched or used as a deployment endpoint."
+  },
+  {
+    "path": "crates/server/tests/github_review.rs",
+    "literal": "http://{}/",
+    "rationale": "Source-review protocol fixture: explicit dynamic loopback mock endpoint or production-origin substitution regression. Tests do not contact these public/reserved addresses and these are not deployment defaults."
+  },
+  {
+    "path": "crates/server/tests/review_authority.rs",
+    "literal": "https://github.com/bamresearch/bam-masterdata",
+    "rationale": "Source-review protocol fixture: explicit dynamic loopback mock endpoint or production-origin substitution regression. Tests do not contact these public/reserved addresses and these are not deployment defaults."
+  },
+  {
+    "path": "crates/server/tests/review_authority.rs",
+    "literal": "https://api.github.com/",
+    "rationale": "Source-review protocol fixture: explicit dynamic loopback mock endpoint or production-origin substitution regression. Tests do not contact these public/reserved addresses and these are not deployment defaults."
+  },
+  {
+    "path": "crates/server/tests/review_authority.rs",
+    "literal": "https://example.invalid/",
+    "rationale": "Source-review protocol fixture: explicit dynamic loopback mock endpoint or production-origin substitution regression. Tests do not contact these public/reserved addresses and these are not deployment defaults."
+  },
+  {
+    "path": "crates/server/tests/review_authority.rs",
+    "literal": "https://api.github.com:8443/",
+    "rationale": "Source-review protocol fixture: explicit dynamic loopback mock endpoint or production-origin substitution regression. Tests do not contact these public/reserved addresses and these are not deployment defaults."
+  },
+  {
+    "path": "crates/server/tests/review_authority.rs",
+    "literal": "https://api.github.com/untrusted/",
+    "rationale": "Source-review protocol fixture: explicit dynamic loopback mock endpoint or production-origin substitution regression. Tests do not contact these public/reserved addresses and these are not deployment defaults."
+  },
+  {
+    "path": "crates/server/tests/review_authority.rs",
+    "literal": "https://api.github.com/?proxy=example.invalid",
+    "rationale": "Source-review protocol fixture: explicit dynamic loopback mock endpoint or production-origin substitution regression. Tests do not contact these public/reserved addresses and these are not deployment defaults."
+  },
+  {
+    "path": "crates/server/tests/reviewed_catalog.rs",
+    "literal": "https://example.invalid/another/repo",
+    "rationale": "Reserved non-routable identities in reviewed-catalog provenance and multi-authority tests; never fetched or used as runtime deployment defaults."
+  },
+  {
+    "path": "crates/server/tests/reviewed_catalog.rs",
+    "literal": "https://example.invalid/other/maintainers",
+    "rationale": "Reserved non-routable identities in reviewed-catalog provenance and multi-authority tests; never fetched or used as runtime deployment defaults."
+  },
+  {
+    "path": "crates/server/tests/model_http/support.rs",
+    "literal": "https://research.example",
+    "rationale": "Reserved origin for controlled session/HTTP tests with a local dynamically allocated OIDC discovery server. Never fetched or selected by production configuration."
+  },
+  {
+    "path": "crates/server/tests/process_http/bounds.rs",
+    "literal": "https://research.example",
+    "rationale": "Reserved browser origin matching the explicitly configured local HTTP fixture; verifies cookie CSRF protection without contacting a public service."
+  },
+  {
+    "path": "dev/catalog/manifest.json",
+    "literal": "https://github.com/BAMresearch/bam-masterdata",
+    "rationale": "Pinned source identity in a trusted distribution manifest, not an OpenMIS deployment endpoint. The independent provider is explicitly fixture-only."
+  },
+  {
+    "path": "dev/catalog/fixture-manifest.json",
+    "literal": "https://example.invalid/openmis-fixtures/quality-model",
+    "rationale": "Pinned source identity in a trusted distribution manifest, not an OpenMIS deployment endpoint. The independent provider is explicitly fixture-only."
+  },
+  {
+    "path": "crates/server/tests/catalog_distribution/startup.rs",
+    "literal": "https://research.example",
+    "rationale": "Controlled catalog startup test origin or HTTP route template. The test discovers its ephemeral loopback listener; no production deployment endpoint is embedded."
+  },
+  {
+    "path": "crates/server/tests/catalog_distribution.rs",
+    "literal": "http://{}/api/v1/schema-catalog",
+    "rationale": "Controlled catalog startup test origin or HTTP route template. The test discovers its ephemeral loopback listener; no production deployment endpoint is embedded."
+  },
+  {
+    "path": "crates/server/tests/catalog_distribution.rs",
+    "literal": "http://{}/api/v1/capabilities",
+    "rationale": "Controlled catalog startup test origin or HTTP route template. The test discovers its ephemeral loopback listener; no production deployment endpoint is embedded."
+  },
+  {
+    "path": "crates/server/tests/catalog_distribution.rs",
+    "literal": "http://{}/api/v1/models",
+    "rationale": "Controlled catalog startup test origin or HTTP route template. The test discovers its ephemeral loopback listener; no production deployment endpoint is embedded."
+  },
+  {
+    "path": "tools/xtask/src/scenarios/governance/server.rs",
+    "literal": "http://{}",
+    "rationale": "Ephemeral loopback endpoint template for the explicitly isolated governance acceptance harness. The actual addresses are discovered from bound listeners, not product defaults."
+  },
+  {
+    "path": "tools/xtask/src/scenarios/governance/server.rs",
+    "literal": "http://{address}",
+    "rationale": "Ephemeral loopback endpoint template for the explicitly isolated governance acceptance harness. The actual addresses are discovered from bound listeners, not product defaults."
+  },
+  {
+    "path": "tools/governance_cases.py",
+    "literal": "https://unrelated.example.invalid/wrong/source",
+    "rationale": "Deliberately mismatched source identity in the isolated review-bypass acceptance scenario. No network request is made; real source repositories are operator-configured."
+  },
+  {
+    "path": "tools/collaboration_transport.py",
+    "literal": "http://127.0.0.1:",
+    "rationale": "Ephemeral loopback response-loss proxy used only by the explicitly isolated public native acceptance fixture. The OS assigns its port; configured service endpoints and credentials are passed in, and no product endpoint is embedded."
+  },
+  {
+    "path": "crates/desktop/tauri.conf.json",
+    "literal": "https://schema.tauri.app/config/2",
+    "rationale": "Official Tauri v2 configuration schema identifier used by build/editor tooling, not an OpenMIS installation endpoint."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://research.example/openmis/api/v1/",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://research.example/openmis/api/v1/entities/objects/a%2Fb?limit=20",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://other.example/openmis/api/v1/capabilities",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://research.example:444/openmis/api/v1/capabilities",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "http://research.example/openmis/api/v1/capabilities",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://research.example/openmis/api/v10/capabilities",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://research.example/openmis/api/v1/../private",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://research.example/openmis/api/v1/%2e%2e/private",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://research.example/openmis/api/v1/entities/%00",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://user:secret@research.example/openmis/api/v1/capabilities",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://research.example/openmis/api/v1/capabilities#fragment",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://research.example/openmis/api/v1/execute-shell",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://research.example/api/v1/",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://research.example/api/v1/capabilities",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://research.example/api/v1/entities/objects/one",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://user:password@example.org/api/v1/",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://example.org/api/v1/?token=x",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://example.org/api/v1/#x",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "http://example.org/api/v1/",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://example.org/api/v1/../",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://example.org/api/v1/",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "http://localhost:3000/api/v1/",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "http://[::1]:3000/api/v1/",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://a.example/api/v1/",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/bridge.rs",
+    "literal": "https://b.example/api/v1/",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/capabilities/mod.rs",
+    "literal": "https://research.example",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/credentials/mod.rs",
+    "literal": "https://a.example/api/v1/",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/credentials/mod.rs",
+    "literal": "https://b.example/api/v1/",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/transport/mod.rs",
+    "literal": "http://{}/api/v1/",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/transport/mod.rs",
+    "literal": "https://other.example/private",
+    "rationale": "Desktop boundary test fixture: reserved example domains or explicit loopback listeners exercise URL confinement, rejected credentials, redirects and instance isolation. Never a production endpoint; outbound fixture HTTP uses an ephemeral loopback port."
+  },
+  {
+    "path": "crates/desktop/tests/login/mod.rs",
+    "literal": "https://example.org/callback",
+    "rationale": "Synthetic callback parser inputs cover exact loopback host, port, path, state and duplicate-parameter validation; these are never production defaults."
+  },
+  {
+    "path": "crates/desktop/tests/login/mod.rs",
+    "literal": "http://example.org:9000/callback",
+    "rationale": "Synthetic callback parser inputs cover exact loopback host, port, path, state and duplicate-parameter validation; these are never production defaults."
+  },
+  {
+    "path": "crates/desktop/tests/login/mod.rs",
+    "literal": "http://localhost:9000/callback",
+    "rationale": "Synthetic callback parser inputs cover exact loopback host, port, path, state and duplicate-parameter validation; these are never production defaults."
+  },
+  {
+    "path": "crates/desktop/tests/login/mod.rs",
+    "literal": "http://0.0.0.0:9000/callback",
+    "rationale": "Synthetic callback parser inputs cover exact loopback host, port, path, state and duplicate-parameter validation; these are never production defaults."
+  },
+  {
+    "path": "crates/desktop/tests/login/mod.rs",
+    "literal": "http://127.0.0.1/callback",
+    "rationale": "Synthetic callback parser inputs cover exact loopback host, port, path, state and duplicate-parameter validation; these are never production defaults."
+  },
+  {
+    "path": "crates/desktop/tests/login/mod.rs",
+    "literal": "http://127.0.0.1:0/callback",
+    "rationale": "Synthetic callback parser inputs cover exact loopback host, port, path, state and duplicate-parameter validation; these are never production defaults."
+  },
+  {
+    "path": "crates/desktop/tests/login/mod.rs",
+    "literal": "http://user:secret@127.0.0.1:9000/callback",
+    "rationale": "Synthetic callback parser inputs cover exact loopback host, port, path, state and duplicate-parameter validation; these are never production defaults."
+  },
+  {
+    "path": "crates/desktop/tests/login/mod.rs",
+    "literal": "http://127.0.0.1:9000/callback?query=x",
+    "rationale": "Synthetic callback parser inputs cover exact loopback host, port, path, state and duplicate-parameter validation; these are never production defaults."
+  },
+  {
+    "path": "crates/desktop/tests/login/mod.rs",
+    "literal": "http://127.0.0.1:9000/return",
+    "rationale": "Synthetic callback parser inputs cover exact loopback host, port, path, state and duplicate-parameter validation; these are never production defaults."
+  },
+  {
+    "path": "crates/desktop/tests/login/mod.rs",
+    "literal": "http://[::1]:9000/return",
+    "rationale": "Synthetic callback parser inputs cover exact loopback host, port, path, state and duplicate-parameter validation; these are never production defaults."
+  },
+  {
+    "path": "crates/desktop/tests/transport/login.rs",
+    "literal": "http://{}/return",
+    "rationale": "Owned ephemeral HTTP fixture callback or synthetic identity-provider authorization URL passed only to an injected opener. No external browser or remote provider request is made; production addresses come from the selected profile and server challenge."
+  },
+  {
+    "path": "crates/desktop/tests/transport/login.rs",
+    "literal": "https://identity.example/authorize?state=bound-state",
+    "rationale": "Owned ephemeral HTTP fixture callback or synthetic identity-provider authorization URL passed only to an injected opener. No external browser or remote provider request is made; production addresses come from the selected profile and server challenge."
+  },
+  {
+    "path": "tools/ui_clients.py",
+    "literal": "http://127.0.0.1:",
+    "rationale": "Private WebKitGTK WebDriver listens on a newly selected ephemeral loopback port. This is the owned test controller, not an OpenMIS deployment endpoint; the latter comes from the explicit fixture binding."
+  },
+  {
+    "path": "tools/ui_proxy.py",
+    "literal": "http://127.0.0.1:",
+    "rationale": "The graphical fixture owns this streaming relay and binds an OS-selected ephemeral loopback port. It forwards original responses to an explicitly configured isolated native service and never supplies a production address."
+  },
+  {
+    "path": "tools/ui_page.py",
+    "literal": "http://ipc.localhost/",
+    "rationale": "Tauri internal IPC origin, fixed by its webview transport. The graphical diagnostic excludes it from external web-resource requests; it is not a configurable remote service."
+  },
+  {
+    "path": "tools/ui_review.py",
+    "literal": "https://unrelated.example.invalid/wrong/source",
+    "rationale": "Reserved invalid-domain source-evidence input for the isolated graphical wrong-repository rejection case. The controlled review fixture supplies it as evidence; it is never contacted or used as a deployment default."
+  },
+  {
+    "path": "python/openmis/src/openmis/_model.py",
+    "literal": "https://openmis.invalid/contracts/",
+    "rationale": "Offline schema-resolution identity, matching the Rust contract validator; not a service endpoint or network fetch target."
+  },
+  {
+    "path": "python/openmis/src/openmis/_model.py",
+    "literal": "https://json-schema.org/draft/2020-12/schema",
+    "rationale": "JSON Schema dialect identifier required to register the embedded OpenAPI document; offline registry has no network retriever."
+  },
+  {
+    "path": "python/openmis/src/openmis/schema/openapi.json",
+    "literal": "https://json-schema.org/draft/2020-12/schema",
+    "rationale": "Generated byte-identical copy of the authoritative OpenAPI dialect identifier, packaged for checkout-independent validation."
+  },
+  {
+    "path": "python/openmis/src/openmis/schema/model-bundle.schema.json",
+    "literal": "https://json-schema.org/draft/2020-12/schema",
+    "rationale": "Generated byte-identical copy of the authoritative bundle schema dialect identifier; offline validation only."
+  },
+  {
+    "path": "python/openmis/src/openmis/schema/model-bundle.schema.json",
+    "literal": "https://example.org/models/minimal",
+    "rationale": "Synthetic example provenance retained verbatim from the authoritative bundle schema; never fetched or used as deployment configuration."
+  },
+  {
+    "path": "crates/contracts/schema/openapi.json",
+    "literal": "https://json-schema.org/draft/2020-12/schema",
+    "rationale": "Byte-identical packaged public contract; identifier or documentation URI, never deployment configuration."
+  },
+  {
+    "path": "crates/contracts/schema/model-bundle.schema.json",
+    "literal": "https://json-schema.org/draft/2020-12/schema",
+    "rationale": "Byte-identical packaged public contract; identifier or documentation URI, never deployment configuration."
+  },
+  {
+    "path": "crates/contracts/schema/model-bundle.schema.json",
+    "literal": "https://example.org/models/minimal",
+    "rationale": "Byte-identical packaged public contract; identifier or documentation URI, never deployment configuration."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/installed",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/working directory Größe",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/cargo",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/rustup",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/build",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/cargo/bin:/usr/bin:/bin",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/installed/",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/installed/python-probe.py",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/installed/manifest.json",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/installed/python-tests/pytest.ini",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/pytest",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/installed/python-tests/tests/contracts/python",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/cargo/bin/cargo",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/qualify_sdk_packages.py",
+    "literal": "/tmp/installed/rust/consumer/Cargo.toml",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/sdk_package_layout.py",
+    "literal": "/tmp/installed/",
+    "rationale": "Owned Linux Bubblewrap namespace path under a private tmpfs for installed-package qualification; host package, runtime and cache locations are explicit caller inputs."
+  },
+  {
+    "path": "tools/sdk_driver_smoke.py",
+    "literal": "http://127.0.0.1:{server.server_port}/api/v1/",
+    "rationale": "Synthetic SDK protocol peer owns an ephemeral loopback listener. Its actual selected port is passed explicitly to each installed client; this is never a deployment endpoint or native evidence."
+  },
+  {
+    "path": "tools/sdk_governance_cases.py",
+    "literal": "https://unrelated.example.invalid/wrong/source",
+    "rationale": "Reserved invalid-domain source identity for a negative controlled-review test. It is stored as mismatching fixture evidence and is never an external network destination."
+  },
+  {
+    "path": "tools/xtask/src/scenarios/governance/identity_provider.rs",
+    "literal": "http://{}",
+    "rationale": "Isolated OIDC fixture owns an ephemeral loopback listener and advertises the observed address. The API and test browser receive that explicit endpoint; no production provider or deployment default is introduced."
   }
 ]

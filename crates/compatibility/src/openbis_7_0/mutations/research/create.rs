@@ -1,7 +1,9 @@
-//! Creation of collections, objects/components and container datasets in the
-//! verified profile. Physical bytes and linked copies require their storage
-//! registration adapters; this command cannot invent storage paths.
+//! Creation of collections, objects/components and datasets in the verified
+//! profile. Physical registration requires the caller's coordinated storage,
+//! pathinfo and message participants; this adapter writes main-database rows.
 mod apply;
+mod physical;
+pub use physical::PhysicalRegistration;
 pub(super) mod placement;
 use super::*;
 use crate::openbis_7_0::mutations::identifiers::{
@@ -36,13 +38,18 @@ pub enum CreationKind {
         owner: DatasetOwner,
         datastore: String,
     },
+    PhysicalDataset {
+        owner: DatasetOwner,
+        datastore: String,
+        storage: PhysicalRegistration,
+    },
 }
 impl CreationKind {
     fn entity_kind(&self) -> EntityKind {
         match self {
             Self::Collection { .. } => EntityKind::Collection,
             Self::Object { .. } => EntityKind::Object,
-            Self::ContainerDataset { .. } => EntityKind::Dataset,
+            Self::ContainerDataset { .. } | Self::PhysicalDataset { .. } => EntityKind::Dataset,
         }
     }
 }
@@ -65,6 +72,7 @@ pub struct PlannedCreation {
     key: i64,
     type_key: i64,
     target: Target,
+    physical: Option<physical::PlannedPhysical>,
     properties: PropertyPlan,
     normalized: Properties,
     definition_revision: String,
@@ -214,12 +222,30 @@ impl<B: ReadBarrier> ResearchWriter<B> {
             query_resource(record_kind(kind)),
             record_resource(record_kind(kind), &id),
         ];
+        let references: Vec<_> = super::reference_scopes(validated.values()).collect();
+        if !references.is_empty() {
+            scopes.push(query_resource(RecordKind::Objects));
+            scopes.extend(references);
+        }
         for (parent_kind, _, parent_id) in &target.touched {
             scopes.push(query_resource(*parent_kind));
             scopes.push(record_resource(*parent_kind, parent_id));
         }
         scopes.sort();
         scopes.dedup();
+        let physical = if let CreationKind::PhysicalDataset { storage, .. } = &command.kind {
+            Some(
+                physical::PlannedPhysical::prepare(
+                    c,
+                    storage,
+                    target.store.ok_or(MutationError::Invalid)?,
+                    &code,
+                )
+                .await?,
+            )
+        } else {
+            None
+        };
         let seal = TransactionSeal::capture(c).await?;
         Ok(PlannedCreation {
             command,
@@ -231,6 +257,7 @@ impl<B: ReadBarrier> ResearchWriter<B> {
             key,
             type_key: definition.technical_id,
             target,
+            physical,
             properties,
             normalized: validated.values().clone(),
             definition_revision: validated.definition_revision().into(),
@@ -253,6 +280,10 @@ impl PlannedCreation {
     }
     pub fn code(&self) -> &str {
         &self.code
+    }
+    /// Version-specific relative placement; never an absolute deployment path.
+    pub fn physical_location(&self) -> Option<&str> {
+        self.physical.as_ref().map(|p| p.location.as_str())
     }
     pub fn kind(&self) -> RecordKind {
         record_kind(self.command.kind.entity_kind())

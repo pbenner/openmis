@@ -1,0 +1,173 @@
+# Native workload runner
+
+T142's runner, measurement tests and reduced native integrity smoke have passed.
+The smoke's separate latency/error target result failed and is retained in
+[performance.md](performance.md). No baseline/scaled performance acceptance
+or 10 GiB buffer qualification is claimed by this document. Participant scheduling
+for T144 is separate; see [the usability protocol](usability/protocol.md).
+
+The canonical policy is [load-profiles.json](../fixtures/manifests/load-profiles.json).
+The Rust entry point emits the exact plan and invokes the Python executor with
+explicit private fixture bindings. The executor uses the public asynchronous
+Python SDK, the existing production HTTP services, durable queue, native
+coordinator and physically fenced fixture workers.
+
+## Plans and execution
+
+```sh
+cargo run --locked -p xtask -- load --profile baseline --describe
+cargo run --locked -p xtask -- load --profile scaled --api-replicas 4 --describe
+cargo run --locked -p xtask -- load --profile scaled --api-replicas 4 --terminate-one-replica --describe
+
+cargo run --locked -p xtask -- load --profile baseline \
+  --settings /ABS/private/load.json --report /ABS/evidence/baseline-warm.json
+cargo run --locked -p xtask -- load --profile scaled --api-replicas 4 \
+  --settings /ABS/private/load.json --report /ABS/evidence/scaled-warm.json
+cargo run --locked -p xtask -- load --profile scaled --api-replicas 4 --terminate-one-replica \
+  --settings /ABS/private/load.json --report /ABS/evidence/scaled-loss.json
+```
+
+`--describe` performs no measurement. `--root` selects the checkout explicitly;
+otherwise normal xtask workspace discovery applies. `--settings` overrides
+`OPENMIS_LOAD_SETTINGS`; `--report` overrides the settings' report field. All
+fixture paths and the Python interpreter must be absolute. Keep an interpreter's
+virtual-environment path intact, including its interpreter symlink. It must import
+the installed OpenMIS SDK and HTTPX from the declared locked environment.
+
+Baseline means 100,000 seeded records, 50 independently issued sessions and one
+API. It is a closed-loop workload without a specified arrival-rate target.
+Scaled means 1,000,000 records, 500 independently issued sessions and four APIs,
+with 100 offered logical interactions per second. Both use a deterministic
+weighted cycle: 50% browse/detail, 25% typed search, 15% ordinary property mutation,
+10% operation/file metadata. Warm runs have 300 seconds of warmup and a separate
+1,200-second measurement window. The loss case terminates the first bound API
+at measurement second 600 and continues through the three surviving replicas.
+
+The scaled scheduler offers every planned arrival independently of completion.
+Each session has at most one active interaction; a new arrival while that session
+is busy is recorded as a failed `session_busy` interaction. It remains in the
+offered count, error count and latency denominator. Baseline sessions issue their
+next interaction after completion. A final incomplete weighted cycle is retained.
+
+Use `--cold-cache` only with a separately prepared owned-fixture cold-cache receipt.
+It removes the warmup and retains the full 1,200-second measurement window. The
+receipt must describe what was actually evicted/restarted; it cannot establish
+cold caches merely by being named “cold”. Do not drop shared host caches. Keep
+cold and warm observations in separate fresh reports.
+
+## Private bindings and seed evidence
+
+The settings JSON has exactly these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `format` | `openmis.load-fixture/1` |
+| `fixture_only` | `true` |
+| `python` | Absolute installed interpreter path |
+| `inventory` | Absolute native inventory JSON path |
+| `sessions` | Absolute private issued-session JSON path |
+| `apis` | One or four objects, each containing a private `ready` file path and exact `process` identity |
+| `metrics` | Absolute private resource-observer settings path |
+| `seed` | Explicit integer workload seed |
+| `report` | Fresh absolute report path |
+
+Settings, sessions, API readiness and metric bindings must be regular files with
+no group/other permission bits. Redirected input files and duplicate JSON keys are
+rejected. Session entries contain `id`, `identity_id` and `token`; IDs and tokens
+must be independently issued. Preflight checks each session's native identity,
+remaining lifetime, all replicas' capabilities and the common enabled installation
+epoch. A session count is not a count of distinct people. Record the actual native
+identity/grant distribution; local fixture sessions do not qualify an external
+identity-provider deployment.
+
+Inventory format `openmis.load-inventory/1` includes `kind: objects`, the exact
+unique `ids`, `type_code`, `mutation_property`, `mutation_kind` (`text` or
+`multiline_text`), bounded typed `search_queries` with explicit limits at most 50,
+and `file_owners` containing `{kind,id}`. It also names `seed_receipt` and its
+`seed_receipt_sha256`. Native seed evidence binds the population digest, actual
+count, nonempty mutable-property count, native history high-water mark, native
+system identity, installation ID and epoch. The ID digest is SHA-256 of IDs sorted
+in PostgreSQL C order and joined with a newline, without a trailing newline.
+
+The maintained `tools/load_prepare.py` makes a fresh physical copy, applies the
+exact independently built history patch, provisions a separate control store and
+binds a frozen worker. It requires explicit source/scenario settings, patch-build
+manifest, output root, container names/mounts and control port. It does not seed a
+population or claim compatibility. `tools/load_seed.py` activates the existing
+synthetic form metadata, grants the existing fixture researcher USER access to
+its workspace, physically hands back to Java, and creates the requested population
+through native `createSamples`. It verifies native SQL counts and sampled Java
+readback before entering the next OpenMIS generation. Large integers, vocabulary
+values, Unicode text, object references and parent relations are represented.
+
+`tools/load_smoke.py` is an explicitly reduced 64-record/4-session/20-second native
+integration test. Its `openmis.load-smoke/1` output cannot qualify either full
+profile. Full CLI execution rejects reduced record/session/rate/duration plans.
+
+## Durable mutations and uncertain outcomes
+
+Before sending a mutation, the generator commits its exact body, original revision,
+session, target and idempotency key to a private SQLite journal with full synchronous
+durability. Disjoint per-session target sets prevent ordinary generator conflicts.
+An unresolved target stays reserved. Cross-replica retries preserve the same key,
+body and revision; they do not create a replacement business operation.
+
+Mutation latency includes the initial entity read, request, receipt polling and
+canonical readback. A completed receipt must identify the target and contain the
+same property value as the canonical entity. A client timeout remains a failure
+in the timed results even if the server later completes its operation. It does
+not cancel server work. After measurement, a separately reported bounded drain
+resolves retained uncertain requests using their original keys.
+
+Independent read-only native checks compare the population digest, one durable
+job per acknowledged key and exact per-record history increments. Prepared native
+transactions must be absent at completion. Java readback after normal physical
+handback is an additional fixture-level check, not an inference from HTTP success.
+Unresolved jobs/operations retain the writer generation and block handback;
+complete or perform verified fenced recovery before retrying a case.
+
+## Measurements and interpretation
+
+Fresh reports retain private raw interaction and resource JSONL files, the durable
+intent journal, source/input hashes, errors, retries and replica-loss receipt.
+Raw output has an explicit byte cap; exhausting it fails the run rather than
+silently dropping observations. Latency starts at the scheduled arrival, so it
+includes generator delay. Histograms use one-millisecond upper bounds and include
+failed interactions. Target qualification requires 95% of all offered interactions
+in each targeted class to succeed within 2 seconds for browse/detail and mutations,
+or 3 seconds for typed searches. File transfer durations are separate.
+
+The raw `http_requests` counter counts attempted SDK method calls, including a call
+that client-side validation rejects before transmission. It is not a wire-request or
+network-packet count. `http_attempt_errors` retains SDK-observed HTTP error statuses
+and transport failures; session/capability preflight occurs outside measured windows.
+
+Resource observations include:
+
+- PID/start-time/executable-bound CPU ticks, RSS, peak RSS, PSS and I/O counters;
+  PostgreSQL live descendants are included. Shared pages are aggregated using PSS.
+  Short-lived processes between samples are not represented by these process samples.
+- Private one-second samples from actual SQLx native/control pools. Size, idle and
+  configured capacity are observed separately; acquisition wait time and unlisted
+  pools are not inferred from them. Sampled peaks can miss shorter saturation bursts.
+- Control queue depth/oldest age, database activity/wait classes, cumulative PostgreSQL
+  statistics, prepared-transaction count and oldest age, and timing configuration.
+- Host CPU/memory/pressure, filesystem space, device I/O and network counters. These
+  are explicitly host-wide observations, not proof of dedicated service resources.
+- Application upload ingress-frame peaks and tracked per-stream producer, queued,
+  consumer and scratch-buffer capacities; download frame plus positional-read
+  capacities. A conservative sum of component maxima bounds payload retention per
+  stream. Process RSS, allocator overhead and HTTP/TLS/kernel buffers are separate.
+  Zero observed payload events cannot qualify a transfer-memory test.
+
+Replica termination uses a PID file descriptor after verifying the exact owned API
+identity. PID reuse cannot redirect the loss injection to an unrelated process.
+No worker or PostgreSQL process is selected for this injection.
+
+The plan's reference environment is 4 vCPU/8 GiB per API, PostgreSQL with
+16 vCPU/64 GiB and NVMe, two workers sharing 8 vCPU/16 GiB, and a 1 Gbit LAN.
+Local private-socket diagnostics do not establish that topology. Record actual
+constraints, storage latency, network placement, coordinator/authorization costs
+and cold/warm conditions. T143 still requires full baseline/scaled/loss runs and
+the interrupted/resumed/cancelled 10 GiB case with concurrent interactive work.
+An interactive-run report never substitutes for the complete performance gate.

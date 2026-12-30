@@ -9,6 +9,7 @@ publish.workspace = true
 openmis-domain.workspace = true
 sqlx.workspace = true
 sha2 = "=0.10.9"
+md-5 = "=0.11.0"
 chrono = { version = "=0.4.46", default-features = false, features = ["std"] }
 roxmltree = "=0.21.3"
 serde_json.workspace = true
@@ -19,6 +20,26 @@ tokio = { workspace = true, features = ["time"] }
 [dev-dependencies]
 tokio.workspace = true
 serde_json.workspace = true
+
+[[test]]
+name = "bam-behaviors"
+path = "../../tests/metadata/bam_behaviors.rs"
+
+[[test]]
+name = "model-projection"
+path = "../../tests/metadata/model_projection.rs"
+
+[[test]]
+name = "model-native-preview"
+path = "../../tests/metadata/model_native_preview.rs"
+
+[[test]]
+name = "model-native-writes"
+path = "../../tests/metadata/model_native_writes.rs"
+
+[[test]]
+name = "bam-native-validation"
+path = "../../tests/metadata/bam_native_validation.rs"
 
 [[test]]
 name = "access"
@@ -47,6 +68,10 @@ path = "../../tests/compatibility/behaviors.rs"
 [[test]]
 name = "records"
 path = "../../tests/compatibility/records.rs"
+
+[[test]]
+name = "collaboration-preconditions"
+path = "../../tests/compatibility/collaboration_preconditions.rs"
 
 [[test]]
 name = "identifiers"
@@ -95,6 +120,14 @@ path = "../../tests/compatibility/history.rs"
 [[test]]
 name = "storage-layout"
 path = "../../tests/compatibility/storage_layout.rs"
+
+[[test]]
+name = "afs-rules"
+path = "../../tests/files/afs_rules.rs"
+
+[[test]]
+name = "afs-plans"
+path = "../../tests/files/afs_plans.rs"
 
 [[test]]
 name = "storage-catalog"

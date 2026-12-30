@@ -97,6 +97,18 @@ pub fn validate_shape(
     values: &Properties,
     previous: Option<&Properties>,
 ) -> Result<(), ValidationError> {
+    validate_shape_with_capabilities(definition, values, previous, |_| false)
+}
+
+/// Pure structural check with an adapter-owned capability resolver. The adapter
+/// must bind the full rule identity and run its verified equivalent on normalized
+/// values before accepting a write. The default entry point enables no rules.
+pub fn validate_shape_with_capabilities(
+    definition: &EntityType,
+    values: &Properties,
+    previous: Option<&Properties>,
+    verified: impl Fn(&Requirement) -> bool,
+) -> Result<(), ValidationError> {
     use Reason::*;
     let error = ValidationError::new;
     if definition.internal
@@ -120,7 +132,7 @@ pub fn validate_shape(
                 Requirement::GeneratedCode { .. }
                     | Requirement::UniqueProperty { .. }
                     | Requirement::ObjectReference { .. }
-            )
+            ) && !verified(r)
         })
     {
         return Err(error(UnverifiedBehavior));

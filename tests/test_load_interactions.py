@@ -1,0 +1,177 @@
+"""Client orchestration tests; these deliberately do not claim native load acceptance."""
+
+import asyncio
+import importlib
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import httpx
+import pytest
+from openmis import AsyncClient, ClientOptions, models
+from openmis.errors import TransportError
+
+
+@pytest.fixture
+def workload(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "tools"))
+    module = importlib.import_module("load_interactions")
+    journal = importlib.import_module("load_intents").Journal(tmp_path / "intents.sqlite")
+    try:
+        yield module, journal
+    finally:
+        journal.close()
+
+
+class Peer:
+    def __init__(self):
+        self.bodies, self.value, self.loss = [], "before", True
+        self.operation = SimpleNamespace(id="operation-1", state="completed")
+
+    async def get_entity(self, *_):
+        return models.Entity(
+            id="record-1",
+            kind="objects",
+            code="ONE",
+            revision="revision-1",
+            properties={"LOAD_VALUE": models.ScalarValueVariant1(kind="text", value=self.value)},
+            lifecycle="active",
+        )
+
+    async def update_entity(self, kind, target, body, **headers):
+        self.bodies.append((kind, target, body.to_json(), headers))
+        self.value = body.properties["LOAD_VALUE"].value
+        self.operation.result = SimpleNamespace(kind="entity", value=await self.get_entity())
+        if self.loss:
+            self.loss = False
+            raise TransportError("update_entity")
+        return self.operation
+
+    async def get_operation(self, _):
+        return self.operation
+
+
+def build(module, journal, peer):
+    inventory = {
+        "ids": ["record-1"],
+        "kind": "objects",
+        "type_code": "LOAD",
+        "mutation_property": "LOAD_VALUE",
+        "mutation_kind": "text",
+        "search_queries": [],
+        "file_owners": [],
+    }
+    return module.Interactions(inventory, [[peer, peer]], journal, "test-run")
+
+
+def test_response_loss_replays_the_same_intent_and_records_one_acknowledgement(workload):
+    module, journal = workload
+    peer = Peer()
+    caller = build(module, journal, peer)
+    progress = module.Progress()
+    assert asyncio.run(caller.perform(0, 0, "mutation", progress)) == {"succeeded": True}
+    assert len(peer.bodies) == 2 and peer.bodies[0] == peer.bodies[1]
+    assert progress.retries == 1 and progress.operation_id == "operation-1"
+    assert journal.summary()["completed"] == journal.summary()["acknowledged_total"] == 1
+
+
+def test_lost_response_and_timeout_leave_a_replayable_reserved_intent(workload):
+    module, journal = workload
+    peer = Peer()
+
+    async def unavailable(*_args, **_kwargs):
+        raise TransportError("update_entity")
+
+    peer.update_entity = unavailable
+    caller = build(module, journal, peer)
+    with pytest.raises(TransportError):
+        asyncio.run(caller.perform(0, 0, "mutation", module.Progress()))
+    assert journal.summary()["uncertain"] == 1 and journal.reserved("record-1")
+    result = asyncio.run(caller.perform(0, 1, "mutation", module.Progress()))
+    assert result == {"succeeded": False, "error": "target_reserved"}
+    assert journal.summary()["total"] == 1
+
+
+def test_success_without_matching_canonical_value_remains_unqualified(workload):
+    module, journal = workload
+    peer = Peer()
+    original = peer.get_entity
+
+    async def wrong_value(*args):
+        peer.value = "unexpected"
+        return await original(*args)
+
+    peer.get_entity = wrong_value
+    caller = build(module, journal, peer)
+    with pytest.raises(ValueError, match="readback"):
+        asyncio.run(caller.perform(0, 0, "mutation", module.Progress()))
+    assert journal.summary()["completed"] == 0
+    assert journal.summary()["acknowledged"] == 1
+
+
+def test_real_sdk_transmits_one_strong_precondition_and_exact_retries(workload):
+    module, journal = workload
+    requests = []
+    record = {
+        "id": "record-1",
+        "kind": "objects",
+        "code": "ONE",
+        "revision": "revision-1",
+        "properties": {"LOAD_VALUE": {"kind": "text", "value": "before"}},
+        "lifecycle": "active",
+    }
+    operation = {
+        "id": "operation-1",
+        "revision": "op-1",
+        "operation_id": "update_entity",
+        "state": "completed",
+        "accepted_at": "2026-12-30T00:00:00Z",
+        "updated_at": "2026-12-30T00:00:01Z",
+        "cancellable": False,
+        "result": {"kind": "entity", "value": record},
+    }
+
+    def handle(request):
+        if request.url.path.endswith("/capabilities"):
+            return httpx.Response(
+                200,
+                json={
+                    "api_version": "1",
+                    "server_version": "fixture",
+                    "installation_id": "fixture",
+                    "active_family": "openmis",
+                    "write_mode": "enabled",
+                    "epoch": "1",
+                    "entity_kinds": ["objects"],
+                    "property_kinds": ["text"],
+                    "operations": ["get_entity", "update_entity", "get_operation"],
+                    "features": [],
+                    "search_index_state": "ready",
+                    "model_revision": "model-1",
+                    "max_page_size": 200,
+                    "transfer_chunk_bytes": 8388608,
+                },
+            )
+        if request.method == "PATCH":
+            requests.append(request)
+            record["properties"] = json.loads(request.content)["properties"]
+            if len(requests) == 1:
+                raise httpx.ReadError("Controlled reply loss", request=request)
+            return httpx.Response(202, json=operation)
+        return httpx.Response(200, json=operation if "/operations/" in request.url.path else record)
+
+    async def run():
+        async with AsyncClient(
+            "https://fixture.invalid/api/v1/",
+            transport=httpx.MockTransport(handle),
+            options=ClientOptions(max_retries=0),
+        ) as client:
+            caller = build(module, journal, client)
+            assert await caller.perform(0, 0, "mutation", module.Progress()) == {"succeeded": True}
+
+    asyncio.run(run())
+    assert len(requests) == 2
+    assert {request.headers["if-match"] for request in requests} == {'"revision-1"'}
+    assert len({request.headers["idempotency-key"] for request in requests}) == 1
+    assert requests[0].content == requests[1].content
+    assert journal.summary()["completed"] == 1

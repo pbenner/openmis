@@ -70,6 +70,13 @@ async fn native_file_capabilities_enumerate_safely_and_pin_one_committed_inode()
         .await
         .unwrap();
     assert_eq!(listed.len(), 3);
+    let tree = registry.tree(&permit, &location, 64, 8192).await.unwrap();
+    assert_eq!(tree.entries().len(), 3);
+    assert!(tree.entries()[tree.root()].is_directory());
+    assert!(matches!(
+        registry.tree(&permit, &location, 1, 8192).await,
+        Err(StorageError::Capacity)
+    ));
     assert!(
         listed
             .iter()
@@ -116,6 +123,10 @@ async fn native_file_capabilities_enumerate_safely_and_pin_one_committed_inode()
         registry.inventory(&wrong, &location, 64, 8192).await,
         Err(StorageError::Unavailable)
     ));
+    assert!(matches!(
+        registry.tree(&wrong, &location, 64, 8192).await,
+        Err(StorageError::Unavailable)
+    ));
     publication.finish(wrong).await.unwrap();
     let other = Publication::new(g.store.clone(), limits).unwrap();
     let foreign = other
@@ -124,6 +135,10 @@ async fn native_file_capabilities_enumerate_safely_and_pin_one_committed_inode()
         .unwrap();
     assert!(matches!(
         registry.inventory(&foreign, &location, 64, 8192).await,
+        Err(StorageError::Unavailable)
+    ));
+    assert!(matches!(
+        registry.tree(&foreign, &location, 64, 8192).await,
         Err(StorageError::Unavailable)
     ));
     other.finish(foreign).await.unwrap();
@@ -143,6 +158,7 @@ async fn native_file_capabilities_enumerate_safely_and_pin_one_committed_inode()
             .is_err()
     );
     assert!(registry.pin(&permit, &location, "escape").await.is_err());
+    assert!(registry.tree(&permit, &location, 64, 8192).await.is_err());
     publication.finish(permit).await.unwrap();
 }
 

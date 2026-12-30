@@ -20,6 +20,8 @@ pub(super) enum Failure {
     Capacity,
     StaleCursor,
     Unsupported,
+    InvalidSearch,
+    UnsupportedContext,
     Conflict,
     Required,
     MediaType,
@@ -78,6 +80,18 @@ impl Failure {
                 StatusCode::UNPROCESSABLE_ENTITY,
                 "unsupported_native_query",
                 "This query option is not supported by the active native profile.",
+                false,
+            ),
+            Self::InvalidSearch => (
+                StatusCode::UNPROCESSABLE_ENTITY,
+                "invalid_search_query",
+                "The search fields, operators, values or expression limits are invalid.",
+                false,
+            ),
+            Self::UnsupportedContext => (
+                StatusCode::UNPROCESSABLE_ENTITY,
+                "unsupported_process_context",
+                "Guided record submission is not enabled on this server.",
                 false,
             ),
             Self::Conflict => (
@@ -182,6 +196,9 @@ pub(super) fn encoded<T: Wire>(value: &T, revision: &str) -> Result<Response, Fa
     if json.len() > 8 * 1024 * 1024 {
         return Err(Failure::Capacity);
     }
+    encoded_json(json, revision)
+}
+pub(super) fn encoded_json(json: String, revision: &str) -> Result<Response, Failure> {
     let etag = StrongEtag::from_revision(revision).map_err(|_| Failure::Unavailable)?;
     let mut response = (
         [

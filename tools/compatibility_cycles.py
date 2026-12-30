@@ -119,12 +119,8 @@ class Cycles:
             self.observation,
             epoch,
         )
-        manifest = control_database(reference, Path(self.settings["control_manifest"]), epoch)
-        binding, control = control_binding(
-            reference, manifest, self.executable, epoch=epoch, family="openbis"
-        )
         physical = config["physical"]
-        physical["control"] = dict(control, url_file=str(binding / "control-runtime-host.url"))
+        physical["control"] = self.legacy_control()
         for database in physical["databases"]:
             database["retired_roles"] = [f"fixture_legacy_{epoch}"]
         for item, family in zip(physical["workers"], ("as", "dss", "afs"), strict=True):
@@ -138,8 +134,17 @@ class Cycles:
             item["container_id"] = info["Id"] if "Id" in info else info["ID"]
         return config
 
+    def legacy_control(self):
+        manifest = control_database(
+            self.reference, Path(self.settings["control_manifest"]), self.epoch
+        )
+        binding, control = control_binding(
+            self.reference, manifest, self.executable, epoch=self.epoch, family="openbis"
+        )
+        return dict(control, url_file=str(binding / "control-runtime-host.url"))
+
     def enter_rust(self):
-        reference, epoch = self.reference, self.epoch
+        epoch = self.epoch
         config = self.legacy_configuration()
         physical = config["physical"]
         report = self.evidence / f"retire-legacy-{epoch}.json"
@@ -174,15 +179,19 @@ class Cycles:
             }
         )
         self.epoch += 1
-        manifest = control_database(reference, Path(self.settings["control_manifest"]), self.epoch)
-        writer = prepare_writer(
-            reference,
+        return self.prepare_writer()
+
+    def prepare_writer(self):
+        manifest = control_database(
+            self.reference, Path(self.settings["control_manifest"]), self.epoch
+        )
+        return prepare_writer(
+            self.reference,
             manifest,
             self.executable,
             epoch=self.epoch,
             default_datastore=self.settings["default_datastore"],
         )
-        return writer
 
     def enter_legacy(self, writer):
         if writer["epoch"] != self.epoch:
@@ -208,5 +217,9 @@ class Cycles:
                 "controller_activation": False,
             }
         )
+        self.after_rust_retired(writer)
         self.epoch += 1
         return start_legacy(self.reference, epoch=self.epoch)
+
+    def after_rust_retired(self, writer):
+        pass

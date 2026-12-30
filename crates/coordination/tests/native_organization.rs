@@ -62,7 +62,12 @@ async fn native_organization_writes_prepare_publish_replay_and_enforce_locked_pr
         })
         .collect();
     let native = pool(&settings[0].database_url).await;
-    let manifest = json!({"release":"7.0.0","native_copy_test":true,"database_versions":{"openbis_prod":"213","messages_prod":"001","pathinfo_prod":"010"}});
+    let versions: std::collections::BTreeMap<_, _> = settings
+        .iter()
+        .zip(["213", "001", "010"])
+        .map(|(setting, version)| (setting.database.clone(), version))
+        .collect();
+    let manifest = json!({"release":"7.0.0","native_copy_test":true,"database_versions":versions});
     sqlx::query("UPDATE openmis_control.installation SET release_manifest=$1 WHERE singleton")
         .bind(manifest)
         .execute(&db.admin)

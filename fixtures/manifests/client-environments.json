@@ -1,0 +1,223 @@
+{
+  "format": "openmis.client-environments/1",
+  "qualification": "Required pinned test inputs; presence in this manifest does not mean an environment has passed acceptance.",
+  "browser_tools": {
+    "playwright": "1.66.1",
+    "chromium": {
+      "version": "161.0.8219.4",
+      "revision": "1260"
+    },
+    "firefox": {
+      "version": "162.0.1",
+      "revision": "1589"
+    }
+  },
+  "native_tools": {
+    "tauri": "2.13.1",
+    "wry": "0.58.2",
+    "driver": "WebKitWebDriver",
+    "credential_service": "org.freedesktop.secrets"
+  },
+  "runtimes": {
+    "ubuntu-22.04": {
+      "gtk": "3.24.33",
+      "gtk_package": "3.24.33-1ubuntu2.2",
+      "webkitgtk": "2.50.4",
+      "webkit_package": "2.50.4-0ubuntu0.22.04.1",
+      "webdriver_package": "2.50.4-0ubuntu0.22.04.1"
+    },
+    "ubuntu-24.04": {
+      "gtk": "3.24.41",
+      "gtk_package": "3.24.41-4ubuntu1.3",
+      "webkitgtk": "2.52.6",
+      "webkit_package": "2.52.6-0ubuntu0.24.04.2",
+      "webdriver_package": "2.52.6-0ubuntu0.24.04.2"
+    },
+    "debian-12": {
+      "gtk": "3.24.38",
+      "gtk_package": "3.24.38-2~deb12u3",
+      "webkitgtk": "2.50.6",
+      "webkit_package": "2.50.6-1~deb12u2",
+      "webdriver_package": "2.50.6-1~deb12u2"
+    }
+  },
+  "environments": [
+    {
+      "id": "chromium-linux",
+      "client": "browser",
+      "browser": "chromium",
+      "architecture": "x86_64"
+    },
+    {
+      "id": "firefox-linux",
+      "client": "browser",
+      "browser": "firefox",
+      "architecture": "x86_64"
+    },
+    {
+      "id": "ubuntu-22.04-x11-deb",
+      "client": "desktop",
+      "distribution": "ubuntu",
+      "version": "22.04",
+      "architecture": "x86_64",
+      "display": "x11",
+      "format": "deb",
+      "runtime": "ubuntu-22.04"
+    },
+    {
+      "id": "ubuntu-22.04-x11-appimage",
+      "client": "desktop",
+      "distribution": "ubuntu",
+      "version": "22.04",
+      "architecture": "x86_64",
+      "display": "x11",
+      "format": "appimage",
+      "runtime": "ubuntu-22.04",
+      "application_runtime": "ubuntu-22.04"
+    },
+    {
+      "id": "ubuntu-22.04-wayland-deb",
+      "client": "desktop",
+      "distribution": "ubuntu",
+      "version": "22.04",
+      "architecture": "x86_64",
+      "display": "wayland",
+      "format": "deb",
+      "runtime": "ubuntu-22.04"
+    },
+    {
+      "id": "ubuntu-22.04-wayland-appimage",
+      "client": "desktop",
+      "distribution": "ubuntu",
+      "version": "22.04",
+      "architecture": "x86_64",
+      "display": "wayland",
+      "format": "appimage",
+      "runtime": "ubuntu-22.04",
+      "application_runtime": "ubuntu-22.04"
+    },
+    {
+      "id": "ubuntu-24.04-x11-deb",
+      "client": "desktop",
+      "distribution": "ubuntu",
+      "version": "24.04",
+      "architecture": "x86_64",
+      "display": "x11",
+      "format": "deb",
+      "runtime": "ubuntu-24.04"
+    },
+    {
+      "id": "ubuntu-24.04-x11-appimage",
+      "client": "desktop",
+      "distribution": "ubuntu",
+      "version": "24.04",
+      "architecture": "x86_64",
+      "display": "x11",
+      "format": "appimage",
+      "runtime": "ubuntu-24.04",
+      "application_runtime": "ubuntu-22.04"
+    },
+    {
+      "id": "ubuntu-24.04-wayland-deb",
+      "client": "desktop",
+      "distribution": "ubuntu",
+      "version": "24.04",
+      "architecture": "x86_64",
+      "display": "wayland",
+      "format": "deb",
+      "runtime": "ubuntu-24.04"
+    },
+    {
+      "id": "ubuntu-24.04-wayland-appimage",
+      "client": "desktop",
+      "distribution": "ubuntu",
+      "version": "24.04",
+      "architecture": "x86_64",
+      "display": "wayland",
+      "format": "appimage",
+      "runtime": "ubuntu-24.04",
+      "application_runtime": "ubuntu-22.04"
+    },
+    {
+      "id": "debian-12-x11-deb",
+      "client": "desktop",
+      "distribution": "debian",
+      "version": "12",
+      "architecture": "x86_64",
+      "display": "x11",
+      "format": "deb",
+      "runtime": "debian-12"
+    },
+    {
+      "id": "debian-12-x11-appimage",
+      "client": "desktop",
+      "distribution": "debian",
+      "version": "12",
+      "architecture": "x86_64",
+      "display": "x11",
+      "format": "appimage",
+      "runtime": "debian-12",
+      "application_runtime": "ubuntu-22.04"
+    },
+    {
+      "id": "debian-12-wayland-deb",
+      "client": "desktop",
+      "distribution": "debian",
+      "version": "12",
+      "architecture": "x86_64",
+      "display": "wayland",
+      "format": "deb",
+      "runtime": "debian-12"
+    },
+    {
+      "id": "debian-12-wayland-appimage",
+      "client": "desktop",
+      "distribution": "debian",
+      "version": "12",
+      "architecture": "x86_64",
+      "display": "wayland",
+      "format": "appimage",
+      "runtime": "debian-12",
+      "application_runtime": "ubuntu-22.04"
+    }
+  ],
+  "sources": [
+    "https://packages.debian.org/bookworm/libgtk-3-0",
+    "https://packages.debian.org/bookworm/libwebkit2gtk-4.1-0",
+    "https://packages.debian.org/bookworm/webkit2gtk-driver"
+  ],
+  "required_cases": [
+    "catalog-processes",
+    "schema-review",
+    "records-collaboration",
+    "keyboard-zoom",
+    "session-and-version",
+    "packaged-relocation",
+    "native-transfers",
+    "access-administration"
+  ],
+  "desktop_only_cases": [
+    "packaged-relocation",
+    "native-transfers"
+  ],
+  "suites": {
+    "core": [
+      "catalog-processes",
+      "schema-review",
+      "records-collaboration",
+      "keyboard-zoom",
+      "session-and-version",
+      "access-administration"
+    ],
+    "desktop": [
+      "catalog-processes",
+      "schema-review",
+      "records-collaboration",
+      "keyboard-zoom",
+      "session-and-version",
+      "packaged-relocation",
+      "native-transfers",
+      "access-administration"
+    ]
+  }
+}

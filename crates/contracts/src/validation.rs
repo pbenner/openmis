@@ -16,9 +16,8 @@ const API: &str = "openapi.json";
 const BUNDLE: &str = "model-bundle.schema.json";
 // Resolution identity for embedded schemas, never a service endpoint or fetch target.
 const BASE: &str = "https://openmis.invalid/contracts/";
-const API_TEXT: &str = include_str!("../../../specs/001-openmis-foundation/contracts/openapi.json");
-const BUNDLE_TEXT: &str =
-    include_str!("../../../specs/001-openmis-foundation/contracts/model-bundle.schema.json");
+const API_TEXT: &str = include_str!("../schema/openapi.json");
+const BUNDLE_TEXT: &str = include_str!("../schema/model-bundle.schema.json");
 
 struct Catalog {
     documents: BTreeMap<&'static str, Value>,

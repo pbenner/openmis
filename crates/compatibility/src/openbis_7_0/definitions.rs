@@ -4,6 +4,8 @@ use super::{MappingError, NativeDefinition, properties::combine_revision};
 use openmis_domain::metadata::definitions::*;
 use sqlx::{PgConnection, Row, postgres::PgRow};
 mod catalog;
+mod lookup;
+pub use lookup::{behavior_named_in, lookup_in};
 mod reader;
 mod rules;
 pub use reader::{

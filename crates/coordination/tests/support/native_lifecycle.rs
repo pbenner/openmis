@@ -59,6 +59,7 @@ impl Mutation for Adapter {
         let result = MutationPlan {
             allocated_ids: plan.allocated_ids().to_vec(),
             targets: vec![plan.id().into()],
+            storage_trees: Default::default(),
             publication_scopes: plan.publication_scopes().to_vec(),
             storage: BTreeMap::new(),
         };
@@ -363,7 +364,9 @@ pub async fn run(
         let receipt = h
             .execute(&format!("delete-{label}"), command.clone(), false)
             .await;
-        h.rejected(command, MutationError::Conflict).await;
+        h.rejected(command, MutationError::Precondition).await;
+        h.rejected(h.command(kind, id, false).await, MutationError::Conflict)
+            .await;
         h.execute(
             &format!("restore-abort-{label}"),
             h.command(kind, id, true).await,

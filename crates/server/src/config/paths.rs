@@ -59,6 +59,12 @@ pub(super) fn validate_roots(config: &mut Config, file: Option<&Path>) -> Result
     if let Some(root) = &mut config.resources.static_assets_root {
         *root = directory(root, "resources.static_assets_root")?;
     }
+    if let Some(root) = &mut config.resources.catalog_root {
+        *root = directory(root, "resources.catalog_root")?;
+        if overlaps(root, &config.storage.committed_root) {
+            return Err(error("resources.catalog_root", "unsafe_root_overlap"));
+        }
+    }
     for (index, (key, path)) in owned.iter().enumerate() {
         if overlaps(path, &config.storage.committed_root)
             || config.installation.manifest.starts_with(path)
@@ -71,6 +77,11 @@ pub(super) fn validate_roots(config: &mut Config, file: Option<&Path>) -> Result
             || config
                 .resources
                 .static_assets_root
+                .as_ref()
+                .is_some_and(|p| overlaps(path, p))
+            || config
+                .resources
+                .catalog_root
                 .as_ref()
                 .is_some_and(|p| overlaps(path, p))
             || owned

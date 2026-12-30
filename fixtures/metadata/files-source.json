@@ -1,0 +1,33 @@
+{
+  "format": "openmis.file-source-fixture/1",
+  "fixture_only": true,
+  "license": "CC0-1.0",
+  "types": [
+    {
+      "kind": "dataset",
+      "code": "FILES_DATA",
+      "properties": [
+        {
+          "code": "FILES_SCORE",
+          "datatype": "INTEGER",
+          "required": true
+        },
+        {
+          "code": "FILES_STAGE",
+          "datatype": "CONTROLLEDVOCABULARY",
+          "vocabulary": "FILES_STAGES",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "vocabularies": [
+    {
+      "code": "FILES_STAGES",
+      "terms": [
+        "RECEIVED",
+        "REVIEWED"
+      ]
+    }
+  ]
+}

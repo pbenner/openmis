@@ -45,6 +45,7 @@ impl Mutation for Work {
         Ok(MutationPlan {
             allocated_ids: vec![self.id.clone()],
             targets: vec![self.id.clone()],
+            storage_trees: Default::default(),
             publication_scopes: vec!["fixture:all".into()],
             storage: BTreeMap::from([(
                 "storage-main".into(),

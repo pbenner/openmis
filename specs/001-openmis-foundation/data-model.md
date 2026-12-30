@@ -41,7 +41,8 @@ as new legacy tables.
 | Object/sample | id, code, placement, type, properties, revision | Shared/space/project/collection placement; references and provenance |
 | Dataset | id, type, properties, owner, storage identity, status | Immutable registered content; owner and archive semantics from target |
 | Entity file/directory | id, owner, logical path, storage reference, version, status | Mutable AFS rules; parent directory, history, trash and snapshots |
-| Snapshot | id, owner, label, file-version manifest, attribution | Existing snapshot rules; immutable references to versioned bytes |
+| Native file snapshot | owner, source logical path, opaque native name, bytes | Per-file AFS copy; no native group label or invented attribution |
+| OpenMIS snapshot group | id, owner, label, file-version manifest, attribution | Control-only immutable manifest of captured native file versions |
 | Relation | id, kind, source, target, property code when applicable | Semantic reference differs from provenance edge; validate cardinality/types |
 | History entry | native identity, entity, actor, time, change, provenance | Preserve native entries; append native-compatible change history |
 | Identity/group/grant | native identity, memberships, role, scope, validity | Configured effective authorization, not merely a role-name check |
@@ -53,6 +54,26 @@ tests, including restrictions on linked or protected records.
 Materials are removed from the active 7.x entity model. Residual pre-7.x material state
 is preserved untouched and blocks compatibility preflight; OpenMIS does not silently
 migrate it or expose a fictitious supported material endpoint.
+
+File lifecycle and content availability are independent domain facts. A missing
+storage object does not become an active empty file or erase its trash status.
+Version tokens are opaque adapter observations, not counters derived from modification
+timestamps. Snapshot manifests preserve exact file-version references; availability
+must still be checked when reading a version after native changes or purge. The
+[7.0.0 file reference](../../docs/files-development.md) records the verified per-file
+snapshot layout and differing file/directory copy effects. Native metadata and named
+owner-level snapshot mappings must not be invented. Per-file descriptions and
+structured annotations, plus labels and manifests for owner-level snapshot groups,
+are OpenMIS extensions stored only in the control database. Native snapshots remain
+per-file copies in the unchanged AFS layout; this storage separation was explicitly
+confirmed by the user on 2026-12-29. Group creation coordinates those copies
+with the manifest. Clients distinguish OpenMIS annotations and their attribution
+from native file facts. Those annotations and labels do not appear in openBIS.
+
+Native AFS creation registers an internal FILES dataset and its ownership history.
+The verified subsequent file/snapshot operations leave its database history and
+modifier unchanged. Preserve that absence of a per-file native author; OpenMIS
+operation auditing must not be presented as native history.
 
 ## Metadata model entities
 
@@ -99,6 +120,12 @@ content or bases. This prevents a review-status refresh from invalidating its ow
 Approved extensions become new immutable catalog entries with their verified review lineage;
 existing published process references are never rewritten.
 
+Provider withdrawal does not invalidate an approved release snapshot already pinned
+by a published process. Such processes remain usable for new submissions, including
+staged dataset registration, while existing records and audit evidence remain readable.
+Current native compatibility and access checks still apply. New metadata definition
+changes require their own current source-maintainer approval.
+
 These records live in the control store; native research records and metadata definitions
 retain openBIS compatibility. Process drafts may preview proposed additions, but publication
 requires approved references. Each step's inputs, outputs and required_properties define
@@ -123,8 +150,36 @@ These records exist only in the control store.
 | Participant | operation, resource, transaction ID, preparation/resolution state | Prepared state must be resolved from durable decision |
 | Decision | operation, commit/abort, decided time, fencing epoch | Immutable after recording; durable before participant resolution |
 | Job | operation, owner lease, epoch, attempt, progress | Reclaimable; lost ownership prevents further publication |
-| Transfer | id, principal, owner entity, chunks, size, staging location, operation | No visible committed content until publication completes |
+| Process submission | process revision, node, binding role, metadata type binding, entity, entity revision, operation, actor, time | Immutable control-only provenance; exact published process snapshot; unique operation/entity; published atomically with a completed guided mutation |
+| File annotation | file identity, owner, revision, description, structured metadata, operation, actor, time | Control-only revision history; omitted fields unchanged; published with the completed operation; current native authorization is still required |
+| Snapshot group | id, owner, label, immutable version manifest, operation, actor, time | Control-only label and attribution; private storage references never appear in public responses; missing retained bytes remain unavailable |
+| Snapshot group deletion | group, captured group revision, operation, actor, time | Immutable control-only retirement; ordinary group reads exclude it; original manifest and native per-file history remain intact |
+| Transfer | id, principal, idempotency key, immutable manifest/revision, owner entity, chunks, size, private staging key/resource, expiry, progress, operation, process context | No visible committed content until publication completes; manifest identity never changes |
 | Search projection | entity ID, typed searchable fields, source revision, index generation | Rebuildable; never authoritative for permission decisions |
+
+Snapshot group entries retain their captured logical paths and file identities. Private
+references bind the exact retained native object version and storage/owner scope.
+Resolution may follow snapshot relocation within that owner, but must not substitute
+current content or a recreated object with identical bytes. A missing version, changed
+storage binding or different owner scope is reported unavailable.
+
+Migration `0029_file_extensions.sql` stores immutable annotation events, their current
+heads, sealed operation intents and immutable snapshot manifests. It changes no native
+schema or filesystem sidecar. Publication inserts these records in the same control
+transaction that completes the operation and releases its read barriers. OpenMIS
+attribution uses the operation principal and durable decision timestamp. Native file
+modification time and native authorship remain separate facts.
+Migration `0030_snapshot_deletions.sql` appends immutable group retirement records.
+The publisher records retirement in the same transaction as the completed deletion
+receipt. Abort, stale revision, wrong owner and missing intent leave the group visible;
+recovery consumes the sealed intent and exact decision timestamp. Native bytes and
+catalog rows are unchanged by this control-only operation.
+
+Guided record requests carry an optional `ProcessSubmissionContext`; its wire fields and
+commit-boundary rules are defined in [guided record submissions](contracts/api-semantics.md#guided-record-submissions).
+A process submission is a historical record of an explicit guided write, not a workflow
+execution or an implicit constraint on later ordinary native edits. It adds no legacy
+table, column, property or history entry. Omission does not delete historical provenance.
 
 Request identity includes target, canonical payload and relevant preconditions. Completed
 idempotency keys retain a minimal durable tombstone; expiry of large response bodies must

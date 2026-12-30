@@ -169,6 +169,7 @@ pub struct StorageSettings {
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct ResourceSettings {
+    pub catalog_root: Option<PathBuf>,
     pub static_assets_root: Option<PathBuf>,
     #[serde(flatten)]
     pub bootstrap: UiBootstrap,
@@ -176,6 +177,16 @@ pub struct ResourceSettings {
 #[derive(Debug, Clone, Serialize)]
 pub struct AuthenticationSettings {
     pub providers_file: Option<PathBuf>,
+}
+#[derive(Debug, Clone, Serialize)]
+pub struct SearchSettings {
+    pub batch_size: u16,
+    pub lease_seconds: u32,
+    pub poll_interval_ms: u32,
+    pub max_scan: usize,
+    pub max_native_bytes: usize,
+    pub max_response_bytes: usize,
+    pub deadline_seconds: u64,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct Config {
@@ -187,6 +198,7 @@ pub struct Config {
     pub storage: StorageSettings,
     pub resources: ResourceSettings,
     pub auth: AuthenticationSettings,
+    pub search: SearchSettings,
     #[serde(skip)]
     pub auth_config: Option<crate::auth::settings::AuthConfig>,
     pub sources: BTreeMap<String, String>,
@@ -206,6 +218,41 @@ struct Setting {
 }
 // Only portable limits and secret-source names default. Endpoints/roots are explicit.
 const SETTINGS: &[Setting] = &[
+    Setting {
+        key: "search.batch_size",
+        kind: Kind::Integer,
+        default: Some("32"),
+    },
+    Setting {
+        key: "search.lease_seconds",
+        kind: Kind::Integer,
+        default: Some("120"),
+    },
+    Setting {
+        key: "search.poll_interval_ms",
+        kind: Kind::Integer,
+        default: Some("1000"),
+    },
+    Setting {
+        key: "search.max_scan",
+        kind: Kind::Integer,
+        default: Some("8192"),
+    },
+    Setting {
+        key: "search.max_native_bytes",
+        kind: Kind::Integer,
+        default: Some("8388608"),
+    },
+    Setting {
+        key: "search.max_response_bytes",
+        kind: Kind::Integer,
+        default: Some("8388608"),
+    },
+    Setting {
+        key: "search.deadline_seconds",
+        kind: Kind::Integer,
+        default: Some("30"),
+    },
     Setting {
         key: "installation.profile_id",
         kind: Kind::Text,
@@ -360,6 +407,11 @@ const SETTINGS: &[Setting] = &[
         key: "storage.max_payload_buffer_bytes",
         kind: Kind::Integer,
         default: Some("16777216"),
+    },
+    Setting {
+        key: "resources.catalog_root",
+        kind: Kind::Text,
+        default: None,
     },
     Setting {
         key: "resources.static_assets_root",
@@ -685,6 +737,16 @@ impl Config {
             ));
         }
         let mut config = Self {
+            search: SearchSettings {
+                batch_size: resolved.number("search.batch_size", 256)?,
+                lease_seconds: resolved.number("search.lease_seconds", 300)?,
+                poll_interval_ms: resolved.number("search.poll_interval_ms", 60_000)?,
+                max_scan: resolved.number("search.max_scan", 65536)?,
+                max_native_bytes: resolved.number("search.max_native_bytes", 64 * 1024 * 1024)?,
+                max_response_bytes: resolved
+                    .number("search.max_response_bytes", 8 * 1024 * 1024)?,
+                deadline_seconds: resolved.number("search.deadline_seconds", 60)?,
+            },
             installation: InstallationSettings {
                 profile_id: resolved.text("installation.profile_id")?,
                 manifest: resolved.path("installation.manifest")?,
@@ -736,6 +798,7 @@ impl Config {
                     .number("storage.max_payload_buffer_bytes", 2147483648)?,
             },
             resources: ResourceSettings {
+                catalog_root: resolved.optional_path("resources.catalog_root")?,
                 static_assets_root: resolved.optional_path("resources.static_assets_root")?,
                 bootstrap: UiBootstrap::new(
                     resolved.text("resources.api_base")?,
@@ -757,6 +820,23 @@ impl Config {
         };
         if config.http.file_streams > config.http.active_requests {
             return Err(resolved.error("http.file_streams", "exceeds_active_requests"));
+        }
+        if config.search.lease_seconds < 3 * config.search.deadline_seconds as u32 {
+            return Err(resolved.error("search.lease_seconds", "must_cover_three_search_deadlines"));
+        }
+        if config.search.max_scan < 201 {
+            return Err(resolved.error("search.max_scan", "must_cover_maximum_page_and_lookahead"));
+        }
+        for (key, value) in [
+            ("search.max_native_bytes", config.search.max_native_bytes),
+            (
+                "search.max_response_bytes",
+                config.search.max_response_bytes,
+            ),
+        ] {
+            if value < 1024 {
+                return Err(resolved.error(key, "minimum_1024_bytes"));
+            }
         }
         if config.storage.chunk_bytes > config.storage.max_payload_buffer_bytes {
             return Err(resolved.error("storage.chunk_bytes", "exceeds_payload_buffer"));

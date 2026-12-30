@@ -22,6 +22,7 @@ enum Action {
     Request,
     Abort,
     Retire,
+    RecoverRetired,
     RetireStorageFixture,
     Verify,
     Activate,
@@ -120,6 +121,7 @@ pub fn run(selected: &Path, target: Family) -> Result<(), String> {
         .build()
         .map_err(|_| "Cannot start operator runtime")?;
     let mut record = None;
+    let mut recovery_epoch = None;
     let result: Result<(), String> = runtime.block_on(async {
         let store = ControlStore::connect(control)
             .await
@@ -192,6 +194,9 @@ pub fn run(selected: &Path, target: Family) -> Result<(), String> {
         let transition = match config.action {
             Action::Request | Action::Abort => unreachable!(),
             Action::Retire => controller.retire(&input).await,
+            Action::RecoverRetired => controller.recover_retired(&input).await.map(|epoch| {
+                recovery_epoch = Some(epoch);
+            }),
             Action::RetireStorageFixture => controller.retire_storage_fixture(&input).await,
             Action::Verify => controller.verify_settled(&input).await,
             Action::Activate => controller
@@ -211,7 +216,7 @@ pub fn run(selected: &Path, target: Family) -> Result<(), String> {
         // connection. Drop/release is sufficient on every return path.
         transition.map_err(|e| e.to_string())
     });
-    let evidence = json!({"format":"openmis.handover-operator/1","fixture_only":true,"status":if result.is_ok(){"verified_transition"}else{"incomplete"},"handover":record,"error":result.as_ref().err()});
+    let evidence = json!({"format":"openmis.handover-operator/1","fixture_only":true,"status":if result.is_ok(){"verified_transition"}else{"incomplete"},"handover":record,"recovery_epoch":recovery_epoch,"error":result.as_ref().err()});
     report
         .write_all(
             &serde_json::to_vec_pretty(&evidence).map_err(|_| "Cannot encode handover evidence")?,

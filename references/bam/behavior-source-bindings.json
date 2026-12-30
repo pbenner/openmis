@@ -1,0 +1,7 @@
+{
+  "DEFAULT_EXPERIMENT.date_range_validation": {
+    "kind": "entity_validation",
+    "source_digest": "f892833195a3a7001b40e41b42ade2563e8fd5d45008089c4aa2f49fbe4163da",
+    "capability": "openmis.bam/date-range-validation/1"
+  }
+}

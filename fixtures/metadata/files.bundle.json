@@ -1,0 +1,409 @@
+{
+  "format": "openmis.model/1",
+  "package": {
+    "id": "org.openmis.fixtures.files",
+    "name": "File acceptance metadata",
+    "version": "1.0.0",
+    "generation": "files-v1",
+    "description": {
+      "default": "Original synthetic dataset metadata for isolated file acceptance.",
+      "translations": {}
+    }
+  },
+  "provenance": {
+    "sourceUri": "https://example.invalid/openmis-fixtures/files-model",
+    "sourceRelease": "fixture-1.0.0",
+    "sourceCommit": null,
+    "catalogPath": "fixtures/metadata/files-source.json",
+    "preparedAt": "2026-12-29T00:00:00Z",
+    "adapter": {
+      "name": "independent-declarative-fixture",
+      "version": "1.0.0"
+    },
+    "licenses": [
+      {
+        "expression": "CC0-1.0",
+        "notice": "Original synthetic OpenMIS test metadata"
+      }
+    ],
+    "sourceArchiveDigest": {
+      "algorithm": "sha256",
+      "value": "51b3713248bdab04c363b036ed0152e264686f2fb066b7b4766fed11bd5e4053"
+    }
+  },
+  "requiredCapabilities": [
+    "openmis.model/base/1"
+  ],
+  "dependencies": [],
+  "inventory": {
+    "method": "independent-declarative-source",
+    "sourceCounts": {
+      "objectDefinitions": 0,
+      "collectionDefinitions": 0,
+      "datasetDefinitions": 1,
+      "vocabularyDefinitions": 1,
+      "declaredPropertyAssignments": 2,
+      "vocabularyTerms": 2
+    },
+    "normalizedCounts": {
+      "entityTypes": 1,
+      "propertyDefinitions": 2,
+      "propertyAssignments": 2,
+      "vocabularies": 1,
+      "vocabularyTerms": 2,
+      "behaviorReferences": 0
+    },
+    "sourceFiles": [
+      "fixtures/metadata/files-source.json"
+    ],
+    "mappings": [
+      {
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/types/0",
+          "line": null
+        },
+        "sourceKind": "entity_type",
+        "normalizedPointers": [
+          "/definitions/entityTypes/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/types/0/properties/0",
+          "line": null
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/0",
+          "/definitions/propertyAssignments/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/types/0/properties/1",
+          "line": null
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/1",
+          "/definitions/propertyAssignments/1"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/vocabularies/0",
+          "line": null
+        },
+        "sourceKind": "vocabulary",
+        "normalizedPointers": [
+          "/definitions/vocabularies/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/vocabularies/0/terms/0",
+          "line": null
+        },
+        "sourceKind": "vocabulary_term",
+        "normalizedPointers": [
+          "/definitions/vocabularyTerms/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/vocabularies/0/terms/1",
+          "line": null
+        },
+        "sourceKind": "vocabulary_term",
+        "normalizedPointers": [
+          "/definitions/vocabularyTerms/1"
+        ]
+      }
+    ],
+    "skippedDefinitions": [],
+    "unrecognizedRequiredSemantics": []
+  },
+  "definitions": {
+    "entityTypes": [
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "FILES_DATA",
+          "kind": "dataset"
+        },
+        "description": {
+          "default": "Measured raw dataset",
+          "translations": {}
+        },
+        "previousVersions": [],
+        "ontologyIris": [],
+        "ancestry": {
+          "declaredParents": [],
+          "linearization": [],
+          "declaredAssignments": [
+            "files/FILES_DATA/FILES_SCORE",
+            "files/FILES_DATA/FILES_STAGE"
+          ],
+          "effectiveAssignments": [
+            "files/FILES_DATA/FILES_SCORE",
+            "files/FILES_DATA/FILES_STAGE"
+          ]
+        },
+        "generatedCode": null,
+        "validationBehavior": null,
+        "datasetPresentation": {
+          "mainFilePattern": null,
+          "mainFilePath": null
+        },
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/types/0",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "propertyDefinitions": [
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "FILES_SCORE"
+        },
+        "label": {
+          "default": "Measurement score \u00b7 Gr\u00f6\u00dfe \u6e2c\u5b9a \u2014 preserve the exact whole number throughout collection and review",
+          "translations": {}
+        },
+        "description": {
+          "default": "File acceptance metadata",
+          "translations": {}
+        },
+        "dataType": "INTEGER",
+        "multiplicity": {
+          "mode": "single",
+          "minItems": null,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": false
+        },
+        "units": null,
+        "vocabulary": null,
+        "referenceTarget": null,
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/types/0/properties/0",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "FILES_STAGE"
+        },
+        "label": {
+          "default": "Quality stage",
+          "translations": {}
+        },
+        "description": {
+          "default": "File acceptance metadata",
+          "translations": {}
+        },
+        "dataType": "CONTROLLEDVOCABULARY",
+        "multiplicity": {
+          "mode": "single",
+          "minItems": null,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": false
+        },
+        "units": null,
+        "vocabulary": {
+          "namespace": "openbis",
+          "code": "FILES_STAGES"
+        },
+        "referenceTarget": null,
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/types/0/properties/1",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "propertyAssignments": [
+      {
+        "id": "files/FILES_DATA/FILES_SCORE",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "FILES_DATA",
+          "kind": "dataset"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "FILES_SCORE"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "FILES_DATA",
+          "kind": "dataset"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": true,
+        "visibleInEdit": true,
+        "section": {
+          "default": "Quality control",
+          "translations": {}
+        },
+        "ordinal": 1,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/types/0/properties/0",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "files/FILES_DATA/FILES_STAGE",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "FILES_DATA",
+          "kind": "dataset"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "FILES_STAGE"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "FILES_DATA",
+          "kind": "dataset"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "Quality control",
+          "translations": {}
+        },
+        "ordinal": 2,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/types/0/properties/1",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "vocabularies": [
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "FILES_STAGES"
+        },
+        "description": {
+          "default": "Independent laboratory review stages",
+          "translations": {}
+        },
+        "urlTemplate": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/vocabularies/0",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "vocabularyTerms": [
+      {
+        "vocabulary": {
+          "namespace": "openbis",
+          "code": "FILES_STAGES"
+        },
+        "code": "RECEIVED",
+        "label": {
+          "default": "Received",
+          "translations": {}
+        },
+        "description": {
+          "default": "",
+          "translations": {}
+        },
+        "official": true,
+        "ordinal": 1,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/vocabularies/0/terms/0",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "vocabulary": {
+          "namespace": "openbis",
+          "code": "FILES_STAGES"
+        },
+        "code": "REVIEWED",
+        "label": {
+          "default": "Reviewed",
+          "translations": {}
+        },
+        "description": {
+          "default": "",
+          "translations": {}
+        },
+        "official": true,
+        "ordinal": 2,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "source": {
+          "path": "fixtures/metadata/files-source.json",
+          "symbol": "/vocabularies/0/terms/1",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "behaviorReferences": []
+  },
+  "rawMetadata": []
+}

@@ -7,7 +7,7 @@ name = "openmis"
 version = "0.1.0"
 description = "Typed Python clients for OpenMIS"
 requires-python = ">=3.11"
-dependencies = ["httpx==0.29.0"]
+dependencies = ["httpx==0.29.0", "jsonschema[format]==4.26.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/openmis"]

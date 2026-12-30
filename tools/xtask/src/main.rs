@@ -1,17 +1,22 @@
 //! Typed development interfaces. Unimplemented work must never report acceptance success.
 
 use clap::{Parser, Subcommand, ValueEnum};
-use std::{num::NonZeroUsize, path::PathBuf, process::ExitCode};
+use std::{path::PathBuf, process::ExitCode};
 
+mod acceptance;
 mod architecture;
+mod catalog;
 mod contracts;
+mod desktop;
 mod fencing;
 mod fixture;
 mod handover;
+mod load;
 mod native_oracle;
 mod recovery_fixture;
 mod recovery_worker;
 mod scenarios;
+mod ui;
 
 fn workspace_root(explicit: Option<&std::path::Path>) -> Result<PathBuf, String> {
     if let Some(root) = explicit {
@@ -44,6 +49,17 @@ struct Cli {
 
 #[derive(Debug, Subcommand)]
 enum Task {
+    /// Internal isolated governance service/participant harness.
+    #[command(hide = true)]
+    GovernanceWorker {
+        #[arg(long)]
+        settings: PathBuf,
+    },
+    /// Package and inspect trusted metadata catalog resources.
+    Catalog {
+        #[command(subcommand)]
+        command: catalog::Command,
+    },
     /// Internal measured fixture adapter; never a public server endpoint.
     #[command(hide = true)]
     CompatibilityWorker {
@@ -96,6 +112,14 @@ enum Task {
         client: GraphicalClient,
         #[arg(long)]
         suite: String,
+        #[arg(long)]
+        settings: Option<PathBuf>,
+        #[arg(long)]
+        environment: Option<String>,
+        #[arg(long)]
+        case: Option<String>,
+        #[arg(long)]
+        report: Option<PathBuf>,
     },
     /// Coordinate a verified application-family handover in a test fixture.
     Handover {
@@ -117,16 +141,9 @@ enum Task {
         scenario: Scenario,
     },
     /// Measure the documented interaction and replica-loss workload.
-    Load {
-        #[arg(long, value_enum)]
-        profile: LoadProfile,
-        #[arg(long, default_value = "1")]
-        api_replicas: NonZeroUsize,
-        #[arg(long)]
-        terminate_one_replica: bool,
-    },
+    Load(load::Options),
     /// Aggregate actual measured acceptance evidence.
-    AcceptanceReport,
+    AcceptanceReport(acceptance::Options),
 }
 
 #[derive(Debug, Subcommand)]
@@ -214,11 +231,29 @@ enum DesktopCommand {
     Build {
         #[arg(long, value_enum)]
         format: PackageFormat,
+        #[arg(long)]
+        root: PathBuf,
+        #[arg(long)]
+        output: PathBuf,
+        #[arg(long)]
+        ui_bundle: PathBuf,
+        #[arg(long)]
+        build_directory: PathBuf,
+        #[arg(long)]
+        tauri: PathBuf,
+        #[arg(long)]
+        appimage_runtime: Option<PathBuf>,
+        #[arg(long, default_value = "python3")]
+        python: PathBuf,
     },
 }
 
 #[derive(Debug, Subcommand)]
 enum Scenario {
+    Collaboration {
+        #[arg(long, required = true)]
+        fixture_only: bool,
+    },
     SuppliedSchemaCatalog {
         #[arg(long)]
         bundle: PathBuf,
@@ -249,6 +284,9 @@ enum Scenario {
     Recovery {
         #[arg(long)]
         fault_points: String,
+        /// Explicit native public-API fixture; omit for the older coordinator-only suite.
+        #[arg(long, conflicts_with = "config")]
+        public_settings: Option<PathBuf>,
         #[command(flatten)]
         settings: FixtureSettings,
         #[arg(long)]
@@ -257,6 +295,8 @@ enum Scenario {
         fixture_only: bool,
     },
     StaleCoordinatorAndWriterFencing {
+        #[arg(long, conflicts_with = "config")]
+        public_settings: Option<PathBuf>,
         #[command(flatten)]
         settings: FixtureSettings,
         #[arg(long)]
@@ -298,12 +338,6 @@ enum SdkClient {
     RustBlocking,
     PythonSync,
     PythonAsync,
-}
-
-#[derive(Clone, Debug, ValueEnum)]
-enum LoadProfile {
-    Baseline,
-    Scaled,
 }
 
 fn main() -> ExitCode {
@@ -403,14 +437,21 @@ fn main() -> ExitCode {
             scenario:
                 Scenario::Recovery {
                     fault_points,
+                    public_settings,
                     settings,
                     case_report,
                     ..
                 },
-        } => Some((fault_points.as_str(), settings, case_report)),
+        } => Some((
+            fault_points.as_str(),
+            settings,
+            case_report,
+            public_settings,
+        )),
         Task::Scenario {
             scenario:
                 Scenario::StaleCoordinatorAndWriterFencing {
+                    public_settings,
                     case,
                     settings,
                     case_report,
@@ -420,10 +461,20 @@ fn main() -> ExitCode {
             case.as_deref().unwrap_or("stale-live-owner"),
             settings,
             case_report,
+            public_settings,
         )),
         _ => None,
     };
-    if let Some((case, settings, report)) = recovery {
+    if let Some((case, settings, report, public_settings)) = recovery {
+        if let Some(public_settings) = public_settings {
+            return match scenarios::recovery::run(public_settings, case, report.as_deref()) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(error) => {
+                    eprintln!("{error}");
+                    ExitCode::from(1)
+                }
+            };
+        }
         let configured = settings
             .config
             .clone()
@@ -451,6 +502,115 @@ fn main() -> ExitCode {
         };
     }
     let check = match &cli.command {
+        Task::Desktop {
+            command:
+                DesktopCommand::Build {
+                    format,
+                    root,
+                    output,
+                    ui_bundle,
+                    build_directory,
+                    tauri,
+                    appimage_runtime,
+                    python,
+                },
+        } => Some(desktop::build(
+            root,
+            match format {
+                PackageFormat::Deb => "deb",
+                PackageFormat::Appimage => "appimage",
+            },
+            output,
+            ui_bundle,
+            build_directory,
+            desktop::BuildTools {
+                tauri,
+                python,
+                appimage_runtime: appimage_runtime.as_deref(),
+            },
+        )),
+        Task::Scenario {
+            scenario: Scenario::SdkParity { clients },
+        } => Some(scenarios::sdk_parity::run(clients)),
+        Task::Scenario {
+            scenario: Scenario::Collaboration { .. },
+        } => Some(scenarios::recovery::collaboration(false)),
+        Task::TestUi {
+            client: GraphicalClient::Browser,
+            suite,
+            ..
+        } if suite == "collaboration" => Some(scenarios::recovery::collaboration(true)),
+        Task::Scenario {
+            scenario: Scenario::SuppliedSchemaCatalog { bundle },
+        } => Some(scenarios::governance::run(
+            "supplied-schema-catalog",
+            Some(bundle),
+        )),
+        Task::Scenario {
+            scenario: Scenario::ProcessComposition,
+        } => Some(scenarios::governance::run("process-composition", None)),
+        Task::Scenario {
+            scenario: Scenario::SchemaProposalReview,
+        } => Some(scenarios::governance::run("schema-proposal-review", None)),
+        Task::Scenario {
+            scenario: Scenario::SchemaReviewBypassAndRevisionChange,
+        } => Some(scenarios::governance::run(
+            "schema-review-bypass-and-revision-change",
+            None,
+        )),
+        Task::Scenario {
+            scenario: Scenario::ApprovedSchemaUpdateAndConflicts,
+        } => Some(scenarios::governance::run(
+            "approved-schema-update-and-conflicts",
+            None,
+        )),
+        Task::Scenario {
+            scenario: Scenario::SecondSchemaProvider,
+        } => Some(scenarios::governance::run("second-schema-provider", None)),
+        Task::TestUi {
+            client: GraphicalClient::Browser,
+            suite,
+            ..
+        } if suite == "processes" => Some(scenarios::governance::run("browser-processes", None)),
+        Task::TestUi {
+            client: GraphicalClient::Browser,
+            suite,
+            ..
+        } if suite == "forms" => Some(scenarios::forms::run()),
+        Task::Scenario {
+            scenario:
+                Scenario::Files {
+                    size,
+                    include_afs_lifecycle,
+                },
+        } => Some(scenarios::files::run(size, *include_afs_lifecycle, false)),
+        Task::TestUi {
+            client: GraphicalClient::Browser,
+            suite,
+            ..
+        } if suite == "search-files" => Some(scenarios::files::run("1MiB", true, true)),
+        Task::TestUi {
+            client,
+            suite,
+            settings,
+            environment,
+            case,
+            report,
+        } if matches!(suite.as_str(), "core" | "desktop") => Some(ui::run(
+            match client {
+                GraphicalClient::Browser => "browser",
+                GraphicalClient::Desktop => "desktop",
+            },
+            suite,
+            settings.as_deref(),
+            environment.as_deref(),
+            case.as_deref(),
+            report.as_deref(),
+        )),
+        Task::GovernanceWorker { settings } => Some(scenarios::governance::worker(settings)),
+        Task::Catalog { command } => Some(catalog::run(command)),
+        Task::Load(options) => Some(load::run(options)),
+        Task::AcceptanceReport(options) => Some(acceptance::run(options)),
         Task::Architecture {
             command: ArchitectureCommand::Check { root },
         } => Some(workspace_root(root.as_deref()).and_then(|root| architecture::check(&root))),

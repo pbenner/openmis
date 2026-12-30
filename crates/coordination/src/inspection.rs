@@ -30,13 +30,22 @@ impl OperationQuery {
     }
 }
 impl ControlStore {
+    /// Immutable dispatch identity, scoped before selecting a larger receipt budget.
+    pub async fn public_operation_kind(
+        &self,
+        scope: &OperationScope,
+        id: &str,
+    ) -> Result<Option<String>, OperationError> {
+        sqlx::query_scalar("SELECT operation_id FROM openmis_control.operation WHERE id=$1 AND (principal=$2 OR $3)").bind(id).bind(&scope.principal).bind(scope.administrator).fetch_optional(&self.pool).await.map_err(|_|OperationError::Unavailable)
+    }
+
     pub async fn inspect_operation(
         &self,
         scope: &OperationScope,
         id: &str,
         max_bytes: u32,
     ) -> Result<Option<OperationRecord>, OperationError> {
-        if !(1..=67_108_864).contains(&max_bytes) {
+        if !(1..=201_326_592).contains(&max_bytes) {
             return Err(OperationError::Invalid);
         }
         let mut tx = self

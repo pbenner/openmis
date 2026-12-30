@@ -1,10 +1,17 @@
 //! Adapters for the pinned 7.0.0 native catalog. Unsupported inputs are explicit errors.
 pub mod access;
+pub mod access_mutations;
+pub mod access_records;
+pub mod afs;
+pub mod bam_behaviors;
 pub mod behaviors;
 pub mod datasets;
 pub mod definitions;
 pub mod history;
 pub mod lifecycle;
+pub mod model_inspection;
+pub mod model_mutations;
+pub mod model_projection;
 pub mod mutations;
 pub mod organization;
 mod properties;

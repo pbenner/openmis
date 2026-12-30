@@ -3,7 +3,68 @@ name: openmis-reference
 # T010 pins verified Java 21 / PostgreSQL 18.7 images in reference.env.example.
 # T011 supplies the pinned release installation, launcher and native settings.
 # Required substitutions keep an unprepared profile from claiming a runnable fixture.
+x-openmis-reader: &openmis-reader
+  # The verified native runtime also supplies the fixture binary's glibc runtime.
+  image: ${OPENMIS_AS_IMAGE:?Set the verified AS image digest}
+  read_only: true
+  user: "${OPENMIS_RUNTIME_UID:-65534}:${OPENMIS_RUNTIME_GID:-65534}"
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  restart: "no"
+  init: true
+  stop_grace_period: 45s
+  entrypoint: [/bin/sh, /opt/openmis/start.sh]
+  command: [serve, --config, /run/openmis/config/openmis.toml, --set, "http.bind=0.0.0.0:8080"]
+  env_file:
+    - path: ./local/openmis/api.env
+      required: false
+  volumes:
+    - type: bind
+      source: ./local/openmis/openmis-server
+      target: /opt/openmis/server
+      read_only: true
+      bind: {create_host_path: false}
+    - type: bind
+      source: ./openmis-container.sh
+      target: /opt/openmis/start.sh
+      read_only: true
+      bind: {create_host_path: false}
+    - type: bind
+      source: ./local/openmis/api
+      target: /run/openmis/config
+      read_only: true
+      bind: {create_host_path: false}
+    - type: volume
+      source: legacy-content
+      target: /run/openmis/native-content
+      read_only: true
+  tmpfs:
+    - /run/openmis/work:uid=${OPENMIS_RUNTIME_UID:-65534},gid=${OPENMIS_RUNTIME_GID:-65534},mode=0700,size=268435456
+    - /tmp:uid=${OPENMIS_RUNTIME_UID:-65534},gid=${OPENMIS_RUNTIME_GID:-65534},mode=0700,size=67108864
+  networks: [reference]
+
 services:
+  openmis-api:
+    <<: *openmis-reader
+    profiles: [openmis-readonly]
+    ports: ["127.0.0.1:${OPENMIS_HTTP_PORT:-58080}:8080"]
+
+  openmis-api-four:
+    <<: *openmis-reader
+    profiles: [openmis-readonly-four]
+    deploy:
+      replicas: 4
+    # Each replica receives a distinct loopback port; discover it with compose port.
+    ports: ["127.0.0.1::8080"]
+
+  openmis-projection:
+    <<: *openmis-reader
+    profiles: [openmis-readonly, openmis-readonly-four]
+    command: [worker, --config, /run/openmis/config/openmis.toml]
+    env_file:
+      - path: ./local/openmis/worker.env
+        required: false
+
   legacy-db:
     image: ${OPENMIS_LEGACY_POSTGRES_IMAGE:?Set the verified PostgreSQL image digest}
     profiles: [openbis-7.0.0]

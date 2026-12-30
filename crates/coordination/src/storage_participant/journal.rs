@@ -32,10 +32,13 @@ fn exact(
     }
 }
 fn check_before(roots: &Roots, manifest: &Manifest) -> Result<(), StorageError> {
+    if let Some(ordered) = &manifest.ordered {
+        return super::ordered::verify(&roots.native, &ordered.before, false);
+    }
     for change in &manifest.changes {
         match change {
             Change::Put { path, before, .. } => exact(&roots.native, path, before.as_ref())?,
-            Change::Remove { path, before } => exact(&roots.native, path, Some(before))?,
+            Change::Remove { path, before, .. } => exact(&roots.native, path, Some(before))?,
             Change::Move {
                 source,
                 target,
@@ -67,6 +70,9 @@ pub(super) fn recoverable_abort(
         return Err(StorageError::IntegrityIncident);
     }
     check_before(roots, manifest)?;
+    if let Some(ordered) = &manifest.ordered {
+        super::ordered::verify(&roots.native, &ordered.before, true)?;
+    }
     let backup = if roots
         .staging
         .version(&ticket.transaction_id, false, u64::MAX)?
@@ -77,6 +83,13 @@ pub(super) fn recoverable_abort(
         None
     };
     for (index, change) in manifest.changes.iter().enumerate() {
+        if manifest.ordered.is_some()
+            && directory
+                .read_json(&format!("step-{index}.json"))?
+                .is_some()
+        {
+            return Err(StorageError::IntegrityIncident);
+        }
         if let Some(backup) = &backup {
             exact(backup, &format!("before-{index}"), None)?;
         }
@@ -87,7 +100,9 @@ pub(super) fn recoverable_abort(
                 artifact,
                 after,
             } => {
-                if let Some(before) = before {
+                if manifest.ordered.is_none()
+                    && let Some(before) = before
+                {
                     roots.native.require(path, before, true, u64::MAX)?;
                 }
                 if let Some(staged) = roots.staging.version(&artifact.id, false, u64::MAX)?
@@ -98,10 +113,14 @@ pub(super) fn recoverable_abort(
                 }
             }
             Change::Move { source, before, .. } => {
-                roots.native.require(source, before, true, u64::MAX)?
+                if manifest.ordered.is_none() {
+                    roots.native.require(source, before, true, u64::MAX)?;
+                }
             }
-            Change::Remove { path, before } => {
-                roots.native.require(path, before, true, u64::MAX)?
+            Change::Remove { path, before, .. } => {
+                if manifest.ordered.is_none() {
+                    roots.native.require(path, before, true, u64::MAX)?;
+                }
             }
         }
     }
@@ -123,6 +142,7 @@ pub(super) fn prepare(
         return Err(StorageError::Conflict);
     }
     check_before(roots, manifest)?;
+    super::ordered::verify(&roots.staging, &manifest.staged_trees, false)?;
     for change in &manifest.changes {
         if let Change::Put {
             artifact, after, ..
@@ -208,12 +228,19 @@ fn commit_change(
                 _ => return Err(StorageError::IntegrityIncident),
             }
         }
-        Change::Remove { path, before } => {
+        Change::Remove {
+            path,
+            before,
+            empty_only,
+        } => {
             match (
                 roots.native.version(path, false, u64::MAX)?,
                 backup.version(&saved, false, u64::MAX)?,
             ) {
                 (Some(actual), None) if actual.same_metadata(before) => {
+                    if *empty_only {
+                        super::ordered::empty_directory(&roots.native, path)?;
+                    }
                     guard()?;
                     roots.native.move_to(path, backup, &saved)?;
                     observe(observer, StoragePoint::BeforeImageMoved)?;
@@ -230,6 +257,37 @@ fn verify_commit(
     backup: &Directory,
     manifest: &Manifest,
 ) -> Result<(), StorageError> {
+    if let Some(ordered) = &manifest.ordered {
+        super::ordered::verify(&roots.native, &ordered.after, true)?;
+        // Intermediate paths may now hold a later step's object. Final-tree
+        // verification replaces per-step path checks; retained artifacts remain
+        // independently verified against their recorded before-images.
+        for (index, change) in manifest.changes.iter().enumerate() {
+            let saved = format!("before-{index}");
+            match change {
+                Change::Put {
+                    before, artifact, ..
+                } => {
+                    exact(&roots.staging, &artifact.id, None)?;
+                    if let Some(before) = before {
+                        backup.require(&saved, before, true, u64::MAX)?;
+                    } else {
+                        exact(backup, &saved, None)?;
+                    }
+                }
+                Change::Remove {
+                    before, empty_only, ..
+                } => {
+                    backup.require(&saved, before, true, u64::MAX)?;
+                    if *empty_only {
+                        super::ordered::empty_directory(backup, &saved)?;
+                    }
+                }
+                Change::Move { .. } => exact(backup, &saved, None)?,
+            }
+        }
+        return Ok(());
+    }
     for (index, change) in manifest.changes.iter().enumerate() {
         let saved = format!("before-{index}");
         match change {
@@ -253,13 +311,38 @@ fn verify_commit(
                 exact(&roots.native, source, None)?;
                 roots.native.require(target, before, true, u64::MAX)?;
             }
-            Change::Remove { path, before } => {
+            Change::Remove { path, before, .. } => {
                 exact(&roots.native, path, None)?;
                 backup.require(&saved, before, true, u64::MAX)?;
             }
         }
     }
     Ok(())
+}
+/// Verify an unpublished resolved outcome without replaying filesystem changes.
+/// A durable resolved marker alone cannot certify bytes after a worker restart.
+pub(super) fn verify_resolved(
+    roots: &Roots,
+    ticket: &ParticipantRecord,
+    manifest: &Manifest,
+    outcome: Outcome,
+) -> Result<(), StorageError> {
+    let directory = roots.state.read_directory(&ticket.transaction_id)?;
+    let _paths = roots.leases(&manifest.claims())?;
+    let decision = json!({"operation":ticket.operation_id,"outcome":outcome.as_str()});
+    if directory.read_json("manifest.json")?.as_ref() != Some(&envelope(ticket, manifest))
+        || directory.read_json("decision.json")?.as_ref() != Some(&decision)
+        || directory.read_json("resolved.json")?.as_ref() != Some(&decision)
+    {
+        return Err(StorageError::IntegrityIncident);
+    }
+    match outcome {
+        Outcome::Commit => {
+            let backup = roots.staging.read_directory(&ticket.transaction_id)?;
+            verify_commit(roots, &backup, manifest)
+        }
+        Outcome::Abort => check_before(roots, manifest),
+    }
 }
 pub(super) fn resolve(
     roots: &Roots,
@@ -289,8 +372,39 @@ pub(super) fn resolve(
     let backup = roots.staging.directory(&ticket.transaction_id, true)?;
     match outcome {
         Outcome::Commit => {
+            if let Some(ordered) = &manifest.ordered {
+                super::ordered::verify_ancestors(&roots.native, &ordered.before)?;
+                // Progress is a contiguous durable prefix. Reject a gap or
+                // foreign marker before applying any additional filesystem step.
+                let mut missing = false;
+                for index in 0..manifest.changes.len() {
+                    match directory.read_json(&format!("step-{index}.json"))? {
+                        None => missing = true,
+                        Some(value)
+                            if !missing
+                                && value
+                                    == json!({"operation":ticket.operation_id,"step":index}) => {}
+                        Some(_) => return Err(StorageError::IntegrityIncident),
+                    }
+                }
+            }
             for (index, change) in manifest.changes.iter().enumerate() {
+                let progress = format!("step-{index}.json");
+                let expected = json!({"operation":ticket.operation_id,"step":index});
+                if manifest.ordered.is_some()
+                    && let Some(recorded) = directory.read_json(&progress)?
+                {
+                    if recorded != expected {
+                        return Err(StorageError::IntegrityIncident);
+                    }
+                    continue;
+                }
                 commit_change(roots, &backup, index, change, observer, &guard)?;
+                if manifest.ordered.is_some() {
+                    guard()?;
+                    directory.immutable_json(&progress, &expected)?;
+                    observe(observer, StoragePoint::StepRecorded)?;
+                }
             }
             verify_commit(roots, &backup, manifest)?;
         }
@@ -300,14 +414,29 @@ pub(super) fn resolve(
             // durably bound to this intent can be removed, never native contents.
             let mut ids = BTreeSet::new();
             for (index, change) in manifest.changes.iter().enumerate() {
+                if manifest.ordered.is_some()
+                    && directory
+                        .read_json(&format!("step-{index}.json"))?
+                        .is_some()
+                {
+                    return Err(StorageError::IntegrityIncident);
+                }
                 exact(&backup, &format!("before-{index}"), None)?;
                 if let Change::Put { artifact, .. } = change {
                     if !ids.insert(&artifact.id) {
                         return Err(StorageError::IntegrityIncident);
                     }
                     guard()?;
-                    roots.staging.remove(&artifact.id, &artifact.version)?;
-                    observe(observer, StoragePoint::ArtifactRemoved)?;
+                    if let Some(tree) = manifest
+                        .staged_trees
+                        .iter()
+                        .find(|tree| tree.root() == artifact.id)
+                    {
+                        super::staged_tree::discard(roots, tree, observer, &guard)?;
+                    } else {
+                        roots.staging.remove(&artifact.id, &artifact.version)?;
+                        observe(observer, StoragePoint::ArtifactRemoved)?;
+                    }
                 }
             }
             guard()?;

@@ -156,12 +156,41 @@ impl ControlStore {
         let manifest:Value=sqlx::query_scalar("SELECT manifest FROM openmis_control.storage_intent WHERE operation_id=$1 AND resource=$2").bind(&ticket.operation_id).bind(&ticket.resource).fetch_one(&self.pool).await.map_err(|_|StorageError::Unavailable)?;
         let manifest: Manifest =
             serde_json::from_value(manifest).map_err(|_| StorageError::IntegrityIncident)?;
-        if manifest.format != "openmis.storage-intent/1"
+        if !manifest.valid_format()
             || serde_json::to_value(&manifest.binding).ok() != ticket.storage_identity
         {
             return Err(StorageError::IntegrityIncident);
         }
         Ok(manifest)
+    }
+    pub(crate) async fn pending_storage_projection(
+        &self,
+        ticket: &ParticipantRecord,
+    ) -> Result<Manifest, StorageError> {
+        let mut connection = self
+            .pool
+            .acquire()
+            .await
+            .map_err(|_| StorageError::Unavailable)?;
+        let op = operation::load(&mut connection, &ticket.operation_id)
+            .await?
+            .ok_or(StorageError::Conflict)?;
+        let actual =
+            participant::record(&mut connection, &ticket.operation_id, &ticket.resource).await?;
+        if op.owner_epoch != ticket.generation_epoch
+            || actual.generation_epoch != ticket.generation_epoch
+            || actual.storage_identity != ticket.storage_identity
+            || actual.kind != "storage"
+            || op.decision.is_some()
+            || !matches!(
+                op.state,
+                OperationState::Accepted | OperationState::Preparing | OperationState::Prepared
+            )
+        {
+            return Err(StorageError::Conflict);
+        }
+        drop(connection);
+        self.storage_intent(&actual).await
     }
     pub(crate) async fn start_storage_preparation(
         &self,

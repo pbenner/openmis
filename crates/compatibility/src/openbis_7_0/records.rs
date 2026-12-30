@@ -1,6 +1,8 @@
 //! Canonical, authorized native reads. Every public read requires an injected
 //! publication boundary, including a final check before any record is returned.
 //! SQL/row readers remain private implementation inputs, not transport handlers.
+mod associated;
+pub mod index;
 pub(crate) mod query;
 mod redaction;
 mod types;

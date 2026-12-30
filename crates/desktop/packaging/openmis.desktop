@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=OpenMIS
+Comment=Research records, processes and files
+Exec=openmis
+TryExec=openmis
+Icon={{icon}}
+StartupWMClass=openmis-desktop
+Terminal=false
+Type=Application
+Categories=Science;

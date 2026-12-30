@@ -1,0 +1,51 @@
+{
+  "format": "openmis.usability-observation/1",
+  "state": "unrun",
+  "evaluation_id": null,
+  "participant_code": null,
+  "role": null,
+  "new_to_openmis": null,
+  "consent_recorded_separately": null,
+  "build_manifest_sha256": null,
+  "seed_manifest_sha256": null,
+  "introduction_seconds": null,
+  "researcher_create_and_link": {
+    "started_monotonic_ns": null,
+    "finished_monotonic_ns": null,
+    "elapsed_seconds": null,
+    "facilitator_assistance": null,
+    "valid_record_verified": null,
+    "correct_relation_verified": null,
+    "terminal_receipt_ids": [],
+    "record_id": null,
+    "relation_id": null,
+    "state": "unrun"
+  },
+  "researcher_find_and_open": {
+    "started_monotonic_ns": null,
+    "finished_monotonic_ns": null,
+    "elapsed_seconds": null,
+    "facilitator_assistance": null,
+    "record_id": null,
+    "dataset_id": null,
+    "correct_dataset_visibly_open": null,
+    "state": "unrun"
+  },
+  "ease_rating_1_to_5": null,
+  "steward": {
+    "publication_elapsed_seconds": null,
+    "code_written": null,
+    "process_revision": null,
+    "workflow_and_bam_bindings_verified": null,
+    "proposal_elapsed_seconds": null,
+    "proposal_revision": null,
+    "review_package_sha256": null,
+    "active_model_before_sha256": null,
+    "active_model_after_sha256": null,
+    "state": "unrun"
+  },
+  "interruptions": [],
+  "redacted_observer_notes": [],
+  "observer_verified": null,
+  "independent_scoring_reviewed": null
+}

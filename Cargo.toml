@@ -11,7 +11,7 @@ publish = false
 
 [workspace.dependencies]
 openmis-domain = { path = "crates/domain" }
-openmis-contracts = { path = "crates/contracts" }
+openmis-contracts = { path = "crates/contracts", version = "=0.1.0" }
 openmis-compatibility = { path = "crates/compatibility" }
 openmis-coordination = { path = "crates/coordination" }
 axum = "=0.8.9"

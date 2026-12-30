@@ -1,0 +1,1908 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openmis:model-bundle:1",
+  "title": "OpenMIS Declarative Metadata Model Bundle v1",
+  "description": "Versioned transport for metadata model definitions, including pinned BAM v0 semantics. Reject unknown required source semantics during preparation; never silently drop them into rawMetadata. Every requiredCapabilities entry, dependency, and behavior reference must resolve against a server-side verified registry before application. Native namespace identity, code uniqueness, source inventory completeness, cross-reference resolution, inheritance cycles and effective assignments require semantic validation. Compare source, exported and normalized inventories including inherited members; source constructor counts need not equal expanded assignment counts. A syntactically valid bundle does not establish openBIS compatibility, provenance authenticity, successful model installation or rule-equivalence evidence. Keep canonical codes unchanged; namespaces do not permit prefixing or renaming native openBIS codes. All data-type, internal-property, uniqueness, model-rule and storage constraints must be checked against the exact supported openBIS profile. No field in this schema contains executable source; behavior references identify preverified capabilities and must never be evaluated as code. This bundle supplies reusable metadata definitions. The workflow and node-level bindings are described by ProcessDefinition; their composition is the research data model.",
+  "$comment": "Phase 1 design contract. The included example is synthetic and is not a BAM compatibility claim. Validation must enable JSON Schema format checking.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "openmis.model/1"
+    },
+    "package": {
+      "$ref": "#/$defs/Package"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "requiredCapabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Capability"
+      },
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Dependency"
+      }
+    },
+    "inventory": {
+      "$ref": "#/$defs/Inventory"
+    },
+    "definitions": {
+      "type": "object",
+      "properties": {
+        "entityTypes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntityType"
+          }
+        },
+        "propertyDefinitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PropertyDefinition"
+          }
+        },
+        "propertyAssignments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PropertyAssignment"
+          }
+        },
+        "vocabularies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Vocabulary"
+          }
+        },
+        "vocabularyTerms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VocabularyTerm"
+          }
+        },
+        "behaviorReferences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BehaviorReference"
+          }
+        }
+      },
+      "required": [
+        "entityTypes",
+        "propertyDefinitions",
+        "propertyAssignments",
+        "vocabularies",
+        "vocabularyTerms",
+        "behaviorReferences"
+      ],
+      "additionalProperties": false
+    },
+    "rawMetadata": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RawMetadata"
+      }
+    }
+  },
+  "required": [
+    "format",
+    "package",
+    "provenance",
+    "requiredCapabilities",
+    "dependencies",
+    "inventory",
+    "definitions",
+    "rawMetadata"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\s\\u0000-\\u001f\\u007f]+$"
+    },
+    "Namespace": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$",
+      "description": "Native identity domain, e.g. openbis. This is not a license to rename stored codes or isolate conflicting definitions that occupy one native namespace."
+    },
+    "Code": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$",
+      "description": "Exact source/native code, including leading $ and dotted codes. Per-kind length, character and case rules are checked against the target profile; never normalize silently."
+    },
+    "RelativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[^\\u0000-\\u001f\\u007f]+$",
+      "description": "Relative POSIX source path; absolute paths, backslashes and parent traversal are forbidden."
+    },
+    "Capability": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "pattern": "^[a-z][a-z0-9.-]*(?:/[a-zA-Z0-9._-]+)+$",
+      "description": "Versioned semantic capability, e.g. openmis.model/base/1. Listing a capability requests support; it does not assert server support."
+    },
+    "Commit": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+      "description": "Immutable Git object ID; resolve against sourceUri and independently verify the declared release."
+    },
+    "Digest": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "LocalizedText": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "string"
+        },
+        "translations": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "default",
+        "translations"
+      ],
+      "additionalProperties": false
+    },
+    "LocalizedLabel": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "string",
+          "minLength": 1
+        },
+        "translations": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "default",
+        "translations"
+      ],
+      "additionalProperties": false
+    },
+    "SourceLocation": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/RelativePath"
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "symbol",
+        "line"
+      ],
+      "additionalProperties": false
+    },
+    "DefinitionRef": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "$ref": "#/$defs/Namespace"
+        },
+        "code": {
+          "$ref": "#/$defs/Code"
+        }
+      },
+      "required": [
+        "namespace",
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "EntityTypeRef": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "$ref": "#/$defs/Namespace"
+        },
+        "code": {
+          "$ref": "#/$defs/Code"
+        },
+        "kind": {
+          "enum": [
+            "object",
+            "collection",
+            "dataset"
+          ]
+        }
+      },
+      "required": [
+        "namespace",
+        "code",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "JsonValue": {
+      "anyOf": [
+        {
+          "type": [
+            "null",
+            "boolean",
+            "number",
+            "string"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          }
+        }
+      ]
+    },
+    "RawMetadata": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "$ref": "#/$defs/Namespace"
+        },
+        "key": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "value": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "required": {
+          "const": false
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceLocation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "namespace",
+        "key",
+        "value",
+        "required",
+        "source"
+      ],
+      "additionalProperties": false,
+      "description": "Optional source annotations only. Unknown fields needed for correctness must fail preparation, or map to explicit typed fields and registered required capabilities; required=true is structurally rejected."
+    },
+    "Package": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "version",
+        "generation",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "Provenance": {
+      "type": "object",
+      "properties": {
+        "sourceUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "Declared source URI, including a repository URI or local/declarative artifact identity. This field is provenance only and does not authorize automatic network/file access."
+        },
+        "sourceRelease": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceCommit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Commit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "catalogPath": {
+          "$ref": "#/$defs/RelativePath"
+        },
+        "preparedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "adapter": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "licenses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "expression": {
+                "type": "string",
+                "minLength": 1
+              },
+              "notice": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "expression",
+              "notice"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "sourceArchiveDigest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "sourceUri",
+        "sourceRelease",
+        "sourceCommit",
+        "catalogPath",
+        "preparedAt",
+        "adapter",
+        "licenses",
+        "sourceArchiveDigest"
+      ],
+      "additionalProperties": false,
+      "description": "Records immutable origin and preparation, not a proof of trust. At least an exact Git object ID or an independently verified source archive digest is required; local declarative models need not originate in Git. For the initial BAM fixture, require sourceCommit 97ed0e97f6d0a257fd1654fbe2f6bc1244e44b14, sourceRelease v0.20.0, catalog bam_masterdata/datamodel/v0 and independent source/runtime inventory.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sourceCommit": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "sourceCommit"
+            ]
+          },
+          "then": {
+            "properties": {
+              "sourceArchiveDigest": {
+                "$ref": "#/$defs/Digest"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Dependency": {
+      "type": "object",
+      "properties": {
+        "packageId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceCommit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Commit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bundleDigest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "packageId",
+        "version",
+        "generation",
+        "sourceCommit",
+        "bundleDigest"
+      ],
+      "additionalProperties": false,
+      "description": "Exact dependencies only, identified by Git object ID or immutable bundle digest. Semantic validation resolves packages, prevents cycles and compares canonical content; floating latest/version ranges are not accepted.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sourceCommit": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "sourceCommit"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bundleDigest": {
+                "$ref": "#/$defs/Digest"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SourceCounts": {
+      "type": "object",
+      "properties": {
+        "objectDefinitions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "collectionDefinitions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "datasetDefinitions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vocabularyDefinitions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "declaredPropertyAssignments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vocabularyTerms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "objectDefinitions",
+        "collectionDefinitions",
+        "datasetDefinitions",
+        "vocabularyDefinitions",
+        "declaredPropertyAssignments",
+        "vocabularyTerms"
+      ],
+      "additionalProperties": false
+    },
+    "NormalizedCounts": {
+      "type": "object",
+      "properties": {
+        "entityTypes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "propertyDefinitions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "propertyAssignments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vocabularies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vocabularyTerms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "behaviorReferences": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "entityTypes",
+        "propertyDefinitions",
+        "propertyAssignments",
+        "vocabularies",
+        "vocabularyTerms",
+        "behaviorReferences"
+      ],
+      "additionalProperties": false
+    },
+    "InventoryMapping": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "sourceKind": {
+          "enum": [
+            "entity_type",
+            "property_assignment",
+            "vocabulary",
+            "vocabulary_term",
+            "behavior_reference"
+          ]
+        },
+        "normalizedPointers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^/definitions/(?:entityTypes|propertyDefinitions|propertyAssignments|vocabularies|vocabularyTerms|behaviorReferences)/[0-9]+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "source",
+        "sourceKind",
+        "normalizedPointers"
+      ],
+      "additionalProperties": false,
+      "description": "Maps an independently inventoried baseline source item or a declarative proposal item to emitted definitions. JSON pointers must resolve. Coverage, deduplication and inherited expansion require semantic validation; proposal mappings are not independent source evidence."
+    },
+    "Inventory": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "independent-source-and-runtime",
+            "independent-declarative-source",
+            "proposed-declarative-source"
+          ]
+        },
+        "sourceCounts": {
+          "$ref": "#/$defs/SourceCounts"
+        },
+        "normalizedCounts": {
+          "$ref": "#/$defs/NormalizedCounts"
+        },
+        "sourceFiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RelativePath"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InventoryMapping"
+          },
+          "minItems": 1
+        },
+        "skippedDefinitions": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "unrecognizedRequiredSemantics": {
+          "type": "array",
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "method",
+        "sourceCounts",
+        "normalizedCounts",
+        "sourceFiles",
+        "mappings",
+        "skippedDefinitions",
+        "unrecognizedRequiredSemantics"
+      ],
+      "additionalProperties": false,
+      "description": "Counts must match the independent source inventory and actual normalized arrays. Empty skip/error lists are mandatory. Pinned BAM requires source-and-runtime inspection because upstream export success can hide skipped classes. Independent declarative models use source-document inventory without inventing Python classes or runtime execution. Proposed declarative source inventories describe inactive edited candidates, not independently verified source evidence. Their preserved provenance identifies the baseline; new definitions map to the exported review artifact. They cannot enter the supplied catalog. Source review and trusted environment inventory verification remain separate requirements for activation."
+    },
+    "NativeConstraint": {
+      "type": "object",
+      "properties": {
+        "nativeValue": {
+          "type": [
+            "string",
+            "boolean",
+            "null"
+          ]
+        },
+        "requiredCapability": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Capability"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "nativeValue",
+        "requiredCapability"
+      ],
+      "additionalProperties": false,
+      "description": "Preserves target-defined uniqueness/internal-assignment values. A non-null native value requires a declared capability whose interpretation is verified for the target; raw strings are never treated as code.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "nativeValue": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "nativeValue"
+            ]
+          },
+          "then": {
+            "properties": {
+              "requiredCapability": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "requiredCapability": {
+                "$ref": "#/$defs/Capability"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Multiplicity": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "single",
+            "multiple"
+          ]
+        },
+        "minItems": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxItems": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uniqueItems": {
+          "type": "boolean"
+        },
+        "itemNullable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "minItems",
+        "maxItems",
+        "uniqueItems",
+        "itemNullable"
+      ],
+      "additionalProperties": false,
+      "description": "Multiplicity of property values, not the shape of one JSON value. A single JSON value may itself be an array. A multiple JSON property is an outer sequence of JSON values. Preserve ordering, duplicates and null distinctions per target; maxItems>=minItems requires semantic checking.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "single"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "minItems": {
+                "type": "null"
+              },
+              "maxItems": {
+                "type": "null"
+              },
+              "uniqueItems": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "multiple"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "minItems": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Units": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceSyntax": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unit notation identifier; pinned BAM uses pint. Independent syntaxes require a registered, verified semantic capability and must not be interpreted by guessing."
+        },
+        "labelIncludesUnits": {
+          "type": "boolean"
+        },
+        "valueConversion": {
+          "const": "none"
+        }
+      },
+      "required": [
+        "symbol",
+        "sourceSyntax",
+        "labelIncludesUnits",
+        "valueConversion"
+      ],
+      "additionalProperties": false,
+      "description": "Retain the source unit expression and values. The trusted adapter validates expressions and label consistency using the declared syntax. Units do not imply value conversion. The pinned BAM v0.20.0 validate_units_datatype validator accepts units only on REAL/INTEGER; enforce that in BAM preparation, not as a universal restriction on independent models. Other combinations require explicit target-capability validation."
+    },
+    "Ancestry": {
+      "type": "object",
+      "properties": {
+        "declaredParents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntityTypeRef"
+          },
+          "uniqueItems": true
+        },
+        "linearization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EntityTypeRef"
+          },
+          "uniqueItems": true
+        },
+        "declaredAssignments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "effectiveAssignments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "declaredParents",
+        "linearization",
+        "declaredAssignments",
+        "effectiveAssignments"
+      ],
+      "additionalProperties": false,
+      "description": "Linearization lists ancestors in the source's effective precedence order, excluding self. Assignment IDs resolve to propertyAssignments. Retain declared parents and expanded effective assignments; detect cycles, ambiguous overrides and incorrect shadowing semantically."
+    },
+    "EntityType": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/EntityTypeRef"
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "previousVersions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "ontologyIris": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "ancestry": {
+          "$ref": "#/$defs/Ancestry"
+        },
+        "generatedCode": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "autoGenerate": {
+                  "type": "boolean"
+                },
+                "prefix": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "behavior": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/DefinitionRef"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "autoGenerate",
+                "prefix",
+                "behavior"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validationBehavior": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DefinitionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "datasetPresentation": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "mainFilePattern": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "mainFilePath": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "mainFilePattern",
+                "mainFilePath"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "rawMetadata": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RawMetadata"
+          }
+        }
+      },
+      "required": [
+        "ref",
+        "description",
+        "previousVersions",
+        "ontologyIris",
+        "ancestry",
+        "generatedCode",
+        "validationBehavior",
+        "datasetPresentation",
+        "source",
+        "rawMetadata"
+      ],
+      "additionalProperties": false,
+      "description": "Previous-version references and ontology identifiers preserve their source representation; resolve known mappings semantically. Dataset main-file information is declarative and never an executable command. Only object, collection and dataset entity types are supported by this openBIS 7.x contract.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ref": {
+                "properties": {
+                  "kind": {
+                    "const": "dataset"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            },
+            "required": [
+              "ref"
+            ]
+          },
+          "else": {
+            "properties": {
+              "datasetPresentation": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ref": {
+                "properties": {
+                  "kind": {
+                    "const": "object"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            },
+            "required": [
+              "ref"
+            ]
+          },
+          "else": {
+            "properties": {
+              "generatedCode": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PropertyDefinition": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/DefinitionRef"
+        },
+        "label": {
+          "$ref": "#/$defs/LocalizedLabel"
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "dataType": {
+          "enum": [
+            "BOOLEAN",
+            "CONTROLLEDVOCABULARY",
+            "DATE",
+            "HYPERLINK",
+            "INTEGER",
+            "MULTILINE_VARCHAR",
+            "OBJECT",
+            "SAMPLE",
+            "REAL",
+            "TIMESTAMP",
+            "VARCHAR",
+            "XML",
+            "JSON"
+          ]
+        },
+        "multiplicity": {
+          "$ref": "#/$defs/Multiplicity"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Units"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vocabulary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DefinitionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "referenceTarget": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EntityTypeRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dynamicBehavior": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DefinitionRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "previousVersions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "ontologyIris": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "widget": {
+          "enum": [
+            "default",
+            "word_processor",
+            "spreadsheet"
+          ]
+        },
+        "nativeMetadata": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RawMetadata"
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "rawMetadata": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RawMetadata"
+          }
+        }
+      },
+      "required": [
+        "ref",
+        "label",
+        "description",
+        "dataType",
+        "multiplicity",
+        "units",
+        "vocabulary",
+        "referenceTarget",
+        "dynamicBehavior",
+        "previousVersions",
+        "ontologyIris",
+        "widget",
+        "nativeMetadata",
+        "source",
+        "rawMetadata"
+      ],
+      "additionalProperties": false,
+      "description": "A global definition may be assigned to multiple types. Preserve actual typed values; exact number encoding is defined by the public API, not by coercing all values to text. Native widget metadata required for behavior must map to widget, rather than optional metadata. This contract targets openBIS 7.x; residual pre-7 Material entities or MATERIAL property types are unsupported preflight findings, not new model capabilities.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "dataType": {
+                "const": "CONTROLLEDVOCABULARY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vocabulary": {
+                "$ref": "#/$defs/DefinitionRef"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "vocabulary": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "dataType": {
+                "enum": [
+                  "OBJECT",
+                  "SAMPLE"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "referenceTarget": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/EntityTypeRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "referenceTarget": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "dataType": {
+                "const": "OBJECT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "referenceTarget": {
+                "$ref": "#/$defs/EntityTypeRef"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "widget": {
+                "const": "word_processor"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "dataType": {
+                "const": "MULTILINE_VARCHAR"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "widget": {
+                "const": "spreadsheet"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "dataType": {
+                "const": "XML"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PropertyAssignment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "ownerType": {
+          "$ref": "#/$defs/EntityTypeRef"
+        },
+        "property": {
+          "$ref": "#/$defs/DefinitionRef"
+        },
+        "origin": {
+          "enum": [
+            "declared",
+            "inherited",
+            "override"
+          ]
+        },
+        "declaredIn": {
+          "$ref": "#/$defs/EntityTypeRef"
+        },
+        "sourceAssignment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "uniqueItems": true
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "visibleInEdit": {
+          "type": "boolean"
+        },
+        "section": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "ordinal": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uniqueness": {
+          "$ref": "#/$defs/NativeConstraint"
+        },
+        "internalAssignment": {
+          "$ref": "#/$defs/NativeConstraint"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "rawMetadata": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RawMetadata"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "ownerType",
+        "property",
+        "origin",
+        "declaredIn",
+        "sourceAssignment",
+        "overrides",
+        "required",
+        "visibleInEdit",
+        "section",
+        "ordinal",
+        "uniqueness",
+        "internalAssignment",
+        "source",
+        "rawMetadata"
+      ],
+      "additionalProperties": false,
+      "description": "An effective assignment retains declaration provenance and inherited/override links. Its multiplicity is the referenced global property's multiplicity; duplicate per-assignment cardinality must not diverge. Required-value/empty-array semantics come from the target profile. IDs and owner/property pairs must be unique as required by that profile.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "declared"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sourceAssignment": {
+                "type": "null"
+              },
+              "overrides": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "enum": [
+                  "inherited",
+                  "override"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sourceAssignment": {
+                "$ref": "#/$defs/Identifier"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "inherited"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "overrides": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "override"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "overrides": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Vocabulary": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/DefinitionRef"
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "urlTemplate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "previousVersions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "ontologyIris": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "source": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "rawMetadata": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RawMetadata"
+          }
+        }
+      },
+      "required": [
+        "ref",
+        "description",
+        "urlTemplate",
+        "previousVersions",
+        "ontologyIris",
+        "source",
+        "rawMetadata"
+      ],
+      "additionalProperties": false,
+      "description": "URL templates are inert display metadata. Validate placeholders and target conventions before use; they must never be executed or automatically fetched by installation."
+    },
+    "VocabularyTerm": {
+      "type": "object",
+      "properties": {
+        "vocabulary": {
+          "$ref": "#/$defs/DefinitionRef"
+        },
+        "code": {
+          "$ref": "#/$defs/Code"
+        },
+        "label": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "Preserve empty source term labels; presentation may separately fall back to the term code."
+        },
+        "description": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "official": {
+          "type": "boolean"
+        },
+        "ordinal": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "previousVersions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "ontologyIris": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "source": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "rawMetadata": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RawMetadata"
+          }
+        }
+      },
+      "required": [
+        "vocabulary",
+        "code",
+        "label",
+        "description",
+        "official",
+        "ordinal",
+        "previousVersions",
+        "ontologyIris",
+        "source",
+        "rawMetadata"
+      ],
+      "additionalProperties": false,
+      "description": "Uniqueness is scoped to the referenced native vocabulary. Source-specific code length limits and in-use term deletion checks are semantic target checks."
+    },
+    "BehaviorReference": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/DefinitionRef"
+        },
+        "kind": {
+          "enum": [
+            "entity_validation",
+            "property_dynamic",
+            "code_generation"
+          ]
+        },
+        "sourceReference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceCodeDigest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requiredCapability": {
+          "$ref": "#/$defs/Capability"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "rawMetadata": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RawMetadata"
+          }
+        }
+      },
+      "required": [
+        "ref",
+        "kind",
+        "sourceReference",
+        "sourceCodeDigest",
+        "requiredCapability",
+        "source",
+        "rawMetadata"
+      ],
+      "additionalProperties": false,
+      "description": "Reference only; never executable code. A server-owned capability registry must identify an independently verified equivalent rule on both applications. For BAM DEFAULT_EXPERIMENT.date_range_validation, do not infer a body from the name or silently omit it. Capability and evidence resolution are mandatory semantic gates."
+    }
+  },
+  "examples": [
+    {
+      "format": "openmis.model/1",
+      "package": {
+        "id": "org.openmis.examples.minimal",
+        "name": "Synthetic example model",
+        "version": "1.0.0",
+        "generation": "example",
+        "description": {
+          "default": "Structural example only; not a compatibility claim.",
+          "translations": {}
+        }
+      },
+      "provenance": {
+        "sourceUri": "https://example.org/models/minimal",
+        "sourceRelease": "example-1.0.0",
+        "sourceCommit": "0000000000000000000000000000000000000000",
+        "catalogPath": "models",
+        "preparedAt": "2026-12-27T12:00:00Z",
+        "adapter": {
+          "name": "example-preparer",
+          "version": "1.0.0"
+        },
+        "licenses": [
+          {
+            "expression": "CC0-1.0",
+            "notice": "Synthetic example"
+          }
+        ],
+        "sourceArchiveDigest": null
+      },
+      "requiredCapabilities": [
+        "openmis.model/base/1"
+      ],
+      "dependencies": [],
+      "inventory": {
+        "method": "independent-source-and-runtime",
+        "sourceCounts": {
+          "objectDefinitions": 1,
+          "collectionDefinitions": 0,
+          "datasetDefinitions": 0,
+          "vocabularyDefinitions": 0,
+          "declaredPropertyAssignments": 1,
+          "vocabularyTerms": 0
+        },
+        "normalizedCounts": {
+          "entityTypes": 1,
+          "propertyDefinitions": 1,
+          "propertyAssignments": 1,
+          "vocabularies": 0,
+          "vocabularyTerms": 0,
+          "behaviorReferences": 0
+        },
+        "sourceFiles": [
+          "models/minimal.py"
+        ],
+        "mappings": [
+          {
+            "source": {
+              "path": "models/minimal.py",
+              "symbol": "Specimen",
+              "line": 1
+            },
+            "sourceKind": "entity_type",
+            "normalizedPointers": [
+              "/definitions/entityTypes/0"
+            ]
+          },
+          {
+            "source": {
+              "path": "models/minimal.py",
+              "symbol": "Specimen.name",
+              "line": 6
+            },
+            "sourceKind": "property_assignment",
+            "normalizedPointers": [
+              "/definitions/propertyDefinitions/0",
+              "/definitions/propertyAssignments/0"
+            ]
+          }
+        ],
+        "skippedDefinitions": [],
+        "unrecognizedRequiredSemantics": []
+      },
+      "definitions": {
+        "entityTypes": [
+          {
+            "ref": {
+              "namespace": "openbis",
+              "kind": "object",
+              "code": "EXAMPLE_SPECIMEN"
+            },
+            "description": {
+              "default": "Example specimen",
+              "translations": {}
+            },
+            "previousVersions": [],
+            "ontologyIris": [],
+            "ancestry": {
+              "declaredParents": [],
+              "linearization": [],
+              "declaredAssignments": [
+                "EXAMPLE_SPECIMEN/EXAMPLE_NAME"
+              ],
+              "effectiveAssignments": [
+                "EXAMPLE_SPECIMEN/EXAMPLE_NAME"
+              ]
+            },
+            "generatedCode": {
+              "autoGenerate": false,
+              "prefix": null,
+              "behavior": null
+            },
+            "validationBehavior": null,
+            "datasetPresentation": null,
+            "source": {
+              "path": "models/minimal.py",
+              "symbol": "Specimen",
+              "line": 1
+            },
+            "rawMetadata": []
+          }
+        ],
+        "propertyDefinitions": [
+          {
+            "ref": {
+              "namespace": "openbis",
+              "code": "EXAMPLE_NAME"
+            },
+            "label": {
+              "default": "Name",
+              "translations": {}
+            },
+            "description": {
+              "default": "Human-readable specimen name",
+              "translations": {}
+            },
+            "dataType": "VARCHAR",
+            "multiplicity": {
+              "mode": "single",
+              "minItems": null,
+              "maxItems": null,
+              "uniqueItems": false,
+              "itemNullable": false
+            },
+            "units": null,
+            "vocabulary": null,
+            "referenceTarget": null,
+            "dynamicBehavior": null,
+            "previousVersions": [],
+            "ontologyIris": [],
+            "widget": "default",
+            "nativeMetadata": [],
+            "source": {
+              "path": "models/minimal.py",
+              "symbol": "Specimen.name",
+              "line": 6
+            },
+            "rawMetadata": []
+          }
+        ],
+        "propertyAssignments": [
+          {
+            "id": "EXAMPLE_SPECIMEN/EXAMPLE_NAME",
+            "ownerType": {
+              "namespace": "openbis",
+              "kind": "object",
+              "code": "EXAMPLE_SPECIMEN"
+            },
+            "property": {
+              "namespace": "openbis",
+              "code": "EXAMPLE_NAME"
+            },
+            "origin": "declared",
+            "declaredIn": {
+              "namespace": "openbis",
+              "kind": "object",
+              "code": "EXAMPLE_SPECIMEN"
+            },
+            "sourceAssignment": null,
+            "overrides": [],
+            "required": true,
+            "visibleInEdit": true,
+            "section": {
+              "default": "General",
+              "translations": {}
+            },
+            "ordinal": 0,
+            "uniqueness": {
+              "nativeValue": null,
+              "requiredCapability": null
+            },
+            "internalAssignment": {
+              "nativeValue": null,
+              "requiredCapability": null
+            },
+            "source": {
+              "path": "models/minimal.py",
+              "symbol": "Specimen.name",
+              "line": 6
+            },
+            "rawMetadata": []
+          }
+        ],
+        "vocabularies": [],
+        "vocabularyTerms": [],
+        "behaviorReferences": []
+      },
+      "rawMetadata": []
+    }
+  ]
+}

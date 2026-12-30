@@ -43,6 +43,29 @@ pub struct PlannedRelation {
     scopes: Vec<String>,
     plan: Plan,
 }
+struct RevisionCheck<'a, B> {
+    reader: &'a RelationReader<B>,
+    id: &'a str,
+    expected: &'a str,
+}
+impl<B: ReadBarrier> RevisionCheck<'_, B> {
+    async fn check(
+        self,
+        c: &mut PgConnection,
+        actor: &str,
+        edge: &RelationInput,
+    ) -> Result<(), MutationError> {
+        let current = self
+            .reader
+            .transaction_relation(c, actor, self.id)
+            .await
+            .map_err(read_error)?;
+        if current.edge != *edge || current.revision != self.expected {
+            return Err(MutationError::Precondition);
+        }
+        Ok(())
+    }
+}
 impl<B: ReadBarrier + Clone> RelationWriter<B> {
     pub fn new(
         pool: PgPool,
@@ -70,7 +93,7 @@ impl<B: ReadBarrier> RelationWriter<B> {
     ) -> Result<PlannedRelation, MutationError> {
         transaction::lock_access(c, false).await?;
         locking::definitions(c).await?;
-        let (_, now) = transaction::context(c, &self.access, actor).await?;
+        transaction::context(c, &self.access, actor).await?;
         let (edge, removed) = match command {
             RelationCommand::Create(edge) => {
                 edge.validate_shape().map_err(violation)?;
@@ -85,7 +108,7 @@ impl<B: ReadBarrier> RelationWriter<B> {
                 }
                 let relation = self
                     .reader
-                    .detail(actor, now, &id)
+                    .transaction_relation(c, actor, &id)
                     .await
                     .map_err(read_error)?;
                 (relation.edge, Some((id, expected_revision)))
@@ -94,21 +117,25 @@ impl<B: ReadBarrier> RelationWriter<B> {
         if edge.kind == RelationKind::SemanticReference {
             self.semantic(c, actor, edge, removed).await
         } else {
-            let plan =
-                provenance::Plan::prepare(c, &self.access, actor, &edge, removed.is_none()).await?;
+            let precondition = removed.as_ref().map(|(id, expected)| RevisionCheck {
+                reader: &self.reader,
+                id,
+                expected,
+            });
+            let plan = provenance::Plan::prepare(
+                c,
+                &self.access,
+                actor,
+                &edge,
+                removed.is_none(),
+                precondition,
+            )
+            .await?;
             let id = plan.key().encode().map_err(read_error)?;
-            if let Some((removed, expected)) = removed {
-                if id != removed {
-                    return Err(MutationError::Changed);
-                }
-                let current = self
-                    .reader
-                    .detail(actor, now, &id)
-                    .await
-                    .map_err(read_error)?;
-                if current.edge != edge || current.revision != expected {
-                    return Err(MutationError::Precondition);
-                }
+            if let Some((removed, _)) = removed
+                && id != removed
+            {
+                return Err(MutationError::Changed);
             }
             let mut allocations = plan.allocated_ids();
             if plan.creates() {
@@ -157,13 +184,22 @@ impl<B: ReadBarrier> RelationWriter<B> {
             &BTreeSet::from([(kind, edge.source.id.clone())]),
         )
         .await?;
+        if let Some((id, expected)) = &removed {
+            RevisionCheck {
+                reader: &self.reader,
+                id,
+                expected,
+            }
+            .check(c, actor, &edge)
+            .await?;
+        }
         let target = heads
             .iter()
             .find(|h| h.kind == query::record_kind(edge.target.kind) && h.id == edge.target.id)
             .ok_or(MutationError::Changed)?;
         let current = self
             .records
-            .detail(actor, now, kind, &edge.source.id)
+            .transaction_record(c, actor, kind, &edge.source.id)
             .await
             .map_err(read_error)?;
         let head = records::head(c, kind, &edge.source.id)
@@ -193,16 +229,6 @@ impl<B: ReadBarrier> RelationWriter<B> {
             .find(|a| &a.definition.code == property && a.definition.datatype == "SAMPLE")
             .ok_or(MutationError::Invalid)?;
         let add = removed.is_none();
-        if let Some((id, expected)) = &removed {
-            let relation = self
-                .reader
-                .detail(actor, now, id)
-                .await
-                .map_err(read_error)?;
-            if relation.edge != edge || relation.revision != *expected {
-                return Err(MutationError::Precondition);
-            }
-        }
         let values = research::record_properties(&current)?;
         let changed = semantic_edit(
             values.get(property),

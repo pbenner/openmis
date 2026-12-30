@@ -43,6 +43,19 @@ pub struct StorageVersion {
     pub(crate) modified_nanos: i64,
 }
 impl StorageVersion {
+    /// Metadata observation for listings and conditional resource revisions.
+    /// This is not a verified byte image and cannot authorize publication.
+    pub fn metadata(&self) -> Self {
+        let mut metadata = self.clone();
+        metadata.digest = None;
+        metadata
+    }
+    pub fn file_size(&self) -> Option<u64> {
+        (self.kind == Kind::File).then_some(self.size)
+    }
+    pub fn is_directory(&self) -> bool {
+        self.kind == Kind::Directory
+    }
     pub(crate) fn same_object(&self, other: &Self) -> bool {
         self.kind == other.kind
             && self.filesystem == other.filesystem
@@ -68,6 +81,11 @@ pub(crate) struct Artifact {
 pub struct StagedContent(pub(crate) Artifact);
 #[derive(Debug)]
 pub enum StorageChange {
+    /// Ordered publication only; the complete private tree is pinned in v3.
+    PutTree {
+        path: String,
+        content: super::StagedTree,
+    },
     Put {
         path: String,
         expected: Option<StorageVersion>,
@@ -82,6 +100,10 @@ pub enum StorageChange {
         expected: StorageVersion,
     },
     Remove {
+        path: String,
+        expected: StorageVersion,
+    },
+    RemoveEmptyDirectory {
         path: String,
         expected: StorageVersion,
     },
@@ -103,7 +125,12 @@ pub(crate) enum Change {
     Remove {
         path: String,
         before: StorageVersion,
+        #[serde(default, skip_serializing_if = "is_false")]
+        empty_only: bool,
     },
+}
+fn is_false(value: &bool) -> bool {
+    !value
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -111,6 +138,10 @@ pub(crate) struct Manifest {
     pub format: String,
     pub binding: Binding,
     pub changes: Vec<Change>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ordered: Option<super::ordered::TreeIntent>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub staged_trees: Vec<super::StorageTree>,
 }
 #[derive(Debug, Clone)]
 pub(crate) struct StorageAdmission {
@@ -152,9 +183,13 @@ pub(crate) fn input_claims(
     let mut claims = BTreeMap::new();
     for change in changes {
         match change {
-            StorageChange::Put { path: target, .. }
+            StorageChange::PutTree { path: target, .. }
+            | StorageChange::Put { path: target, .. }
             | StorageChange::MakeDirectory { path: target }
-            | StorageChange::Remove { path: target, .. } => claim(&mut claims, &path(target)?),
+            | StorageChange::Remove { path: target, .. }
+            | StorageChange::RemoveEmptyDirectory { path: target, .. } => {
+                claim(&mut claims, &path(target)?)
+            }
             StorageChange::Move { source, target, .. } => {
                 claim(&mut claims, &path(source)?);
                 claim(&mut claims, &path(target)?);
@@ -166,6 +201,12 @@ pub(crate) fn input_claims(
 impl Manifest {
     pub fn claims(&self) -> BTreeMap<String, bool> {
         let mut claims = BTreeMap::new();
+        if let Some(ordered) = &self.ordered {
+            for tree in &ordered.before {
+                claim(&mut claims, tree.root());
+            }
+            return claims;
+        }
         for change in &self.changes {
             let paths = match change {
                 Change::Put { path, .. } | Change::Remove { path, .. } => vec![path.as_str()],
@@ -195,6 +236,7 @@ impl Manifest {
         }
         for item in input {
             let item = match item {
+                StorageChange::PutTree { .. } => return Err(StorageError::Invalid),
                 StorageChange::Put {
                     path: target,
                     expected,
@@ -250,7 +292,23 @@ impl Manifest {
                 } => Change::Remove {
                     path: path(&target)?,
                     before: expected,
+                    empty_only: false,
                 },
+                StorageChange::RemoveEmptyDirectory {
+                    path: target,
+                    expected,
+                } => {
+                    let target = path(&target)?;
+                    if expected.kind != Kind::Directory {
+                        return Err(StorageError::Invalid);
+                    }
+                    super::ordered::empty_directory(&roots.native, &target)?;
+                    Change::Remove {
+                        path: target,
+                        before: expected,
+                        empty_only: true,
+                    }
+                }
             };
             match &item {
                 Change::Put {
@@ -281,7 +339,7 @@ impl Manifest {
                     check_before(roots, source, Some(before), &created, settings)?;
                     check_before(roots, target, None, &created, settings)?;
                 }
-                Change::Remove { path, before } => {
+                Change::Remove { path, before, .. } => {
                     if !writes.insert(path.clone()) {
                         return Err(StorageError::Invalid);
                     }
@@ -309,6 +367,8 @@ impl Manifest {
             format: "openmis.storage-intent/1".into(),
             binding: roots.binding(&settings.resource, &settings.installation),
             changes,
+            ordered: None,
+            staged_trees: Vec::new(),
         })
     }
 }

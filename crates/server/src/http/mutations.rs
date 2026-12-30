@@ -44,7 +44,7 @@ impl Action {
         !matches!(self, Self::Create | Self::CreateRelation)
     }
 }
-fn header<'a>(headers: &'a HeaderMap, name: &str) -> Result<Option<&'a str>, Failure> {
+pub(super) fn header<'a>(headers: &'a HeaderMap, name: &str) -> Result<Option<&'a str>, Failure> {
     let mut all = headers.get_all(name).iter();
     let first = all
         .next()
@@ -55,9 +55,14 @@ fn header<'a>(headers: &'a HeaderMap, name: &str) -> Result<Option<&'a str>, Fai
     }
     Ok(first)
 }
-fn body<T: Wire>(text: &str) -> Result<Value, Failure> {
+fn body<T: Wire>(text: &str, guided: bool) -> Result<Value, Failure> {
     let value = T::from_json(text).map_err(|_| Failure::Invalid)?;
-    serde_json::to_value(value).map_err(|_| Failure::Unavailable)
+    let value = serde_json::to_value(value).map_err(|_| Failure::Unavailable)?;
+    // Admission must match the configured worker; ordinary assembly fails closed.
+    if !guided && value.get("process_context").is_some() {
+        return Err(Failure::UnsupportedContext);
+    }
+    Ok(value)
 }
 fn references(payload: &Value, targets: &mut Vec<String>) -> Result<(), Failure> {
     let Some(properties) = payload.get("properties").and_then(Value::as_object) else {
@@ -87,6 +92,7 @@ fn references(payload: &Value, targets: &mut Vec<String>) -> Result<(), Failure>
     }
     Ok(())
 }
+
 fn placement(payload: &Value, targets: &mut Vec<String>) -> Result<(), Failure> {
     if let Some(p) = payload.get("placement") {
         let kind = match p["kind"].as_str() {
@@ -104,7 +110,7 @@ fn placement(payload: &Value, targets: &mut Vec<String>) -> Result<(), Failure> 
     }
     Ok(())
 }
-fn job_error(error: JobError) -> Failure {
+pub(super) fn job_error(error: JobError) -> Failure {
     match error {
         JobError::Invalid => Failure::Invalid,
         JobError::Conflict => Failure::Conflict,
@@ -166,11 +172,13 @@ pub(super) async fn submit(
             .map_err(|_| Failure::Capacity)?;
         let text = std::str::from_utf8(&bytes).map_err(|_| Failure::Invalid)?;
         let payload = match action {
-            Action::Create => body::<dto::CreateEntityRequest>(text)?,
-            Action::Update => body::<dto::UpdateEntityRequest>(text)?,
-            Action::Restore => body::<dto::RestoreEntityRequest>(text)?,
-            Action::Lifecycle => body::<dto::LifecycleRequest>(text)?,
-            Action::CreateRelation => body::<dto::CreateRelationRequest>(text)?,
+            Action::Create => body::<dto::CreateEntityRequest>(text, state.guided_submissions)?,
+            Action::Update => body::<dto::UpdateEntityRequest>(text, state.guided_submissions)?,
+            Action::Restore => body::<dto::RestoreEntityRequest>(text, state.guided_submissions)?,
+            Action::Lifecycle => body::<dto::LifecycleRequest>(text, state.guided_submissions)?,
+            Action::CreateRelation => {
+                body::<dto::CreateRelationRequest>(text, state.guided_submissions)?
+            }
             Action::Delete | Action::DeleteRelation => {
                 if !bytes.is_empty() {
                     return Err(Failure::Invalid);
@@ -261,5 +269,38 @@ pub(super) async fn submit(
             .await
             .unwrap_or_else(|e| e.response(&trace)),
         Err(e) => e.response(&trace),
+    }
+}
+
+#[cfg(test)]
+mod context_tests {
+    use super::*;
+
+    #[test]
+    fn optional_context_is_rejected_until_guidance_is_assembled() {
+        let cases: Vec<Value> =
+            serde_json::from_str(include_str!("../../../../tests/contracts/wire-cases.json"))
+                .unwrap();
+        for (name, create) in [
+            ("guided_CreateEntityRequest", true),
+            ("guided_UpdateEntityRequest", false),
+        ] {
+            let input = cases.iter().find(|c| c["name"] == name).unwrap()["value"].to_string();
+            let result = if create {
+                body::<dto::CreateEntityRequest>(&input, false)
+            } else {
+                body::<dto::UpdateEntityRequest>(&input, false)
+            };
+            assert_eq!(result.unwrap_err(), Failure::UnsupportedContext);
+            let accepted = if create {
+                body::<dto::CreateEntityRequest>(&input, true)
+            } else {
+                body::<dto::UpdateEntityRequest>(&input, true)
+            }
+            .unwrap();
+            assert_eq!(accepted, serde_json::from_str::<Value>(&input).unwrap());
+        }
+        assert!(body::<dto::CreateEntityRequest>(r#"{"code":"S"}"#, false).is_ok());
+        assert!(body::<dto::UpdateEntityRequest>(r#"{"description":""}"#, false).is_ok());
     }
 }

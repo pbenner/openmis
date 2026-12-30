@@ -323,6 +323,146 @@ fn migrations() -> Migrator {
             include_str!("../migrations/0018_file_references.sql").into_sql_str(),
             false,
         ),
+        Migration::new(
+            19,
+            "immutable supplied catalog and source authority snapshots".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0019_metadata_governance.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            20,
+            "immutable workflow revisions and atomic control receipts".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0020_processes.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            21,
+            "guard workflow head references and monotonic revisions".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0021_process_heads.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            22,
+            "source ownership and inactive proposal audit revisions".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0022_metadata_proposals.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            23,
+            "immutable source review checks and durable receipts".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0023_proposal_review_checks.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            24,
+            "model previews".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0024_model_previews.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            25,
+            "atomic metadata activation provenance".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0025_model_activation.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            26,
+            "bounded catalog and application read projections".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0026_model_read_projection.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            27,
+            "immutable process submission provenance".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0027_process_context.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            28,
+            "fenced derived search and completed publication queue".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0028_search.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            29,
+            "control-only file annotations and named snapshot manifests".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0029_file_extensions.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            30,
+            "immutable snapshot group retirement".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0030_snapshot_deletions.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            31,
+            "immutable transfer manifests and durable progress".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0031_transfers.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            32,
+            "retained transfer publication identities".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0032_transfer_publication.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            33,
+            "private transfer result verification intent".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0033_transfer_result_intent.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            34,
+            "mutable file object identities".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0034_file_identities.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            35,
+            "transfer cancellation and expiry intent".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0035_transfer_stopping.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            36,
+            "transfer staging cleanup lookup".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0036_transfer_staging_lookup.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            37,
+            "captured file version lookup".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0037_snapshot_version_lookup.sql").into_sql_str(),
+            false,
+        ),
+        Migration::new(
+            38,
+            "mutable file recovery input".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0038_file_mutation_intent.sql").into_sql_str(),
+            false,
+        ),
     ])
 }
 
@@ -402,6 +542,34 @@ pub async fn initialize(config: &DatabaseConfig, runtime_role: &str) -> Result<(
         .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
     sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT ON openmis_control.file_reference TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.file_reference FROM %I', current_setting('openmis.runtime_role')); END $$;")
         .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT ON openmis_control.catalog_authority, openmis_control.catalog_manifest, openmis_control.catalog_release TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.catalog_authority, openmis_control.catalog_manifest, openmis_control.catalog_release FROM %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT, UPDATE ON openmis_control.process TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE DELETE ON openmis_control.process FROM %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT, INSERT ON openmis_control.process_revision TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.process_revision FROM %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT, UPDATE ON openmis_control.schema_proposal TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE DELETE ON openmis_control.schema_proposal FROM %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT, INSERT ON openmis_control.catalog_definition_owner, openmis_control.schema_proposal_revision TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.catalog_definition_owner, openmis_control.schema_proposal_revision FROM %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT ON openmis_control.model_preview TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.model_preview FROM %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT ON openmis_control.model_scope TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE INSERT, UPDATE, DELETE ON openmis_control.model_scope FROM %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_|ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT ON openmis_control.model_activation_intent, openmis_control.model_activation_result, openmis_control.model_application TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.model_activation_intent, openmis_control.model_activation_result, openmis_control.model_application FROM %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT INSERT, UPDATE ON openmis_control.model_scope TO %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT ON openmis_control.process_submission_intent, openmis_control.process_submission, openmis_control.operation_validation_error TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.process_submission_intent, openmis_control.process_submission, openmis_control.operation_validation_error FROM %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT, UPDATE ON openmis_control.transfer TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE DELETE ON openmis_control.transfer FROM %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT, INSERT ON openmis_control.transfer_chunk, openmis_control.transfer_verification TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.transfer_chunk, openmis_control.transfer_verification FROM %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT ON openmis_control.transfer_publication TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.transfer_publication FROM %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT ON openmis_control.transfer_result_intent TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.transfer_result_intent FROM %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT ON openmis_control.file_mutation_intent TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.file_mutation_intent FROM %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT ON openmis_control.transfer_stop_intent TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.transfer_stop_intent FROM %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT ON openmis_control.file_identity, openmis_control.file_object_alias, openmis_control.file_identity_intent TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.file_identity, openmis_control.file_object_alias, openmis_control.file_identity_intent FROM %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON openmis_control.file_identity_head TO %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT ON openmis_control.file_extension_intent, openmis_control.file_annotation_event, openmis_control.file_snapshot, openmis_control.file_snapshot_deletion TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.file_extension_intent, openmis_control.file_annotation_event, openmis_control.file_snapshot, openmis_control.file_snapshot_deletion FROM %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT, INSERT, UPDATE ON openmis_control.file_annotation_head TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE DELETE ON openmis_control.file_annotation_head FROM %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON openmis_control.search_projection_state, openmis_control.search_record, openmis_control.search_field TO %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT, INSERT, DELETE ON openmis_control.search_pending TO %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT, INSERT, UPDATE ON openmis_control.search_publication_clock TO %I', current_setting('openmis.runtime_role')); END $$;")
+        .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
     tx.commit()
         .await
         .map_err(|_| ControlError::MigrationFailed)?;
@@ -416,7 +584,23 @@ pub struct ControlStore {
     pub(crate) pool: PgPool,
 }
 
+/// Sampled pool occupancy. This does not claim to measure acquisition wait time.
+#[derive(Debug, Clone, Copy, serde::Serialize)]
+pub struct PoolSnapshot {
+    pub connections: u32,
+    pub idle: usize,
+    pub capacity: u32,
+}
+
 impl ControlStore {
+    pub fn connection_pool_snapshot(&self) -> PoolSnapshot {
+        PoolSnapshot {
+            connections: self.pool.size(),
+            idle: self.pool.num_idle(),
+            capacity: self.pool.options().get_max_connections(),
+        }
+    }
+
     pub async fn connect(config: DatabaseConfig) -> Result<Self, ControlError> {
         // Fail identity checks once before a pool can retry failed after_connect hooks.
         let mut probe = PgConnection::connect_with(&config.options)

@@ -645,7 +645,7 @@
         "normalizedPointers"
       ],
       "additionalProperties": false,
-      "description": "Maps an independently inventoried source item to emitted definitions. JSON pointers must resolve. Coverage, deduplication and inherited expansion require semantic validation."
+      "description": "Maps an independently inventoried baseline source item or a declarative proposal item to emitted definitions. JSON pointers must resolve. Coverage, deduplication and inherited expansion require semantic validation; proposal mappings are not independent source evidence."
     },
     "Inventory": {
       "type": "object",
@@ -653,7 +653,8 @@
         "method": {
           "enum": [
             "independent-source-and-runtime",
-            "independent-declarative-source"
+            "independent-declarative-source",
+            "proposed-declarative-source"
           ]
         },
         "sourceCounts": {
@@ -696,7 +697,7 @@
         "unrecognizedRequiredSemantics"
       ],
       "additionalProperties": false,
-      "description": "Counts must match the independent source inventory and actual normalized arrays. Empty skip/error lists are mandatory. Pinned BAM requires source-and-runtime inspection because upstream export success can hide skipped classes. Independent declarative models use source-document inventory without inventing Python classes or runtime execution."
+      "description": "Counts must match the independent source inventory and actual normalized arrays. Empty skip/error lists are mandatory. Pinned BAM requires source-and-runtime inspection because upstream export success can hide skipped classes. Independent declarative models use source-document inventory without inventing Python classes or runtime execution. Proposed declarative source inventories describe inactive edited candidates, not independently verified source evidence. Their preserved provenance identifies the baseline; new definitions map to the exported review artifact. They cannot enter the supplied catalog. Source review and trusted environment inventory verification remain separate requirements for activation."
     },
     "NativeConstraint": {
       "type": "object",
@@ -1579,7 +1580,8 @@
           "$ref": "#/$defs/Code"
         },
         "label": {
-          "$ref": "#/$defs/LocalizedLabel"
+          "$ref": "#/$defs/LocalizedText",
+          "description": "Preserve empty source term labels; presentation may separately fall back to the term code."
         },
         "description": {
           "$ref": "#/$defs/LocalizedText"

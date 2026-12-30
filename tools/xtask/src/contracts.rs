@@ -122,6 +122,44 @@ struct Coverage {
     clients: BTreeMap<String, Option<Source>>,
     positive_cases: Vec<Source>,
     negative_cases: Vec<Source>,
+    #[serde(default)]
+    measurements: BTreeMap<String, Measurement>,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Measurement {
+    report: String,
+    sha256: String,
+    success_calls: Vec<usize>,
+    negative_calls: Vec<usize>,
+}
+impl Measurement {
+    fn validate(&self) -> Result<(), String> {
+        let path = Path::new(&self.report);
+        let success: BTreeSet<_> = self.success_calls.iter().collect();
+        let negative: BTreeSet<_> = self.negative_calls.iter().collect();
+        if path.is_absolute()
+            || !self.report.starts_with("artifacts/")
+            || path
+                .components()
+                .any(|c| matches!(c, std::path::Component::ParentDir))
+            || self.sha256.len() != 64
+            || !self
+                .sha256
+                .bytes()
+                .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
+            || success.is_empty()
+            || negative.is_empty()
+            || success.len() != self.success_calls.len()
+            || negative.len() != self.negative_calls.len()
+            || !success.is_disjoint(&negative)
+        {
+            return Err("Invalid measured coverage reference".into());
+        }
+        // Artifacts are intentionally not required by the clean-checkout static gate.
+        // collect_us7_evidence verifies their bytes and the actual indexed calls.
+        Ok(())
+    }
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -266,12 +304,26 @@ pub fn check(root: &Path, scope: &str) -> Result<(), String> {
         {
             source_exists(root, source)?;
         }
+        if !entry.measurements.is_empty() {
+            if entry
+                .measurements
+                .keys()
+                .map(String::as_str)
+                .collect::<BTreeSet<_>>()
+                != CLIENTS.into_iter().collect()
+            {
+                return Err("Measured coverage requires all four client surfaces".into());
+            }
+            for measured in entry.measurements.values() {
+                measured.validate()?;
+            }
+        }
         if scope == "schemas" || !(scope == "full" || entry.stories.iter().any(|s| s == scope)) {
             continue;
         }
         selected += 1;
-        let missing_clients =
-            (scope == "full" || scope == "US7") && entry.clients.values().any(Option::is_none);
+        let missing_clients = (scope == "full" || scope == "US7")
+            && (entry.clients.values().any(Option::is_none) || entry.measurements.is_empty());
         if entry.handler.is_none()
             || missing_clients
             || entry.positive_cases.is_empty()
@@ -285,7 +337,7 @@ pub fn check(root: &Path, scope: &str) -> Result<(), String> {
     }
     if !missing.is_empty() {
         return Err(format!(
-            "Coverage incomplete for {scope}: {} of {selected} operations lack handlers, required client methods or positive/negative cases: {}",
+            "Coverage incomplete for {scope}: {} of {selected} operations lack handlers, required client methods, measured references or positive/negative cases: {}",
             missing.len(),
             missing.join(", ")
         ));
@@ -300,6 +352,37 @@ pub fn check(root: &Path, scope: &str) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn measured_references_reject_escaped_paths_and_ambiguous_call_indices() {
+        let valid = serde_json::json!({
+            "report": "artifacts/native/case.json", "sha256": "a".repeat(64),
+            "success_calls": [0, 1], "negative_calls": [2]
+        });
+        assert!(
+            serde_json::from_value::<Measurement>(valid.clone())
+                .unwrap()
+                .validate()
+                .is_ok()
+        );
+        for (key, value) in [
+            ("report", serde_json::json!("artifacts/../outside.json")),
+            ("report", serde_json::json!("/absolute/case.json")),
+            ("sha256", serde_json::json!("not-a-digest")),
+            ("success_calls", serde_json::json!([])),
+            ("success_calls", serde_json::json!([0, 0])),
+            ("negative_calls", serde_json::json!([1])),
+        ] {
+            let mut altered = valid.clone();
+            altered[key] = value;
+            assert!(
+                serde_json::from_value::<Measurement>(altered)
+                    .unwrap()
+                    .validate()
+                    .is_err()
+            );
+        }
+    }
+
     fn api() -> Value {
         serde_json::from_str(include_str!(
             "../../../specs/001-openmis-foundation/contracts/openapi.json"

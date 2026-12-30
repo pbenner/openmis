@@ -3,6 +3,7 @@
 pub mod bundle;
 pub mod dto;
 pub mod problem;
+pub mod process_context;
 mod validation;
 pub mod values;
 

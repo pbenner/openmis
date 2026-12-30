@@ -1,0 +1,37 @@
+{
+  "format": "openmis.forms-source-fixture/1",
+  "license": "CC0-1.0",
+  "fixture_only": true,
+  "object": "FORMS_SPECIMEN",
+  "collection": "FORMS_STUDY",
+  "generated_code_prefix": "FM",
+  "properties": [
+    {
+      "code": "FORMS_SCORE",
+      "datatype": "INTEGER",
+      "required": true,
+      "label": "Measurement score · Größe 測定 — preserve the exact whole number throughout collection and review"
+    },
+    {
+      "code": "FORMS_STAGE",
+      "datatype": "CONTROLLEDVOCABULARY",
+      "vocabulary": "FORMS_STAGES",
+      "required": false
+    },
+    {
+      "code": "FORMS_REFERENCE",
+      "datatype": "SAMPLE",
+      "target": "FORMS_SPECIMEN",
+      "required": false
+    },
+    {
+      "code": "FORMS_NOTES",
+      "datatype": "MULTILINE_VARCHAR",
+      "required": false
+    }
+  ],
+  "terms": [
+    "RECEIVED",
+    "REVIEWED"
+  ]
+}

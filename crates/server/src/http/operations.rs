@@ -27,6 +27,37 @@ use std::{collections::BTreeMap, future::Future, pin::Pin, sync::Arc};
 // memory and final responses independently of the HTTP concurrency/deadline limits.
 const MAX_SCAN: usize = 1024;
 const MAX_RESPONSE: u32 = 8 * 1024 * 1024;
+// Proposal receipts retain their complete bundle. The row contains both request
+// and result; its inspection bound is separate from the public response bound.
+const TRANSFER_ROW_BYTES: u32 = 40 * 1024 * 1024;
+const TRANSFER_RESPONSE_BYTES: u32 = 16 * 1024 * 1024;
+const PROPOSAL_ROW_BYTES: u32 = 192 * 1024 * 1024;
+const PROPOSAL_RESPONSE_BYTES: u32 = 76 * 1024 * 1024;
+fn page_limit(state: &ServiceState) -> u32 {
+    if state.proposals.is_some() {
+        PROPOSAL_RESPONSE_BYTES
+    } else if state.transfers.is_some() {
+        TRANSFER_RESPONSE_BYTES
+    } else {
+        MAX_RESPONSE
+    }
+}
+async fn inspection_limit(
+    state: &ServiceState,
+    scope: &OperationScope,
+    id: &str,
+) -> Result<u32, Failure> {
+    if state.proposals.is_some() || state.transfers.is_some() {
+        let kind = store(state)?.public_operation_kind(scope, id).await?;
+        if state.proposals.is_some() && kind.as_deref().is_some_and(super::proposals::known) {
+            return Ok(PROPOSAL_ROW_BYTES);
+        }
+        if state.transfers.is_some() && kind.as_deref().is_some_and(super::transfers::known) {
+            return Ok(TRANSFER_ROW_BYTES);
+        }
+    }
+    Ok(MAX_RESPONSE)
+}
 
 #[derive(Debug)]
 pub struct VisibilityError;
@@ -153,9 +184,9 @@ fn no_store(mut response: Response) -> Response {
         .insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
     response
 }
-fn encoded<T: Wire>(value: &T) -> Result<Response, Failure> {
+fn encoded<T: Wire>(value: &T, max_bytes: u32) -> Result<Response, Failure> {
     let json = value.to_json().map_err(|_| Failure::Unavailable)?;
-    if json.len() > MAX_RESPONSE as usize {
+    if json.len() > max_bytes as usize {
         return Err(Failure::Capacity);
     }
     Ok(no_store(
@@ -179,6 +210,53 @@ async fn visible(
     authenticated: &Authenticated,
     receipt: &PublicOperation,
 ) -> Result<bool, Failure> {
+    use openmis_coordination::management::ManagementError;
+    store(state)?
+        .authorize_receipt_access(receipt.id(), || async {
+            let registry = state
+                .authentication
+                .as_ref()
+                .ok_or(ManagementError::Unavailable)?;
+            let directory = state
+                .identities
+                .as_ref()
+                .ok_or(ManagementError::Unavailable)?;
+            let fresh = match crate::auth::sessions::recheck(
+                store(state).map_err(|_| ManagementError::Unavailable)?,
+                registry,
+                directory,
+                authenticated,
+            )
+            .await
+            {
+                Ok(v) => v,
+                Err(crate::auth::sessions::SessionError::Unavailable) => {
+                    return Err(ManagementError::Unavailable);
+                }
+                Err(_) => return Ok(false),
+            };
+            let principal = match receipt {
+                PublicOperation::Native(r) => &r.principal,
+                PublicOperation::Queued(r) => &r.principal,
+            };
+            let scope = scope(&fresh);
+            if principal != &scope.principal && !scope.administrator {
+                return Ok(false);
+            }
+            match visible_in(state, &fresh, receipt).await {
+                Ok(visible) => Ok(visible),
+                Err(Failure::NotFound) => Ok(false),
+                Err(_) => Err(ManagementError::Unavailable),
+            }
+        })
+        .await
+        .map_err(|_| Failure::Unavailable)
+}
+async fn visible_in(
+    state: &ServiceState,
+    authenticated: &Authenticated,
+    receipt: &PublicOperation,
+) -> Result<bool, Failure> {
     if let PublicOperation::Native(record) = receipt
         && crate::services::compatibility::known(&record.operation_id)
     {
@@ -194,14 +272,15 @@ async fn visible(
             Err(_) => Err(Failure::Unavailable),
         };
     }
-    let Some(policy) = state.operation_visibility.as_ref() else {
-        return Ok(false);
-    };
     let original;
     let receipt = match receipt {
         PublicOperation::Native(record) if record.operation_id == "cancel_operation" => {
             original = store(state)?
-                .inspect_public_operation(&scope(authenticated), &record.target, MAX_RESPONSE)
+                .inspect_public_operation(
+                    &scope(authenticated),
+                    &record.target,
+                    inspection_limit(state, &scope(authenticated), &record.target).await?,
+                )
                 .await?
                 .ok_or(Failure::NotFound)?;
             if matches!(&original,PublicOperation::Native(r) if r.operation_id=="cancel_operation")
@@ -211,6 +290,98 @@ async fn visible(
             &original
         }
         _ => receipt,
+    };
+    let model_operation = match receipt {
+        PublicOperation::Native(record) => super::models::known(&record.operation_id),
+        PublicOperation::Queued(request) => super::models::known(&request.job.kind),
+    };
+    if model_operation {
+        let Some(service) = &state.model_reads else {
+            return Ok(false);
+        };
+        if matches!(receipt,PublicOperation::Native(record) if !super::models::receipt_evidence(record))
+        {
+            return Ok(false);
+        }
+        return match service
+            .authorize(&authenticated.identity.identity.id, true)
+            .await
+        {
+            Ok(()) => Ok(true),
+            Err(openmis_compatibility::openbis_7_0::records::ReadError::NotFound) => Ok(false),
+            Err(_) => Err(Failure::Unavailable),
+        };
+    }
+    if let PublicOperation::Native(record) = receipt
+        && super::processes::known(&record.operation_id)
+    {
+        let Some(service) = &state.processes else {
+            return Ok(false);
+        };
+        return service
+            .receipt_visible(
+                &authenticated.identity.identity.id,
+                record,
+                authenticated.session.server_now,
+            )
+            .await
+            .map_err(|_| Failure::Unavailable);
+    }
+    if let PublicOperation::Native(record) = receipt
+        && super::proposals::known(&record.operation_id)
+    {
+        let Some(service) = &state.proposals else {
+            return Ok(false);
+        };
+        return service
+            .receipt_visible(
+                &authenticated.identity.identity.id,
+                record,
+                authenticated.session.server_now,
+            )
+            .await
+            .map_err(|_| Failure::Unavailable);
+    }
+    let transfer = match receipt {
+        PublicOperation::Native(r) => super::transfers::known(&r.operation_id),
+        PublicOperation::Queued(r) => super::transfers::known(&r.job.kind),
+    };
+    if transfer {
+        let Some(service) = &state.transfers else {
+            return Ok(false);
+        };
+        return service
+            .visible(
+                &authenticated.access.identity.id,
+                receipt,
+                authenticated.session.server_now,
+            )
+            .await
+            .map_err(|_| Failure::Unavailable);
+    }
+    let access_operation = match receipt {
+        PublicOperation::Native(r) => {
+            crate::services::access_mutations::OPERATIONS.contains(&r.operation_id.as_str())
+        }
+        PublicOperation::Queued(r) => {
+            crate::services::access_mutations::OPERATIONS.contains(&r.job.kind.as_str())
+        }
+    };
+    if access_operation {
+        let Some(service) = &state.access else {
+            return Ok(false);
+        };
+        return service
+            .visible(
+                &authenticated.identity.identity.id,
+                receipt,
+                authenticated.session.server_now,
+            )
+            .await
+            .map_err(|_| Failure::Unavailable);
+    }
+    let Some(policy) = state.operation_visibility.as_ref() else {
+        return Ok(false);
     };
     match receipt {
         PublicOperation::Native(record) => {
@@ -243,7 +414,11 @@ async fn inspect(
         return Err(Failure::NotFound);
     }
     let record = store(state)?
-        .inspect_public_operation(&scope(authenticated), id, MAX_RESPONSE)
+        .inspect_public_operation(
+            &scope(authenticated),
+            id,
+            inspection_limit(state, &scope(authenticated), id).await?,
+        )
         .await?
         .ok_or(Failure::NotFound)?;
     if !visible(state, authenticated, &record).await? {
@@ -251,13 +426,22 @@ async fn inspect(
     }
     Ok(record)
 }
-fn receipt(
+fn receipt_encoded(
     record: &PublicOperation,
     trace: &TraceId,
     status: StatusCode,
 ) -> Result<Response, Failure> {
     let value = representation::public_operation(record, trace)?;
-    let mut response = encoded(&value)?;
+    let max_bytes = match record {
+        PublicOperation::Native(r) if super::proposals::known(&r.operation_id) => {
+            PROPOSAL_RESPONSE_BYTES
+        }
+        PublicOperation::Native(r) if super::transfers::known(&r.operation_id) => {
+            TRANSFER_RESPONSE_BYTES
+        }
+        _ => MAX_RESPONSE,
+    };
+    let mut response = encoded(&value, max_bytes)?;
     *response.status_mut() = status;
     response.headers_mut().insert(
         header::ETAG,
@@ -270,6 +454,32 @@ fn receipt(
             HeaderValue::from_str(&format!("/api/v1/operations/{}", record.id()))
                 .map_err(|_| Failure::Unavailable)?,
         );
+    }
+    Ok(response)
+}
+async fn receipt(
+    state: &ServiceState,
+    authenticated: &Authenticated,
+    record: PublicOperation,
+    trace: &TraceId,
+    status: StatusCode,
+) -> Result<Response, Failure> {
+    let slot = state
+        .decoding
+        .clone()
+        .try_acquire_owned()
+        .map_err(|_| Failure::Capacity)?;
+    let record = Arc::new(record);
+    let worker_record = record.clone();
+    let worker_trace = trace.clone();
+    let response = tokio::task::spawn_blocking(move || {
+        let _slot = slot;
+        receipt_encoded(&worker_record, &worker_trace, status)
+    })
+    .await
+    .map_err(|_| Failure::Unavailable)??;
+    if !visible(state, authenticated, &record).await? {
+        return Err(Failure::NotFound);
     }
     Ok(response)
 }
@@ -290,13 +500,12 @@ pub(super) async fn get(
         Ok(Path(id)) => id,
         Err(_) => return Failure::Invalid.response(trace),
     };
-    match inspect(&state, &authenticated, &id)
-        .await
-        .and_then(|record| receipt(&record, trace, StatusCode::OK))
-    {
-        Ok(response) => response,
-        Err(error) => error.response(trace),
+    let result = async {
+        let record = inspect(&state, &authenticated, &id).await?;
+        receipt(&state, &authenticated, record, trace, StatusCode::OK).await
     }
+    .await;
+    result.unwrap_or_else(|e: Failure| e.response(trace))
 }
 fn query(
     request: &Request,
@@ -371,14 +580,18 @@ pub(super) async fn list(State(state): State<Arc<ServiceState>>, request: Reques
                 .public_operation_candidates(&query, after.as_deref(), 200)
                 .await?;
             if candidates.is_empty() {
-                return encoded(&dto::OperationPage {
-                    items,
-                    page: dto::PageInfo {
-                        next_cursor: Nullable::Null,
-                        has_more: false,
-                        index_status: Presence::Missing,
+                return encoded(
+                    &dto::OperationPage {
+                        items,
+                        page: dto::PageInfo {
+                            next_cursor: Nullable::Null,
+                            has_more: false,
+                            index_status: Presence::Missing,
+                            index_generation: Presence::Missing,
+                        },
                     },
-                });
+                    page_limit(&state),
+                );
             }
             for id in candidates {
                 scanned += 1;
@@ -387,7 +600,11 @@ pub(super) async fn list(State(state): State<Arc<ServiceState>>, request: Reques
                 }
                 after = Some(id.clone());
                 let Some(record) = store
-                    .inspect_public_operation(&query.scope, &id, MAX_RESPONSE)
+                    .inspect_public_operation(
+                        &query.scope,
+                        &id,
+                        inspection_limit(&state, &query.scope, &id).await?,
+                    )
                     .await?
                 else {
                     continue;
@@ -408,18 +625,22 @@ pub(super) async fn list(State(state): State<Arc<ServiceState>>, request: Reques
                             last_visible.as_deref().ok_or(Failure::Unavailable)?,
                         )
                         .await?;
-                    return encoded(&dto::OperationPage {
-                        items,
-                        page: dto::PageInfo {
-                            next_cursor: Nullable::Value(cursor),
-                            has_more: true,
-                            index_status: Presence::Missing,
+                    return encoded(
+                        &dto::OperationPage {
+                            items,
+                            page: dto::PageInfo {
+                                next_cursor: Nullable::Value(cursor),
+                                has_more: true,
+                                index_status: Presence::Missing,
+                                index_generation: Presence::Missing,
+                            },
                         },
-                    });
+                        page_limit(&state),
+                    );
                 }
                 let value = representation::public_operation(&record, trace)?;
                 size += value.to_json().map_err(|_| Failure::Unavailable)?.len();
-                if size > MAX_RESPONSE as usize {
+                if size > page_limit(&state) as usize {
                     return Err(Failure::Capacity);
                 }
                 items.push(value);
@@ -531,7 +752,7 @@ pub(super) async fn cancel(
         if !visible(&state, &authenticated, &record).await? {
             return Err(Failure::NotFound);
         }
-        receipt(&record, &trace, StatusCode::ACCEPTED)
+        receipt(&state, &authenticated, record, &trace, StatusCode::ACCEPTED).await
     }
     .await;
     match result {
@@ -549,5 +770,5 @@ pub(super) async fn accepted(
     trace: &TraceId,
 ) -> Result<Response, Failure> {
     let record = inspect(state, authenticated, id).await?;
-    receipt(&record, trace, StatusCode::ACCEPTED)
+    receipt(state, authenticated, record, trace, StatusCode::ACCEPTED).await
 }

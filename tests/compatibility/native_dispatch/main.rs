@@ -1,4 +1,6 @@
 //! Public command decoding, durable dispatch and typed results on native copies.
+mod access;
+mod access_http;
 #[path = "../../../crates/coordination/tests/support/isolated.rs"]
 mod isolated;
 mod research;
@@ -58,7 +60,12 @@ async fn native_dispatch_returns_typed_published_results_and_rejects_stale_reque
         })
         .collect();
     let native = support::pool(&settings[0].database_url).await;
-    let manifest = json!({"release":"7.0.0","native_copy_test":true,"database_versions":{"openbis_prod":"213","messages_prod":"001","pathinfo_prod":"010"}});
+    let versions: std::collections::BTreeMap<_, _> = settings
+        .iter()
+        .zip(["213", "001", "010"])
+        .map(|(setting, version)| (setting.database.clone(), version))
+        .collect();
+    let manifest = json!({"release":"7.0.0","native_copy_test":true,"database_versions":versions});
     sqlx::query("UPDATE openmis_control.installation SET release_manifest=$1 WHERE singleton")
         .bind(manifest)
         .execute(&db.admin)
@@ -134,7 +141,8 @@ async fn native_dispatch_returns_typed_published_results_and_rejects_stale_reque
         },
     )
     .unwrap();
-    let dispatcher = NativeDispatcher::new(Arc::new(coordinator), services);
+    let coordinator = Arc::new(coordinator);
+    let dispatcher = NativeDispatcher::new(coordinator.clone(), services.clone());
     let queue = JobQueue::new(
         db.store.clone(),
         JobLimits {
@@ -266,6 +274,7 @@ async fn native_dispatch_returns_typed_published_results_and_rejects_stale_reque
         json!({"kind":"deletion","value":{"target_type":"spaces","target_id":code,"purged":true}})
     );
     research::run(&harness, &native, &publication, read_settings, &code).await;
+    access::run(&harness, coordinator, services, &native, &publication).await;
     let pending: i64 =
         sqlx::query_scalar("SELECT count(*) FROM openmis_control.publication_barrier")
             .fetch_one(&db.admin)

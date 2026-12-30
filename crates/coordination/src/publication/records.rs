@@ -125,6 +125,31 @@ impl ReadBarrier for Publication {
 }
 
 impl RecordPermit {
+    pub(super) async fn lock_file_observation(
+        &self,
+        publication: &Publication,
+        connection: &mut sqlx::PgConnection,
+        scopes: &[String],
+    ) -> Result<(), PublicationError> {
+        if !Arc::ptr_eq(&publication.budget, &self.owner)
+            || Instant::now() >= self.deadline
+            || scopes
+                .iter()
+                .any(|scope| self.resources.binary_search(scope).is_err())
+        {
+            return Err(PublicationError::Unavailable);
+        }
+        // Admission, publication and fencing acquire UPDATE on this same row.
+        // Hold only across bounded control writes, never filesystem work.
+        sqlx::query("SELECT singleton FROM openmis_control.installation WHERE singleton FOR SHARE")
+            .fetch_one(&mut *connection)
+            .await
+            .map_err(|_| PublicationError::Unavailable)?;
+        if publication.snapshot_in(connection, &self.resources).await? != self.before {
+            return Err(PublicationError::Unavailable);
+        }
+        Ok(())
+    }
     pub(super) fn check_files(
         &self,
         publication: &Publication,

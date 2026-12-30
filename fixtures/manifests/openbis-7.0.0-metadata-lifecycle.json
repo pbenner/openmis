@@ -1,0 +1,39 @@
+{
+  "format": "openmis.native-model-lifecycle/1",
+  "fixture_only": true,
+  "patch_id": "openbis-7.0.0-openmis-null-array-history-1",
+  "oracle_sha256": "844f3f5e5aee71f767fe6d1dea26eb5bd65106b1c62287e122f58614a6f6a045",
+  "evidence": "artifacts/acceptance/t070-native-metadata-mixed-order \u00fc/observations.json",
+  "compatibility_certified": false,
+  "observations": {
+    "property_update_advances_registration_timestamp": true,
+    "assignment_update_advances_registration_timestamp": true,
+    "term_update_advances_registration_timestamp": true,
+    "assignment_update_preserves_parent_type_timestamp": true,
+    "assignment_set_existing_unique_flag_changes": false,
+    "official_term_demotion": "rejected_atomically",
+    "unofficial_term_promotion": "accepted",
+    "unused_integer_property_to_varchar": "accepted",
+    "vocabulary_url_template_column": "source_uri",
+    "deletion_events": {
+      "object_type": false,
+      "collection_type": false,
+      "dataset_type": false,
+      "vocabulary_term": false,
+      "property_type": true,
+      "vocabulary": true
+    },
+    "deletion_event_content": null,
+    "deletion_event_identifiers": "native code",
+    "source_file_sha256": "844f3f5e5aee71f767fe6d1dea26eb5bd65106b1c62287e122f58614a6f6a045",
+    "assignment_set_order": [
+      3,
+      4
+    ],
+    "assignment_unique_creation_integer": true,
+    "assignment_creation_order_explicit_then_omitted": [
+      6,
+      7
+    ]
+  }
+}

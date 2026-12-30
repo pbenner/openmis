@@ -164,6 +164,7 @@ pub struct OperationRecord {
     pub result_pruned: bool,
     pub cancel_requested: bool,
     pub error_code: Option<String>,
+    pub validation_fields: Vec<crate::process_submission::ValidationField>,
     pub accepted_at: i64,
     pub updated_at: i64,
 }
@@ -212,7 +213,7 @@ pub(crate) async fn load(
     connection: &mut PgConnection,
     id: &str,
 ) -> Result<Option<OperationRecord>, OperationError> {
-    let row=sqlx::query("SELECT *,floor(extract(epoch FROM accepted_at))::bigint AS accepted_seconds,floor(extract(epoch FROM updated_at))::bigint AS updated_seconds FROM openmis_control.operation WHERE id=$1").bind(id).fetch_optional(connection).await.map_err(|_|OperationError::Unavailable)?;
+    let row=sqlx::query("SELECT *,coalesce((SELECT fields FROM openmis_control.operation_validation_error WHERE operation_id=openmis_control.operation.id),'[]'::jsonb) AS validation_fields,floor(extract(epoch FROM accepted_at))::bigint AS accepted_seconds,floor(extract(epoch FROM updated_at))::bigint AS updated_seconds FROM openmis_control.operation WHERE id=$1").bind(id).fetch_optional(connection).await.map_err(|_|OperationError::Unavailable)?;
     row.map(|row| {
         Ok(OperationRecord {
             coordinated: row.get("coordinated"),
@@ -243,6 +244,8 @@ pub(crate) async fn load(
             result_pruned: row.get("result_pruned"),
             cancel_requested: row.get("cancel_requested"),
             error_code: row.get("error_code"),
+            validation_fields: serde_json::from_value(row.get("validation_fields"))
+                .map_err(|_| OperationError::Unavailable)?,
             accepted_at: row.get("accepted_seconds"),
             updated_at: row.get("updated_seconds"),
         })

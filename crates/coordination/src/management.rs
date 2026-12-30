@@ -1,6 +1,7 @@
 //! Atomic control-database actions and permanent receipts, independent of native
 //! write admission. No participant credential or host command enters this API.
 mod actions;
+pub(crate) mod reads;
 use crate::{
     control::ControlStore,
     handover::{self, EvidenceNote, HandoverRequest},
@@ -11,6 +12,9 @@ use sha2::{Digest, Sha256};
 use sqlx::{PgConnection, Row};
 
 pub enum ManagementAction {
+    ModelPreview(Box<openmis_domain::metadata::preview_record::PreviewInput>),
+    Proposal(Box<crate::proposals::ProposalCommand>),
+    Process(Box<crate::processes::ProcessCommand>),
     Assessment {
         profile_id: String,
         document: Value,
@@ -34,13 +38,28 @@ pub enum ManagementAction {
 impl ManagementAction {
     fn name(&self) -> &'static str {
         match self {
+            Self::ModelPreview(_) => "preview_model",
+            Self::Proposal(command) => command.operation(),
+            Self::Process(command) => command.operation(),
             Self::Assessment { .. } => "create_compatibility_assessment",
             Self::CreateHandover(_) => "create_handover",
             _ => "update_handover",
         }
     }
+    fn maximum_bytes(&self) -> u32 {
+        if matches!(self, Self::Proposal(_)) {
+            72 * 1024 * 1024
+        } else if matches!(self, Self::ModelPreview(_)) {
+            64 * 1024 * 1024
+        } else {
+            4_194_304
+        }
+    }
 }
 pub enum ManagementEffect {
+    ModelPreview(Box<openmis_domain::metadata::preview_record::ModelPreview>),
+    Proposal(Box<openmis_domain::proposal::Proposal>),
+    Process(openmis_domain::process::ProcessDefinition),
     Assessment(Value),
     Handover {
         record: handover::Handover,
@@ -124,8 +143,12 @@ impl ControlStore {
     where
         F: FnOnce(ManagementEffect) -> Result<ManagementResult, ManagementError>,
     {
-        if request.identity.operation_id != action.name()
-            || !(1..=4_194_304).contains(&max_request_bytes)
+        let maximum_bytes = action.maximum_bytes();
+        if matches!(&action, ManagementAction::ModelPreview(input) if input.actor!=request.principal)
+            || matches!(&action, ManagementAction::Proposal(command) if command.actor()!=request.principal)
+            || matches!(&action, ManagementAction::Process(command) if command.actor()!=request.principal)
+            || request.identity.operation_id != action.name()
+            || !(1..=maximum_bytes).contains(&max_request_bytes)
         {
             return Err(ManagementError::Invalid);
         }
@@ -164,7 +187,7 @@ impl ControlStore {
         .map_err(unavailable)?;
         let effect = actions::apply(&mut tx, action).await?;
         let result = represent(effect)?;
-        if result.body.len() > 4_194_304 {
+        if result.body.len() > maximum_bytes as usize {
             return Err(ManagementError::Capacity);
         }
         let id:String=sqlx::query_scalar("INSERT INTO openmis_control.operation(id,installation_id,principal,idempotency_key,request_digest,request_body,operation_id,target,allocated_ids,targets,owner_epoch,state,participants_declared,control_only) VALUES(gen_random_uuid()::text,$1,$2,$3,$4,$5,$6,$7,'[]',$8,$9,'accepted',true,true) RETURNING id")
@@ -192,15 +215,46 @@ impl ControlStore {
         F: FnOnce() -> Fut,
         Fut: std::future::Future<Output = Result<bool, ManagementError>>,
     {
-        let before = self.management_access_snapshot().await?;
+        self.authorize_access(None, check).await
+    }
+    /// Boolean-only receipt authorization may cross its own access barrier. The
+    /// registered target policy still enforces pending/result publication rules.
+    pub async fn authorize_receipt_access<F, Fut>(
+        &self,
+        id: &str,
+        check: F,
+    ) -> Result<bool, ManagementError>
+    where
+        F: FnOnce() -> Fut,
+        Fut: std::future::Future<Output = Result<bool, ManagementError>>,
+    {
+        if id.is_empty() || id.len() > 128 {
+            return Err(ManagementError::Invalid);
+        }
+        self.authorize_access(Some(id), check).await
+    }
+    async fn authorize_access<F, Fut>(
+        &self,
+        own: Option<&str>,
+        check: F,
+    ) -> Result<bool, ManagementError>
+    where
+        F: FnOnce() -> Fut,
+        Fut: std::future::Future<Output = Result<bool, ManagementError>>,
+    {
+        let before = self.management_access_snapshot(own).await?;
         let result = check().await?;
-        if self.management_access_snapshot().await? != before {
+        if self.management_access_snapshot(own).await? != before {
             return Err(ManagementError::Unavailable);
         }
         Ok(result)
     }
-    async fn management_access_snapshot(&self) -> Result<(i64, i64), ManagementError> {
-        sqlx::query_as("SELECT i.epoch,coalesce((SELECT version FROM openmis_control.publication_version WHERE resource='native:access'),0) FROM openmis_control.installation i WHERE singleton AND NOT EXISTS(SELECT 1 FROM openmis_control.publication_barrier WHERE resource='native:access')")
+    async fn management_access_snapshot(
+        &self,
+        own: Option<&str>,
+    ) -> Result<(i64, i64), ManagementError> {
+        sqlx::query_as("SELECT i.epoch,coalesce((SELECT version FROM openmis_control.publication_version WHERE resource='native:access'),0) FROM openmis_control.installation i WHERE singleton AND NOT EXISTS(SELECT 1 FROM openmis_control.publication_barrier WHERE resource='native:access' AND ($1::text IS NULL OR operation_id<>$1))")
+            .bind(own)
             .fetch_optional(&self.pool).await.map_err(unavailable)?.ok_or(ManagementError::Unavailable)
     }
 }

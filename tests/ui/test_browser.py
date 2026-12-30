@@ -44,6 +44,11 @@ class State:
         self.lock = threading.Lock()
         self.origin = ""
         self.management = None
+        self.catalog = None
+        self.processes = None
+        self.proposals = None
+        self.models = None
+        self.record_forms = None
 
     def operation(self):
         value = {
@@ -93,6 +98,7 @@ def application(bundle, prefix="/first/api/v1/", oidc=False):
                 "Content-Type", (headers or {}).get("Content-Type", "application/json")
             )
             self.send_header("Cache-Control", "no-store")
+            self.send_header("Referrer-Policy", "no-referrer")
             self.send_header(
                 "Content-Security-Policy",
                 "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'",
@@ -166,24 +172,45 @@ def application(bundle, prefix="/first/api/v1/", oidc=False):
                             "api_version": state.api_version,
                             "server_version": "fixture",
                             "installation_id": "browser-fixture",
-                            "active_family": "openbis" if state.management else "openmis",
-                            "write_mode": "read_only",
+                            "active_family": state.models.active_family
+                            if state.models
+                            else ("openbis" if state.management else "openmis"),
+                            "write_mode": (
+                                state.record_forms.write_mode
+                                if state.record_forms
+                                else (state.models.write_mode if state.models else "read_only")
+                            ),
                             "epoch": "1",
                             "entity_kinds": [],
                             "property_kinds": [],
                             "operations": ["list_operations", "get_operation", "cancel_operation"]
-                            + (state.management.operations if state.management else []),
+                            + (state.management.operations if state.management else [])
+                            + (state.catalog.operations if state.catalog else [])
+                            + (state.processes.operations if state.processes else [])
+                            + (state.proposals.operations if state.proposals else [])
+                            + (state.models.operations if state.models else [])
+                            + (state.record_forms.operations if state.record_forms else []),
                             "compatibility_profiles": state.management.profiles
                             if state.management
                             else [],
-                            "features": [],
+                            "features": state.record_forms.features if state.record_forms else [],
                             "search_index_state": "unavailable",
-                            "model_revision": "1",
+                            "model_revision": state.models.native_revision if state.models else "1",
                             "max_page_size": 200,
                             "transfer_chunk_bytes": 8388608,
                         },
                     )
+                if state.record_forms and state.record_forms.get(self, route):
+                    return
                 if state.management and state.management.get(self, route):
+                    return
+                if state.catalog and state.catalog.get(self, route):
+                    return
+                if state.models and state.models.get(self, route):
+                    return
+                if state.proposals and state.proposals.get(self, route):
+                    return
+                if state.processes and state.processes.get(self, route):
                     return
                 if route == "operations":
                     return self.reply(
@@ -222,7 +249,30 @@ def application(bundle, prefix="/first/api/v1/", oidc=False):
                 "/login/callback",
                 "/operations",
                 "/compatibility",
-            ] or path.startswith(("/operations/", "/handovers/")):
+                "/schemata",
+                "/workspace",
+                "/records",
+                "/transfers",
+                "/processes",
+                "/processes/new",
+                "/schema-proposals",
+                "/schema-proposals/new",
+                "/models",
+                "/model-applications",
+                "/model-previews/new",
+            ] or path.startswith(
+                (
+                    "/records/",
+                    "/transfers/",
+                    "/operations/",
+                    "/handovers/",
+                    "/schemata/",
+                    "/processes/",
+                    "/schema-proposals/",
+                    "/models/",
+                    "/model-previews/",
+                )
+            ):
                 name, mime = "index.html", "text/html"
             else:
                 return self.reply(404, problem(404, "not_found"))
@@ -268,7 +318,15 @@ def application(bundle, prefix="/first/api/v1/", oidc=False):
                 or self.headers.get("Origin") != state.origin
             ):
                 return self.reply(403, problem(403, "csrf_rejected"))
+            if state.record_forms and state.record_forms.write(self, route, body):
+                return
             if state.management and state.management.write(self, route, body):
+                return
+            if state.models and state.models.write(self, route, body):
+                return
+            if state.proposals and state.proposals.write(self, route, body):
+                return
+            if state.processes and state.processes.write(self, route, body):
                 return
             if route == "operations/operation-one/cancel":
                 state.cancel_requests.append(
@@ -298,12 +356,40 @@ def application(bundle, prefix="/first/api/v1/", oidc=False):
                 )
             return self.reply(404, problem(404, "not_found"))
 
+        def do_PUT(self):
+            if not self.authorized():
+                return self.reply(401, problem(401, "authentication_required"))
+            if (
+                self.headers.get("X-CSRF-Token") != "fixture-csrf"
+                or self.headers.get("Origin") != state.origin
+            ):
+                return self.reply(403, problem(403, "csrf_rejected"))
+            size = int(self.headers.get("Content-Length", "0"))
+            assert 0 < size <= 8388608
+            body = self.rfile.read(size)
+            route = urlsplit(self.path).path.removeprefix(state.prefix)
+            if (
+                state.record_forms
+                and hasattr(state.record_forms, "put")
+                and state.record_forms.put(self, route, body)
+            ):
+                return
+            return self.reply(404, problem(404, "not_found"))
+
         def do_PATCH(self):
             self.do_POST()
 
         def do_DELETE(self):
             if not self.authorized() or self.headers.get("X-CSRF-Token") != "fixture-csrf":
                 return self.reply(403, problem(403, "csrf_rejected"))
+            route = urlsplit(self.path).path.removeprefix(state.prefix)
+            if (
+                route.startswith(("entities/", "entity-files/", "snapshots/", "transfers/"))
+                and state.record_forms
+            ):
+                assert int(self.headers.get("Content-Length", "0")) == 0
+                if state.record_forms.write(self, route, None):
+                    return
             state.authenticated = False
             return self.reply(
                 204,

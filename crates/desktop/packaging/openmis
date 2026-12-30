@@ -1,0 +1,29 @@
+#!/bin/sh
+# Discover the sibling binary from this installed launcher, independent of cwd.
+set -eu
+case "$0" in
+  */*) openmis_launcher=$0 ;;
+  *) openmis_launcher=$(command -v "$0") ;;
+esac
+openmis_directory=$(CDPATH= cd -- "$(dirname -- "$openmis_launcher")" && pwd)
+openmis_binary="$openmis_directory/openmis-desktop"
+if [ ! -x "$openmis_binary" ]; then
+  printf '%s\n' 'OpenMIS is incomplete: its desktop executable is missing. Reinstall the package.' >&2
+  exit 78
+fi
+if ! command -v ldd >/dev/null 2>&1; then
+  printf '%s\n' 'OpenMIS cannot check its runtime libraries: install the libc-bin package.' >&2
+  exit 78
+fi
+openmis_libraries=$(LC_ALL=C ldd "$openmis_binary" 2>&1) || {
+  printf '%s\n' 'OpenMIS cannot load its runtime. Check that the package matches this system and CPU architecture.' >&2
+  exit 78
+}
+case "$openmis_libraries" in
+  *'not found'*)
+    printf '%s\n' 'OpenMIS needs GTK 3 and WebKitGTK 4.1. Install libgtk-3-0 and libwebkit2gtk-4.1-0, or the corresponding supported distribution packages.' >&2
+    printf '%s\n' "$openmis_libraries" >&2
+    exit 78
+    ;;
+esac
+exec "$openmis_binary" "$@"

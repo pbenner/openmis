@@ -85,3 +85,22 @@ fn native_commands_preserve_targets_omission_and_conditional_identity() {
         matches!(decode(&relation,None,None,None).unwrap(),Command::Relation(RelationCommand::Create(RelationInput{source,target,..})) if source.id=="parent" && target.id=="child")
     );
 }
+
+#[test]
+fn unassembled_guidance_cannot_be_silently_discarded_by_a_native_worker() {
+    let body = json!({"code":"S", "process_context": {
+        "process_id":"process:fixture", "process_revision":"process:fixture:1",
+        "node_id":"measure", "binding_role":"output",
+        "binding":{"schema_release_id":"catalog:quality:1","kind":"objects","type_code":"QUALITY_SPECIMEN"}
+    }});
+    for (operation, target) in [
+        ("create_entity", "records:spaces"),
+        ("update_entity", "record:objects:3:obj"),
+    ] {
+        let input = request(operation, target, body.clone(), Some("revision"));
+        assert!(matches!(
+            decode(&input, None, None, None),
+            Err(MutationError::Unsupported)
+        ));
+    }
+}

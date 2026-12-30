@@ -105,6 +105,7 @@ impl Mutation for Adapter {
         let result = MutationPlan {
             allocated_ids,
             targets: vec![plan.id().into()],
+            storage_trees: Default::default(),
             publication_scopes: plan.publication_scopes().to_vec(),
             storage: BTreeMap::new(),
         };

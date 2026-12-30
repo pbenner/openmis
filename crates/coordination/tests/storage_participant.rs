@@ -1,5 +1,25 @@
+#[path = "storage_participant/assembled_tree.rs"]
+mod assembled_tree;
+#[path = "storage_participant/bootstrap.rs"]
+mod bootstrap;
+#[path = "storage_participant/cross_copy.rs"]
+mod cross_copy;
+#[path = "storage_participant/directory_times.rs"]
+mod directory_times;
+#[path = "storage_participant/identities.rs"]
+mod identities;
 #[path = "support/isolated.rs"]
 mod isolated;
+#[path = "storage_participant/ordered.rs"]
+mod ordered;
+#[path = "storage_participant/snapshots.rs"]
+mod snapshots;
+#[path = "storage_participant/staged_tree.rs"]
+mod staged_tree;
+#[path = "storage_participant/transfers.rs"]
+mod transfers;
+#[path = "storage_participant/uploads.rs"]
+mod uploads;
 use openmis_coordination::{
     control::ControlStore,
     decision::DecisionInput,
@@ -113,6 +133,73 @@ fn decision(outcome: Outcome) -> DecisionInput {
         error_code: (outcome == Outcome::Abort).then(|| "fixture_abort".into()),
         max_result_bytes: 4096,
     }
+}
+
+#[tokio::test]
+async fn native_copy_staging_pins_exact_bytes_and_rejects_stale_or_non_file_inputs() {
+    let db = isolated::create().await;
+    let settings = settings(&db.installation);
+    let bytes = b"native snapshot bytes\0\xff";
+    fs::write(settings.committed_root.join("source ü"), bytes).unwrap();
+    fs::create_dir(settings.committed_root.join("directory")).unwrap();
+    let storage = StorageParticipant::open(db.store.clone(), settings.clone(), None)
+        .await
+        .unwrap();
+    let version = storage.inspect("source ü").await.unwrap().unwrap();
+    let image = storage.stage_copy("source ü", &version).await.unwrap();
+    assert_eq!(
+        fs::read(settings.committed_root.join("source ü")).unwrap(),
+        bytes
+    );
+    assert!(!settings.committed_root.join("snapshot").exists());
+    let operation = admit(
+        &db.store,
+        &storage,
+        vec![StorageChange::Put {
+            path: "snapshot".into(),
+            expected: None,
+            content: image,
+        }],
+    )
+    .await;
+    let ticket = db
+        .store
+        .participants(&operation, 1)
+        .await
+        .unwrap()
+        .pop()
+        .unwrap();
+    storage.prepare(&ticket).await.unwrap();
+    let permit = db
+        .store
+        .record_decision(&operation, 1, decision(Outcome::Commit))
+        .await
+        .unwrap();
+    storage.resolve(&permit, &ticket).await.unwrap();
+    assert_eq!(
+        fs::read(settings.committed_root.join("snapshot")).unwrap(),
+        bytes
+    );
+    fs::write(settings.committed_root.join("source ü"), b"replacement").unwrap();
+    assert!(matches!(
+        storage.stage_copy("source ü", &version).await,
+        Err(StorageError::Conflict)
+    ));
+    assert_eq!(
+        fs::read(settings.committed_root.join("snapshot")).unwrap(),
+        bytes
+    );
+    let directory = storage.inspect("directory").await.unwrap().unwrap();
+    assert!(matches!(
+        storage.stage_copy("directory", &directory).await,
+        Err(StorageError::Invalid)
+    ));
+    assert!(matches!(
+        storage.stage_copy("../escape", &version).await,
+        Err(StorageError::UnsafePath)
+    ));
+    db.admin.close().await;
+    db.store.close().await;
 }
 struct InterruptOnce {
     point: StoragePoint,

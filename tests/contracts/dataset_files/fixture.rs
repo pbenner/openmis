@@ -44,7 +44,7 @@ impl Files {
             committed_root: root.join("committed"),
             state_root: root.join("state"),
             staging_root: root.join("staging"),
-            max_file_bytes: 1_048_576,
+            max_file_bytes: 4_194_304,
             max_changes: 32,
             max_concurrency: 4,
             owner_uid: meta.uid(),
@@ -114,7 +114,7 @@ impl Files {
         fs::create_dir_all(afs_root.join(&long_name).parent().unwrap()).unwrap();
         fs::write(afs_root.join(&long_name), b"long native name").unwrap();
         fs::write(afs_root.join("empty.bin"), []).unwrap();
-        fs::write(afs_root.join("large.bin"), vec![42_u8; 131_072]).unwrap();
+        fs::write(afs_root.join("large.bin"), vec![42_u8; 2_097_153]).unwrap();
         Self {
             settings,
             dss: dss.unwrap(),
@@ -169,7 +169,7 @@ impl Files {
             FileReadSettings {
                 resource: self.settings.resource.clone(),
                 root: self.settings.committed_root.clone(),
-                max_file_bytes: 1_048_576,
+                max_file_bytes: 4_194_304,
                 max_open_files: 4,
                 max_lifetime: Duration::from_secs(30),
                 chunk_deadline: Duration::from_secs(2),

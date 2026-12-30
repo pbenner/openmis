@@ -1,0 +1,255 @@
+{
+  "format": "openmis.bam-source-inventory/1",
+  "task": "T058\u2013T059",
+  "state": "source_export_normalized",
+  "source": {
+    "format": "openmis.bam-source-lock/1",
+    "repository": "https://github.com/BAMresearch/bam-masterdata",
+    "release": "v0.20.0",
+    "commit": "97ed0e97f6d0a257fd1654fbe2f6bc1244e44b14",
+    "catalog": "bam_masterdata/datamodel/v0",
+    "archive_url": "https://codeload.github.com/BAMresearch/bam-masterdata/tar.gz/97ed0e97f6d0a257fd1654fbe2f6bc1244e44b14",
+    "archive_sha256": "9c0aa65882d42c4d672df92b176f07daf8dcacb8177ca25ad81bd8f49a1d7221",
+    "upstream_uv_lock_sha256": "75c9eb73169c04f104cdf4051b06c1c7886a4f055a9a910c220960c601c5abaf",
+    "licenses": [
+      {
+        "path": "references/bam/LICENSE",
+        "expression": "MIT",
+        "sha256": "b8c608baa29c0fc1d5773277bd83e99ce7a07ee68b1fab4fbbe62f90eff5295e"
+      },
+      {
+        "path": "references/bam/LICENSE.datamodel",
+        "expression": "CC-BY-4.0",
+        "sha256": "cbd5af318286b74656f145dff5091907cc23d6d8c9ad09e0291ec2497792ba41"
+      }
+    ]
+  },
+  "source_counts": {
+    "objectDefinitions": 220,
+    "collectionDefinitions": 2,
+    "datasetDefinitions": 25,
+    "vocabularyDefinitions": 185,
+    "declaredPropertyAssignments": 2141,
+    "vocabularyTerms": 5590
+  },
+  "runtime_counts": {
+    "entityTypes": 247,
+    "vocabularies": 185,
+    "effectivePropertyAssignments": 4526,
+    "vocabularyTerms": 5590
+  },
+  "source_files": [
+    {
+      "path": "bam_masterdata/datamodel/v0/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/activities.py",
+      "sha256": "b14e7822f9dc97af14c7772a0ad47a3a42264c65e4c804978019026c0cd43ff0",
+      "bytes": 80882
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/building_materials/__init__.py",
+      "sha256": "a91b70dd5b9cd235bd04e282ae7820da43f34394dfbc798a9fb9ad0a9c71b1b1",
+      "bytes": 75
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/building_materials/object_types.py",
+      "sha256": "30ccc6354ee967b4dc071575030ba692c7efdf8876f21ed6e07fb4423f7d7e4a",
+      "bytes": 13156
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/building_materials/vocabularies.py",
+      "sha256": "5ce5641a70d52c022b90a5083b64cdca1985fa11e6927b2d581a39e6778e1614",
+      "bytes": 2569
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/collection_types.py",
+      "sha256": "51750846ffd286ffcba5d0bc168db59b6d908bf515f808219434efbd827dfeda",
+      "bytes": 5843
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/creep_test/__init__.py",
+      "sha256": "fd6bee8a7daacdc3236e892d59378c13524766117910fd899afae8ff9176c7e9",
+      "bytes": 79
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/creep_test/object_types.py",
+      "sha256": "b069ccee5fefeabaebc16f916e11c6e50640cd83e91463b0fd6ebc01c27428fd",
+      "bytes": 119548
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/creep_test/vocabularies.py",
+      "sha256": "b2059aa65fed047ecc184f825ea2a8a3ec74b35065a16e94a825511078abc5c3",
+      "bytes": 39164
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/dataset_types.py",
+      "sha256": "699650aecc24e6476c08115d5b4b95895b666c1fbab68e195a32e3cbe47943c3",
+      "bytes": 42668
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/drmd/__init__.py",
+      "sha256": "b3e63134212073232dacd9982ba88a6efb3e70dae0eee628b6f2bc58259a93b6",
+      "bytes": 104
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/drmd/object_types.py",
+      "sha256": "a870ea5b419aab2c925e484eb3c8bb1846f4736426f1958f82444e710f057328",
+      "bytes": 32426
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/drmd/vocabularies.py",
+      "sha256": "0fa592c256def8a160c122fe42daf8fdf7af851444f9687a288281fa4839d9bf",
+      "bytes": 7499
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/ellipsometry/__init__.py",
+      "sha256": "12964d25fa87850c176392f970ae9b306984132b1cd0398cfe88d1fd827540c7",
+      "bytes": 101
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/ellipsometry/object_types.py",
+      "sha256": "f7013b1526941a49bd67a41e02572a1b13a83d31ccc2e8602a560e60434b4469",
+      "bytes": 25642
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/ellipsometry/vocabularies.py",
+      "sha256": "57469e450532a808cfa47c38342744b31bc3c792bb2c5f88cfad07fbffdfd1c7",
+      "bytes": 142
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/instruments.py",
+      "sha256": "8b985ae3a110c3afbfdd97d85928a5e100767e33ddef074701b6fdbb1028b4e8",
+      "bytes": 47321
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/mass_spectrometry/__init__.py",
+      "sha256": "e94fc34dfd72f45c3025e54717d64865da1662e6d01f15f9c8c040d4500e0cb0",
+      "bytes": 91
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/mass_spectrometry/object_types.py",
+      "sha256": "e0c38c52a113ce97c9436e593cf4484c6cae6af06175234420f8768dad9551a4",
+      "bytes": 12621
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/mass_spectrometry/vocabularies.py",
+      "sha256": "d8deaba549b84a1edcea13ab26e7c69d409c02520e719ad6749afa38f1488249",
+      "bytes": 8544
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/object_types.py",
+      "sha256": "46d917ae99e44b18f771e74388ccce0391a0c7d76207b8a93bd3e6481626f28f",
+      "bytes": 293435
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/tensile_test/__init__.py",
+      "sha256": "b66b4928d202b7882b7d42cfeafe6041ec252fd100e95e97e3a152d360badb4e",
+      "bytes": 81
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/tensile_test/object_types.py",
+      "sha256": "a9fc8a98af2ff70220f91ba7c0d608c5c6cef13042c225d98fd18d581db32d43",
+      "bytes": 118340
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/tensile_test/vocabularies.py",
+      "sha256": "5b6e1860d7d2d64eb24017b6b3c8e0d474e14fe73f22e0244d3f3835b2d09424",
+      "bytes": 21814
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/vocabulary_types.py",
+      "sha256": "1b348bf0f352858306691cfab3a3aa22d5507bd4677be722e007ed697b9aef6c",
+      "bytes": 1145790
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/welding/__init__.py",
+      "sha256": "41d77f3304ecc9253078d931f8c030a6ca0c44a30be8e9d61467601ebe4510c9",
+      "bytes": 76
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/welding/object_types.py",
+      "sha256": "00ec6441279780c8fdf7c22c0588bfe2cb25c0bacf55e72f8c6d5e93fccaafb5",
+      "bytes": 37446
+    },
+    {
+      "path": "bam_masterdata/datamodel/v0/welding/vocabularies.py",
+      "sha256": "c68b012a227a9ee680af58ad765bbd1ee35ccdcf30182e0f08df8f1828f7dd2e",
+      "bytes": 3671
+    }
+  ],
+  "skipped_symbols": [],
+  "export_failures": [],
+  "normalized_bundle_verified": true,
+  "native_behavior_verified": true,
+  "compatibility_certified": false,
+  "evidence": [
+    {
+      "path": "artifacts/bam-v0-verified \u00fc/inventory.json",
+      "sha256": "60625717898971a7223df450b8e6a51aec7fefb9937ff8e6aa37fb6e50e9355f",
+      "bytes": 11096498
+    },
+    {
+      "path": "artifacts/bam-v0-verified \u00fc/reconciled.json",
+      "sha256": "5703e7c70714e3d371a327a3c5d57e960304c729b6d68a5cc025c3f2bbb8e4b1",
+      "bytes": 32256981
+    },
+    {
+      "path": "artifacts/bam-v0-verified \u00fc/runtime.json",
+      "sha256": "4f738c33b2e24112901bc2ff57693917011d128a8968f5d0f58b54995a415b27",
+      "bytes": 1720
+    },
+    {
+      "path": "artifacts/bam-v0-verified \u00fc/export/masterdata.json",
+      "sha256": "7e6899158b4c61b7b194cfe984611c5d0c92b17e3a5b45775f529ee0623be11b",
+      "bytes": 6400282
+    },
+    {
+      "path": "artifacts/bam-v0-verified \u00fc/scratch/upstream-export.log",
+      "sha256": "c14d50ddedeb4b3bf40721e8a1ae0aa6f8ac47845d876e04e91f011da67a057d",
+      "bytes": 290
+    }
+  ],
+  "normalization": {
+    "task": "T059",
+    "state": "complete",
+    "bundle_path": "artifacts/bam-v0-cli \u00fc/bundle.json",
+    "bundle_sha256": "0c1830e7b027503bdc6f993344f54df2f1bdd925b8cf609672facdbc0ed9b93e",
+    "normalized_counts": {
+      "entityTypes": 247,
+      "propertyDefinitions": 1447,
+      "propertyAssignments": 4526,
+      "vocabularies": 185,
+      "vocabularyTerms": 5590,
+      "behaviorReferences": 1
+    },
+    "required_capabilities": [
+      "openmis.bam/date-range-validation/1",
+      "openmis.model/base/1",
+      "openmis.model/object-reference/1",
+      "openmis.model/units-pint/1"
+    ],
+    "full_checks": {
+      "rust_tests_passed": 110,
+      "python_tests_passed": 740,
+      "python_integration_deselected": 9
+    },
+    "installed_wheel_outside_checkout": true,
+    "installed_and_workspace_bundle_identical": true,
+    "rust_schema_and_domain_parser_passed": true,
+    "native_behavior_verified": false,
+    "activation_approved": false,
+    "unresolved_institutional_vocabularies": [
+      "BAM_FLOOR",
+      "BAM_HOUSE",
+      "BAM_LOCATION",
+      "BAM_LOCATION_COMPLETE",
+      "BAM_OE",
+      "BAM_ROOM",
+      "PERSON_STATUS"
+    ]
+  },
+  "behavior_evidence": "fixtures/manifests/bam-v0-behaviors.json"
+}

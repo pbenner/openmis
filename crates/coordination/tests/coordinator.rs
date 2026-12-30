@@ -8,7 +8,9 @@ use openmis_coordination::{
     operation::{OperationLimits, OperationRequest, OperationState, Outcome, RequestIdentity},
     participant::{ParticipantState, PgInventory, PgParticipantSettings},
     publication::{Publication, ReadLimits},
-    storage_participant::{StorageChange, StorageError, StorageInventory, StorageSettings},
+    storage_participant::{
+        StorageChange, StorageError, StorageInventory, StorageSettings, StorageTree,
+    },
 };
 use serde_json::json;
 use sqlx::{
@@ -49,6 +51,7 @@ struct Change {
     abort: bool,
     reject_before_prepare: bool,
     storage: Option<StorageChange>,
+    ordered: Option<(Vec<StorageTree>, Vec<StorageChange>)>,
 }
 impl Mutation for Change {
     fn databases(&self) -> Vec<String> {
@@ -70,15 +73,24 @@ impl Mutation for Change {
                 return Err(CoordinatorError::Precondition);
             }
         }
+        let (trees, changes) = self.ordered.take().unwrap_or_default();
         Ok(MutationPlan {
             allocated_ids: vec![self.id.clone()],
             targets: vec![self.id.clone()],
+            storage_trees: if trees.is_empty() {
+                BTreeMap::new()
+            } else {
+                BTreeMap::from([("storage-main".into(), trees)])
+            },
             publication_scopes: vec!["fixture:all".into()],
-            storage: self
-                .storage
-                .take()
-                .map(|change| BTreeMap::from([("storage-main".into(), vec![change])]))
-                .unwrap_or_default(),
+            storage: if !changes.is_empty() {
+                BTreeMap::from([("storage-main".into(), changes)])
+            } else {
+                self.storage
+                    .take()
+                    .map(|change| BTreeMap::from([("storage-main".into(), vec![change])]))
+                    .unwrap_or_default()
+            },
         })
     }
     async fn apply(&mut self, writes: &mut WriteSet) -> Result<CommitResult, CoordinatorError> {
@@ -174,10 +186,15 @@ async fn failed_verification_retains_commit_and_resume_does_not_repeat_business_
 async fn accepted_job_finishes_during_handover_and_retained_journals_are_settled() {
     scenario(Scenario::DrainJob).await;
 }
+#[tokio::test]
+async fn ordered_storage_commits_with_both_databases_and_its_receipts_allow_handover() {
+    scenario(Scenario::OrderedDrain).await;
+}
 #[derive(Clone, Copy)]
 enum Scenario {
     Commit,
     DrainJob,
+    OrderedDrain,
     RejectApply,
     RejectBeforePrepare,
     RejectVerification,
@@ -227,7 +244,16 @@ async fn scenario(scenario: Scenario) {
         fs::create_dir(&path).unwrap();
         fs::set_permissions(path, fs::Permissions::from_mode(0o700)).unwrap();
     }
-    let native = root.join("native/existing");
+    let ordered = matches!(scenario, Scenario::OrderedDrain);
+    let relative = if ordered {
+        "owner/existing"
+    } else {
+        "existing"
+    };
+    if ordered {
+        fs::create_dir(root.join("native/owner")).unwrap();
+    }
+    let native = root.join("native").join(relative);
     fs::write(&native, b"original").unwrap();
     let config = StorageSettings {
         resource: "storage-main".into(),
@@ -258,12 +284,34 @@ async fn scenario(scenario: Scenario) {
         Err(StorageError::Invalid)
     ));
     let driver = storage.get("storage-main").unwrap();
-    let expected = driver.inspect("existing").await.unwrap();
-    let content = driver.stage(Cursor::new(b"new".to_vec())).await.unwrap();
-    let change = StorageChange::Put {
-        path: "existing".into(),
-        expected,
-        content,
+    let (change, ordered_plan) = if ordered {
+        fs::write(root.join("native/owner/incoming"), b"new").unwrap();
+        let tree = driver.inspect_tree("owner", 64, 65536).await.unwrap();
+        let versions = tree.entries();
+        let changes = vec![
+            StorageChange::Move {
+                source: "owner/existing".into(),
+                target: "owner/previous".into(),
+                expected: versions["owner/existing"].clone(),
+            },
+            StorageChange::Move {
+                source: "owner/incoming".into(),
+                target: "owner/existing".into(),
+                expected: versions["owner/incoming"].clone(),
+            },
+        ];
+        (None, Some((vec![tree], changes)))
+    } else {
+        let expected = driver.inspect(relative).await.unwrap();
+        let content = driver.stage(Cursor::new(b"new".to_vec())).await.unwrap();
+        (
+            Some(StorageChange::Put {
+                path: relative.into(),
+                expected,
+                content,
+            }),
+            None,
+        )
     };
     let coordinator = Coordinator::open(
         db.store.clone(),
@@ -310,7 +358,7 @@ async fn scenario(scenario: Scenario) {
         },
     )
     .unwrap();
-    let (claim, handover) = if matches!(scenario, Scenario::DrainJob) {
+    let (claim, handover) = if matches!(scenario, Scenario::DrainJob | Scenario::OrderedDrain) {
         queue.submit(request.clone()).await.unwrap();
         let h = db
             .store
@@ -335,7 +383,8 @@ async fn scenario(scenario: Scenario) {
         calls: calls.clone(),
         abort: matches!(scenario, Scenario::RejectApply),
         reject_before_prepare: matches!(scenario, Scenario::RejectBeforePrepare),
-        storage: Some(change),
+        storage: change,
+        ordered: ordered_plan,
     };
     let mut result = if let Some(claim) = &claim {
         coordinator
@@ -429,7 +478,8 @@ async fn scenario(scenario: Scenario) {
                         calls: calls.clone(),
                         abort: false,
                         reject_before_prepare: false,
-                        storage: None
+                        storage: None,
+                        ordered: None,
                     },
                     &verifier
                 )
@@ -446,6 +496,7 @@ async fn scenario(scenario: Scenario) {
                 abort,
                 reject_before_prepare: false,
                 storage: None,
+                ordered: None,
             },
             &verifier,
         )
@@ -478,6 +529,13 @@ async fn scenario(scenario: Scenario) {
         }
     );
     assert_eq!(terminal.result_body.is_some(), !abort);
+    if ordered {
+        assert_eq!(
+            fs::read(root.join("native/owner/previous")).unwrap(),
+            b"original"
+        );
+        assert!(!root.join("native/owner/incoming").exists());
+    }
     let remaining:i64=sqlx::query_scalar("SELECT (SELECT count(*) FROM openmis_control.resource_write WHERE operation_id=$1)+(SELECT count(*) FROM openmis_control.storage_claim WHERE operation_id=$1)+(SELECT count(*) FROM openmis_control.publication_barrier WHERE operation_id=$1)")
         .bind(&op.id).fetch_one(&db.admin).await.unwrap();
     assert_eq!(remaining, 0);

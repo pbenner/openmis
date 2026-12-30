@@ -1,0 +1,54 @@
+"""Both languages consume the same independently validated wire corpus."""
+
+import json
+from decimal import Decimal
+from pathlib import Path
+
+import pytest
+from openmis._model import decode, encode, loads
+from openmis.errors import ProtocolError
+from openmis.models import UNSET, UpdateEntityRequest
+
+CASES = json.loads((Path(__file__).parents[1] / "wire-cases.json").read_text())
+
+
+@pytest.mark.parametrize("case", CASES, ids=lambda case: case["name"])
+def test_shared_wire_values(case):
+    text = json.dumps(case["value"], ensure_ascii=False)
+    if case["valid"]:
+        value = decode(case["schema"], text)
+        assert loads(encode(case["schema"], value)) == loads(text)
+    else:
+        with pytest.raises(ProtocolError):
+            decode(case["schema"], text)
+
+
+def test_omission_null_and_empty_are_separate_and_never_rounded():
+    value = UpdateEntityRequest.from_json(
+        '{"description":null,"properties":{"SCORE":{"kind":"integer","value":"9007199254740993"},"NOTES":{"kind":"text","value":""}}}'
+    )
+    assert value.code is UNSET
+    assert value.description is None
+    assert "code" not in loads(value.to_json())
+    assert loads(value.to_json())["properties"]["SCORE"]["value"] == "9007199254740993"
+    assert loads(value.to_json())["properties"]["NOTES"]["value"] == ""
+    raw = '{"number":1.00000000000000000001,"huge":9007199254740993}'
+    result = decode("model-bundle.schema.json#/$defs/JsonValue", raw)
+    assert result["number"] == Decimal("1.00000000000000000001")
+    assert encode("model-bundle.schema.json#/$defs/JsonValue", result) == raw
+
+
+@pytest.mark.parametrize(
+    "text",
+    ['{"description":"a","description":"b"}', '{"description":NaN}', '{"description":Infinity}'],
+)
+def test_ambiguous_or_non_json_values_fail(text):
+    with pytest.raises(ProtocolError):
+        UpdateEntityRequest.from_json(text)
+
+
+def test_models_resolve_packaged_schemas_after_cwd_changes(tmp_path, monkeypatch):
+    destination = tmp_path / "outside checkout 測定"
+    destination.mkdir()
+    monkeypatch.chdir(destination)
+    assert UpdateEntityRequest(description="value").to_json() == '{"description":"value"}'

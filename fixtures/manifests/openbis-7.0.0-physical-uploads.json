@@ -1,0 +1,65 @@
+{
+  "format": "openmis.native-upload-fixture/1",
+  "compatibility_certified": false,
+  "complete": true,
+  "observations": "fixtures/files/openbis-7.0.0-physical-uploads.json",
+  "observations_sha256": "da04432eccda9c25f75c11a2c55d0d5940e21c36305300cda8e4c12ab5a6e309",
+  "source_artifact": "artifacts/t102 native verified uploads ü/observations.json",
+  "observer_helpers": {
+    "native_transfer_observations.py": "8975e7c9144752e291e0223adce8a00f4cb962ae30e9e3b6dc83897604e4d3a3",
+    "native_transfer_upload.py": "25727be55a89576ca46a4b18730ade19b41df36f9d31867ebb5efe4fbafcdadd",
+    "native_transfer_catalog.py": "f952e122856d4b1174e1c055e0f207c0eb148a777715b825e96d6bc0b8d088cd",
+    "native_transfer_verify.py": "d2fbc19bc11f93cb9948cee4656de5b5c60f5afecd648f478797e82ef8d18ca7",
+    "native_lifecycle_physical.py": "1a968dda37e09fe90eee5d7bbb74c7373d0d580a88039462784c4f54d97e5947",
+    "native_file_catalog.py": "1a886e6c92487fe3074b1d2a4c4c88cd2f2c75e061d84f2ffc7ea379f1aedc91",
+    "native_oracle.py": "9a0173231d1ec358bf5131eb4a95d7d637a1b9607c27597d4f1df3b2ba267a5e"
+  },
+  "native_reference": {
+    "patch_id": "openbis-7.0.0-openmis-null-array-history-1",
+    "profile_id": "openbis-7.0.0-openmis-null-array-history-1-forms-candidate",
+    "server_sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+    "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+    "libraries": {
+      "as": {
+        "relative_path": "installed/servers/openBIS-server/jetty/webapps/openbis/WEB-INF/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "11b18f2be6f15094699b0e894be50719e302d122ccae93621cd4678a65c7abcd",
+        "worker_started_at": "2026-12-29T07:16:09.674170653+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss_as": {
+        "relative_path": "installed/servers/datastore_server/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss": {
+        "relative_path": "installed/servers/datastore_server/lib/server-original-data-store-7.0.0+1782999440.jar",
+        "sha256": "650ade30e0c72ecf5d0ec937fbef639b4e67c829c94ab3a5bf16cdb15b0a4625",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "afs": {
+        "relative_path": "installed/servers/afs-server/lib/server-data-store.jar",
+        "sha256": "43497b0cab8a341af37d436b5d91dd5a84ff4098bd1d1ca9812a7f104ffa33d8",
+        "worker_id": "de9fc67885b21225b44878bd2143e4c3320b866ee5ab3b991556ff09c18c1b56",
+        "worker_started_at": "2026-12-29T07:16:22.842554215+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      }
+    },
+    "compatibility_certified": false
+  },
+  "scope": [
+    "physical_collection_owner",
+    "physical_space_object_owner",
+    "physical_collection_bound_object_owner",
+    "multi_file_folder",
+    "empty_file",
+    "unicode_path",
+    "colon_path",
+    "pathinfo_crc32_and_directory_metadata",
+    "native_byte_download"
+  ]
+}

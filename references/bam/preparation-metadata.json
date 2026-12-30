@@ -1,0 +1,37 @@
+{
+  "package": {
+    "id": "org.bamresearch.bam-masterdata",
+    "name": "BAM masterdata",
+    "version": "0.20.0",
+    "generation": "v0",
+    "description": {
+      "default": "Structural example only; not a compatibility claim.",
+      "translations": {}
+    }
+  },
+  "provenance": {
+    "sourceUri": "https://github.com/BAMresearch/bam-masterdata",
+    "sourceRelease": "v0.20.0",
+    "sourceCommit": "97ed0e97f6d0a257fd1654fbe2f6bc1244e44b14",
+    "catalogPath": "bam_masterdata/datamodel/v0",
+    "preparedAt": "2026-12-28T20:59:26.830673+00:00",
+    "adapter": {
+      "name": "openmis-bam-prepare",
+      "version": "0.1.0"
+    },
+    "licenses": [
+      {
+        "expression": "MIT",
+        "notice": "references/bam/LICENSE"
+      },
+      {
+        "expression": "CC-BY-4.0",
+        "notice": "references/bam/LICENSE.datamodel"
+      }
+    ],
+    "sourceArchiveDigest": {
+      "algorithm": "sha256",
+      "value": "9c0aa65882d42c4d672df92b176f07daf8dcacb8177ca25ad81bd8f49a1d7221"
+    }
+  }
+}

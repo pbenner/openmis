@@ -1,5 +1,6 @@
 //! Completed journal receipts and before-images are retained evidence, not
 //! pending work. Unknown files, unresolved decisions and unbound stages block.
+mod staging;
 use super::{Blocker, HandoverError, unavailable};
 use crate::{
     control::ControlStore,
@@ -59,12 +60,16 @@ fn journals(
     state: &Directory,
     staging: &Directory,
     receipts: &[Receipt],
+    chunks: &BTreeMap<String, staging::Chunk>,
 ) -> Result<(), HandoverError> {
     let mut expected = BTreeMap::new();
     let mut backups = BTreeMap::new();
     for receipt in receipts {
         let manifest: Manifest = serde_json::from_value(receipt.intent.clone())
             .map_err(|_| HandoverError::Incomplete)?;
+        if !manifest.valid_format() {
+            return Err(HandoverError::Incomplete);
+        }
         let dir = state
             .read_directory(&receipt.transaction)
             .map_err(|_| HandoverError::Incomplete)?;
@@ -95,13 +100,29 @@ fn journals(
         {
             return Err(HandoverError::Incomplete);
         }
-        let allowed = BTreeSet::from([
+        let mut allowed: BTreeSet<String> = [
             "lock",
             "manifest.json",
             "decision.json",
             "resolved.json",
             "prepared.json",
-        ]);
+        ]
+        .into_iter()
+        .map(str::to_owned)
+        .collect();
+        if manifest.ordered.is_some() && receipt.outcome == "commit" {
+            for index in 0..manifest.changes.len() {
+                let name = format!("step-{index}.json");
+                if dir
+                    .read_json(&name)
+                    .map_err(|_| HandoverError::Incomplete)?
+                    != Some(json!({"operation":receipt.operation,"step":index}))
+                {
+                    return Err(HandoverError::Incomplete);
+                }
+                allowed.insert(name);
+            }
+        }
         if names(&dir)?
             .iter()
             .any(|name| !allowed.contains(name.as_str()))
@@ -152,6 +173,14 @@ fn journals(
                 }
                 locked_empty(&leases, &key)?;
             }
+        } else if name == "staging-cleanup" {
+            let cleanup = state
+                .read_directory(&name)
+                .map_err(|_| HandoverError::Incomplete)?;
+            if cleanup.mount != state.mount || names(&cleanup)? != ["lock"] {
+                return Err(HandoverError::Incomplete);
+            }
+            locked_empty(&cleanup, "lock")?;
         } else if !expected.contains_key(&name) {
             return Err(HandoverError::Incomplete);
         }
@@ -161,9 +190,7 @@ fn journals(
             return Err(HandoverError::Incomplete);
         }
     }
-    if names(staging)?.into_iter().collect::<BTreeSet<_>>() != backups.keys().cloned().collect() {
-        return Err(HandoverError::Incomplete);
-    }
+    staging::inspect(staging, &backups, chunks)?;
     Ok(())
 }
 pub(super) async fn inspect(
@@ -222,7 +249,8 @@ pub(super) async fn inspect(
             Directory::open_read_root(&roots.state).map_err(|_| HandoverError::Unavailable)?;
         let staging =
             Directory::open_read_root(&roots.staging).map_err(|_| HandoverError::Unavailable)?;
-        match journals(&state, &staging, &receipts) {
+        let chunks = staging::accepted(connection, &resource).await?;
+        match journals(&state, &staging, &receipts, &chunks) {
             Ok(()) => (),
             Err(HandoverError::Incomplete) => blockers.push(Blocker {
                 check: format!("storage-journal:{resource}"),

@@ -7,7 +7,13 @@ name = "openmis-bam-prepare"
 version = "0.1.0"
 description = "Product-side preparation of supplied BAM metadata models"
 requires-python = ">=3.11"
-dependencies = ["jsonschema==4.26.0"]
+dependencies = [
+    "jsonschema[format]==4.26.0",
+    "pint==0.25.3",
+]
+
+[project.scripts]
+openmis-bam-prepare = "bam_prepare.__main__:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/bam_prepare"]

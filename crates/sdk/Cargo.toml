@@ -7,12 +7,32 @@ publish.workspace = true
 
 [features]
 default = []
-blocking = ["reqwest/blocking"]
+blocking = []
 
 [dependencies]
 openmis-contracts.workspace = true
 reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["time", "sync", "io-util"] }
+percent-encoding = "=2.3.2"
+sha2 = "=0.10.9"
 
 [lints]
 workspace = true
 
+[dev-dependencies]
+clap.workspace = true
+axum.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["fs"] }
+
+[[test]]
+name = "sdk-contract"
+path = "../../tests/contracts/rust_sdk.rs"
+
+
+[[example]]
+name = "workflows"
+path = "../../examples/rust/workflows.rs"
+required-features = ["blocking"]

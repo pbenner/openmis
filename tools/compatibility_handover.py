@@ -11,35 +11,9 @@ from compatibility_generation import native_role
 from native_fixture import digest, write_json
 
 
-def retire_rust(reference, worker, template, executable, probe):
-    epoch = worker["epoch"]
+def start_storage_probe(reference, epoch, probe):
+    """Launch an actual isolated stale-descriptor probe for physical retirement."""
     root = reference.root
-    output = root / f"evidence/retire-rust-{epoch}.json"
-    config = deepcopy(json.loads(template.read_text()))
-    config.update(action="retire", handover_id=None)
-    physical = config["physical"]
-    physical.update(epoch=epoch, report=str(output))
-    physical["control"] = {
-        "url_file": str(Path(worker["settings"]).parent / "control-runtime-host.url"),
-        "database": json.loads(Path(worker["settings"]).read_text())["control"]["database"],
-        "role": "fixture_runtime",
-    }
-    for database in physical["databases"]:
-        database["connection"]["url_file"] = str(
-            template.parent / database["connection"]["url_file"]
-        )
-        database["retired_roles"] = [f"fixture_openmis_{epoch}"]
-    for name in ("profile", "observation"):
-        config[name] = str((template.parent / config[name]).resolve())
-    for name in ("pre-commit", "pre-staging", "rpc-incoming", "staging"):
-        config["drains"].append(
-            {
-                "resource": "share-" + name,
-                "kind": "transfer",
-                "path": str(root / "content/store/1" / name),
-                "native_command_queue": False,
-            }
-        )
     probe_root = root / f"content/cycle-fence-{epoch}"
     probe_root.mkdir(mode=0o700)
     args = [
@@ -76,6 +50,59 @@ def retire_rust(reference, worker, template, executable, probe):
         args.extend(["--userns", "keep-id:uid=65534,gid=65534", "--user", "65534:65534"])
     args.extend(["--entrypoint", str(probe), reference.runtime["java"]["image"], str(probe_root)])
     probe_id = reference.engine(args).stdout.strip()
+    for _ in range(100):
+        if (probe_root / "ready").is_file():
+            break
+        time.sleep(0.1)
+    else:
+        raise ValueError("The stale-descriptor fixture did not become ready")
+    if (probe_root / "held-file").read_bytes() != b"original":
+        raise ValueError("Unexpected stale-descriptor fixture state")
+    return {
+        "resource": f"rust-storage-{epoch}",
+        "container_id": probe_id,
+        "kind": "storage",
+        "writable_roots": [str(p) for p in reference.runtime_roots()],
+        "readonly_files": [str(probe)],
+        "storage": None,
+    }, probe_root
+
+
+def retire_rust(reference, worker, template, executable, probe):
+    epoch = worker["epoch"]
+    root = reference.root
+    output = root / f"evidence/retire-rust-{epoch}.json"
+    config = deepcopy(json.loads(template.read_text()))
+    config.update(action="retire", handover_id=None)
+    if public := worker.get("public_handover"):
+        config.update(
+            handover_id=public["id"], compatibility_report_id=public["compatibility_report_id"]
+        )
+    physical = config["physical"]
+    physical.update(epoch=epoch, report=str(output))
+    physical["control"] = {
+        "url_file": str(Path(worker["settings"]).parent / "control-runtime-host.url"),
+        "database": json.loads(Path(worker["settings"]).read_text())["control"]["database"],
+        "role": "fixture_runtime",
+    }
+    for database in physical["databases"]:
+        database["connection"]["url_file"] = str(
+            template.parent / database["connection"]["url_file"]
+        )
+        database["retired_roles"] = [f"fixture_openmis_{epoch}"]
+    for name in ("profile", "observation"):
+        config[name] = str((template.parent / config[name]).resolve())
+    for name in ("pre-commit", "pre-staging", "rpc-incoming", "staging"):
+        config["drains"].append(
+            {
+                "resource": "share-" + name,
+                "kind": "transfer",
+                "path": str(root / "content/store/1" / name),
+                "native_command_queue": False,
+            }
+        )
+    storage, probe_root = start_storage_probe(reference, epoch, probe)
+    probe_id = storage["container_id"]
     physical["workers"] = [
         {
             "resource": f"rust-mutation-{epoch}",
@@ -85,25 +112,11 @@ def retire_rust(reference, worker, template, executable, probe):
             "readonly_files": worker["readonly_files"],
             "storage": None,
         },
-        {
-            "resource": f"rust-storage-{epoch}",
-            "container_id": probe_id,
-            "kind": "storage",
-            "writable_roots": [str(p) for p in reference.runtime_roots()],
-            "readonly_files": [str(probe)],
-            "storage": None,
-        },
+        storage,
+        *worker.get("storage_workers", []),
     ]
     selected = root / f"private/retire-rust-{epoch}.json"
     private(selected, json.dumps(config, indent=2) + "\n")
-    for _ in range(100):
-        if (probe_root / "ready").is_file():
-            break
-        time.sleep(0.1)
-    else:
-        raise ValueError("The stale-descriptor fixture did not become ready")
-    if (probe_root / "held-file").read_bytes() != b"original":
-        raise ValueError("Unexpected stale-descriptor fixture state")
     subprocess.run(
         [
             str(executable),
@@ -120,7 +133,11 @@ def retire_rust(reference, worker, template, executable, probe):
     )
     # Releasing the retired descendant must no longer be able to append its bytes.
     (probe_root / "release").write_text("release\n")
-    for identity in (worker["id"], probe_id):
+    for identity in (
+        worker["id"],
+        probe_id,
+        *(w["container_id"] for w in worker.get("storage_workers", [])),
+    ):
         if reference.engine(["container", "exists", identity], check=False).returncode == 0:
             raise ValueError("A retired cycle container still exists")
     if (probe_root / "held-file").read_bytes() != b"original":

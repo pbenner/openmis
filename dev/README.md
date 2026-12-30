@@ -37,9 +37,9 @@ and sessions. AFS adopts the UUID of the registered DSS for their shared store. 
 native fixture uses file authentication; its first-login administrator bootstrap is
 upstream behavior and must not become OpenMIS behavior.
 
-`compose.yml` remains the broader deployment template for separate control and identity
-services and later recovery tests. Those settings are not completed by the native
-reference runner. Do not start a second Compose deployment against the runner's storage.
+`compose.yml` supplies the separate control/identity reference services and explicit
+single-API/four-API read-only deployment profiles. Those settings are not completed by
+the native reference runner. Do not start a second Compose deployment against the runner's storage.
 
 Required image/credential substitutions intentionally fail when unset. There are no
 moving default tags. Create local service files under ignored `dev/local/`; keep all
@@ -57,10 +57,85 @@ After the fixture manifest is verified, use:
 docker compose --env-file dev/local/reference.env -f dev/compose.yml --profile openbis-7.0.0 config
 ```
 
-Handover and fencing remain later tasks. Neither native startup, seeding nor running
-Compose establishes OpenMIS compatibility or handover safety. The seed covers the
+Neither native startup, seeding nor running Compose establishes OpenMIS compatibility
+or handover safety. The isolated native recovery suites exercise physical fencing
+separately. The seed covers the
 configured baseline: optional archive, imaging, proteomics and ELN plugin profiles
 are not enabled or certified.
+
+## Explicit API deployment profiles
+
+`openmis-readonly` starts one API and one projection worker. `openmis-readonly-four`
+starts four copies of the same API executable and one projection worker. Select one
+profile at a time. These profiles preserve the standard entrypoint's current read-only
+scope: the mutation dispatcher is idle. The separate native recovery harness below
+assembles the implemented mutation services inside a physically fenced fixture; its
+passing results do not enable production writes through these profiles.
+
+Prepare `dev/local/openmis/openmis-server` from the exact selected build, and
+`dev/local/openmis/api/openmis.toml` from the documented server configuration. Place
+its selected release manifest, authentication configuration and optional packaged
+catalog/UI below that API configuration directory, using container-relative paths.
+The directory is mounted read-only at `/run/openmis/config`. Provide only the native
+reader and runtime control credentials through `dev/local/openmis/api.env`; use the
+separate `worker.env` for the projection process. Do not put migration-owner or native
+mutation credentials in either file. The current worker configuration parser also
+requires a syntactically valid `OPENMIS_WORKER_DATABASE_URL`, even in idle mode; use
+an unopened placeholder such as
+`postgresql://unused:unused@127.0.0.1:1/openmis_unused?sslmode=disable` for this read-only
+profile. The idle worker never opens that endpoint. Optional env-file declarations let the native-only
+profile resolve without server secrets; API startup still requires its selected settings.
+
+The API binds container port 8080. The single profile publishes loopback port 58080
+unless `OPENMIS_HTTP_PORT` overrides it. Each of the four replicas receives a distinct
+ephemeral loopback port. `OPENMIS_RUNTIME_UID`/`OPENMIS_RUNTIME_GID` select the owner of
+private per-process temporary roots (defaults 65534). Make the selected files readable
+by that identity. Application mounts and native content are read-only; state/cache,
+staging and temporary paths use bounded per-container tmpfs. Durable operation/session
+state stays in the separately initialized control database. Restart is disabled.
+
+After preparing the reference and explicit configuration, resolve the selected profile
+before starting it. The native-only profile remains selectable on its own:
+
+```bash
+docker compose --env-file dev/local/reference.env -f dev/compose.yml \
+  --profile openbis-7.0.0 --profile openmis-readonly-four config
+docker compose --env-file dev/local/reference.env -f dev/compose.yml \
+  --profile openbis-7.0.0 --profile openmis-readonly-four up -d
+docker compose --env-file dev/local/reference.env -f dev/compose.yml \
+  --profile openmis-readonly-four port --index 1 openmis-api-four 8080
+```
+
+Repeat `port --index` for indices 2–4 and distribute requests across the reported
+endpoints. Profiles and replication use the standard
+[Compose profile](https://docs.docker.com/compose/how-tos/profiles/) and
+[service](https://docs.docker.com/reference/compose-file/services/) configuration.
+Configuration parsing is distinct from deployment qualification.
+
+## Four-instance native recovery
+
+The registered `replica-recovery` test selects the `recovery-four-replicas` case from
+`tools/collaboration_scenarios.py`. Use an explicit prepared isolated collaboration
+configuration, including its patched native reference, generation worker, metadata
+catalogs and separate control database:
+
+```bash
+export OPENMIS_COLLABORATION_SETTINGS=/absolute/private/collaboration-settings.json
+cargo test --locked -p xtask --test replica-recovery -- --nocapture
+```
+
+Four actual API processes share canonical storage and the durable control store, but
+have independent endpoints, process lifetimes and pools. Requests use a session issued
+by the first API across all four instances. The scenario acknowledges eight edits,
+checks polling/replay on another instance, kills one API with SIGKILL, and suspends the
+last worker after its durable decision. An expired lease cannot authorize an unfenced
+replacement. Physical retirement and recovery must preserve every acknowledged edit,
+one job per key and one native property-history addition per edit; unchanged-key retries
+must keep their original receipts. Java independently reads all eight resulting records.
+The three surviving API processes must remain alive through writer retirement.
+
+This is process-loss evidence on one host. It does not measure network partitions,
+host loss or scaled performance; file publication has its separate recovery matrix.
 
 ## Separate control fixture
 

@@ -1,1 +1,1 @@
-"""Trusted product-side metadata preparation; no model export or activation is implemented yet."""
+"""Trusted product-side source inventory and preparation of supplied metadata models."""

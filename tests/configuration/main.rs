@@ -1,6 +1,7 @@
 mod loading;
 mod paths;
 mod relocation;
+mod search;
 
 use openmis_server::config::ConfigInput;
 use std::{

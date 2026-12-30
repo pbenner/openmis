@@ -253,6 +253,8 @@ pub enum InventoryMethod {
     IndependentSourceAndRuntime,
     #[serde(rename = "independent-declarative-source")]
     IndependentDeclarativeSource,
+    #[serde(rename = "proposed-declarative-source")]
+    ProposedDeclarativeSource,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -537,7 +539,7 @@ pub struct VocabularyTerm {
     #[serde(rename = "code")]
     pub code: Code,
     #[serde(rename = "label")]
-    pub label: LocalizedLabel,
+    pub label: LocalizedText,
     #[serde(rename = "description")]
     pub description: LocalizedText,
     #[serde(rename = "official")]

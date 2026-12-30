@@ -1,0 +1,407 @@
+{
+  "format": "openmis.bam-native-behavior/1",
+  "source_sha256": "f892833195a3a7001b40e41b42ade2563e8fd5d45008089c4aa2f49fbe4163da",
+  "cases_sha256": "7d5468b12d4323cf3ff25935614ac5df24a59cdc9a53a77e337c5344300301d4",
+  "stored_rule": {
+    "name": "DEFAULT_EXPERIMENT.date_range_validation",
+    "entity_kind": "EXPERIMENT",
+    "plugin_type": "JYTHON",
+    "script_type": "ENTITY_VALIDATION",
+    "is_available": true,
+    "source_sha256": "f892833195a3a7001b40e41b42ade2563e8fd5d45008089c4aa2f49fbe4163da"
+  },
+  "observations": [
+    {
+      "id": "both_unset",
+      "is_new": true,
+      "input": {
+        "start": null,
+        "end": null
+      },
+      "rendered": {
+        "start": null,
+        "end": null
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "both_unset",
+      "is_new": false,
+      "input": {
+        "start": null,
+        "end": null
+      },
+      "rendered": {
+        "start": null,
+        "end": null
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "start_unset",
+      "is_new": true,
+      "input": {
+        "start": null,
+        "end": "2024-01-02 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": null,
+        "end": "2024-01-02 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "start_unset",
+      "is_new": false,
+      "input": {
+        "start": null,
+        "end": "2024-01-02 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": null,
+        "end": "2024-01-02 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "end_unset",
+      "is_new": true,
+      "input": {
+        "start": "2024-01-02 00:00:00 +0000",
+        "end": null
+      },
+      "rendered": {
+        "start": "2024-01-02 00:00:00 +0000",
+        "end": null
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "end_unset",
+      "is_new": false,
+      "input": {
+        "start": "2024-01-02 00:00:00 +0000",
+        "end": null
+      },
+      "rendered": {
+        "start": "2024-01-02 00:00:00 +0000",
+        "end": null
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "ascending",
+      "is_new": true,
+      "input": {
+        "start": "2024-01-01 00:00:00 +0000",
+        "end": "2024-01-02 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-01-01 00:00:00 +0000",
+        "end": "2024-01-02 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "ascending",
+      "is_new": false,
+      "input": {
+        "start": "2024-01-01 00:00:00 +0000",
+        "end": "2024-01-02 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-01-01 00:00:00 +0000",
+        "end": "2024-01-02 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "equal",
+      "is_new": true,
+      "input": {
+        "start": "2024-01-01 00:00:00 +0000",
+        "end": "2024-01-01 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-01-01 00:00:00 +0000",
+        "end": "2024-01-01 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "equal",
+      "is_new": false,
+      "input": {
+        "start": "2024-01-01 00:00:00 +0000",
+        "end": "2024-01-01 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-01-01 00:00:00 +0000",
+        "end": "2024-01-01 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "descending",
+      "is_new": true,
+      "input": {
+        "start": "2024-01-02 00:00:00 +0000",
+        "end": "2024-01-01 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-01-02 00:00:00 +0000",
+        "end": "2024-01-01 00:00:00 +0000"
+      },
+      "native_error": "End date cannot be before start date!",
+      "requested_validations": []
+    },
+    {
+      "id": "descending",
+      "is_new": false,
+      "input": {
+        "start": "2024-01-02 00:00:00 +0000",
+        "end": "2024-01-01 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-01-02 00:00:00 +0000",
+        "end": "2024-01-01 00:00:00 +0000"
+      },
+      "native_error": "End date cannot be before start date!",
+      "requested_validations": []
+    },
+    {
+      "id": "offset_same_instant",
+      "is_new": true,
+      "input": {
+        "start": "2024-01-02 02:00:00 +0200",
+        "end": "2024-01-02 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-01-02 00:00:00 +0000",
+        "end": "2024-01-02 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "offset_same_instant",
+      "is_new": false,
+      "input": {
+        "start": "2024-01-02 02:00:00 +0200",
+        "end": "2024-01-02 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-01-02 00:00:00 +0000",
+        "end": "2024-01-02 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "offset_crosses_day",
+      "is_new": true,
+      "input": {
+        "start": "2024-01-02 00:30:00 +0200",
+        "end": "2024-01-01 23:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-01-01 22:30:00 +0000",
+        "end": "2024-01-01 23:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "offset_crosses_day",
+      "is_new": false,
+      "input": {
+        "start": "2024-01-02 00:30:00 +0200",
+        "end": "2024-01-01 23:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-01-01 22:30:00 +0000",
+        "end": "2024-01-01 23:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "offset_reversed",
+      "is_new": true,
+      "input": {
+        "start": "2024-01-02 00:00:00 -0200",
+        "end": "2024-01-02 01:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-01-02 02:00:00 +0000",
+        "end": "2024-01-02 01:00:00 +0000"
+      },
+      "native_error": "End date cannot be before start date!",
+      "requested_validations": []
+    },
+    {
+      "id": "offset_reversed",
+      "is_new": false,
+      "input": {
+        "start": "2024-01-02 00:00:00 -0200",
+        "end": "2024-01-02 01:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-01-02 02:00:00 +0000",
+        "end": "2024-01-02 01:00:00 +0000"
+      },
+      "native_error": "End date cannot be before start date!",
+      "requested_validations": []
+    },
+    {
+      "id": "leap_day",
+      "is_new": true,
+      "input": {
+        "start": "2024-02-29 23:59:59 +0000",
+        "end": "2024-03-01 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-02-29 23:59:59 +0000",
+        "end": "2024-03-01 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "leap_day",
+      "is_new": false,
+      "input": {
+        "start": "2024-02-29 23:59:59 +0000",
+        "end": "2024-03-01 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-02-29 23:59:59 +0000",
+        "end": "2024-03-01 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "year_boundary",
+      "is_new": true,
+      "input": {
+        "start": "2024-12-31 23:59:59 +0000",
+        "end": "2025-01-01 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-12-31 23:59:59 +0000",
+        "end": "2025-01-01 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "year_boundary",
+      "is_new": false,
+      "input": {
+        "start": "2024-12-31 23:59:59 +0000",
+        "end": "2025-01-01 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-12-31 23:59:59 +0000",
+        "end": "2025-01-01 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "one_second_reverse",
+      "is_new": true,
+      "input": {
+        "start": "2024-02-29 12:00:01 +0000",
+        "end": "2024-02-29 12:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-02-29 12:00:01 +0000",
+        "end": "2024-02-29 12:00:00 +0000"
+      },
+      "native_error": "End date cannot be before start date!",
+      "requested_validations": []
+    },
+    {
+      "id": "one_second_reverse",
+      "is_new": false,
+      "input": {
+        "start": "2024-02-29 12:00:01 +0000",
+        "end": "2024-02-29 12:00:00 +0000"
+      },
+      "rendered": {
+        "start": "2024-02-29 12:00:01 +0000",
+        "end": "2024-02-29 12:00:00 +0000"
+      },
+      "native_error": "End date cannot be before start date!",
+      "requested_validations": []
+    },
+    {
+      "id": "before_epoch",
+      "is_new": true,
+      "input": {
+        "start": "1969-12-31 23:59:59 +0000",
+        "end": "1970-01-01 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "1969-12-31 23:59:59 +0000",
+        "end": "1970-01-01 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "before_epoch",
+      "is_new": false,
+      "input": {
+        "start": "1969-12-31 23:59:59 +0000",
+        "end": "1970-01-01 00:00:00 +0000"
+      },
+      "rendered": {
+        "start": "1969-12-31 23:59:59 +0000",
+        "end": "1970-01-01 00:00:00 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "far_future",
+      "is_new": true,
+      "input": {
+        "start": "9999-12-30 23:59:59 +0000",
+        "end": "9999-12-31 23:59:59 +0000"
+      },
+      "rendered": {
+        "start": "9999-12-30 23:59:59 +0000",
+        "end": "9999-12-31 23:59:59 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    },
+    {
+      "id": "far_future",
+      "is_new": false,
+      "input": {
+        "start": "9999-12-30 23:59:59 +0000",
+        "end": "9999-12-31 23:59:59 +0000"
+      },
+      "rendered": {
+        "start": "9999-12-30 23:59:59 +0000",
+        "end": "9999-12-31 23:59:59 +0000"
+      },
+      "native_error": null,
+      "requested_validations": []
+    }
+  ]
+}

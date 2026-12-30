@@ -18,6 +18,9 @@ body {
   margin:0;
 }
 a {
+  display:inline-block;
+  max-width:100%;
+  overflow-wrap:anywhere;
   color:var(--accent);
   text-underline-offset:.2em;
 }
@@ -557,3 +560,304 @@ td {
   min-width:6rem;
   text-align:center;
 }
+.sidebar a[aria-current="page"] {
+  background:#e4efe9;
+  color:#164e3e;
+}
+.catalog-explanation {
+  max-width:52rem;
+  color:var(--muted);
+}
+.catalog-list {
+  display:grid;
+  gap:1.2rem;
+}
+.catalog-card h2,.catalog-provenance h2,.definition-detail h2 {
+  overflow-wrap:anywhere;
+}
+.catalog-card .button {
+  margin-top:.8rem;
+}
+.catalog-card .details,.catalog-provenance .details,.definition-detail .details {
+  grid-template-columns:150px minmax(0,1fr);
+}
+.catalog-provenance summary {
+  cursor:pointer;
+  font-weight:600;
+  min-height:44px;
+  padding:.65rem 0;
+}
+.definition-browser {
+  margin-top:2rem;
+}
+.definition-controls {
+  display:flex;
+  align-items:end;
+  flex-wrap:wrap;
+  gap:.8rem;
+}
+.definition-controls>div {
+  flex:1 1 200px;
+  min-width:0;
+}
+.definition-controls label {
+  display:block;
+  margin-bottom:.3rem;
+}
+.definition-controls select {
+  width:100%;
+  min-height:44px;
+  background:white;
+  color:var(--ink);
+  border:1px solid #b5c5bf;
+  border-radius:.45rem;
+  padding:.65rem;
+}
+.definition-browser table {
+  table-layout:fixed;
+}
+.definition-browser td,.definition-browser th {
+  overflow-wrap:anywhere;
+  vertical-align:top;
+  padding:.75rem;
+}
+.definition-link {
+  display:inline;
+  padding:0;
+  color:var(--accent);
+  background:transparent;
+  border:0;
+  text-align:left;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+  overflow-wrap:anywhere;
+  font-weight:600;
+}
+.definition-link:hover,.definition-link[aria-pressed="true"] {
+  background:#e7f0eb;
+}
+.definition-summary {
+  color:var(--muted);
+}
+.definition-pagination {
+  justify-content:space-between;
+}
+.definition-detail {
+  margin-top:1.5rem;
+}
+.definition-detail pre {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  max-height:32rem;
+  overflow:auto;
+  background:#f4f7f6;
+  padding:1rem;
+  border:1px solid var(--line);
+  font-size:.8rem;
+}
+@media(max-width:850px) {
+  .catalog-card .details,.catalog-provenance .details,.definition-detail .details {
+    grid-template-columns:1fr;
+  }
+}
+.process-revision,.process-editor,.metadata-picker,.workflow {
+  margin-bottom:1.5rem;
+}
+.process-editor fieldset,.workflow-node fieldset {
+  border:0;
+  margin:0;
+  padding:0;
+  min-width:0;
+}
+.process-editor input,.process-editor textarea,.workflow-node input,.workflow-node textarea {
+  max-width:100%;
+}
+.management-form select,.release-picker select {
+  font:inherit;
+  background:white;
+  color:var(--ink);
+  border:1px solid #b5c5bf;
+  border-radius:.45rem;
+  padding:.65rem;
+  min-height:44px;
+  width:100%;
+}
+.revision-picker,.release-picker {
+  display:grid;
+  gap:.6rem;
+  max-width:42rem;
+}
+.revision-picker button,.release-picker button {
+  justify-self:start;
+}
+.workflow-layout {
+  display:grid;
+  grid-template-columns:minmax(160px,1fr) minmax(0,3fr);
+  align-items:start;
+  gap:1rem;
+}
+.workflow-nodes {
+  padding:1rem;
+}
+.workflow-nodes ol {
+  margin:0;
+  padding-left:1.2rem;
+}
+.workflow-nodes li {
+  padding:.5rem 0;
+  overflow-wrap:anywhere;
+}
+.workflow-nodes button {
+  text-align:left;
+  padding:.4rem;
+}
+.workflow-nodes button[aria-pressed="true"] {
+  color:var(--accent);
+  background:#e4efe9;
+}
+.binding-list,.pinned-models,.field-requirements {
+  list-style:none;
+  padding:0;
+}
+.binding-list li,.pinned-models li {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.5rem;
+  border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere;
+}
+.binding-list li>span,.pinned-models li>a {
+  flex:1 1 200px;
+  min-width:0;
+}
+.node-metadata {
+  margin:1.4rem 0;
+  padding-top:1rem;
+  border-top:1px solid var(--line);
+}
+.binding-groups {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1rem;
+}
+.required-fields h4 {
+  overflow-wrap:anywhere;
+}
+.field-requirements label {
+  display:flex;
+  align-items:flex-start;
+  gap:.7rem;
+  padding:.6rem 0;
+  border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere;
+}
+.field-requirements input[type="checkbox"] {
+  width:1.25rem;
+  min-height:1.25rem;
+  height:1.25rem;
+  flex:none;
+  accent-color:var(--accent);
+}
+@media(max-width:1000px) {
+  .workflow-layout,.binding-groups {
+    grid-template-columns:1fr;
+  }
+}
+
+.proposal-editor fieldset { border:0; margin:0; padding:0; min-width:0; }
+.proposal-editor .catalog-controls { display:grid; grid-template-columns:1fr; gap:.65rem; max-width:42rem; }
+.proposal-editor select { width:100%; min-width:0; border:1px solid var(--line); border-radius:6px; padding:.6rem; background:#fff; }
+.proposal-editor .checkbox-label { display:flex; align-items:center; gap:.65rem; }
+.proposal-editor input[type="checkbox"] { width:1.15rem; min-width:1.15rem; height:1.15rem; margin:0; }
+.proposal-editor .candidate-definitions { list-style:none; padding:0; margin:1rem 0; }
+.proposal-editor .candidate-definitions button { text-align:left; overflow-wrap:anywhere; max-width:100%; }
+.proposal-editor .candidate-detail { border-top:1px solid var(--line); padding-top:1.5rem; margin-top:1.5rem; }
+.proposal-editor .definition-fields { display:grid; grid-template-columns:minmax(8rem,1fr) minmax(0,3fr); gap:.5rem 1rem; }
+.proposal-editor .definition-fields dt { font-weight:600; }
+.proposal-editor .definition-fields dd { margin:0; overflow-wrap:anywhere; }
+.proposal-editor .proposal-review textarea { display:block; width:100%; margin:.7rem 0; }
+.proposal-editor .review-evidence { display:grid; gap:1rem; margin:1rem 0; }
+@media (max-width:640px) { .proposal-editor .definition-fields {grid-template-columns:1fr;} }
+
+.panel > fieldset { border:0; margin:0; padding:0; min-width:0; }
+.definition-fields { display:grid; grid-template-columns:minmax(8rem,1fr) minmax(0,3fr); gap:.5rem 1rem; }
+.definition-fields dt { font-weight:600; }
+.definition-fields dd { margin:0; overflow-wrap:anywhere; }
+.table-scroll { max-width:100%; overflow-x:auto; }
+.model-changes { width:100%; border-collapse:collapse; table-layout:fixed; }
+.model-changes th,.model-changes td { padding:.7rem; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; overflow-wrap:anywhere; }
+.model-changes th:nth-child(2) { width:46%; }
+.model-changes th:last-child { width:12%; }
+.model-blockers { padding-left:1.25rem; }
+.model-blockers li,.evidence-record { margin-bottom:1.5rem; }
+.model-blockers code,.evidence-record { overflow-wrap:anywhere; }
+.model-application { margin-top:1rem; }
+.management-form .checkbox-label { display:flex; align-items:center; gap:.65rem; }
+.management-form input[type="checkbox"] { width:1.15rem; min-width:1.15rem; height:1.15rem; margin:0; }
+@media (max-width:640px) { .definition-fields {grid-template-columns:1fr;} .model-changes {min-width:36rem;} }
+
+/* Research fields retain readable labels and controls at narrow/zoomed widths. */
+.record-field { display: grid; gap: .6rem; min-width: 0; margin-block: 1.25rem; }
+.record-field-label { font-weight: 650; overflow-wrap: anywhere; }
+.record-field input, .record-field select, .record-field textarea { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.record-field textarea { min-height: 8rem; resize: vertical; }
+.record-field output { white-space: pre-wrap; overflow-wrap: anywhere; }
+.record-field input[type="checkbox"] { width: auto; }
+.record-array { min-width: 0; border: 1px solid var(--line); padding: 1rem; }
+.record-array-item { display: grid; gap: .6rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.record-choices { display: grid; gap: .6rem; min-width: 0; }
+.record-choices p { overflow-wrap: anywhere; }
+.error-summary { border: 2px solid #9a3412; padding: 1rem; margin-block: 1rem; overflow-wrap: anywhere; }
+.error-summary:focus { outline: 3px solid var(--accent); outline-offset: 3px; }
+.record-property-value, .record-description { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.record-placement { min-width: 0; display: grid; gap: .6rem; padding: 1rem; border: 1px solid var(--line); }
+.record-placement select { width: 100%; min-width: 0; }
+.record-editor fieldset { min-width: 0; }
+
+.record-field .error:empty { display: none; }
+
+.search-result.selected { border-color: var(--accent, #16766b); outline: 2px solid currentColor; outline-offset: 2px; }
+.search-filters { padding-inline-start: 1.2rem; }
+.search-filters li { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block: .5rem; }
+.search-filters li span { overflow-wrap: anywhere; min-width: 0; flex: 1 1 16rem; }
+.search-property-filter { border-top: 1px solid var(--border, #dce5e1); margin-top: 1rem; padding-top: 1rem; }
+.check-label { display: flex; align-items: center; gap: .6rem; margin-block: .75rem; }
+.check-label input { width: auto; }
+#search-errors:empty, .search-property-filter > .error:empty { display: none; }
+select[id^="search-"], #direct-kind { width: 100%; min-height: 44px; margin-bottom: .8rem; padding: .6rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); }
+.file-panel, .snapshot-panel, .file-detail, .file-editor, .file-history { min-width: 0; }
+.file-detail, .snapshot-detail { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.file-list, .snapshot-list { padding-inline-start: 1.25rem; }
+.file-list > li, .snapshot-list > li { padding-block: .8rem; border-bottom: 1px solid var(--line); }
+.file-path, .file-history dd, .snapshot-panel dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+.file-editor fieldset, .file-panel fieldset, .snapshot-panel fieldset { min-width: 0; border: 1px solid var(--line); border-radius: .4rem; margin-block: 1rem; padding: 1rem; }
+.file-panel select, .file-panel textarea, .snapshot-panel input { width: 100%; max-width: 100%; min-width: 0; font: inherit; border: 1px solid var(--line); border-radius: .4rem; padding: .6rem; }
+.file-panel select { min-height: 44px; margin-block: .5rem; }
+.file-panel textarea { min-height: 6rem; resize: vertical; }
+.file-panel .error:empty, .snapshot-panel .error:empty { display: none; }
+.snapshot-panel input[type="checkbox"] { width: auto; }
+.file-panel button, .snapshot-panel button { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+
+#transfer-error:empty, .download-controls p[role="status"]:empty { display: none; }
+.download-controls { margin-block: 1rem; min-width: 0; }
+main [aria-live="polite"], #transfer-error { overflow-wrap: anywhere; }
+
+/* Keep explicit lifecycle and reconciliation choices usable at 200% zoom. */
+.record-lifecycle fieldset, .reconciliation-choice { min-width: 0; border: 1px solid var(--line); border-radius: .4rem; margin-block: 1rem; padding: 1rem; }
+.record-lifecycle label, .reconciliation-choice label { display: flex; align-items: flex-start; gap: .65rem; min-height: 44px; margin-block: .6rem; overflow-wrap: anywhere; }
+.record-lifecycle input[type="radio"], .record-lifecycle input[type="checkbox"], .reconciliation-choice input[type="radio"] { flex: 0 0 auto; width: 1.15rem; min-width: 1.15rem; height: 1.15rem; min-height: 0; padding: 0; margin: .2rem 0 0; }
+.reconciliation-choice legend { max-width: 100%; overflow-wrap: anywhere; }
+
+/* Shared access administration: long identities and role descriptions remain usable at zoom. */
+[aria-label="Selected access entry"] fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+[aria-label="Selected access entry"] label { display: block; }
+[aria-label="Selected access entry"] textarea,
+select[id^="access-"] { width: 100%; max-width: 100%; min-width: 0; font: inherit; border: 1px solid var(--line); border-radius: .45rem; padding: .65rem; background: var(--surface); }
+[aria-label="Selected access entry"] textarea { min-height: 6rem; resize: vertical; }
+[aria-label="Selected access entry"] input[type="checkbox"] { width: auto; min-height: auto; margin-inline-end: .5rem; }
+[aria-label="Selected access entry"] button,
+.access-list button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+[aria-label="Selected access entry"] .danger { color: #8f342e; background: white; border-color: #bc8e87; }
+.access-list { padding-inline-start: 1.25rem; }
+.access-list li { padding-block: .4rem; border-bottom: 1px solid var(--line); }

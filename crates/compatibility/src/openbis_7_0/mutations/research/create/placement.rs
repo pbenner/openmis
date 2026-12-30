@@ -27,7 +27,8 @@ pub(in crate::openbis_7_0::mutations::research) async fn resolve(
             CreatePlacement::Project(id) => Some((RecordKind::Projects, id.clone())),
             CreatePlacement::Collection(id) => Some((RecordKind::Collections, id.clone())),
         },
-        CreationKind::ContainerDataset { owner, .. } => Some(match owner {
+        CreationKind::ContainerDataset { owner, .. }
+        | CreationKind::PhysicalDataset { owner, .. } => Some(match owner {
             DatasetOwner::Object(id) => (RecordKind::Objects, id.clone()),
             DatasetOwner::Collection(id) => (RecordKind::Collections, id.clone()),
         }),
@@ -170,7 +171,8 @@ pub(in crate::openbis_7_0::mutations::research) async fn resolve(
                     .push((RecordKind::Collections, collection, id));
             }
         }
-        CreationKind::ContainerDataset { datastore, .. } => {
+        CreationKind::ContainerDataset { datastore, .. }
+        | CreationKind::PhysicalDataset { datastore, .. } => {
             for (kind, key) in [
                 (RecordKind::Objects, target.object),
                 (RecordKind::Collections, target.collection),

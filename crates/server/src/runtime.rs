@@ -14,6 +14,7 @@ use std::{
 use tracing_subscriber::{
     Layer, fmt::writer::BoxMakeWriter, layer::SubscriberExt, util::SubscriberInitExt,
 };
+mod search;
 
 pub fn tracing(config: &Config) -> Result<(), &'static str> {
     let writer = if let Some(root) = &config.storage.log_root {
@@ -63,6 +64,26 @@ fn manifest(config: &Config) -> Result<Value, &'static str> {
 
 pub async fn run(role: ProcessRole, config: Config) -> Result<(), &'static str> {
     let manifest = manifest(&config)?;
+    // Strict artifact validation runs before opening services. Large bundles use
+    // a blocking worker, keeping the async executor responsive during startup.
+    let catalog = if role == ProcessRole::Serve {
+        match config.resources.catalog_root.clone() {
+            Some(root) => Some(
+                tokio::task::spawn_blocking(move || {
+                    crate::catalog::load_distribution(
+                        &root,
+                        crate::catalog::CatalogMode::Production,
+                    )
+                })
+                .await
+                .map_err(|_| "catalog_loading_failed")?
+                .map_err(|_| "catalog_distribution_rejected")?,
+            ),
+            None => None,
+        }
+    } else {
+        None
+    };
     let control_config = DatabaseConfig::new(
         config.control.url.expose().into(),
         config.control.database_name.clone(),
@@ -86,6 +107,12 @@ pub async fn run(role: ProcessRole, config: Config) -> Result<(), &'static str> 
         if installation.release_manifest[key] != manifest[key] {
             return Err("installation_manifest_mismatch");
         }
+    }
+    if let Some(catalog) = catalog {
+        catalog
+            .install(&control)
+            .await
+            .map_err(|_| "catalog_registration_rejected")?;
     }
     let native = tokio::time::timeout(
         Duration::from_secs(15),
@@ -148,10 +175,22 @@ pub async fn run(role: ProcessRole, config: Config) -> Result<(), &'static str> 
             std::sync::Arc::new(crate::worker::NoHandlers),
         )
         .map_err(|_| "worker_settings_invalid")?;
-        worker
+        let index = search::worker(control.clone(), native.clone(), &config.search)?;
+        let (stop_index, index_stopped) = tokio::sync::watch::channel(false);
+        let index_task = tokio::spawn(search::run(
+            index,
+            config.search.poll_interval_ms,
+            index_stopped,
+        ));
+        let result = worker
             .run(shutdown())
             .await
-            .map_err(|_| "worker_dispatch_failed")?;
+            .map_err(|_| "worker_dispatch_failed");
+        let _ = stop_index.send(true);
+        index_task
+            .await
+            .map_err(|_| "search_worker_stopped_unexpectedly")?;
+        result?;
         control.close().await;
     } else {
         let assets = config
@@ -166,6 +205,7 @@ pub async fn run(role: ProcessRole, config: Config) -> Result<(), &'static str> 
         let address = listener
             .local_addr()
             .map_err(|_| "listen_address_unavailable")?;
+        let installation_id = installation.id.clone();
         let mut state = ServiceState::new(installation, config.http.clone())
             .map_err(|_| "invalid_installation_identity")?;
         ServiceState::attach_control(&mut state, control.clone())?;
@@ -196,23 +236,56 @@ pub async fn run(role: ProcessRole, config: Config) -> Result<(), &'static str> 
                 max_native_bytes: 8 * 1024 * 1024,
                 deadline,
             };
-            let records = crate::services::records::RecordServices::new(
-                native.clone(),
-                identities.clone(),
-                publication.clone(),
+            let records = std::sync::Arc::new(
+                crate::services::records::RecordServices::new(
+                    native.clone(),
+                    identities.clone(),
+                    publication.clone(),
+                    control.clone(),
+                    reads,
+                )
+                .map_err(|_| "canonical_read_settings_invalid")?,
+            );
+            let index_reader = crate::search::projection::ProjectionReader::new(
                 control.clone(),
-                reads,
+                publication.clone(),
+                identities.clone(),
+                records.clone(),
+                config.search.max_scan,
+                config.search.max_response_bytes,
+                Duration::from_secs(
+                    config
+                        .search
+                        .deadline_seconds
+                        .min(config.http.request_timeout_seconds),
+                ),
             )
-            .map_err(|_| "canonical_read_settings_invalid")?;
+            .map_err(|_| "search_read_settings_invalid")?;
+            let search_service =
+                crate::search::SearchServices::new(control.clone(), installation_id, index_reader)
+                    .map_err(|_| "search_service_settings_invalid")?;
             let definitions = crate::services::definitions::DefinitionServices::new(
                 native.clone(),
                 identities.clone(),
                 publication,
-                control,
+                control.clone(),
                 reads,
             )
             .map_err(|_| "definition_read_settings_invalid")?;
+            let model_reads = crate::services::model_reads::ModelReadServices::new(
+                control.clone(),
+                identities.clone(),
+                crate::review::authority::ReviewMode::Production,
+                crate::services::model_reads::ModelReadSettings {
+                    deadline,
+                    max_concurrent: config.http.active_requests.min(4),
+                    max_response_bytes: 64 * 1024 * 1024,
+                },
+            )
+            .map_err(|_| "model_read_settings_invalid")?;
+            ServiceState::attach_model_reads(&mut state, model_reads)?;
             ServiceState::attach_records(&mut state, records)?;
+            ServiceState::attach_search(&mut state, search_service)?;
             ServiceState::attach_definitions(&mut state, definitions)?;
             ServiceState::attach_authentication(&mut state, registry, identities)?;
         }

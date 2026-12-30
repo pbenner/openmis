@@ -1,7 +1,9 @@
 # Client and UI Contracts
 
-This is a Phase 1 design contract. Packages and commands below are planned interfaces;
-no SDK, desktop package, client conformance run, or browser workflow is implemented yet.
+This is the Phase 1 client design contract. Typed SDKs, desktop packages, browser workflows
+and locally installed SDK checks are now implemented through T138. Complete native
+four-client conformance and release qualification remain T139–T150; consult
+[implementation status](../implementation-status.md) for measured scope.
 
 Use [the normative terminology](../spec.md#terminology) in every client: **Data models**
 combine workflows with their associated metadata, **Workflow** identifies their nodes and dependencies,

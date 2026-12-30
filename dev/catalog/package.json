@@ -1,0 +1,127 @@
+{
+  "format": "openmis.catalog-package/1",
+  "files": [
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "dev/catalog/manifest.json"
+      },
+      "path": "manifest.json",
+      "sha256": "df2dc75474c322c6901514c73944e6f9abfb5188b69527d468438466bfaebe11"
+    },
+    {
+      "source": {
+        "kind": "input",
+        "name": "bam-bundle"
+      },
+      "path": "bundles/bam-v0-0.20.0.json",
+      "sha256": "0c1830e7b027503bdc6f993344f54df2f1bdd925b8cf609672facdbc0ed9b93e"
+    },
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "dev/catalog/ATTRIBUTION.md"
+      },
+      "path": "ATTRIBUTION.md",
+      "sha256": "3852a242557eeea688f7bafff7412dfba10b888f58e2c6840ccb714415e5b9f7"
+    },
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "references/bam/LICENSE"
+      },
+      "path": "references/bam/LICENSE",
+      "sha256": "b8c608baa29c0fc1d5773277bd83e99ce7a07ee68b1fab4fbbe62f90eff5295e"
+    },
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "references/bam/LICENSE.datamodel"
+      },
+      "path": "references/bam/LICENSE.datamodel",
+      "sha256": "cbd5af318286b74656f145dff5091907cc23d6d8c9ad09e0291ec2497792ba41"
+    },
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "references/bam/NOTICE"
+      },
+      "path": "references/bam/NOTICE",
+      "sha256": "c2d306d76eb599005c37c710fd190af812663a1f7942394d7abf969cb837409c"
+    },
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "references/bam/CITATION.cff"
+      },
+      "path": "references/bam/CITATION.cff",
+      "sha256": "2cae3f7f680da75ef11aaff54cd5d80336c70370fd61fbed1545de94a42fd64a"
+    },
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "references/bam/sources.lock.json"
+      },
+      "path": "references/bam/sources.lock.json",
+      "sha256": "f54fda73c85c4b095b222fcbecb1cdd6659727cfd56aa1984900757f595f14c1"
+    },
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "references/bam/preparation-metadata.json"
+      },
+      "path": "references/bam/preparation-metadata.json",
+      "sha256": "dbbc6ed8214e74704cab8f4dbdff8c92abbc3e117b9da19d42af58f77cf2072d"
+    },
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "references/bam/behavior-source-bindings.json"
+      },
+      "path": "references/bam/behavior-source-bindings.json",
+      "sha256": "6861ac8ed3f60c5f7b5427527a55c3981f59c5113aac884bd97c57dcafd7529d"
+    },
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "dev/catalog/fixture-manifest.json"
+      },
+      "path": "examples/quality/manifest.json",
+      "sha256": "42edc89da27ff146eadbfc4de3ec65d60e4dc78ba24cfde94904e2f35ecec7c0"
+    },
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "fixtures/metadata/second-provider.bundle.json"
+      },
+      "path": "examples/quality/quality.json",
+      "sha256": "6c7a1a44b146951d68d9f06192d375b01b0af3d4f17d4c114c1d091b8fcab664"
+    },
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "fixtures/metadata/second-provider-source.json"
+      },
+      "path": "examples/quality/models/quality.json",
+      "sha256": "66ad4352a7a251b53560055e0e3c443455f8324d6c11ad9c3832c4f54f664e15"
+    },
+    {
+      "source": {
+        "kind": "workspace",
+        "path": "fixtures/metadata/second-provider-source.tar"
+      },
+      "path": "examples/quality/source.tar",
+      "sha256": "2d70fa50e6ffe1e6704a668c988875399214bb03c1bb2e2d1c5e539dbbc82234"
+    }
+  ],
+  "catalogs": [
+    {
+      "directory": "",
+      "fixture_only": false
+    },
+    {
+      "directory": "examples/quality",
+      "fixture_only": true
+    }
+  ]
+}

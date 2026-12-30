@@ -7,7 +7,17 @@ from native_assessment_profile import fingerprint, read_database
 from native_fixture import digest
 
 
-def inspect(reference, selected, bindings, read_settings, queries, libraries):
+def inspect(
+    reference,
+    selected,
+    bindings,
+    read_settings,
+    queries,
+    libraries,
+    *,
+    java_runner=None,
+    runtime_workers=None,
+):
     databases = {}
     for label, binding in bindings.items():
         connection = binding["connection"]
@@ -86,17 +96,18 @@ def inspect(reference, selected, bindings, read_settings, queries, libraries):
             "artifact_sha256": libraries["libraries"][family]["sha256"],
             "configuration_sha256": digest(reference.root / "installed/servers" / config),
         }
-    java = reference.execute("as", ["java", "-version"])
+    java = reference.execute("as", ["java", "-version"]) if java_runner is None else java_runner()
     if (
         f"(build {reference.runtime['java']['tested_version'].removeprefix('Temurin ')})"
         not in java.stdout + java.stderr
     ):
         raise ValueError("Java runtime differs from its pinned identity")
-    for family in ("db", "as", "dss", "afs"):
+    workers = runtime_workers or {
+        family: f"{reference.prefix}-{family}" for family in ("db", "as", "dss", "afs")
+    }
+    for family, worker in workers.items():
         image = json.loads(
-            reference.engine(
-                ["inspect", "--format", "{{json .Image}}", f"{reference.prefix}-{family}"]
-            ).stdout
+            reference.engine(["inspect", "--format", "{{json .Image}}", worker]).stdout
         )
         if (
             image.removeprefix("sha256:")

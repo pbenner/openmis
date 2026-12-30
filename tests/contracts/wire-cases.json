@@ -9235,5 +9235,335 @@
       "label": "openBIS 7.0.0"
     },
     "valid": true
+  },
+  {
+    "name": "api_ProcessSubmissionContext",
+    "schema": "openapi.json#/components/schemas/ProcessSubmissionContext",
+    "value": {
+      "process_id": "process:fixture",
+      "process_revision": "process:fixture:1",
+      "node_id": "measure",
+      "binding_role": "output",
+      "binding": {
+        "schema_release_id": "catalog:quality:1",
+        "kind": "objects",
+        "type_code": "QUALITY_SPECIMEN"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "guided_CreateEntityRequest",
+    "schema": "openapi.json#/components/schemas/CreateEntityRequest",
+    "value": {
+      "type_code": "QUALITY_SPECIMEN",
+      "code": "S1",
+      "properties": {
+        "QUALITY_SCORE": {
+          "kind": "integer",
+          "value": "5"
+        }
+      },
+      "process_context": {
+        "process_id": "process:fixture",
+        "process_revision": "process:fixture:1",
+        "node_id": "measure",
+        "binding_role": "output",
+        "binding": {
+          "schema_release_id": "catalog:quality:1",
+          "kind": "objects",
+          "type_code": "QUALITY_SPECIMEN"
+        }
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "guided_UpdateEntityRequest",
+    "schema": "openapi.json#/components/schemas/UpdateEntityRequest",
+    "value": {
+      "properties": {
+        "QUALITY_SCORE": {
+          "kind": "integer",
+          "value": "6"
+        }
+      },
+      "process_context": {
+        "process_id": "process:fixture",
+        "process_revision": "process:fixture:1",
+        "node_id": "measure",
+        "binding_role": "output",
+        "binding": {
+          "schema_release_id": "catalog:quality:1",
+          "kind": "objects",
+          "type_code": "QUALITY_SPECIMEN"
+        }
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "process_context_missing_revision",
+    "schema": "openapi.json#/components/schemas/ProcessSubmissionContext",
+    "value": {
+      "process_id": "process:fixture",
+      "node_id": "measure",
+      "binding_role": "output",
+      "binding": {
+        "schema_release_id": "catalog:quality:1",
+        "kind": "objects",
+        "type_code": "QUALITY_SPECIMEN"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "process_context_invalid_role",
+    "schema": "openapi.json#/components/schemas/ProcessSubmissionContext",
+    "value": {
+      "process_id": "process:fixture",
+      "process_revision": "process:fixture:1",
+      "node_id": "measure",
+      "binding_role": "execute",
+      "binding": {
+        "schema_release_id": "catalog:quality:1",
+        "kind": "objects",
+        "type_code": "QUALITY_SPECIMEN"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "process_context_empty_node",
+    "schema": "openapi.json#/components/schemas/ProcessSubmissionContext",
+    "value": {
+      "process_id": "process:fixture",
+      "process_revision": "process:fixture:1",
+      "node_id": "",
+      "binding_role": "output",
+      "binding": {
+        "schema_release_id": "catalog:quality:1",
+        "kind": "objects",
+        "type_code": "QUALITY_SPECIMEN"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "process_context_local_approval",
+    "schema": "openapi.json#/components/schemas/ProcessSubmissionContext",
+    "value": {
+      "process_id": "process:fixture",
+      "process_revision": "process:fixture:1",
+      "node_id": "measure",
+      "binding_role": "output",
+      "binding": {
+        "schema_release_id": "catalog:quality:1",
+        "kind": "objects",
+        "type_code": "QUALITY_SPECIMEN"
+      },
+      "approved": true
+    },
+    "valid": false
+  },
+  {
+    "name": "process_context_inline_definition",
+    "schema": "openapi.json#/components/schemas/ProcessSubmissionContext",
+    "value": {
+      "process_id": "process:fixture",
+      "process_revision": "process:fixture:1",
+      "node_id": "measure",
+      "binding_role": "output",
+      "binding": {
+        "schema_release_id": "catalog:quality:1",
+        "kind": "objects",
+        "type_code": "QUALITY_SPECIMEN",
+        "required_properties": []
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "null_process_context",
+    "schema": "openapi.json#/components/schemas/CreateEntityRequest",
+    "value": {
+      "code": "S1",
+      "process_context": null
+    },
+    "valid": false
+  },
+  {
+    "name": "context_only_update",
+    "schema": "openapi.json#/components/schemas/UpdateEntityRequest",
+    "value": {
+      "process_context": {
+        "process_id": "process:fixture",
+        "process_revision": "process:fixture:1",
+        "node_id": "measure",
+        "binding_role": "output",
+        "binding": {
+          "schema_release_id": "catalog:quality:1",
+          "kind": "objects",
+          "type_code": "QUALITY_SPECIMEN"
+        }
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "guided_dataset_transfer",
+    "schema": "openapi.json#/components/schemas/TransferTarget",
+    "value": {
+      "kind": "dataset_registration",
+      "owner": {
+        "kind": "objects",
+        "id": "sample"
+      },
+      "type_code": "QUALITY_DATA",
+      "properties": {},
+      "process_context": {
+        "process_id": "process:fixture",
+        "process_revision": "process:fixture:1",
+        "node_id": "measure",
+        "binding_role": "output",
+        "binding": {
+          "schema_release_id": "catalog:quality:1",
+          "kind": "datasets",
+          "type_code": "QUALITY_DATA"
+        }
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "file_transfer_context_forbidden",
+    "schema": "openapi.json#/components/schemas/TransferTarget",
+    "value": {
+      "kind": "entity_files",
+      "owner": {
+        "kind": "objects",
+        "id": "sample"
+      },
+      "parent_id": null,
+      "process_context": {
+        "process_id": "process:fixture",
+        "process_revision": "process:fixture:1",
+        "node_id": "measure",
+        "binding_role": "output",
+        "binding": {
+          "schema_release_id": "catalog:quality:1",
+          "kind": "objects",
+          "type_code": "QUALITY_SPECIMEN"
+        }
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "api_EntityFile_control_only_annotation",
+    "schema": "openapi.json#/components/schemas/EntityFile",
+    "value": {
+      "id": "file-annotation-fixture",
+      "revision": "resource-after-annotation",
+      "owner": {
+        "kind": "objects",
+        "id": "owner-fixture"
+      },
+      "parent_id": null,
+      "name": "file.bin",
+      "logical_path": "/file.bin",
+      "kind": "file",
+      "version": "unchanged-native-version",
+      "size_bytes": "0",
+      "state": "active",
+      "description": "OpenMIS-only description",
+      "metadata": "{\"unit\": \"µm\"}",
+      "modified": {
+        "actor_id": null,
+        "at": null
+      },
+      "annotation_modified": {
+        "actor_id": "control-actor",
+        "at": "2026-12-29T00:00:00.000000Z"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "api_EntityFile_control_only_annotation_unknown_attribution_field",
+    "schema": "openapi.json#/components/schemas/EntityFile",
+    "value": {
+      "id": "file-annotation-fixture",
+      "revision": "resource-after-annotation",
+      "owner": {
+        "kind": "objects",
+        "id": "owner-fixture"
+      },
+      "parent_id": null,
+      "name": "file.bin",
+      "logical_path": "/file.bin",
+      "kind": "file",
+      "version": "unchanged-native-version",
+      "size_bytes": "0",
+      "state": "active",
+      "description": "OpenMIS-only description",
+      "metadata": "{\"unit\": \"µm\"}",
+      "modified": {
+        "actor_id": null,
+        "at": null
+      },
+      "annotation_modified": {
+        "actor_id": "control-actor",
+        "at": "2026-12-29T00:00:00.000000Z",
+        "invented_native_actor": "control-actor"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "identity_native_empty_email",
+    "schema": "openapi.json#/components/schemas/Identity",
+    "value": {
+      "id": "fixture",
+      "revision": "fixture",
+      "user_name": "fixture",
+      "display_name": "fixture",
+      "active": false,
+      "email": ""
+    },
+    "valid": true
+  },
+  {
+    "name": "identity_native_legacy_email",
+    "schema": "openapi.json#/components/schemas/Identity",
+    "value": {
+      "id": "fixture",
+      "revision": "fixture",
+      "user_name": "fixture",
+      "display_name": "fixture",
+      "active": false,
+      "email": "native historical value"
+    },
+    "valid": true
+  },
+  {
+    "name": "CreateIdentityRequest_empty_email_rejected",
+    "schema": "openapi.json#/components/schemas/CreateIdentityRequest",
+    "value": {
+      "user_name": "fixture",
+      "display_name": "fixture",
+      "provider_id": "fixture",
+      "provider_subject": "fixture",
+      "email": ""
+    },
+    "valid": false
+  },
+  {
+    "name": "UpdateIdentityRequest_empty_email_rejected",
+    "schema": "openapi.json#/components/schemas/UpdateIdentityRequest",
+    "value": {
+      "email": ""
+    },
+    "valid": false
   }
 ]

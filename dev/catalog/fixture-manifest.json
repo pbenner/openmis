@@ -1,0 +1,27 @@
+{
+  "format": "openmis.catalog/1",
+  "revision": "openmis-quality-fixture-1",
+  "fixture_only": true,
+  "authorities": [
+    {
+      "id": "quality-maintainers",
+      "repository": "https://example.invalid/openmis-fixtures/quality-model",
+      "revision": "openmis-quality-fixture-1"
+    }
+  ],
+  "releases": [
+    {
+      "provider": "Independent quality fixture",
+      "package_id": "org.openmis.fixtures.quality",
+      "generation": "quality-v1",
+      "version": "1.0.0",
+      "source_repository": "https://example.invalid/openmis-fixtures/quality-model",
+      "source_revision": "sha256:2d70fa50e6ffe1e6704a668c988875399214bb03c1bb2e2d1c5e539dbbc82234",
+      "content_digest": "6c7a1a44b146951d68d9f06192d375b01b0af3d4f17d4c114c1d091b8fcab664",
+      "authority_ids": [
+        "quality-maintainers"
+      ],
+      "bundle_path": "quality.json"
+    }
+  ]
+}

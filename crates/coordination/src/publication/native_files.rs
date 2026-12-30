@@ -22,6 +22,97 @@ fn failure(error: PublicationError) -> StorageError {
     }
 }
 impl NativeCommittedFiles {
+    /// Pin exactly a previously observed version. Metadata-only observations
+    /// additionally bind the stable object key; captured versions carry a digest.
+    pub async fn pin_version(
+        &self,
+        permit: &RecordPermit,
+        location: &CommittedLocation,
+        path: &openmis_domain::files::LogicalPath,
+        version: crate::storage_participant::StorageVersion,
+        object_key: Option<&str>,
+    ) -> Result<PinnedDownload, StorageError> {
+        if path.is_root() || (object_key.is_none() && version.digest.is_none()) {
+            return Err(StorageError::InvalidPath);
+        }
+        let physical = location.file(path.as_str().trim_start_matches('/'))?;
+        self.root(permit, location)?
+            .pin_checked(
+                FileSelection {
+                    path: physical,
+                    version,
+                },
+                object_key,
+            )
+            .await
+            .map_err(failure)
+    }
+    pub async fn tree_metadata(
+        &self,
+        permit: &RecordPermit,
+        location: &CommittedLocation,
+        max_entries: usize,
+        max_bytes: usize,
+    ) -> Result<crate::storage_participant::StorageTree, StorageError> {
+        self.root(permit, location)?
+            .inspect_tree_metadata(&location.relative_directory, max_entries, max_bytes)
+            .await
+            .map_err(failure)
+    }
+    /// Identify one selected entry in an already captured owner tree, without
+    /// hashing its bytes again or resolving an unchecked physical path.
+    pub async fn object_identity(
+        &self,
+        permit: &RecordPermit,
+        location: &CommittedLocation,
+        tree: &crate::storage_participant::StorageTree,
+        path: &openmis_domain::files::LogicalPath,
+    ) -> Result<crate::storage_participant::ObjectIdentity, StorageError> {
+        if tree.root() != location.relative_directory {
+            return Err(StorageError::IdentityMismatch);
+        }
+        let physical = if path.is_root() {
+            tree.root().to_owned()
+        } else {
+            format!("{}{}", tree.root(), path.as_str())
+        };
+        let version = tree
+            .entries()
+            .get(&physical)
+            .ok_or(StorageError::NotFound)?;
+        self.root(permit, location)?
+            .object_identity(&physical, version)
+            .await
+            .map_err(failure)
+    }
+    pub async fn object_identities(
+        &self,
+        permit: &RecordPermit,
+        location: &CommittedLocation,
+        tree: &crate::storage_participant::StorageTree,
+    ) -> Result<BTreeMap<String, crate::storage_participant::ObjectIdentity>, StorageError> {
+        if tree.root() != location.relative_directory {
+            return Err(StorageError::IdentityMismatch);
+        }
+        self.root(permit, location)?
+            .object_identities(tree)
+            .await
+            .map_err(failure)
+    }
+    /// Full version-pinned AFS observation, bound to the permit's installation
+    /// and storage scope. The caller must finish that permit before disclosure.
+    pub async fn tree(
+        &self,
+        permit: &RecordPermit,
+        location: &CommittedLocation,
+        max_entries: usize,
+        max_bytes: usize,
+    ) -> Result<crate::storage_participant::StorageTree, StorageError> {
+        self.root(permit, location)?
+            .inspect_tree(&location.relative_directory, max_entries, max_bytes)
+            .await
+            .map_err(failure)
+    }
     pub fn new(publication: Publication, roots: Vec<CommittedFiles>) -> Result<Self, StorageError> {
         let mut mapped = BTreeMap::new();
         if roots.is_empty() || roots.len() > 256 {

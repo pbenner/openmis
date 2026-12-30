@@ -109,6 +109,65 @@ impl Publication {
         if permit.epoch != record.owner_epoch {
             return Err(PublicationError::StaleOwner);
         }
+        if proof.outcome == Outcome::Commit {
+            crate::model_activation::publish_in(
+                &mut tx,
+                &record,
+                body.as_deref(),
+                identity.as_ref(),
+            )
+            .await
+            .map_err(|e| match e {
+                crate::management::ManagementError::Unavailable => PublicationError::Unavailable,
+                _ => PublicationError::Verification,
+            })?;
+        }
+        if proof.outcome == Outcome::Commit {
+            crate::process_submission::publish_in(
+                &mut tx,
+                &record,
+                body.as_deref(),
+                identity.as_ref(),
+            )
+            .await
+            .map_err(|e| match e {
+                crate::management::ManagementError::Unavailable => PublicationError::Unavailable,
+                _ => PublicationError::Verification,
+            })?;
+        }
+        if proof.outcome == Outcome::Commit {
+            crate::file_identities::publish_in(&mut tx, &record)
+                .await
+                .map_err(|error| match error {
+                    crate::management::ManagementError::Unavailable => {
+                        PublicationError::Unavailable
+                    }
+                    _ => PublicationError::Verification,
+                })?;
+            crate::file_extensions::publish_in(
+                &mut tx,
+                &record,
+                body.as_deref(),
+                identity.as_ref(),
+            )
+            .await
+            .map_err(|e| match e {
+                crate::management::ManagementError::Unavailable => PublicationError::Unavailable,
+                _ => PublicationError::Verification,
+            })?;
+        }
+        crate::transfers::publish_in(
+            &mut tx,
+            &record,
+            proof.outcome,
+            body.as_deref(),
+            identity.as_ref(),
+        )
+        .await
+        .map_err(|e| match e {
+            crate::transfers::Error::Unavailable => PublicationError::Unavailable,
+            _ => PublicationError::Verification,
+        })?;
         sqlx::query("UPDATE openmis_control.publication_version SET version=version+1 WHERE resource=ANY($1)").bind(&scopes).execute(&mut *tx).await.map_err(|_|PublicationError::Unavailable)?;
         sqlx::query("DELETE FROM openmis_control.publication_barrier WHERE operation_id=$1")
             .bind(&permit.operation_id)

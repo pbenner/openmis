@@ -1,0 +1,943 @@
+{
+  "format": "openmis.model/1",
+  "package": {
+    "id": "org.openmis.examples.minimal",
+    "name": "Synthetic example model",
+    "version": "1.0.0",
+    "generation": "example",
+    "description": {
+      "default": "Structural example only; not a compatibility claim.",
+      "translations": {}
+    }
+  },
+  "provenance": {
+    "sourceUri": "https://example.org/models/minimal",
+    "sourceRelease": "example-1.0.0",
+    "sourceCommit": "0000000000000000000000000000000000000000",
+    "catalogPath": "model",
+    "preparedAt": "2026-12-27T12:00:00Z",
+    "adapter": {
+      "name": "example-preparer",
+      "version": "1.0.0"
+    },
+    "licenses": [
+      {
+        "expression": "CC0-1.0",
+        "notice": "Synthetic example"
+      }
+    ],
+    "sourceArchiveDigest": null
+  },
+  "requiredCapabilities": [
+    "openmis.model/base/1",
+    "openmis.model/json/1",
+    "openmis.model/multiple-values/1",
+    "openmis.model/object-reference/1",
+    "openmis.model/units-pint/1"
+  ],
+  "dependencies": [],
+  "inventory": {
+    "method": "independent-source-and-runtime",
+    "sourceCounts": {
+      "objectDefinitions": 2,
+      "collectionDefinitions": 1,
+      "datasetDefinitions": 0,
+      "vocabularyDefinitions": 1,
+      "declaredPropertyAssignments": 6,
+      "vocabularyTerms": 1
+    },
+    "normalizedCounts": {
+      "entityTypes": 3,
+      "propertyDefinitions": 5,
+      "propertyAssignments": 9,
+      "vocabularies": 1,
+      "vocabularyTerms": 1,
+      "behaviorReferences": 0
+    },
+    "sourceFiles": [
+      "model/arbitrary_module.py"
+    ],
+    "mappings": [
+      {
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Child",
+          "line": 17
+        },
+        "sourceKind": "entity_type",
+        "normalizedPointers": [
+          "/definitions/entityTypes/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Child.length",
+          "line": 19
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/0",
+          "/definitions/propertyAssignments/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.labels",
+          "line": 13
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/1",
+          "/definitions/propertyAssignments/1",
+          "/definitions/propertyAssignments/6"
+        ]
+      },
+      {
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.payload",
+          "line": 14
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/2",
+          "/definitions/propertyAssignments/2",
+          "/definitions/propertyAssignments/7"
+        ]
+      },
+      {
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.state",
+          "line": 15
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/3",
+          "/definitions/propertyAssignments/3",
+          "/definitions/propertyAssignments/8"
+        ]
+      },
+      {
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Child.source",
+          "line": 20
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/4",
+          "/definitions/propertyAssignments/4"
+        ]
+      },
+      {
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Experiment",
+          "line": 22
+        },
+        "sourceKind": "entity_type",
+        "normalizedPointers": [
+          "/definitions/entityTypes/1"
+        ]
+      },
+      {
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen",
+          "line": 10
+        },
+        "sourceKind": "entity_type",
+        "normalizedPointers": [
+          "/definitions/entityTypes/2"
+        ]
+      },
+      {
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.length",
+          "line": 12
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/0",
+          "/definitions/propertyAssignments/5"
+        ]
+      },
+      {
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "States",
+          "line": 25
+        },
+        "sourceKind": "vocabulary",
+        "normalizedPointers": [
+          "/definitions/vocabularies/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "States.fresh",
+          "line": 27
+        },
+        "sourceKind": "vocabulary_term",
+        "normalizedPointers": [
+          "/definitions/vocabularyTerms/0"
+        ]
+      }
+    ],
+    "skippedDefinitions": [],
+    "unrecognizedRequiredSemantics": []
+  },
+  "definitions": {
+    "entityTypes": [
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "CHILD",
+          "kind": "object"
+        },
+        "description": {
+          "default": "Child",
+          "translations": {}
+        },
+        "previousVersions": [
+          "CHILD_OLD:v0"
+        ],
+        "ontologyIris": [
+          "https://example.invalid/Child"
+        ],
+        "ancestry": {
+          "declaredParents": [
+            {
+              "namespace": "openbis",
+              "code": "SPECIMEN",
+              "kind": "object"
+            }
+          ],
+          "linearization": [
+            {
+              "namespace": "openbis",
+              "code": "SPECIMEN",
+              "kind": "object"
+            }
+          ],
+          "declaredAssignments": [
+            "object/CHILD/LENGTH",
+            "object/CHILD/SOURCE"
+          ],
+          "effectiveAssignments": [
+            "object/CHILD/LENGTH",
+            "object/CHILD/LABELS",
+            "object/CHILD/PAYLOAD",
+            "object/CHILD/STATE",
+            "object/CHILD/SOURCE"
+          ]
+        },
+        "generatedCode": {
+          "autoGenerate": true,
+          "prefix": "CHI",
+          "behavior": null
+        },
+        "validationBehavior": null,
+        "datasetPresentation": null,
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Child",
+          "line": 17
+        },
+        "rawMetadata": []
+      },
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "EXPERIMENT",
+          "kind": "collection"
+        },
+        "description": {
+          "default": "Experiment",
+          "translations": {}
+        },
+        "previousVersions": [],
+        "ontologyIris": [],
+        "ancestry": {
+          "declaredParents": [],
+          "linearization": [],
+          "declaredAssignments": [],
+          "effectiveAssignments": []
+        },
+        "generatedCode": null,
+        "validationBehavior": null,
+        "datasetPresentation": null,
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Experiment",
+          "line": 22
+        },
+        "rawMetadata": []
+      },
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "description": {
+          "default": "Specimen//Probe",
+          "translations": {}
+        },
+        "previousVersions": [],
+        "ontologyIris": [],
+        "ancestry": {
+          "declaredParents": [],
+          "linearization": [],
+          "declaredAssignments": [
+            "object/SPECIMEN/LENGTH",
+            "object/SPECIMEN/LABELS",
+            "object/SPECIMEN/PAYLOAD",
+            "object/SPECIMEN/STATE"
+          ],
+          "effectiveAssignments": [
+            "object/SPECIMEN/LENGTH",
+            "object/SPECIMEN/LABELS",
+            "object/SPECIMEN/PAYLOAD",
+            "object/SPECIMEN/STATE"
+          ]
+        },
+        "generatedCode": {
+          "autoGenerate": true,
+          "prefix": "SP",
+          "behavior": null
+        },
+        "validationBehavior": null,
+        "datasetPresentation": null,
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen",
+          "line": 10
+        },
+        "rawMetadata": []
+      }
+    ],
+    "propertyDefinitions": [
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "LENGTH"
+        },
+        "label": {
+          "default": "Length in [mm]",
+          "translations": {}
+        },
+        "description": {
+          "default": "",
+          "translations": {}
+        },
+        "dataType": "REAL",
+        "multiplicity": {
+          "mode": "single",
+          "minItems": null,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": false
+        },
+        "units": {
+          "symbol": "mm",
+          "sourceSyntax": "pint",
+          "labelIncludesUnits": true,
+          "valueConversion": "none"
+        },
+        "vocabulary": null,
+        "referenceTarget": null,
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Child.length",
+          "line": 19
+        },
+        "rawMetadata": []
+      },
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "LABELS"
+        },
+        "label": {
+          "default": "Labels",
+          "translations": {}
+        },
+        "description": {
+          "default": "",
+          "translations": {}
+        },
+        "dataType": "VARCHAR",
+        "multiplicity": {
+          "mode": "multiple",
+          "minItems": 0,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": true
+        },
+        "units": null,
+        "vocabulary": null,
+        "referenceTarget": null,
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.labels",
+          "line": 13
+        },
+        "rawMetadata": []
+      },
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "PAYLOAD"
+        },
+        "label": {
+          "default": "JSON payload",
+          "translations": {}
+        },
+        "description": {
+          "default": "",
+          "translations": {}
+        },
+        "dataType": "JSON",
+        "multiplicity": {
+          "mode": "single",
+          "minItems": null,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": false
+        },
+        "units": null,
+        "vocabulary": null,
+        "referenceTarget": null,
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.payload",
+          "line": 14
+        },
+        "rawMetadata": []
+      },
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "STATE"
+        },
+        "label": {
+          "default": "State",
+          "translations": {}
+        },
+        "description": {
+          "default": "",
+          "translations": {}
+        },
+        "dataType": "CONTROLLEDVOCABULARY",
+        "multiplicity": {
+          "mode": "single",
+          "minItems": null,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": false
+        },
+        "units": null,
+        "vocabulary": {
+          "namespace": "openbis",
+          "code": "STATES"
+        },
+        "referenceTarget": null,
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.state",
+          "line": 15
+        },
+        "rawMetadata": []
+      },
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "SOURCE"
+        },
+        "label": {
+          "default": "Source",
+          "translations": {}
+        },
+        "description": {
+          "default": "",
+          "translations": {}
+        },
+        "dataType": "SAMPLE",
+        "multiplicity": {
+          "mode": "single",
+          "minItems": null,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": false
+        },
+        "units": null,
+        "vocabulary": null,
+        "referenceTarget": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Child.source",
+          "line": 20
+        },
+        "rawMetadata": []
+      }
+    ],
+    "propertyAssignments": [
+      {
+        "id": "object/CHILD/LENGTH",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "CHILD",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "LENGTH"
+        },
+        "origin": "override",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "CHILD",
+          "kind": "object"
+        },
+        "sourceAssignment": "object/SPECIMEN/LENGTH",
+        "overrides": [
+          "object/SPECIMEN/LENGTH"
+        ],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "Optional dimensions",
+          "translations": {}
+        },
+        "ordinal": null,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Child.length",
+          "line": 19
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "object/CHILD/LABELS",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "CHILD",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "LABELS"
+        },
+        "origin": "inherited",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": "object/SPECIMEN/LABELS",
+        "overrides": [],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "",
+          "translations": {}
+        },
+        "ordinal": null,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.labels",
+          "line": 13
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "object/CHILD/PAYLOAD",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "CHILD",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "PAYLOAD"
+        },
+        "origin": "inherited",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": "object/SPECIMEN/PAYLOAD",
+        "overrides": [],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "",
+          "translations": {}
+        },
+        "ordinal": null,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.payload",
+          "line": 14
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "object/CHILD/STATE",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "CHILD",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "STATE"
+        },
+        "origin": "inherited",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": "object/SPECIMEN/STATE",
+        "overrides": [],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "",
+          "translations": {}
+        },
+        "ordinal": null,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.state",
+          "line": 15
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "object/CHILD/SOURCE",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "CHILD",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "SOURCE"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "CHILD",
+          "kind": "object"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "",
+          "translations": {}
+        },
+        "ordinal": null,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Child.source",
+          "line": 20
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "object/SPECIMEN/LENGTH",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "LENGTH"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": true,
+        "visibleInEdit": true,
+        "section": {
+          "default": "Dimensions",
+          "translations": {}
+        },
+        "ordinal": null,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.length",
+          "line": 12
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "object/SPECIMEN/LABELS",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "LABELS"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "",
+          "translations": {}
+        },
+        "ordinal": null,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.labels",
+          "line": 13
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "object/SPECIMEN/PAYLOAD",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "PAYLOAD"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "",
+          "translations": {}
+        },
+        "ordinal": null,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.payload",
+          "line": 14
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "object/SPECIMEN/STATE",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "STATE"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "",
+          "translations": {}
+        },
+        "ordinal": null,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "Specimen.state",
+          "line": 15
+        },
+        "rawMetadata": []
+      }
+    ],
+    "vocabularies": [
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "STATES"
+        },
+        "description": {
+          "default": "States",
+          "translations": {}
+        },
+        "urlTemplate": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "States",
+          "line": 25
+        },
+        "rawMetadata": []
+      }
+    ],
+    "vocabularyTerms": [
+      {
+        "vocabulary": {
+          "namespace": "openbis",
+          "code": "STATES"
+        },
+        "code": "FRESH",
+        "label": {
+          "default": "Fresh",
+          "translations": {}
+        },
+        "description": {
+          "default": "Unused",
+          "translations": {}
+        },
+        "official": true,
+        "ordinal": 0,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "source": {
+          "path": "model/arbitrary_module.py",
+          "symbol": "States.fresh",
+          "line": 27
+        },
+        "rawMetadata": []
+      }
+    ],
+    "behaviorReferences": []
+  },
+  "rawMetadata": []
+}

@@ -1,0 +1,33 @@
+{
+  "format": "openmis.load-profiles/1",
+  "warmup_seconds": 300,
+  "measurement_seconds": 1200,
+  "mix_percent": {
+    "browse_detail": 50,
+    "typed_search": 25,
+    "mutation": 15,
+    "operation_file_metadata": 10
+  },
+  "latency_targets_ms": {
+    "browse_detail": 2000,
+    "mutation": 2000,
+    "typed_search": 3000
+  },
+  "required_success_within_target_percent": 95,
+  "transfer_bytes": 10737418240,
+  "max_stream_payload_bytes": 16777216,
+  "profiles": {
+    "baseline": {
+      "record_count": 100000,
+      "sessions": 50,
+      "api_replicas": 1,
+      "operations_per_second": null
+    },
+    "scaled": {
+      "record_count": 1000000,
+      "sessions": 500,
+      "api_replicas": 4,
+      "operations_per_second": 100
+    }
+  }
+}

@@ -176,7 +176,18 @@ impl ControlStore {
     /// assertion alone. Resolution stays in this recovery generation; no fresh
     /// mutation admission is enabled by restoring it.
     pub async fn recovery_ownership(&self, epoch: i64) -> Result<RecoveryOwnership, FenceError> {
-        let row=sqlx::query("SELECT i.id,f.inventory FROM openmis_control.writer_fence f JOIN openmis_control.installation i ON i.id=f.installation_id WHERE i.singleton AND i.active_family='openmis' AND i.mode='blocked' AND i.epoch=$1 AND f.new_epoch=i.epoch AND f.verified_at IS NOT NULL AND NOT EXISTS(SELECT 1 FROM openmis_control.writer_fence pending WHERE pending.installation_id=i.id AND pending.old_epoch=i.epoch AND pending.verified_at IS NULL)").bind(epoch).fetch_optional(&self.pool).await.map_err(|_|FenceError::Unavailable)?.ok_or(FenceError::StaleOwner)?;
+        let mut connection = self
+            .pool
+            .acquire()
+            .await
+            .map_err(|_| FenceError::Unavailable)?;
+        Self::recovery_ownership_in(&mut connection, epoch).await
+    }
+    pub(crate) async fn recovery_ownership_in(
+        connection: &mut sqlx::PgConnection,
+        epoch: i64,
+    ) -> Result<RecoveryOwnership, FenceError> {
+        let row=sqlx::query("SELECT i.id,f.inventory FROM openmis_control.writer_fence f JOIN openmis_control.installation i ON i.id=f.installation_id WHERE i.singleton AND i.active_family='openmis' AND i.mode='blocked' AND i.epoch=$1 AND f.new_epoch=i.epoch AND f.verified_at IS NOT NULL AND NOT EXISTS(SELECT 1 FROM openmis_control.writer_fence pending WHERE pending.installation_id=i.id AND pending.old_epoch=i.epoch AND pending.verified_at IS NULL)").bind(epoch).fetch_optional(connection).await.map_err(|_|FenceError::Unavailable)?.ok_or(FenceError::StaleOwner)?;
         let inventory: FenceInventory =
             serde_json::from_value(row.get("inventory")).map_err(|_| FenceError::WrongIdentity)?;
         inventory.validate()?;

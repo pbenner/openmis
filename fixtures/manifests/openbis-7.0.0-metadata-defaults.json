@@ -1,0 +1,26 @@
+{
+  "format": "openmis.native-model-defaults/1",
+  "fixture_only": true,
+  "patch_id": "openbis-7.0.0-openmis-null-array-history-1",
+  "oracle_sha256": "9baaa6809fd1af07f6ffea8792a33da35505e14325a6c34e1e557e145964373a",
+  "evidence": "artifacts/acceptance/t069-native-impact \u00fc/observations.json",
+  "observations": {
+    "sample_assignment_without_ordinal": [
+      1,
+      2,
+      3
+    ],
+    "appended_assignment_without_ordinal": 4,
+    "vocabulary_terms_without_ordinal": [
+      1,
+      1,
+      1
+    ],
+    "sample_type_generated_from_depth": 1,
+    "bam_pybis_assignment_show_raw_value": true,
+    "existing_records": 3,
+    "records_with_integer_value": 2,
+    "records_missing_integer_value": 1
+  },
+  "compatibility_certified": false
+}

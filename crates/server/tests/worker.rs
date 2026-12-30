@@ -1,5 +1,7 @@
 #[path = "../../coordination/tests/support/isolated.rs"]
 mod isolated;
+#[path = "worker/lease.rs"]
+mod lease;
 use openmis_coordination::{
     jobs::{JobClaim, JobLimits, JobQueue, JobState, Submission},
     operation::{OperationRequest, RequestIdentity},

@@ -1,0 +1,1142 @@
+{
+  "format": "openmis.native-file-lifecycle/1",
+  "state": "complete",
+  "fixture_only": true,
+  "namespace": "OM_FILES_E6FD9F9AC41A",
+  "owner": "20261229073737245-272",
+  "observer_sha256": "e8b9ffa6322abe083bd5724b03231faa5198ad60384af5ce5760adafbac5f1e0",
+  "filesystem_library_sha256": "abed033b97b0c9610e25adee0c90bbcfb230e57c67897c9d9b7b1b3fdb17fcf4",
+  "compatibility_certified": false,
+  "stages": {
+    "created": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529858436,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529858436
+      }
+    ],
+    "snapshot_once": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529858436,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_07_37_38_722",
+        "name": "2026_12_29_07_37_38_722",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529858721,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529858720
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529858721
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529858721
+      }
+    ],
+    "snapshot_twice": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529858436,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_07_37_38_722",
+        "name": "2026_12_29_07_37_38_722",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529858721,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_07_37_39_093",
+        "name": "2026_12_29_07_37_39_093",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529859091,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529859092
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529858721
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529858721
+      }
+    ],
+    "short_write": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529859534,
+        "sha256": "90554ab95fda4cec15b6daa3c99d5b86bdb9c4fd18d8446d349106839d504768"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_07_37_38_722",
+        "name": "2026_12_29_07_37_38_722",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529858721,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_07_37_39_093",
+        "name": "2026_12_29_07_37_39_093",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529859091,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529859092
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529858721
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529858721
+      }
+    ],
+    "replaced": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860027,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_07_37_38_722",
+        "name": "2026_12_29_07_37_38_722",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529858721,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_07_37_39_093",
+        "name": "2026_12_29_07_37_39_093",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529859091,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529859092
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529858721
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529858721
+      }
+    ],
+    "copied": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860027,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_07_37_38_722",
+        "name": "2026_12_29_07_37_38_722",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529858721,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_07_37_39_093",
+        "name": "2026_12_29_07_37_39_093",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529859091,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529859092
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529858721
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529858721
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860521,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      }
+    ],
+    "moved": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861027
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860521,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/moved.bin",
+        "name": "moved.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860027,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.snapshots/moved.bin/2026_12_29_07_37_38_722",
+        "name": "2026_12_29_07_37_38_722",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529858721,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.snapshots/moved.bin/2026_12_29_07_37_39_093",
+        "name": "2026_12_29_07_37_39_093",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529859091,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.snapshots/moved.bin",
+        "name": "moved.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529859092
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861027
+      }
+    ],
+    "trashed": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861027
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860521,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash/moved.bin",
+        "name": "moved.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860027,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash/.afs.snapshots/moved.bin/2026_12_29_07_37_38_722",
+        "name": "2026_12_29_07_37_38_722",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529858721,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash/.afs.snapshots/moved.bin/2026_12_29_07_37_39_093",
+        "name": "2026_12_29_07_37_39_093",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529859091,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash/.afs.snapshots/moved.bin",
+        "name": "moved.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529859092
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861603
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861603
+      }
+    ],
+    "restored": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861027
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860521,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529862145
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/restored.bin",
+        "name": "restored.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860027,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.snapshots/restored.bin/2026_12_29_07_37_38_722",
+        "name": "2026_12_29_07_37_38_722",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529858721,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.snapshots/restored.bin/2026_12_29_07_37_39_093",
+        "name": "2026_12_29_07_37_39_093",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529859091,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.snapshots/restored.bin",
+        "name": "restored.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529859092
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529862144
+      }
+    ],
+    "purged": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861027
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860521,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529862145
+      }
+    ],
+    "directory_created": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861027
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860521,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529862145
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529863194,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree/nested/.afs.snapshots/value.bin/2026_12_29_07_37_43_268",
+        "name": "2026_12_29_07_37_43_268",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529863267,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863267
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863268
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863268
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree",
+        "name": "tree",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863194
+      }
+    ],
+    "directory_moved": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861027
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860521,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529862145
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-moved/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529863194,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-moved/nested/.afs.snapshots/value.bin/2026_12_29_07_37_43_268",
+        "name": "2026_12_29_07_37_43_268",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529863267,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-moved/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863267
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-moved/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863268
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-moved/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863268
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-moved",
+        "name": "tree-moved",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863194
+      }
+    ],
+    "directory_copied": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861027
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860521,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529862145
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-moved/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529863194,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-moved/nested/.afs.snapshots/value.bin/2026_12_29_07_37_43_268",
+        "name": "2026_12_29_07_37_43_268",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529863267,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-moved/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863267
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-moved/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863268
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-moved/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863268
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-moved",
+        "name": "tree-moved",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863194
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529864251,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_07_37_43_268",
+        "name": "2026_12_29_07_37_43_268",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529864252,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864252
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864252
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864252
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864251
+      }
+    ],
+    "directory_trashed": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861027
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860521,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash/tree-moved/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529863194,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash/tree-moved/nested/.afs.snapshots/value.bin/2026_12_29_07_37_43_268",
+        "name": "2026_12_29_07_37_43_268",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529863267,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash/tree-moved/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863267
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash/tree-moved/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863268
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash/tree-moved/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863268
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash/tree-moved",
+        "name": "tree-moved",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863194
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864804
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529864251,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_07_37_43_268",
+        "name": "2026_12_29_07_37_43_268",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529864252,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864252
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864252
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864252
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864251
+      }
+    ],
+    "directory_restored": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861027
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860521,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529865485
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529864251,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_07_37_43_268",
+        "name": "2026_12_29_07_37_43_268",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529864252,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864252
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864252
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864252
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864251
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/restored-tree/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529863194,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/restored-tree/nested/.afs.snapshots/value.bin/2026_12_29_07_37_43_268",
+        "name": "2026_12_29_07_37_43_268",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529863267,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/restored-tree/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863267
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/restored-tree/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863268
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/restored-tree/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863268
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/restored-tree",
+        "name": "restored-tree",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529863194
+      }
+    ],
+    "directory_purged": [
+      {
+        "owner": "20261229073737245-272",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529861027
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798529860521,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529865485
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529864251,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_07_37_43_268",
+        "name": "2026_12_29_07_37_43_268",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798529864252,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864252
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864252
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864252
+      },
+      {
+        "owner": "20261229073737245-272",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798529864251
+      }
+    ]
+  },
+  "short_write_bytes_hex": "6e65777469616c00ff206279746573",
+  "directory_snapshot_rejection": {
+    "status": 400,
+    "body": "{\n  \"id\" : \"1\",\n  \"result\" : null,\n  \"error\" : [ \"ch.ethz.sis.afs.api.dto.ExceptionReason\", {\n    \"componentCode\" : 1,\n    \"exceptionCode\" : 10014,\n    \"javaClassName\" : \"java.lang.RuntimeException\",\n    \"types\" : [ \"java.util.ImmutableCollections$List12\", [ \"ClientDeveloperCodingError\" ] ],\n    \"message\" : \"Path can't be operated by: Snapshot - 1/CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/a3/0d/77/20261229073737245-272/folder ü is not a regular file\"\n  } ]\n}"
+  }
+}

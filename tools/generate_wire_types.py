@@ -180,7 +180,7 @@ class Generator:
             )
         return name
 
-    def generate(self):
+    def generate(self, domain=False):
         definitions = {**self.definitions}
         if self.bundle:
             definitions["ModelBundle"] = self.schema
@@ -199,6 +199,9 @@ class Generator:
                 "use crate::values::{Nullable, Presence};", "use crate::values::Nullable;"
             )
         result += "\n".join(self.output.values())
+        if domain:
+            result = result.replace("use crate::values::Nullable;", "use super::bundle::Nullable;")
+            return result
         for name in definitions:
             if name == "JsonValue" and self.bundle:
                 continue
@@ -221,10 +224,37 @@ def main():
     )
     parser.add_argument("--output", type=Path, default=root / "crates/contracts/src")
     parser.add_argument(
+        "--schema-resources",
+        type=Path,
+        default=root / "crates/contracts/schema",
+        help="Byte-identical schemas embedded by the separately packaged Rust crate",
+    )
+    parser.add_argument(
         "--check", action="store_true", help="Fail if generated types differ; do not write"
     )
     parser.add_argument("--rustfmt", default="rustfmt", help="Rust formatter executable")
+    parser.add_argument(
+        "--bundle-resource",
+        type=Path,
+        default=root / "tools/bam_prepare/src/bam_prepare/model-bundle.schema.json",
+        help="Generated packaged copy of the authoritative model bundle schema",
+    )
+    parser.add_argument(
+        "--domain-bundle",
+        type=Path,
+        default=root / "crates/domain/src/metadata/bundle_types.rs",
+        help="Generated pure domain bundle structures; validation is injected at the boundary",
+    )
     args = parser.parse_args()
+    for name in ("openapi.json", "model-bundle.schema.json"):
+        source = (args.contracts / name).read_bytes()
+        destination = args.schema_resources / name
+        if args.check:
+            if not destination.is_file() or destination.read_bytes() != source:
+                parser.exit(1, f"Packaged Rust schema is stale: {destination}\n")
+        else:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(source)
     args.output.mkdir(parents=True, exist_ok=True)
     for input_, output, bundle in [
         ("openapi.json", "dto.rs", False),
@@ -244,6 +274,26 @@ def main():
                 parser.exit(1, f"Generated wire types are stale: {path}\n")
         else:
             path.write_text(text)
+    source_schema = (args.contracts / "model-bundle.schema.json").read_bytes()
+    if args.check:
+        if not args.bundle_resource.is_file() or args.bundle_resource.read_bytes() != source_schema:
+            parser.exit(1, f"Packaged model schema is stale: {args.bundle_resource}\n")
+    else:
+        args.bundle_resource.parent.mkdir(parents=True, exist_ok=True)
+        args.bundle_resource.write_bytes(source_schema)
+    domain_text = subprocess.run(
+        [args.rustfmt, "--emit", "stdout", "--edition", "2024"],
+        input=Generator(json.loads(source_schema), True).generate(domain=True),
+        text=True,
+        capture_output=True,
+        check=True,
+    ).stdout
+    if args.check:
+        if not args.domain_bundle.is_file() or args.domain_bundle.read_text() != domain_text:
+            parser.exit(1, f"Generated domain bundle is stale: {args.domain_bundle}\n")
+    else:
+        args.domain_bundle.parent.mkdir(parents=True, exist_ok=True)
+        args.domain_bundle.write_text(domain_text)
 
 
 if __name__ == "__main__":

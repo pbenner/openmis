@@ -44,7 +44,7 @@ impl TransactionSeal {
     }
 }
 
-pub(super) async fn lock_access(
+pub(crate) async fn lock_access(
     connection: &mut PgConnection,
     creates_grant: bool,
 ) -> Result<(), MutationError> {
@@ -61,7 +61,7 @@ pub(super) async fn lock_access(
         .map_err(database_error)?;
     Ok(())
 }
-pub(super) async fn context(
+pub(crate) async fn context(
     connection: &mut PgConnection,
     access: &AccessDirectory,
     actor: &str,

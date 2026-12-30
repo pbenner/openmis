@@ -6,7 +6,7 @@ use super::{
         locking, research,
         transaction::{self, TransactionSeal},
     },
-    read_error,
+    RevisionCheck, read_error,
 };
 use crate::openbis_7_0::{
     access::AccessDirectory,
@@ -34,12 +34,13 @@ pub(super) struct Plan {
     applied: bool,
 }
 impl Plan {
-    pub async fn prepare(
+    pub async fn prepare<B: crate::openbis_7_0::records::ReadBarrier>(
         c: &mut PgConnection,
         access: &AccessDirectory,
         actor: &str,
         edge: &RelationInput,
         create: bool,
+        precondition: Option<RevisionCheck<'_, B>>,
     ) -> Result<Self, MutationError> {
         edge.validate_shape().map_err(super::violation)?;
         let actor_key = actor
@@ -96,6 +97,9 @@ impl Plan {
             {
                 return Err(MutationError::Changed);
             }
+        }
+        if let Some(precondition) = precondition {
+            precondition.check(c, actor, edge).await?;
         }
         let ends = Ends::capture(c, access, actor, edge.source.kind, parent, child).await?;
         let flags = state::flags(c, &ends, table).await?;

@@ -128,7 +128,38 @@ pub async fn verify(
     {
         return Err(SessionError::Unauthenticated);
     }
-    let token_digest = token_digest(token);
+    verify_digest(
+        store,
+        registry,
+        directory,
+        token_digest(token),
+        supplied_mode,
+    )
+    .await
+}
+/// Repeat the existing session/provider/native checks after bounded asynchronous work.
+pub async fn recheck(
+    store: &openmis_coordination::control::ControlStore,
+    registry: &super::settings::ProviderRegistry,
+    directory: &openmis_compatibility::openbis_7_0::access::AccessDirectory,
+    authenticated: &Authenticated,
+) -> Result<Authenticated, SessionError> {
+    verify_digest(
+        store,
+        registry,
+        directory,
+        authenticated.token_digest.clone(),
+        mode(&authenticated.session.mode)?,
+    )
+    .await
+}
+async fn verify_digest(
+    store: &openmis_coordination::control::ControlStore,
+    registry: &super::settings::ProviderRegistry,
+    directory: &openmis_compatibility::openbis_7_0::access::AccessDirectory,
+    token_digest: Vec<u8>,
+    supplied_mode: SessionMode,
+) -> Result<Authenticated, SessionError> {
     let session = store
         .lookup_session(&token_digest)
         .await

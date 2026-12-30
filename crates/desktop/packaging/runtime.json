@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "architecture": "x86_64",
+  "build_baseline": {"distribution": "ubuntu", "version": "22.04", "maximum_glibc_requirement": "2.35"},
+  "gtk": {"abi": "3", "minimum_version": "3.24"},
+  "webkitgtk": {"abi": "4.1", "minimum_version": "2.40"},
+  "kernel": {"minimum_version": "5.6", "required_interface": "openat2"},
+  "credentials": "User-session Secret Service implementation, unlocked when signing in",
+  "browser_sign_in": "System HTTPS browser and an explicitly registered loopback callback",
+  "display_backends": ["X11", "Wayland"],
+  "qualification": "Build requirements; actual distribution/display support is qualified separately by the client acceptance matrix."
+}

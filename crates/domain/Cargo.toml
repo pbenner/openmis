@@ -5,6 +5,22 @@ edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[[test]]
+name = "search-rules"
+path = "../../tests/search/rules.rs"
+
+[[test]]
+name = "file-rules"
+path = "../../tests/files/rules.rs"
+
+[[test]]
+name = "transfer-rules"
+path = "../../tests/files/transfers.rs"
+
 [lints]
 workspace = true
 

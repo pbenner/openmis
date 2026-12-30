@@ -43,12 +43,19 @@ pub(super) async fn capture(
     c: &mut PgConnection,
     plan: &Plan,
 ) -> Result<serde_json::Value, CoordinatorError> {
+    capture_scopes(c, plan.creation_scope(), plan.scopes()).await
+}
+pub(crate) async fn capture_scopes(
+    c: &mut PgConnection,
+    creation_scope: Option<&Resource>,
+    scopes: Vec<String>,
+) -> Result<serde_json::Value, CoordinatorError> {
     let mut resources = std::collections::BTreeSet::new();
     let mut targets = Vec::new();
-    if let Some(scope) = plan.creation_scope() {
+    if let Some(scope) = creation_scope {
         resources.insert(Scope::from(scope));
     }
-    for target in plan.scopes() {
+    for target in scopes {
         if let Some((kind, id)) = record_target(&target)
             && let Some(scope) = receipts::scope_in(c, kind, id).await.map_err(failure)?
         {

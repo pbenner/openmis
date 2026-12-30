@@ -1,4 +1,6 @@
 use openmis_contracts::{Wire, dto};
+#[path = "reconcile_models.rs"]
+mod reconcile_model_tests;
 use openmis_ui::{
     state::{Route, SessionGate},
     transport::{Client, Endpoint, HttpRequest, HttpResponse, Transport, UiError},
@@ -106,3 +108,42 @@ fn management_routes_are_recognized_without_accepting_nested_identifiers() {
 
 #[path = "management.rs"]
 mod management_tests;
+
+#[path = "catalog.rs"]
+mod catalog_tests;
+
+#[path = "process_editor.rs"]
+mod process_editor_tests;
+
+#[path = "proposal_editor.rs"]
+mod proposal_editor_tests;
+
+#[path = "model_activation.rs"]
+mod model_activation_tests;
+
+#[path = "record_transport.rs"]
+mod record_transport_tests;
+
+#[path = "search.rs"]
+mod search_tests;
+
+#[path = "file_transport.rs"]
+mod file_transport_tests;
+
+#[path = "file_actions.rs"]
+mod file_action_tests;
+
+#[path = "transfer_models.rs"]
+mod transfer_model_tests;
+
+#[path = "transfer_transport.rs"]
+mod transfer_transport_tests;
+
+#[path = "collaboration_models.rs"]
+mod collaboration_model_tests;
+
+#[path = "access_models.rs"]
+mod access_model_tests;
+
+#[path = "access_transport.rs"]
+mod access_transport_tests;

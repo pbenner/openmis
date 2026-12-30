@@ -62,9 +62,11 @@ def database_snapshot(reference, database, *, role, socket):
     }
 
 
-def file_snapshot(root):
+def file_snapshot(root, *, max_total_bytes=67_108_864):
     if not root.is_absolute() or not root.is_dir():
         raise ValueError("An explicit committed root is required")
+    if not isinstance(max_total_bytes, int) or not 1 <= max_total_bytes <= 1 << 40:
+        raise ValueError("An explicit bounded preservation byte budget is required")
     files = {}
     total = 0
     for path in sorted(root.rglob("*")):
@@ -73,7 +75,7 @@ def file_snapshot(root):
         if not path.is_file():
             continue
         total += path.stat().st_size
-        if total > 67_108_864 or len(files) >= 65536:
+        if total > max_total_bytes or len(files) >= 65536:
             raise ValueError("Native file preservation budget exceeded")
         files[path.relative_to(root).as_posix()] = {
             "size": path.stat().st_size,
@@ -82,13 +84,13 @@ def file_snapshot(root):
     return files
 
 
-def snapshot(reference, queries, *, role, socket, root):
+def snapshot(reference, queries, *, role, socket, root, max_total_file_bytes=67_108_864):
     output = {
         "schema": {},
         "research_content": {},
         "sequences": {},
         "history": {},
-        "files": file_snapshot(root),
+        "files": file_snapshot(root, max_total_bytes=max_total_file_bytes),
     }
     for database in ("openbis_prod", "messages_prod", "pathinfo_prod"):
         catalog = read_database(reference, database, queries, role=role, socket=socket)["catalog"]

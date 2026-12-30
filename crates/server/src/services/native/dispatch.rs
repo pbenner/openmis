@@ -53,6 +53,7 @@ impl JobDispatcher for NativeDispatcher {
                         plan: None,
                         notification: None,
                         authorization: None,
+                        guidance: None,
                     },
                     &self.services,
                 )

@@ -1,64 +1,140 @@
-# Operation status and cancellation
+# Installation operations
 
-The authenticated routes are `GET /api/v1/operations`,
-`GET /api/v1/operations/{id}` and `POST /api/v1/operations/{id}/cancel`.
-They use the shared persisted sessions and current native identity/grant snapshot.
-Browser cancellation additionally requires the configured origin and CSRF token.
-All status responses are non-cacheable; individual receipts carry their revision ETag.
+OpenMIS has scoped native, browser, desktop and SDK acceptance evidence, but **no
+final certified production profile**. The ordinary `openmis-server` executable runs
+read-only services and the search projector; write admission is rejected and native
+mutation handlers are not registered there. The native acceptance harness separately
+assembles implemented mutation services inside physically fenced, disposable copies.
+Do not deploy that harness as a production service. See [compatibility](compatibility.md)
+and [implementation status](../specs/001-openmis-foundation/implementation-status.md).
 
-The control query applies initiating-principal or current instance-administrator scope.
-An injected `OperationVisibility` adapter must also resolve every target and result
-reference against current canonical authorization and publication protection. Unsupported
-kinds and missing adapters hide receipts. Cancellation registration receipts delegate
-visibility to their original operation, including after result pruning. The executable
-currently has no story mutation/visibility adapters registered; they belong to the native
-and model service tasks. Cancellation is advertised only when that adapter is attached.
+## Read-only deployment
 
-The cancellation endpoint requires a strong If-Match, an Idempotency-Key and a typed JSON
-body. Missing preconditions produce 428, malformed requests 400, stale revisions 412,
-and a durable decision 409 with `cancellation_too_late`. Existing-key identity is checked
-before freshness, preserving same-key retries. Cross-intent keys conflict, including keys
-already used by queued jobs. Hidden targets have the same 404 response as unknown ones.
+Use the locked [development instructions](development.md) and explicit settings in
+[configuration.md](configuration.md). The [Compose example](../dev/compose.yml) defines
+one API by default and an optional four-API topology with a projector worker. Its
+startup evidence covers those read-only roles; Compose does not fence writers.
 
-Migration 0012 adds an irreversible cancellation flag and expiring opaque cursors in
-the control database. Registration takes the original operation row lock, shared with
-the decision writer. It sets the flag and commits its own control-only operation receipt
-in one transaction. The receipt's typed result is `operation_status` with the original ID
-and its observed state. It confirms registration, not native cleanup. One original request
-can have only one fresh cancellation registration; retries retain the original receipt.
-This action has no native credentials and remains available during recovery.
+Select the exact release manifest and inspect native database/runtime/storage identities.
+Provision the separate control database through explicit operator setup, apply all
+shipped **control** migrations there and register the installation. Application startup
+does not migrate or register it. Never apply OpenMIS migrations/indexes to native databases.
 
-The coordinator checks cancellation before business effects and again when recording
-the irreversible decision. A registered cancellation forces ABORT; a prior COMMIT prevents
-registration. Participant cleanup and result verification remain mandatory. Publication
-marks the original `cancelled` and releases its barriers atomically only after cleanup.
-Fenced recovery preserves this distinction even when the cancellation was registered
-before a crash with prepared participants and no decision. Business failures without a
-cancellation flag remain `failed`.
+Configure an existing restricted native reader, separate control credentials, explicit
+native and owned roots, optional prepared catalog/UI resources, and provider bindings
+to existing native identities. Keep native stored references unchanged. Set up HTTPS
+at the browser-facing origin and its exact provider redirect. Forwarded headers cannot
+override the configured origin. With the installed binary:
 
-Completed receipts expose validated typed results or an explicit pruned result identity;
-failed receipts expose a sanitized Problem. Nonterminal receipts never expose intended
-results. The existing seven-day retention and permanent request tombstones apply to
-cancellation registration too. Pending worker progress remains durable in job storage;
-these routes currently omit the optional progress field rather than assigning a changing
-progress snapshot the operation's unchanged revision.
+```sh
+openmis-server config check --config /ABS/private/server.toml
+openmis-server serve --config /ABS/private/server.toml
+openmis-server worker --config /ABS/private/server.toml
+```
 
-Lists scan at most 1,024 candidates per request with batches of at most 200, apply current
-visibility, and look ahead for a visible next item. Hidden records do not supply counts or
-continuation markers. Serialized pages and individual receipt reads have an 8 MiB bound;
-the row size is checked before payload retrieval in a repeatable-read control transaction.
-Cursor tokens contain no target IDs, expire after 15 minutes, and bind principal, administrator
-scope, filter and page size. Counts are bounded to 256 cursors per principal and 20,000 per
-control store, with bounded expiry cleanup. Exhaustion produces a typed retryable error.
-HTTP concurrency/body/deadline settings provide the outer budget. These are policy limits;
-no installation roots or endpoints are compiled into the operation implementation.
+These are separate processes. `config check` additionally validates the configured
+mutation secret even though ordinary startup does not use it for writes. Keep application
+and resources read-only; state, staging, cache, temporary and optional log directories
+are separately owned. SIGTERM/SIGINT initiates shutdown. Retain durable work and logs.
 
-Tests cover store-level decision races, key identity, stale revisions, access scope, cursor
-binding/expiry, real-session HTTP filtering/revocation/pruning, and actual two-database plus
-filesystem cleanup and fenced recovery. The latter uses controlled coordinator interruptions;
-actual coordinator-child crash acceptance remains T032.
+## Credentials and ownership
 
-Run the auth fixture with an explicit `--participant-env-file` for its isolated operation
-database as well as `--control-manifest`, `--reference-config`, `--sysroot` and `--output`.
-The helper starts the private LDAP fixture, runs both protocol and HTTP suites, and stops
-LDAP afterwards. Missing fixture settings fail explicitly.
+| Role | Boundary |
+| --- | --- |
+| API | Read-only native principal and scoped control access; no generation mutation or operator secrets. |
+| Worker | Explicit queue/control and generation participant credentials when verified handlers are assembled. |
+| Storage participant | Exact registered writable roots and journal capability; no broad host mount/runtime socket. |
+| Recovery | Separate NOINHERIT identity with controlled access to retired transaction owners; unavailable to retired workers. |
+| Installation operator | Local runtime/filesystem authority and private DBA inputs for retirement/activation; never public HTTP input. |
+| Identity/review provider | Explicit secret sources, separate from database credentials; sign-in never implicitly provisions grants. |
+
+Only one application family owns writes: Java openBIS or one OpenMIS generation.
+Multiple OpenMIS instances share that generation. The tested fencing mechanism controls
+the entire local container generation, database login paths and native writable mounts.
+Unmanaged writers, unexpected privileged logins or overlapping mounts invalidate the proof.
+See [writer-fencing.md](writer-fencing.md) for exact isolation checks.
+
+## Handover
+
+The local controller serializes these steps:
+
+1. Close new admission, retain original retry identities and drain accepted work.
+   Inventory operations, jobs, publication barriers, reservations and storage claims.
+2. Verify and physically retire every immutable container ID. Disable outgoing database
+   logins, remove alternate role paths and terminate live sessions. Preserve prepared
+   transactions, journals and bytes.
+3. Reinspect all native databases, storage bindings, queues, journals, pending transfers
+   and unaccounted mutation principals. Unknown or unfinished work blocks transfer.
+4. Collect fresh compatibility observations. Commit the new family/epoch and derived
+   state invalidation only when every required proof succeeds.
+5. Start the incoming family with fresh generation credentials and verified mounts.
+   Rebuild search state after a Java turn before reporting it ready.
+
+The local fixture command in [handover.md](handover.md) requires private operator settings
+and `--fixture-only`. The public API requests draining and records status; it never runs
+host commands or treats client-supplied evidence as physical proof. Restoring the previous
+family after interruption requires fresh verification. A timeout, closed listener or
+process-name check cannot prove the other family has stopped writing.
+
+## Prepared work and file recovery
+
+After a lost reply, inspect the existing operation and replay the **same key, body and
+revision** when appropriate. HTTP acceptance and cancellation registration are not business
+completion. See [operation status](operation-status.md) for receipt semantics.
+
+After a crash, retain admission/publication barriers. Record installation, epoch,
+operation/job and participant identities; collect durable control decisions, prepared
+transactions and storage journals. A stale heartbeat cannot authorize another worker.
+Physically fence the old generation first, then let the coordinator resolve its recorded
+COMMIT or ABORT through registered participants. Never choose a prepared-transaction
+outcome by guesswork or delete unknown work. Unavailable participants leave recovery pending.
+
+For files, retain chunks, manifest/decision/resolution receipts, locks and before-images
+until the participant verifies the recorded outcome. Verify committed bytes, metadata,
+path-info/messages and publication together. Cancellation before the durable decision
+requests abort and still requires cleanup; after COMMIT it cannot undo the mutation.
+Do not delete journals/chunks to make settlement checks pass.
+
+Completion requires terminal receipts, expected native effects, resolved participants,
+released barriers and no unresolved prepared work. Before Java handback, repeat complete
+settlement/fencing checks. See [coordinator](mutation-coordinator.md),
+[publication](publication.md), [storage participant](storage-participant.md) and
+[recovery fixtures](recovery-fixtures.md) for implemented protocols and fault evidence.
+
+## Backup and restoration
+
+No production restore drill has yet qualified a complete deployment. An isolated restore
+rehearsal must preserve the following consistency boundary.
+
+Close admission and settle work before capturing native main/messages/path-info databases,
+committed DSS/AFS roots, the separate control database, operational state/staging journals,
+identity/authority configuration and exact release/patch/runtime/storage manifests. Include
+native pending-work locations. Capture databases and files from the same boundary. A
+database-only backup cannot restore acknowledged file changes; a native-only backup omits
+OpenMIS decisions and permanent retry identities. Keep secret backups access controlled.
+
+If settlement fails, preserve the complete interrupted state and decisions for recovery;
+do not call it a clean backup. Record snapshot identities/hashes, tool/runtime versions,
+ownership epoch, prepared inventory, storage mappings and verification results separately.
+
+Restore into an isolated environment inaccessible to outgoing writers. Restore the
+coordinated native/control/file set and exact stored mount references without rewriting
+references or enabling native logins to work around mismatches. Keep admission closed.
+Validate artifacts, runtime, schemas, storage inventories, principals, decisions and
+journals. Resolve recorded work only after verified fencing. Rotate/rebind deployment
+secrets and invalidate restored sessions before exposure. Rebuild derived projections,
+verify canonical records, file hashes and permanent retry behavior, then perform Java
+readback through controlled handover. Record the drill before promoting the restored system.
+
+## Monitoring and changes
+
+Monitor queue depth/oldest age, pending operations, prepared-transaction age, recovery
+failures, pool occupancy/waits, request latency/errors, process memory/CPU, storage
+capacity/latency and stream buffers. `/api/v1/health` proves process liveness, not write
+ownership or durability. Capability/operation responses expose narrower current status.
+The [load runner](load-testing.md) observes fixtures; it is not a production monitoring agent.
+
+Use stop/reconfigure/start for settings changes and full handover/fencing for changes to
+ownership, credentials, roots or mounts. Upgrade control schemas only with the explicit
+migration credential. Keep old evidence and backups. Pending human, performance, final
+relocation and production assembly gates remain explicit in implementation status.

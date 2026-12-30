@@ -446,7 +446,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Allowlisted sort, stable ID tie-breaker."
+            "description": "Percent-encoded JSON array of SearchRequest sort terms; stable ID tie-breaker."
           },
           {
             "name": "filters",
@@ -492,7 +492,7 @@
           "entities"
         ],
         "summary": "create entity",
-        "description": "Create under current model and authorization rules; no protected fields.",
+        "description": "Create under current model and authorization rules; no protected fields. Guided submissions require the process_submission_context/1 feature and the explicit context rules in api-semantics.md#guided-record-submissions.",
         "parameters": [
           {
             "name": "kind",
@@ -602,7 +602,7 @@
           "entities"
         ],
         "summary": "update entity",
-        "description": "Apply the common authorization, revision and compatibility semantics in api-semantics.md.",
+        "description": "Apply the common authorization, revision and compatibility semantics in api-semantics.md. Guided submissions require the process_submission_context/1 feature and the explicit context rules in api-semantics.md#guided-record-submissions.",
         "parameters": [
           {
             "name": "kind",
@@ -4100,7 +4100,7 @@
           "transfers"
         ],
         "summary": "create transfer",
-        "description": "Reserve staged content and a fixed global 8 MiB chunk map; no committed dataset/file is published.",
+        "description": "Reserve staged content and a fixed global 8 MiB chunk map; no committed dataset/file is published. Guided submissions require the process_submission_context/1 feature and the explicit context rules in api-semantics.md#guided-record-submissions.",
         "parameters": [
           {
             "$ref": "#/components/parameters/IdempotencyKey"
@@ -5523,7 +5523,7 @@
           "at"
         ],
         "additionalProperties": false,
-        "description": "Native attribution. Missing native author or timestamp is null; never substitute the reader or the response time."
+        "description": "Attribution from the authoritative record. Native entities retain their native actor and time; missing native values are null. OpenMIS-owned records use control-store attribution, explicitly identified by the containing resource."
       },
       "Entity": {
         "type": "object",
@@ -5630,11 +5630,14 @@
           },
           "metadata": {
             "$ref": "#/components/schemas/JsonText"
+          },
+          "process_context": {
+            "$ref": "#/components/schemas/ProcessSubmissionContext"
           }
         },
         "required": [],
         "additionalProperties": false,
-        "description": "Required fields depend on path kind and model; protected/generated values cannot be supplied."
+        "description": "Required fields depend on path kind and model; protected/generated values cannot be supplied. Optional process_context selects guided submission for collections, objects or datasets. Omission retains ordinary native operation semantics; null is invalid. The context is part of permanent idempotency identity and cannot be silently ignored."
       },
       "UpdateEntityRequest": {
         "type": "object",
@@ -5660,11 +5663,20 @@
           },
           "metadata": {
             "$ref": "#/components/schemas/JsonText"
+          },
+          "process_context": {
+            "$ref": "#/components/schemas/ProcessSubmissionContext"
           }
         },
         "required": [],
         "additionalProperties": false,
-        "description": "Omitted means unchanged; empty updates are rejected."
+        "description": "Omitted means unchanged; empty updates are rejected. Optional process_context selects guided submission for collections, objects or datasets. Omission retains ordinary native operation semantics; null is invalid. The context is part of permanent idempotency identity and cannot be silently ignored.",
+        "not": {
+          "required": [
+            "process_context"
+          ],
+          "maxProperties": 1
+        }
       },
       "RestoreEntityRequest": {
         "type": "object",
@@ -5931,6 +5943,12 @@
               "rebuilding",
               "unavailable"
             ]
+          },
+          "index_generation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "description": "Opaque derived-index generation, present for ready indexed results. A different generation invalidates search continuations."
           }
         },
         "required": [
@@ -6605,13 +6623,13 @@
           "email": {
             "oneOf": [
               {
-                "type": "string",
-                "format": "email"
+                "type": "string"
               },
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Native email text preserved verbatim, including an empty or historical non-address value. Create/update requests validate new email values separately."
           }
         },
         "required": [
@@ -7685,6 +7703,16 @@
               "unavailable"
             ]
           },
+          "description": {
+            "type": "string",
+            "description": "OpenMIS-only control-store description, absent when no annotation exists."
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/JsonText"
+          },
+          "annotation_modified": {
+            "$ref": "#/components/schemas/Attribution"
+          },
           "modified": {
             "$ref": "#/components/schemas/Attribution"
           }
@@ -7790,6 +7818,7 @@
         "additionalProperties": false
       },
       "Snapshot": {
+        "description": "An immutable OpenMIS-only group of captured native file versions. Its label and created attribution come from the OpenMIS control database, not native openBIS fields.",
         "type": "object",
         "properties": {
           "id": {
@@ -7954,6 +7983,9 @@
               },
               "properties": {
                 "$ref": "#/components/schemas/Properties"
+              },
+              "process_context": {
+                "$ref": "#/components/schemas/ProcessSubmissionContext"
               }
             },
             "required": [
@@ -7962,7 +7994,8 @@
               "type_code",
               "properties"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "description": "Optional process_context is fixed when staging begins, then revalidated before dataset registration commits. Staging does not publish a process submission. File-only targets do not accept this context."
           },
           {
             "type": "object",
@@ -9803,6 +9836,39 @@
           "label"
         ],
         "additionalProperties": false
+      },
+      "ProcessSubmissionContext": {
+        "type": "object",
+        "properties": {
+          "process_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "process_revision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "node_id": {
+            "$ref": "#/components/schemas/Id"
+          },
+          "binding_role": {
+            "type": "string",
+            "enum": [
+              "input",
+              "output"
+            ]
+          },
+          "binding": {
+            "$ref": "#/components/schemas/ProcessTypeRef"
+          }
+        },
+        "required": [
+          "process_id",
+          "process_revision",
+          "node_id",
+          "binding_role",
+          "binding"
+        ],
+        "additionalProperties": false,
+        "description": "Explicit guided record submission against one immutable published process revision and workflow node. binding selects one exact pinned input/output metadata type; its kind and type code must match the canonical record. Requires process_submission_context/1. Approval, authorization, workspace, native compatibility and resulting required values are verified at the server commit boundary. This is control-store provenance, never native metadata or workflow execution."
       }
     },
     "parameters": {

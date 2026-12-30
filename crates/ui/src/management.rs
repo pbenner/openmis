@@ -67,6 +67,12 @@ pub fn outcome_description(operation: &dto::Operation) -> &'static str {
         Completed if operation.operation_id == "cancel_operation" => {
             "The cancellation request is recorded separately from the original operation’s outcome."
         }
+        Completed if operation.operation_id == "create_transfer" => {
+            "The staging transfer was created. Its files have not been published; inspect the transfer to upload or resume."
+        }
+        Completed if operation.operation_id == "cancel_transfer" => {
+            "The cancellation outcome was recorded. Inspect the transfer for its actual state."
+        }
         Completed => "All changes have been published.",
         Queued => {
             "The request is saved and waiting for validation. No native change has been admitted yet."
@@ -97,6 +103,25 @@ pub fn operation_link(id: &str) -> String {
 }
 pub fn result_link(operation: &dto::Operation) -> Option<(String, &'static str)> {
     match &operation.result {
+        Presence::Present(dto::OperationResult::Transfer { value }) => {
+            Some((crate::transfers::link(&value.id.0), "Inspect file transfer"))
+        }
+        Presence::Present(dto::OperationResult::ModelPreview { value }) => Some((
+            crate::models::preview_link(&value.id.0),
+            "Inspect activation preview",
+        )),
+        Presence::Present(dto::OperationResult::ModelApplication { value }) => Some((
+            crate::models::link(&value.model_id.0),
+            "Inspect activated metadata model",
+        )),
+        Presence::Present(dto::OperationResult::SchemaProposal { value }) => Some((
+            crate::proposals::link(&value.id.0, Some(&value.revision.0)),
+            "View metadata proposal revision",
+        )),
+        Presence::Present(dto::OperationResult::Process { value }) => Some((
+            crate::processes::link(&value.id.0, Some(&value.revision.0)),
+            "View data model revision",
+        )),
         Presence::Present(dto::OperationResult::Handover { value }) => {
             Some((handover_link(&value.id.0), "View handover"))
         }
@@ -104,6 +129,37 @@ pub fn result_link(operation: &dto::Operation) -> Option<(String, &'static str)>
             Some(("/compatibility".into(), "View latest assessment"))
         }
         _ => match &operation.result_identity {
+            Presence::Present(identity) if identity.kind == "transfer" => Some((
+                crate::transfers::link(&identity.id.0),
+                "Inspect file transfer",
+            )),
+            Presence::Present(identity) if identity.kind == "model_preview" => Some((
+                crate::models::preview_link(&identity.id.0),
+                "Inspect activation preview",
+            )),
+            Presence::Present(identity) if identity.kind == "model_application" => {
+                Some(("/model-applications".into(), "Inspect application history"))
+            }
+            Presence::Present(identity) if identity.kind == "schema_proposal" => Some((
+                crate::proposals::link(
+                    &identity.id.0,
+                    match &identity.revision {
+                        Presence::Present(rev) => Some(&rev.0),
+                        Presence::Missing => None,
+                    },
+                ),
+                "View metadata proposal revision",
+            )),
+            Presence::Present(identity) if identity.kind == "process" => Some((
+                crate::processes::link(
+                    &identity.id.0,
+                    match &identity.revision {
+                        Presence::Present(rev) => Some(&rev.0),
+                        Presence::Missing => None,
+                    },
+                ),
+                "View data model revision",
+            )),
             Presence::Present(identity) if identity.kind == "handover" => {
                 Some((handover_link(&identity.id.0), "View handover"))
             }

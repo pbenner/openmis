@@ -30,10 +30,24 @@ pub enum NativeSequence {
     ObjectProperty,
     DatasetProperty,
     DatasetCode,
+    Person,
+    AuthorizationGroup,
     RoleAssignment,
     ObjectRelation,
     Deletion,
     Message,
+    ObjectType,
+    CollectionType,
+    DatasetType,
+    PropertyType,
+    ObjectAssignment,
+    CollectionAssignment,
+    DatasetAssignment,
+    Vocabulary,
+    VocabularyTerm,
+    MetadataEvent,
+    PathinfoDataset,
+    PathinfoFile,
 }
 impl NativeSequence {
     pub fn name(self) -> &'static str {
@@ -48,10 +62,24 @@ impl NativeSequence {
             Self::ObjectProperty => "public.sample_property_id_seq",
             Self::DatasetProperty => "public.data_set_property_id_seq",
             Self::DatasetCode => "public.code_seq",
+            Self::Person => "public.person_id_seq",
+            Self::AuthorizationGroup => "public.authorization_group_id_seq",
             Self::RoleAssignment => "public.role_assignment_id_seq",
             Self::ObjectRelation => "public.sample_relationship_id_seq",
             Self::Deletion => "public.deletion_id_seq",
             Self::Message => "public.messages_id_seq",
+            Self::ObjectType => "public.sample_type_id_seq",
+            Self::CollectionType => "public.experiment_type_id_seq",
+            Self::DatasetType => "public.data_set_type_id_seq",
+            Self::PropertyType => "public.property_type_id_seq",
+            Self::ObjectAssignment => "public.stpt_id_seq",
+            Self::CollectionAssignment => "public.etpt_id_seq",
+            Self::DatasetAssignment => "public.dstpt_id_seq",
+            Self::Vocabulary => "public.controlled_vocabulary_id_seq",
+            Self::VocabularyTerm => "public.cvte_id_seq",
+            Self::MetadataEvent => "public.event_id_seq",
+            Self::PathinfoDataset => "public.data_sets_id_seq",
+            Self::PathinfoFile => "public.data_set_files_id_seq",
         }
     }
 }
@@ -141,7 +169,27 @@ pub async fn preview_sequence_in(
     sequence: NativeSequence,
     count: u32,
 ) -> Result<SequencePreview, AllocationError> {
-    if !(1..=4096).contains(&count) {
+    // A reconciled metadata bundle can contain more than 4096 terms or
+    // assignments. Ordinary record-operation allocation limits stay unchanged.
+    let maximum = if matches!(
+        sequence,
+        NativeSequence::ObjectType
+            | NativeSequence::CollectionType
+            | NativeSequence::DatasetType
+            | NativeSequence::PropertyType
+            | NativeSequence::ObjectAssignment
+            | NativeSequence::CollectionAssignment
+            | NativeSequence::DatasetAssignment
+            | NativeSequence::Vocabulary
+            | NativeSequence::VocabularyTerm
+            | NativeSequence::MetadataEvent
+            | NativeSequence::PathinfoFile
+    ) {
+        65_536
+    } else {
+        4096
+    };
+    if !(1..=maximum).contains(&count) {
         return Err(AllocationError::Invalid);
     }
     let lock_key: i64 =

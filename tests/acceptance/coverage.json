@@ -1,0 +1,1173 @@
+{
+  "format": "openmis.acceptance-coverage/1",
+  "candidate": "openbis-7.0.0-openmis-null-array-history-1",
+  "operation_coverage": "tests/contracts/operation-coverage.json",
+  "required_clients": [
+    "python_sync",
+    "python_async",
+    "rust_async",
+    "rust_blocking"
+  ],
+  "gates": {
+    "foundation": {
+      "path": "artifacts/acceptance/foundation.json",
+      "validator": "foundation"
+    },
+    "us1": {
+      "path": "artifacts/acceptance/us1.json",
+      "validator": "us1"
+    },
+    "us2": {
+      "path": "artifacts/acceptance/us2.json",
+      "validator": "us2"
+    },
+    "us3": {
+      "path": "artifacts/acceptance/us3.json",
+      "validator": "us3"
+    },
+    "us4": {
+      "path": "artifacts/acceptance/us4.json",
+      "validator": "us4"
+    },
+    "us5": {
+      "path": "artifacts/acceptance/us5.json",
+      "validator": "us5"
+    },
+    "us6": {
+      "path": "artifacts/acceptance/us6.json",
+      "validator": "us6"
+    },
+    "sdk": {
+      "path": "artifacts/acceptance/sdk-parity.json",
+      "validator": "sdk"
+    },
+    "replicas": {
+      "path": "artifacts/acceptance/replicas.json",
+      "validator": "replicas"
+    },
+    "us7": {
+      "path": "artifacts/acceptance/us7.json",
+      "validator": "us7"
+    },
+    "performance": {
+      "path": "artifacts/acceptance/performance.json",
+      "validator": "performance"
+    },
+    "usability": {
+      "path": "artifacts/acceptance/usability.json",
+      "validator": "usability"
+    },
+    "accessibility": {
+      "path": "artifacts/acceptance/accessibility.json",
+      "validator": "accessibility"
+    },
+    "configuration": {
+      "path": "artifacts/acceptance/configuration.json",
+      "validator": "configuration"
+    },
+    "final_validation": {
+      "path": "artifacts/acceptance/final-validation.json",
+      "validator": "final_validation"
+    }
+  },
+  "requirements": {
+    "FR-001": {
+      "tasks": [
+        "T009",
+        "T011",
+        "T047",
+        "T150"
+      ],
+      "gates": [
+        "accessibility",
+        "configuration",
+        "final_validation",
+        "foundation",
+        "performance",
+        "replicas",
+        "sdk",
+        "us1",
+        "us2",
+        "us3",
+        "us4",
+        "us5",
+        "us6",
+        "us7",
+        "usability"
+      ]
+    },
+    "FR-002": {
+      "tasks": [
+        "T041",
+        "T042",
+        "T045",
+        "T046",
+        "T054"
+      ],
+      "gates": [
+        "us1"
+      ]
+    },
+    "FR-003": {
+      "tasks": [
+        "T054",
+        "T070",
+        "T079",
+        "T109",
+        "T116"
+      ],
+      "gates": [
+        "us1",
+        "us2",
+        "us4",
+        "us5"
+      ]
+    },
+    "FR-004": {
+      "tasks": [
+        "T040",
+        "T047",
+        "T051"
+      ],
+      "gates": [
+        "us1"
+      ]
+    },
+    "FR-005": {
+      "tasks": [
+        "T025",
+        "T048",
+        "T034"
+      ],
+      "gates": [
+        "foundation",
+        "us1"
+      ]
+    },
+    "FR-006": {
+      "tasks": [
+        "T020",
+        "T021",
+        "T022",
+        "T033",
+        "T127"
+      ],
+      "gates": [
+        "foundation",
+        "sdk",
+        "us1"
+      ]
+    },
+    "FR-007": {
+      "tasks": [
+        "T046",
+        "T052",
+        "T109"
+      ],
+      "gates": [
+        "us1",
+        "us4"
+      ]
+    },
+    "FR-008": {
+      "tasks": [
+        "T058",
+        "T063",
+        "T078"
+      ],
+      "gates": [
+        "us2"
+      ]
+    },
+    "FR-009": {
+      "tasks": [
+        "T059",
+        "T060",
+        "T061",
+        "T079"
+      ],
+      "gates": [
+        "us2"
+      ]
+    },
+    "FR-010": {
+      "tasks": [
+        "T069",
+        "T056"
+      ],
+      "gates": [
+        "us2"
+      ]
+    },
+    "FR-011": {
+      "tasks": [
+        "T070",
+        "T056"
+      ],
+      "gates": [
+        "us2"
+      ]
+    },
+    "FR-012": {
+      "tasks": [
+        "T067",
+        "T070",
+        "T056"
+      ],
+      "gates": [
+        "us2"
+      ]
+    },
+    "FR-013": {
+      "tasks": [
+        "T066",
+        "T067",
+        "T070",
+        "T073"
+      ],
+      "gates": [
+        "us2"
+      ]
+    },
+    "FR-014": {
+      "tasks": [
+        "T036",
+        "T037",
+        "T038",
+        "T049",
+        "T090"
+      ],
+      "gates": [
+        "us1",
+        "us3"
+      ]
+    },
+    "FR-015": {
+      "tasks": [
+        "T083",
+        "T084",
+        "T089"
+      ],
+      "gates": [
+        "us3"
+      ]
+    },
+    "FR-016": {
+      "tasks": [
+        "T085",
+        "T082",
+        "T114"
+      ],
+      "gates": [
+        "us3",
+        "us5"
+      ]
+    },
+    "FR-017": {
+      "tasks": [
+        "T043",
+        "T088"
+      ],
+      "gates": [
+        "us1",
+        "us3"
+      ]
+    },
+    "FR-018": {
+      "tasks": [
+        "T095",
+        "T096",
+        "T097",
+        "T106"
+      ],
+      "gates": [
+        "us4"
+      ]
+    },
+    "FR-019": {
+      "tasks": [
+        "T087",
+        "T106",
+        "T107",
+        "T113"
+      ],
+      "gates": [
+        "us3",
+        "us4",
+        "us5"
+      ]
+    },
+    "FR-020": {
+      "tasks": [
+        "T101",
+        "T102",
+        "T105",
+        "T108",
+        "T109"
+      ],
+      "gates": [
+        "us4"
+      ]
+    },
+    "FR-021": {
+      "tasks": [
+        "T031",
+        "T082",
+        "T145"
+      ],
+      "gates": [
+        "accessibility",
+        "foundation",
+        "us3"
+      ]
+    },
+    "FR-022": {
+      "tasks": [
+        "T031",
+        "T085",
+        "T086",
+        "T107",
+        "T145"
+      ],
+      "gates": [
+        "accessibility",
+        "foundation",
+        "us3",
+        "us4"
+      ]
+    },
+    "FR-023": {
+      "tasks": [
+        "T042",
+        "T112",
+        "T114",
+        "T110"
+      ],
+      "gates": [
+        "us1",
+        "us5"
+      ]
+    },
+    "FR-024": {
+      "tasks": [
+        "T045",
+        "T113",
+        "T116"
+      ],
+      "gates": [
+        "us1",
+        "us5"
+      ]
+    },
+    "FR-025": {
+      "tasks": [
+        "T044",
+        "T110",
+        "T116"
+      ],
+      "gates": [
+        "us1",
+        "us5"
+      ]
+    },
+    "FR-026": {
+      "tasks": [
+        "T146",
+        "T147",
+        "T124",
+        "T137",
+        "T149"
+      ],
+      "gates": [
+        "configuration",
+        "final_validation",
+        "sdk",
+        "us6"
+      ]
+    },
+    "FR-027": {
+      "tasks": [
+        "T031",
+        "T087",
+        "T119",
+        "T125",
+        "T141"
+      ],
+      "gates": [
+        "foundation",
+        "us3",
+        "us6",
+        "us7"
+      ]
+    },
+    "FR-028": {
+      "tasks": [
+        "T015",
+        "T128",
+        "T129",
+        "T131",
+        "T139"
+      ],
+      "gates": [
+        "foundation",
+        "sdk"
+      ]
+    },
+    "FR-029": {
+      "tasks": [
+        "T014",
+        "T130",
+        "T132",
+        "T133",
+        "T137"
+      ],
+      "gates": [
+        "foundation",
+        "sdk"
+      ]
+    },
+    "FR-030": {
+      "tasks": [
+        "T023",
+        "T027",
+        "T029",
+        "T140",
+        "T143"
+      ],
+      "gates": [
+        "foundation",
+        "performance",
+        "replicas"
+      ]
+    },
+    "FR-031": {
+      "tasks": [
+        "T029",
+        "T030",
+        "T101",
+        "T103",
+        "T143"
+      ],
+      "gates": [
+        "foundation",
+        "performance",
+        "us4"
+      ]
+    },
+    "FR-032": {
+      "tasks": [
+        "T098",
+        "T099",
+        "T104",
+        "T109"
+      ],
+      "gates": [
+        "us4"
+      ]
+    },
+    "FR-033": {
+      "tasks": [
+        "T134",
+        "T135",
+        "T136",
+        "T141"
+      ],
+      "gates": [
+        "sdk",
+        "us7"
+      ]
+    },
+    "FR-034": {
+      "tasks": [
+        "T064",
+        "T065",
+        "T072",
+        "T075",
+        "T089"
+      ],
+      "gates": [
+        "us2",
+        "us3"
+      ]
+    },
+    "FR-035": {
+      "tasks": [
+        "T066",
+        "T068",
+        "T073",
+        "T076"
+      ],
+      "gates": [
+        "us2"
+      ]
+    },
+    "FR-036": {
+      "tasks": [
+        "T067",
+        "T070",
+        "T056",
+        "T139"
+      ],
+      "gates": [
+        "sdk",
+        "us2"
+      ]
+    },
+    "FR-037": {
+      "tasks": [
+        "T071",
+        "T072",
+        "T073",
+        "T125",
+        "T139",
+        "T141"
+      ],
+      "gates": [
+        "sdk",
+        "us2",
+        "us6",
+        "us7"
+      ]
+    },
+    "NFR-001": {
+      "tasks": [
+        "T013",
+        "T015",
+        "T017",
+        "T031",
+        "T148",
+        "T149"
+      ],
+      "gates": [
+        "configuration",
+        "final_validation",
+        "foundation"
+      ]
+    },
+    "NFR-002": {
+      "tasks": [
+        "T013",
+        "T017",
+        "T120",
+        "T128",
+        "T131",
+        "T146"
+      ],
+      "gates": [
+        "final_validation",
+        "foundation",
+        "sdk",
+        "us6"
+      ]
+    },
+    "NFR-003": {
+      "tasks": [
+        "T011",
+        "T017",
+        "T031",
+        "T058",
+        "T119",
+        "T124",
+        "T126",
+        "T149"
+      ],
+      "gates": [
+        "configuration",
+        "final_validation",
+        "foundation",
+        "sdk",
+        "us2",
+        "us6"
+      ]
+    },
+    "NFR-004": {
+      "tasks": [
+        "T013",
+        "T015",
+        "T017",
+        "T032",
+        "T146",
+        "T148",
+        "T149"
+      ],
+      "gates": [
+        "configuration",
+        "final_validation",
+        "foundation"
+      ]
+    },
+    "SC-001": {
+      "tasks": [
+        "T054",
+        "T079",
+        "T109",
+        "T116",
+        "T150"
+      ],
+      "gates": [
+        "accessibility",
+        "configuration",
+        "final_validation",
+        "foundation",
+        "performance",
+        "replicas",
+        "sdk",
+        "us1",
+        "us2",
+        "us3",
+        "us4",
+        "us5",
+        "us6",
+        "us7",
+        "usability"
+      ]
+    },
+    "SC-002": {
+      "tasks": [
+        "T033",
+        "T021",
+        "T127",
+        "T141"
+      ],
+      "gates": [
+        "foundation",
+        "sdk",
+        "us1",
+        "us7"
+      ]
+    },
+    "SC-003": {
+      "tasks": [
+        "T058",
+        "T061",
+        "T062",
+        "T078",
+        "T079"
+      ],
+      "gates": [
+        "us2"
+      ]
+    },
+    "SC-004": {
+      "tasks": [
+        "T082",
+        "T144"
+      ],
+      "gates": [
+        "us3",
+        "usability"
+      ]
+    },
+    "SC-005": {
+      "tasks": [
+        "T106",
+        "T144"
+      ],
+      "gates": [
+        "us4",
+        "usability"
+      ]
+    },
+    "SC-006": {
+      "tasks": [
+        "T142",
+        "T143"
+      ],
+      "gates": [
+        "performance"
+      ]
+    },
+    "SC-007": {
+      "tasks": [
+        "T145"
+      ],
+      "gates": [
+        "accessibility"
+      ]
+    },
+    "SC-008": {
+      "tasks": [
+        "T032",
+        "T034",
+        "T092",
+        "T116",
+        "T140"
+      ],
+      "gates": [
+        "foundation",
+        "replicas",
+        "us1",
+        "us4",
+        "us5"
+      ]
+    },
+    "SC-009": {
+      "tasks": [
+        "T052",
+        "T093",
+        "T109"
+      ],
+      "gates": [
+        "us1",
+        "us4"
+      ]
+    },
+    "SC-010": {
+      "tasks": [
+        "T075",
+        "T076",
+        "T144"
+      ],
+      "gates": [
+        "us2",
+        "usability"
+      ]
+    },
+    "SC-011": {
+      "tasks": [
+        "T125",
+        "T141",
+        "T145",
+        "T149"
+      ],
+      "gates": [
+        "accessibility",
+        "configuration",
+        "final_validation",
+        "us6",
+        "us7"
+      ]
+    },
+    "SC-012": {
+      "tasks": [
+        "T015",
+        "T139",
+        "T141"
+      ],
+      "gates": [
+        "foundation",
+        "sdk",
+        "us7"
+      ]
+    },
+    "SC-013": {
+      "tasks": [
+        "T140",
+        "T142",
+        "T143"
+      ],
+      "gates": [
+        "performance",
+        "replicas"
+      ]
+    },
+    "SC-014": {
+      "tasks": [
+        "T093",
+        "T109"
+      ],
+      "gates": [
+        "us4"
+      ]
+    },
+    "SC-015": {
+      "tasks": [
+        "T056",
+        "T079",
+        "T125",
+        "T139",
+        "T141"
+      ],
+      "gates": [
+        "sdk",
+        "us2",
+        "us6",
+        "us7"
+      ]
+    },
+    "SC-016": {
+      "tasks": [
+        "T064",
+        "T065",
+        "T080",
+        "T089",
+        "T079",
+        "T139"
+      ],
+      "gates": [
+        "sdk",
+        "us2",
+        "us3"
+      ]
+    },
+    "SC-017": {
+      "tasks": [
+        "T013",
+        "T017",
+        "T032",
+        "T119",
+        "T126",
+        "T149"
+      ],
+      "gates": [
+        "configuration",
+        "final_validation",
+        "foundation",
+        "sdk",
+        "us6"
+      ]
+    },
+    "SC-018": {
+      "tasks": [
+        "T013",
+        "T015",
+        "T032",
+        "T148",
+        "T149",
+        "T150"
+      ],
+      "gates": [
+        "accessibility",
+        "configuration",
+        "final_validation",
+        "foundation",
+        "performance",
+        "replicas",
+        "sdk",
+        "us1",
+        "us2",
+        "us3",
+        "us4",
+        "us5",
+        "us6",
+        "us7",
+        "usability"
+      ]
+    },
+    "C01": {
+      "gates": [
+        "us1",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C02": {
+      "gates": [
+        "us1",
+        "us2",
+        "us4",
+        "us5"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C03": {
+      "gates": [
+        "us1",
+        "us2",
+        "us4",
+        "us5"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C04": {
+      "gates": [
+        "us1",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C05": {
+      "gates": [
+        "us4"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C06": {
+      "gates": [
+        "foundation",
+        "us4",
+        "us5",
+        "replicas"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C07": {
+      "gates": [
+        "foundation",
+        "us4",
+        "us5",
+        "replicas"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C08": {
+      "gates": [
+        "foundation",
+        "us4",
+        "us5",
+        "replicas"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C09": {
+      "gates": [
+        "foundation",
+        "us4",
+        "us5",
+        "replicas"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C10": {
+      "gates": [
+        "foundation",
+        "us4",
+        "us5",
+        "replicas"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C11": {
+      "gates": [
+        "foundation",
+        "us4",
+        "us5",
+        "replicas"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C12": {
+      "gates": [
+        "foundation",
+        "us4",
+        "us5",
+        "replicas"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C13": {
+      "gates": [
+        "foundation",
+        "us4",
+        "us5",
+        "replicas"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C14": {
+      "gates": [
+        "us1",
+        "us5"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C15": {
+      "gates": [
+        "us1",
+        "us5"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C16": {
+      "gates": [
+        "us1",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "C17": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/compatibility.md"
+    },
+    "G01": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G02": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G03": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G04": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G05": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G06": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G07": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G08": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G09": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G10": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G11": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G12": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G13": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "G14": {
+      "gates": [
+        "us2",
+        "us6",
+        "sdk",
+        "us7"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/schema-governance.md"
+    },
+    "Q01": {
+      "gates": [
+        "configuration",
+        "final_validation"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/configuration.md"
+    },
+    "Q02": {
+      "gates": [
+        "configuration",
+        "final_validation"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/configuration.md"
+    },
+    "Q03": {
+      "gates": [
+        "configuration",
+        "final_validation"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/configuration.md"
+    },
+    "Q04": {
+      "gates": [
+        "configuration",
+        "final_validation"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/configuration.md"
+    },
+    "Q05": {
+      "gates": [
+        "configuration",
+        "final_validation"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/configuration.md"
+    },
+    "Q06": {
+      "gates": [
+        "configuration",
+        "final_validation"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/configuration.md"
+    },
+    "Q07": {
+      "gates": [
+        "configuration",
+        "final_validation"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/configuration.md"
+    },
+    "Q08": {
+      "gates": [
+        "configuration",
+        "final_validation"
+      ],
+      "contract": "specs/001-openmis-foundation/contracts/configuration.md"
+    }
+  }
+}

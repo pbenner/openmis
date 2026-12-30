@@ -48,6 +48,7 @@ pub(super) fn page_info(next: Option<String>) -> dto::PageInfo {
         has_more: next.is_some(),
         next_cursor: next.map_or(Nullable::Null, Nullable::Value),
         index_status: Presence::Missing,
+        index_generation: Presence::Missing,
     }
 }
 impl RecordServices {

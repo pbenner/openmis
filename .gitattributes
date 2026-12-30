@@ -1,0 +1,5 @@
+# Preserve byte-exact upstream license and attribution inputs.
+references/bam/LICENSE -text
+references/bam/CITATION.cff -text
+references/bam/LICENSE.datamodel -text whitespace=cr-at-eol
+references/bam/NOTICE -text whitespace=cr-at-eol

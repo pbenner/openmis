@@ -1,0 +1,27 @@
+{
+  "format": "openmis.catalog/1",
+  "revision": "openmis-supplied-bam-v0-0.20.0-1",
+  "fixture_only": false,
+  "authorities": [
+    {
+      "id": "bam-masterdata-maintainers",
+      "repository": "https://github.com/BAMresearch/bam-masterdata",
+      "revision": "openmis-supplied-bam-v0-0.20.0-1"
+    }
+  ],
+  "releases": [
+    {
+      "provider": "BAM",
+      "package_id": "org.bamresearch.bam-masterdata",
+      "generation": "v0",
+      "version": "0.20.0",
+      "source_repository": "https://github.com/BAMresearch/bam-masterdata",
+      "source_revision": "git:97ed0e97f6d0a257fd1654fbe2f6bc1244e44b14",
+      "content_digest": "0c1830e7b027503bdc6f993344f54df2f1bdd925b8cf609672facdbc0ed9b93e",
+      "authority_ids": [
+        "bam-masterdata-maintainers"
+      ],
+      "bundle_path": "bundles/bam-v0-0.20.0.json"
+    }
+  ]
+}

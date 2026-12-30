@@ -15,6 +15,7 @@ dev = [
   "pyyaml==6.0.5",
   "ruff==0.17.8",
   "specify-cli",
+  "types-jsonschema==4.26.0.20261224",
 ]
 
 [tool.uv]

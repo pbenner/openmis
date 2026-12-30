@@ -1,0 +1,636 @@
+{
+  "format": "openmis.model/1",
+  "package": {
+    "id": "org.openmis.fixtures.forms",
+    "name": "Guided forms acceptance metadata",
+    "version": "1.0.0",
+    "generation": "forms-v1",
+    "description": {
+      "default": "Original synthetic form metadata, restricted to acceptance fixtures.",
+      "translations": {}
+    }
+  },
+  "provenance": {
+    "sourceUri": "https://example.invalid/openmis-fixtures/forms-model",
+    "sourceRelease": "fixture-1.0.0",
+    "sourceCommit": null,
+    "catalogPath": "fixtures/metadata/forms-source.json",
+    "preparedAt": "2026-12-29T00:00:00Z",
+    "adapter": {
+      "name": "independent-declarative-fixture",
+      "version": "1.0.0"
+    },
+    "licenses": [
+      {
+        "expression": "CC0-1.0",
+        "notice": "Original synthetic OpenMIS test metadata"
+      }
+    ],
+    "sourceArchiveDigest": {
+      "algorithm": "sha256",
+      "value": "14d36d41947c52b58fde55ff366f9dedf7170e0fd6db7629192f7a9bf6847ec5"
+    }
+  },
+  "requiredCapabilities": [
+    "openmis.model/base/1",
+    "openmis.model/object-reference/1"
+  ],
+  "dependencies": [],
+  "inventory": {
+    "method": "independent-declarative-source",
+    "sourceCounts": {
+      "objectDefinitions": 1,
+      "collectionDefinitions": 1,
+      "datasetDefinitions": 0,
+      "vocabularyDefinitions": 1,
+      "declaredPropertyAssignments": 4,
+      "vocabularyTerms": 2
+    },
+    "normalizedCounts": {
+      "entityTypes": 2,
+      "propertyDefinitions": 4,
+      "propertyAssignments": 4,
+      "vocabularies": 1,
+      "vocabularyTerms": 2,
+      "behaviorReferences": 0
+    },
+    "sourceFiles": [
+      "fixtures/metadata/forms-source.json"
+    ],
+    "mappings": [
+      {
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0",
+          "line": null
+        },
+        "sourceKind": "entity_type",
+        "normalizedPointers": [
+          "/definitions/entityTypes/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0/properties/0",
+          "line": null
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/0",
+          "/definitions/propertyAssignments/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0/properties/1",
+          "line": null
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/1",
+          "/definitions/propertyAssignments/1"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/vocabularies/0",
+          "line": null
+        },
+        "sourceKind": "vocabulary",
+        "normalizedPointers": [
+          "/definitions/vocabularies/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/vocabularies/0/terms/0",
+          "line": null
+        },
+        "sourceKind": "vocabulary_term",
+        "normalizedPointers": [
+          "/definitions/vocabularyTerms/0"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/vocabularies/0/terms/1",
+          "line": null
+        },
+        "sourceKind": "vocabulary_term",
+        "normalizedPointers": [
+          "/definitions/vocabularyTerms/1"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0/properties/2",
+          "line": null
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/2",
+          "/definitions/propertyAssignments/2"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0/properties/3",
+          "line": null
+        },
+        "sourceKind": "property_assignment",
+        "normalizedPointers": [
+          "/definitions/propertyDefinitions/3",
+          "/definitions/propertyAssignments/3"
+        ]
+      },
+      {
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/1",
+          "line": null
+        },
+        "sourceKind": "entity_type",
+        "normalizedPointers": [
+          "/definitions/entityTypes/1"
+        ]
+      }
+    ],
+    "skippedDefinitions": [],
+    "unrecognizedRequiredSemantics": []
+  },
+  "definitions": {
+    "entityTypes": [
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "FORMS_SPECIMEN",
+          "kind": "object"
+        },
+        "description": {
+          "default": "Guided forms-control specimen",
+          "translations": {}
+        },
+        "previousVersions": [],
+        "ontologyIris": [],
+        "ancestry": {
+          "declaredParents": [],
+          "linearization": [],
+          "declaredAssignments": [
+            "forms/FORMS_SPECIMEN/FORMS_SCORE",
+            "forms/FORMS_SPECIMEN/FORMS_STAGE",
+            "forms/FORMS_SPECIMEN/FORMS_REFERENCE",
+            "forms/FORMS_SPECIMEN/FORMS_NOTES"
+          ],
+          "effectiveAssignments": [
+            "forms/FORMS_SPECIMEN/FORMS_SCORE",
+            "forms/FORMS_SPECIMEN/FORMS_STAGE",
+            "forms/FORMS_SPECIMEN/FORMS_REFERENCE",
+            "forms/FORMS_SPECIMEN/FORMS_NOTES"
+          ]
+        },
+        "generatedCode": {
+          "autoGenerate": true,
+          "prefix": "FM",
+          "behavior": null
+        },
+        "validationBehavior": null,
+        "datasetPresentation": null,
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "FORMS_STUDY",
+          "kind": "collection"
+        },
+        "description": {
+          "default": "Guided study collection",
+          "translations": {}
+        },
+        "previousVersions": [],
+        "ontologyIris": [],
+        "ancestry": {
+          "declaredParents": [],
+          "linearization": [],
+          "declaredAssignments": [],
+          "effectiveAssignments": []
+        },
+        "generatedCode": null,
+        "validationBehavior": null,
+        "datasetPresentation": null,
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/1",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "propertyDefinitions": [
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "FORMS_SCORE"
+        },
+        "label": {
+          "default": "Measurement score · Größe 測定 — preserve the exact whole number throughout collection and review",
+          "translations": {}
+        },
+        "description": {
+          "default": "Guided forms-control metadata",
+          "translations": {}
+        },
+        "dataType": "INTEGER",
+        "multiplicity": {
+          "mode": "single",
+          "minItems": null,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": false
+        },
+        "units": null,
+        "vocabulary": null,
+        "referenceTarget": null,
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0/properties/0",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "FORMS_STAGE"
+        },
+        "label": {
+          "default": "Quality stage",
+          "translations": {}
+        },
+        "description": {
+          "default": "Guided forms-control metadata",
+          "translations": {}
+        },
+        "dataType": "CONTROLLEDVOCABULARY",
+        "multiplicity": {
+          "mode": "single",
+          "minItems": null,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": false
+        },
+        "units": null,
+        "vocabulary": {
+          "namespace": "openbis",
+          "code": "FORMS_STAGES"
+        },
+        "referenceTarget": null,
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0/properties/1",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "FORMS_REFERENCE"
+        },
+        "label": {
+          "default": "Related specimen",
+          "translations": {}
+        },
+        "description": {
+          "default": "Use an accessible specimen reference.",
+          "translations": {}
+        },
+        "dataType": "SAMPLE",
+        "multiplicity": {
+          "mode": "single",
+          "minItems": null,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": false
+        },
+        "units": null,
+        "vocabulary": null,
+        "referenceTarget": {
+          "namespace": "openbis",
+          "code": "FORMS_SPECIMEN",
+          "kind": "object"
+        },
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0/properties/2",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "FORMS_NOTES"
+        },
+        "label": {
+          "default": "Research notes · Größe 測定",
+          "translations": {}
+        },
+        "description": {
+          "default": "Preserve Unicode and line breaks.",
+          "translations": {}
+        },
+        "dataType": "MULTILINE_VARCHAR",
+        "multiplicity": {
+          "mode": "single",
+          "minItems": null,
+          "maxItems": null,
+          "uniqueItems": false,
+          "itemNullable": false
+        },
+        "units": null,
+        "vocabulary": null,
+        "referenceTarget": null,
+        "dynamicBehavior": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "widget": "default",
+        "nativeMetadata": [],
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0/properties/3",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "propertyAssignments": [
+      {
+        "id": "forms/FORMS_SPECIMEN/FORMS_SCORE",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "FORMS_SPECIMEN",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "FORMS_SCORE"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "FORMS_SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": true,
+        "visibleInEdit": true,
+        "section": {
+          "default": "Quality control",
+          "translations": {}
+        },
+        "ordinal": 1,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0/properties/0",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "forms/FORMS_SPECIMEN/FORMS_STAGE",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "FORMS_SPECIMEN",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "FORMS_STAGE"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "FORMS_SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "Quality control",
+          "translations": {}
+        },
+        "ordinal": 2,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0/properties/1",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "forms/FORMS_SPECIMEN/FORMS_REFERENCE",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "FORMS_SPECIMEN",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "FORMS_REFERENCE"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "FORMS_SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "Quality control",
+          "translations": {}
+        },
+        "ordinal": 3,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0/properties/2",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "id": "forms/FORMS_SPECIMEN/FORMS_NOTES",
+        "ownerType": {
+          "namespace": "openbis",
+          "code": "FORMS_SPECIMEN",
+          "kind": "object"
+        },
+        "property": {
+          "namespace": "openbis",
+          "code": "FORMS_NOTES"
+        },
+        "origin": "declared",
+        "declaredIn": {
+          "namespace": "openbis",
+          "code": "FORMS_SPECIMEN",
+          "kind": "object"
+        },
+        "sourceAssignment": null,
+        "overrides": [],
+        "required": false,
+        "visibleInEdit": true,
+        "section": {
+          "default": "Quality control",
+          "translations": {}
+        },
+        "ordinal": 4,
+        "uniqueness": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "internalAssignment": {
+          "nativeValue": null,
+          "requiredCapability": null
+        },
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/types/0/properties/3",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "vocabularies": [
+      {
+        "ref": {
+          "namespace": "openbis",
+          "code": "FORMS_STAGES"
+        },
+        "description": {
+          "default": "Independent laboratory review stages",
+          "translations": {}
+        },
+        "urlTemplate": null,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/vocabularies/0",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "vocabularyTerms": [
+      {
+        "vocabulary": {
+          "namespace": "openbis",
+          "code": "FORMS_STAGES"
+        },
+        "code": "RECEIVED",
+        "label": {
+          "default": "Received",
+          "translations": {}
+        },
+        "description": {
+          "default": "",
+          "translations": {}
+        },
+        "official": true,
+        "ordinal": 1,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/vocabularies/0/terms/0",
+          "line": null
+        },
+        "rawMetadata": []
+      },
+      {
+        "vocabulary": {
+          "namespace": "openbis",
+          "code": "FORMS_STAGES"
+        },
+        "code": "REVIEWED",
+        "label": {
+          "default": "Reviewed",
+          "translations": {}
+        },
+        "description": {
+          "default": "",
+          "translations": {}
+        },
+        "official": true,
+        "ordinal": 2,
+        "previousVersions": [],
+        "ontologyIris": [],
+        "source": {
+          "path": "fixtures/metadata/forms-source.json",
+          "symbol": "/vocabularies/0/terms/1",
+          "line": null
+        },
+        "rawMetadata": []
+      }
+    ],
+    "behaviorReferences": []
+  },
+  "rawMetadata": []
+}

@@ -1,0 +1,836 @@
+{
+  "format": "openmis.native-file-placements/1",
+  "state": "complete",
+  "fixture_only": true,
+  "namespace": "OM_FILES_4CD1A2B84CD4",
+  "observer_sha256": "9051623715819b65c4709a4357ba5ce301bb91f48da2f996a17e63b1e49c41ae",
+  "native_before": {
+    "patch_id": "openbis-7.0.0-openmis-null-array-history-1",
+    "profile_id": "openbis-7.0.0-openmis-null-array-history-1-forms-candidate",
+    "server_sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+    "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+    "libraries": {
+      "as": {
+        "relative_path": "installed/servers/openBIS-server/jetty/webapps/openbis/WEB-INF/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "11b18f2be6f15094699b0e894be50719e302d122ccae93621cd4678a65c7abcd",
+        "worker_started_at": "2026-12-29T07:16:09.674170653+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss_as": {
+        "relative_path": "installed/servers/datastore_server/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss": {
+        "relative_path": "installed/servers/datastore_server/lib/server-original-data-store-7.0.0+1782999440.jar",
+        "sha256": "650ade30e0c72ecf5d0ec937fbef639b4e67c829c94ab3a5bf16cdb15b0a4625",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "afs": {
+        "relative_path": "installed/servers/afs-server/lib/server-data-store.jar",
+        "sha256": "43497b0cab8a341af37d436b5d91dd5a84ff4098bd1d1ca9812a7f104ffa33d8",
+        "worker_id": "de9fc67885b21225b44878bd2143e4c3320b866ee5ab3b991556ff09c18c1b56",
+        "worker_started_at": "2026-12-29T07:16:22.842554215+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      }
+    },
+    "compatibility_certified": false
+  },
+  "filesystem_library_sha256": "abed033b97b0c9610e25adee0c90bbcfb230e57c67897c9d9b7b1b3fdb17fcf4",
+  "compatibility_certified": false,
+  "stages": {},
+  "observer_helpers": {
+    "native_file_catalog.py": "a7c7ffe5f51bfd8a653af6d0806097c4d59caceab8623fb53d845c617cf7274a",
+    "native_file_edges.py": "dfeb552b75ba7e1ae6a3421ab7377880e64a7addbb1b71bc181c6b4c4ce81c07",
+    "native_file_access.py": "a11da97490e3e63491d29dee28da2f4f9bc839a5349be3645b7bae43e00839fe",
+    "native_file_placements.py": "daf68cc4fc0afff7b00833228da7e333a5dae502d7845c09fb8e0144fedaf016"
+  },
+  "owner_placements": {
+    "collection": "20261229085239626-301",
+    "object": "20261229085239761-302",
+    "cases": {
+      "object": {
+        "before": {
+          "collection": [
+            {
+              "id": 31,
+              "code": "FILES",
+              "del_id": null,
+              "frozen": false,
+              "exty_id": 5,
+              "perm_id": "20261229085239626-301",
+              "proj_id": 32,
+              "version": 0,
+              "orig_del": null,
+              "is_public": false,
+              "meta_data": null,
+              "proj_frozen": false,
+              "frozen_for_data": false,
+              "frozen_for_samp": false,
+              "pers_id_modifier": 2,
+              "tsvector_document": "'/om_files_4cd1a2b84cd4/files/files':2A '20261229085239626-301':1A 'files':3B 'fixture_admin':5,6 'om_files_4cd1a2b84cd4':4",
+              "pers_id_registerer": 2,
+              "modification_timestamp": "2026-12-29T08:52:39.761853+00:00",
+              "registration_timestamp": "2026-12-29T08:52:39.626126+00:00",
+              "immutable_data_timestamp": null
+            }
+          ],
+          "object": [
+            {
+              "id": 194,
+              "code": "BOUND",
+              "del_id": null,
+              "frozen": false,
+              "expe_id": 31,
+              "perm_id": "20261229085239761-302",
+              "proj_id": 32,
+              "saty_id": 19,
+              "version": 0,
+              "orig_del": null,
+              "space_id": 52,
+              "meta_data": null,
+              "cont_frozen": false,
+              "expe_frozen": false,
+              "proj_frozen": false,
+              "space_frozen": false,
+              "frozen_for_comp": false,
+              "frozen_for_data": false,
+              "samp_id_part_of": null,
+              "pers_id_modifier": 2,
+              "code_unique_check": "BOUND,-1,32,52",
+              "sample_identifier": "/OM_FILES_4CD1A2B84CD4/FILES/BOUND",
+              "tsvector_document": "'/om_files_4cd1a2b84cd4/files/bound':2A '20261229085239761-302':1A 'bound':3B 'fixture_admin':5,6 'om_files_4cd1a2b84cd4':4",
+              "frozen_for_parents": false,
+              "pers_id_registerer": 2,
+              "frozen_for_children": false,
+              "subcode_unique_check": null,
+              "modification_timestamp": "2026-12-29T08:52:39.761853+00:00",
+              "registration_timestamp": "2026-12-29T08:52:39.761853+00:00",
+              "immutable_data_timestamp": null
+            }
+          ]
+        },
+        "registered": {
+          "collection": [
+            {
+              "id": 31,
+              "code": "FILES",
+              "del_id": null,
+              "frozen": false,
+              "exty_id": 5,
+              "perm_id": "20261229085239626-301",
+              "proj_id": 32,
+              "version": 0,
+              "orig_del": null,
+              "is_public": false,
+              "meta_data": null,
+              "proj_frozen": false,
+              "frozen_for_data": false,
+              "frozen_for_samp": false,
+              "pers_id_modifier": 2,
+              "tsvector_document": "'/om_files_4cd1a2b84cd4/files/files':2A '20261229085239626-301':1A 'files':3B 'fixture_admin':5,6 'om_files_4cd1a2b84cd4':4",
+              "pers_id_registerer": 2,
+              "modification_timestamp": "2026-12-29T08:52:40.27763+00:00",
+              "registration_timestamp": "2026-12-29T08:52:39.626126+00:00",
+              "immutable_data_timestamp": null
+            }
+          ],
+          "object": [
+            {
+              "id": 194,
+              "code": "BOUND",
+              "del_id": null,
+              "frozen": false,
+              "expe_id": 31,
+              "perm_id": "20261229085239761-302",
+              "proj_id": 32,
+              "saty_id": 19,
+              "version": 0,
+              "orig_del": null,
+              "space_id": 52,
+              "meta_data": null,
+              "cont_frozen": false,
+              "expe_frozen": false,
+              "proj_frozen": false,
+              "space_frozen": false,
+              "frozen_for_comp": false,
+              "frozen_for_data": false,
+              "samp_id_part_of": null,
+              "pers_id_modifier": 2,
+              "code_unique_check": "BOUND,-1,32,52",
+              "sample_identifier": "/OM_FILES_4CD1A2B84CD4/FILES/BOUND",
+              "tsvector_document": "'/om_files_4cd1a2b84cd4/files/bound':2A '20261229085239761-302':1A 'bound':3B 'fixture_admin':5,6 'om_files_4cd1a2b84cd4':4",
+              "frozen_for_parents": false,
+              "pers_id_registerer": 2,
+              "frozen_for_children": false,
+              "subcode_unique_check": null,
+              "modification_timestamp": "2026-12-29T08:52:40.27763+00:00",
+              "registration_timestamp": "2026-12-29T08:52:39.761853+00:00",
+              "immutable_data_timestamp": null
+            }
+          ]
+        },
+        "catalog": {
+          "dataset": [
+            {
+              "id": 68,
+              "code": "20261229085239761-302",
+              "del_id": null,
+              "frozen": false,
+              "dast_id": 2,
+              "dsty_id": 2,
+              "expe_id": 31,
+              "samp_id": 194,
+              "version": 1,
+              "afs_data": true,
+              "is_valid": false,
+              "orig_del": null,
+              "meta_data": null,
+              "is_derived": true,
+              "expe_frozen": false,
+              "samp_frozen": false,
+              "data_set_kind": "PHYSICAL",
+              "access_timestamp": "2026-12-29T08:52:40.35+00:00",
+              "frozen_for_comps": false,
+              "frozen_for_conts": false,
+              "pers_id_modifier": 2,
+              "tsvector_document": "'/20261229085239761-302':1A '20261229085239761-302':2B 'files':3 'fixture_admin':4,5",
+              "data_producer_code": null,
+              "frozen_for_parents": false,
+              "pers_id_registerer": 2,
+              "frozen_for_children": false,
+              "production_timestamp": null,
+              "modification_timestamp": "2026-12-29T08:52:40.27763+00:00",
+              "registration_timestamp": "2026-12-29T08:52:40.27763+00:00"
+            }
+          ],
+          "physical": [
+            {
+              "id": 68,
+              "size": null,
+              "status": "AVAILABLE",
+              "loty_id": 1,
+              "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/2c/59/08/20261229085239761-302",
+              "share_id": "1",
+              "h5_folders": false,
+              "speed_hint": -50,
+              "is_complete": "U",
+              "h5ar_folders": false,
+              "cvte_id_store": null,
+              "cvte_id_stor_fmt": 1,
+              "present_in_archive": false,
+              "archiving_requested": false,
+              "storage_confirmation": true,
+              "unarchiving_requested": false
+            }
+          ],
+          "properties": [],
+          "property_history": [],
+          "relationship_history": [
+            {
+              "id": 204,
+              "data_id": null,
+              "expe_id": null,
+              "ordinal": null,
+              "samp_id": 194,
+              "entity_kind": "SAMPLE",
+              "main_data_id": 68,
+              "relation_type": "OWNED",
+              "entity_perm_id": "20261229085239761-302",
+              "pers_id_author": 2,
+              "valid_from_timestamp": "2026-12-29T08:52:40.27763+00:00",
+              "valid_until_timestamp": null
+            }
+          ],
+          "copy_history": [],
+          "events": [],
+          "messages": [
+            {
+              "id": 62,
+              "type": "openbis.common.dataSetCreated",
+              "meta_data": {
+                "dataSetCodes": [
+                  "java.util.ArrayList",
+                  [
+                    "20261229085239761-302"
+                  ]
+                ]
+              },
+              "process_id": "5dff867a-f9f1-4615-8142-65ea0d129bb6",
+              "description": "Created [20261229085239761-302] data sets",
+              "creation_timestamp": "2026-12-29T08:52:40.361549+00:00",
+              "consumption_timestamp": null
+            }
+          ],
+          "pathinfo_datasets": []
+        },
+        "edited": {
+          "collection": [
+            {
+              "id": 31,
+              "code": "FILES",
+              "del_id": null,
+              "frozen": false,
+              "exty_id": 5,
+              "perm_id": "20261229085239626-301",
+              "proj_id": 32,
+              "version": 0,
+              "orig_del": null,
+              "is_public": false,
+              "meta_data": null,
+              "proj_frozen": false,
+              "frozen_for_data": false,
+              "frozen_for_samp": false,
+              "pers_id_modifier": 2,
+              "tsvector_document": "'/om_files_4cd1a2b84cd4/files/files':2A '20261229085239626-301':1A 'files':3B 'fixture_admin':5,6 'om_files_4cd1a2b84cd4':4",
+              "pers_id_registerer": 2,
+              "modification_timestamp": "2026-12-29T08:52:40.27763+00:00",
+              "registration_timestamp": "2026-12-29T08:52:39.626126+00:00",
+              "immutable_data_timestamp": null
+            }
+          ],
+          "object": [
+            {
+              "id": 194,
+              "code": "BOUND",
+              "del_id": null,
+              "frozen": false,
+              "expe_id": 31,
+              "perm_id": "20261229085239761-302",
+              "proj_id": 32,
+              "saty_id": 19,
+              "version": 0,
+              "orig_del": null,
+              "space_id": 52,
+              "meta_data": null,
+              "cont_frozen": false,
+              "expe_frozen": false,
+              "proj_frozen": false,
+              "space_frozen": false,
+              "frozen_for_comp": false,
+              "frozen_for_data": false,
+              "samp_id_part_of": null,
+              "pers_id_modifier": 2,
+              "code_unique_check": "BOUND,-1,32,52",
+              "sample_identifier": "/OM_FILES_4CD1A2B84CD4/FILES/BOUND",
+              "tsvector_document": "'/om_files_4cd1a2b84cd4/files/bound':2A '20261229085239761-302':1A 'bound':3B 'fixture_admin':5,6 'om_files_4cd1a2b84cd4':4",
+              "frozen_for_parents": false,
+              "pers_id_registerer": 2,
+              "frozen_for_children": false,
+              "subcode_unique_check": null,
+              "modification_timestamp": "2026-12-29T08:52:40.27763+00:00",
+              "registration_timestamp": "2026-12-29T08:52:39.761853+00:00",
+              "immutable_data_timestamp": null
+            }
+          ]
+        },
+        "edited_catalog": {
+          "dataset": [
+            {
+              "id": 68,
+              "code": "20261229085239761-302",
+              "del_id": null,
+              "frozen": false,
+              "dast_id": 2,
+              "dsty_id": 2,
+              "expe_id": 31,
+              "samp_id": 194,
+              "version": 1,
+              "afs_data": true,
+              "is_valid": false,
+              "orig_del": null,
+              "meta_data": null,
+              "is_derived": true,
+              "expe_frozen": false,
+              "samp_frozen": false,
+              "data_set_kind": "PHYSICAL",
+              "access_timestamp": "2026-12-29T08:52:40.35+00:00",
+              "frozen_for_comps": false,
+              "frozen_for_conts": false,
+              "pers_id_modifier": 2,
+              "tsvector_document": "'/20261229085239761-302':1A '20261229085239761-302':2B 'files':3 'fixture_admin':4,5",
+              "data_producer_code": null,
+              "frozen_for_parents": false,
+              "pers_id_registerer": 2,
+              "frozen_for_children": false,
+              "production_timestamp": null,
+              "modification_timestamp": "2026-12-29T08:52:40.27763+00:00",
+              "registration_timestamp": "2026-12-29T08:52:40.27763+00:00"
+            }
+          ],
+          "physical": [
+            {
+              "id": 68,
+              "size": null,
+              "status": "AVAILABLE",
+              "loty_id": 1,
+              "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/2c/59/08/20261229085239761-302",
+              "share_id": "1",
+              "h5_folders": false,
+              "speed_hint": -50,
+              "is_complete": "U",
+              "h5ar_folders": false,
+              "cvte_id_store": null,
+              "cvte_id_stor_fmt": 1,
+              "present_in_archive": false,
+              "archiving_requested": false,
+              "storage_confirmation": true,
+              "unarchiving_requested": false
+            }
+          ],
+          "properties": [],
+          "property_history": [],
+          "relationship_history": [
+            {
+              "id": 204,
+              "data_id": null,
+              "expe_id": null,
+              "ordinal": null,
+              "samp_id": 194,
+              "entity_kind": "SAMPLE",
+              "main_data_id": 68,
+              "relation_type": "OWNED",
+              "entity_perm_id": "20261229085239761-302",
+              "pers_id_author": 2,
+              "valid_from_timestamp": "2026-12-29T08:52:40.27763+00:00",
+              "valid_until_timestamp": null
+            }
+          ],
+          "copy_history": [],
+          "events": [],
+          "messages": [
+            {
+              "id": 62,
+              "type": "openbis.common.dataSetCreated",
+              "meta_data": {
+                "dataSetCodes": [
+                  "java.util.ArrayList",
+                  [
+                    "20261229085239761-302"
+                  ]
+                ]
+              },
+              "process_id": "5dff867a-f9f1-4615-8142-65ea0d129bb6",
+              "description": "Created [20261229085239761-302] data sets",
+              "creation_timestamp": "2026-12-29T08:52:40.361549+00:00",
+              "consumption_timestamp": null
+            }
+          ],
+          "pathinfo_datasets": []
+        }
+      },
+      "collection": {
+        "before": {
+          "collection": [
+            {
+              "id": 31,
+              "code": "FILES",
+              "del_id": null,
+              "frozen": false,
+              "exty_id": 5,
+              "perm_id": "20261229085239626-301",
+              "proj_id": 32,
+              "version": 0,
+              "orig_del": null,
+              "is_public": false,
+              "meta_data": null,
+              "proj_frozen": false,
+              "frozen_for_data": false,
+              "frozen_for_samp": false,
+              "pers_id_modifier": 2,
+              "tsvector_document": "'/om_files_4cd1a2b84cd4/files/files':2A '20261229085239626-301':1A 'files':3B 'fixture_admin':5,6 'om_files_4cd1a2b84cd4':4",
+              "pers_id_registerer": 2,
+              "modification_timestamp": "2026-12-29T08:52:40.27763+00:00",
+              "registration_timestamp": "2026-12-29T08:52:39.626126+00:00",
+              "immutable_data_timestamp": null
+            }
+          ],
+          "object": [
+            {
+              "id": 194,
+              "code": "BOUND",
+              "del_id": null,
+              "frozen": false,
+              "expe_id": 31,
+              "perm_id": "20261229085239761-302",
+              "proj_id": 32,
+              "saty_id": 19,
+              "version": 0,
+              "orig_del": null,
+              "space_id": 52,
+              "meta_data": null,
+              "cont_frozen": false,
+              "expe_frozen": false,
+              "proj_frozen": false,
+              "space_frozen": false,
+              "frozen_for_comp": false,
+              "frozen_for_data": false,
+              "samp_id_part_of": null,
+              "pers_id_modifier": 2,
+              "code_unique_check": "BOUND,-1,32,52",
+              "sample_identifier": "/OM_FILES_4CD1A2B84CD4/FILES/BOUND",
+              "tsvector_document": "'/om_files_4cd1a2b84cd4/files/bound':2A '20261229085239761-302':1A 'bound':3B 'fixture_admin':5,6 'om_files_4cd1a2b84cd4':4",
+              "frozen_for_parents": false,
+              "pers_id_registerer": 2,
+              "frozen_for_children": false,
+              "subcode_unique_check": null,
+              "modification_timestamp": "2026-12-29T08:52:40.27763+00:00",
+              "registration_timestamp": "2026-12-29T08:52:39.761853+00:00",
+              "immutable_data_timestamp": null
+            }
+          ]
+        },
+        "registered": {
+          "collection": [
+            {
+              "id": 31,
+              "code": "FILES",
+              "del_id": null,
+              "frozen": false,
+              "exty_id": 5,
+              "perm_id": "20261229085239626-301",
+              "proj_id": 32,
+              "version": 0,
+              "orig_del": null,
+              "is_public": false,
+              "meta_data": null,
+              "proj_frozen": false,
+              "frozen_for_data": false,
+              "frozen_for_samp": false,
+              "pers_id_modifier": 2,
+              "tsvector_document": "'/om_files_4cd1a2b84cd4/files/files':2A '20261229085239626-301':1A 'files':3B 'fixture_admin':5,6 'om_files_4cd1a2b84cd4':4",
+              "pers_id_registerer": 2,
+              "modification_timestamp": "2026-12-29T08:52:43.408248+00:00",
+              "registration_timestamp": "2026-12-29T08:52:39.626126+00:00",
+              "immutable_data_timestamp": null
+            }
+          ],
+          "object": [
+            {
+              "id": 194,
+              "code": "BOUND",
+              "del_id": null,
+              "frozen": false,
+              "expe_id": 31,
+              "perm_id": "20261229085239761-302",
+              "proj_id": 32,
+              "saty_id": 19,
+              "version": 0,
+              "orig_del": null,
+              "space_id": 52,
+              "meta_data": null,
+              "cont_frozen": false,
+              "expe_frozen": false,
+              "proj_frozen": false,
+              "space_frozen": false,
+              "frozen_for_comp": false,
+              "frozen_for_data": false,
+              "samp_id_part_of": null,
+              "pers_id_modifier": 2,
+              "code_unique_check": "BOUND,-1,32,52",
+              "sample_identifier": "/OM_FILES_4CD1A2B84CD4/FILES/BOUND",
+              "tsvector_document": "'/om_files_4cd1a2b84cd4/files/bound':2A '20261229085239761-302':1A 'bound':3B 'fixture_admin':5,6 'om_files_4cd1a2b84cd4':4",
+              "frozen_for_parents": false,
+              "pers_id_registerer": 2,
+              "frozen_for_children": false,
+              "subcode_unique_check": null,
+              "modification_timestamp": "2026-12-29T08:52:40.27763+00:00",
+              "registration_timestamp": "2026-12-29T08:52:39.761853+00:00",
+              "immutable_data_timestamp": null
+            }
+          ]
+        },
+        "catalog": {
+          "dataset": [
+            {
+              "id": 69,
+              "code": "20261229085239626-301",
+              "del_id": null,
+              "frozen": false,
+              "dast_id": 2,
+              "dsty_id": 2,
+              "expe_id": 31,
+              "samp_id": null,
+              "version": 1,
+              "afs_data": true,
+              "is_valid": false,
+              "orig_del": null,
+              "meta_data": null,
+              "is_derived": true,
+              "expe_frozen": false,
+              "samp_frozen": false,
+              "data_set_kind": "PHYSICAL",
+              "access_timestamp": "2026-12-29T08:52:43.414+00:00",
+              "frozen_for_comps": false,
+              "frozen_for_conts": false,
+              "pers_id_modifier": 2,
+              "tsvector_document": "'/20261229085239626-301':1A '20261229085239626-301':2B 'files':3 'fixture_admin':4,5",
+              "data_producer_code": null,
+              "frozen_for_parents": false,
+              "pers_id_registerer": 2,
+              "frozen_for_children": false,
+              "production_timestamp": null,
+              "modification_timestamp": "2026-12-29T08:52:43.408248+00:00",
+              "registration_timestamp": "2026-12-29T08:52:43.408248+00:00"
+            }
+          ],
+          "physical": [
+            {
+              "id": 69,
+              "size": null,
+              "status": "AVAILABLE",
+              "loty_id": 1,
+              "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/39/66/37/20261229085239626-301",
+              "share_id": "1",
+              "h5_folders": false,
+              "speed_hint": -50,
+              "is_complete": "U",
+              "h5ar_folders": false,
+              "cvte_id_store": null,
+              "cvte_id_stor_fmt": 1,
+              "present_in_archive": false,
+              "archiving_requested": false,
+              "storage_confirmation": true,
+              "unarchiving_requested": false
+            }
+          ],
+          "properties": [],
+          "property_history": [],
+          "relationship_history": [
+            {
+              "id": 205,
+              "data_id": null,
+              "expe_id": 31,
+              "ordinal": null,
+              "samp_id": null,
+              "entity_kind": "EXPERIMENT",
+              "main_data_id": 69,
+              "relation_type": "OWNED",
+              "entity_perm_id": "20261229085239626-301",
+              "pers_id_author": 2,
+              "valid_from_timestamp": "2026-12-29T08:52:43.408248+00:00",
+              "valid_until_timestamp": null
+            }
+          ],
+          "copy_history": [],
+          "events": [],
+          "messages": [
+            {
+              "id": 63,
+              "type": "openbis.common.dataSetCreated",
+              "meta_data": {
+                "dataSetCodes": [
+                  "java.util.ArrayList",
+                  [
+                    "20261229085239626-301"
+                  ]
+                ]
+              },
+              "process_id": "cfac6273-e357-42e0-a352-81c937cb896a",
+              "description": "Created [20261229085239626-301] data sets",
+              "creation_timestamp": "2026-12-29T08:52:43.421872+00:00",
+              "consumption_timestamp": null
+            }
+          ],
+          "pathinfo_datasets": []
+        },
+        "edited": {
+          "collection": [
+            {
+              "id": 31,
+              "code": "FILES",
+              "del_id": null,
+              "frozen": false,
+              "exty_id": 5,
+              "perm_id": "20261229085239626-301",
+              "proj_id": 32,
+              "version": 0,
+              "orig_del": null,
+              "is_public": false,
+              "meta_data": null,
+              "proj_frozen": false,
+              "frozen_for_data": false,
+              "frozen_for_samp": false,
+              "pers_id_modifier": 2,
+              "tsvector_document": "'/om_files_4cd1a2b84cd4/files/files':2A '20261229085239626-301':1A 'files':3B 'fixture_admin':5,6 'om_files_4cd1a2b84cd4':4",
+              "pers_id_registerer": 2,
+              "modification_timestamp": "2026-12-29T08:52:43.408248+00:00",
+              "registration_timestamp": "2026-12-29T08:52:39.626126+00:00",
+              "immutable_data_timestamp": null
+            }
+          ],
+          "object": [
+            {
+              "id": 194,
+              "code": "BOUND",
+              "del_id": null,
+              "frozen": false,
+              "expe_id": 31,
+              "perm_id": "20261229085239761-302",
+              "proj_id": 32,
+              "saty_id": 19,
+              "version": 0,
+              "orig_del": null,
+              "space_id": 52,
+              "meta_data": null,
+              "cont_frozen": false,
+              "expe_frozen": false,
+              "proj_frozen": false,
+              "space_frozen": false,
+              "frozen_for_comp": false,
+              "frozen_for_data": false,
+              "samp_id_part_of": null,
+              "pers_id_modifier": 2,
+              "code_unique_check": "BOUND,-1,32,52",
+              "sample_identifier": "/OM_FILES_4CD1A2B84CD4/FILES/BOUND",
+              "tsvector_document": "'/om_files_4cd1a2b84cd4/files/bound':2A '20261229085239761-302':1A 'bound':3B 'fixture_admin':5,6 'om_files_4cd1a2b84cd4':4",
+              "frozen_for_parents": false,
+              "pers_id_registerer": 2,
+              "frozen_for_children": false,
+              "subcode_unique_check": null,
+              "modification_timestamp": "2026-12-29T08:52:40.27763+00:00",
+              "registration_timestamp": "2026-12-29T08:52:39.761853+00:00",
+              "immutable_data_timestamp": null
+            }
+          ]
+        },
+        "edited_catalog": {
+          "dataset": [
+            {
+              "id": 69,
+              "code": "20261229085239626-301",
+              "del_id": null,
+              "frozen": false,
+              "dast_id": 2,
+              "dsty_id": 2,
+              "expe_id": 31,
+              "samp_id": null,
+              "version": 1,
+              "afs_data": true,
+              "is_valid": false,
+              "orig_del": null,
+              "meta_data": null,
+              "is_derived": true,
+              "expe_frozen": false,
+              "samp_frozen": false,
+              "data_set_kind": "PHYSICAL",
+              "access_timestamp": "2026-12-29T08:52:43.414+00:00",
+              "frozen_for_comps": false,
+              "frozen_for_conts": false,
+              "pers_id_modifier": 2,
+              "tsvector_document": "'/20261229085239626-301':1A '20261229085239626-301':2B 'files':3 'fixture_admin':4,5",
+              "data_producer_code": null,
+              "frozen_for_parents": false,
+              "pers_id_registerer": 2,
+              "frozen_for_children": false,
+              "production_timestamp": null,
+              "modification_timestamp": "2026-12-29T08:52:43.408248+00:00",
+              "registration_timestamp": "2026-12-29T08:52:43.408248+00:00"
+            }
+          ],
+          "physical": [
+            {
+              "id": 69,
+              "size": null,
+              "status": "AVAILABLE",
+              "loty_id": 1,
+              "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/39/66/37/20261229085239626-301",
+              "share_id": "1",
+              "h5_folders": false,
+              "speed_hint": -50,
+              "is_complete": "U",
+              "h5ar_folders": false,
+              "cvte_id_store": null,
+              "cvte_id_stor_fmt": 1,
+              "present_in_archive": false,
+              "archiving_requested": false,
+              "storage_confirmation": true,
+              "unarchiving_requested": false
+            }
+          ],
+          "properties": [],
+          "property_history": [],
+          "relationship_history": [
+            {
+              "id": 205,
+              "data_id": null,
+              "expe_id": 31,
+              "ordinal": null,
+              "samp_id": null,
+              "entity_kind": "EXPERIMENT",
+              "main_data_id": 69,
+              "relation_type": "OWNED",
+              "entity_perm_id": "20261229085239626-301",
+              "pers_id_author": 2,
+              "valid_from_timestamp": "2026-12-29T08:52:43.408248+00:00",
+              "valid_until_timestamp": null
+            }
+          ],
+          "copy_history": [],
+          "events": [],
+          "messages": [
+            {
+              "id": 63,
+              "type": "openbis.common.dataSetCreated",
+              "meta_data": {
+                "dataSetCodes": [
+                  "java.util.ArrayList",
+                  [
+                    "20261229085239626-301"
+                  ]
+                ]
+              },
+              "process_id": "cfac6273-e357-42e0-a352-81c937cb896a",
+              "description": "Created [20261229085239626-301] data sets",
+              "creation_timestamp": "2026-12-29T08:52:43.421872+00:00",
+              "consumption_timestamp": null
+            }
+          ],
+          "pathinfo_datasets": []
+        }
+      }
+    }
+  },
+  "native_after": {
+    "patch_id": "openbis-7.0.0-openmis-null-array-history-1",
+    "profile_id": "openbis-7.0.0-openmis-null-array-history-1-forms-candidate",
+    "server_sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+    "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+    "libraries": {
+      "as": {
+        "relative_path": "installed/servers/openBIS-server/jetty/webapps/openbis/WEB-INF/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "11b18f2be6f15094699b0e894be50719e302d122ccae93621cd4678a65c7abcd",
+        "worker_started_at": "2026-12-29T07:16:09.674170653+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss_as": {
+        "relative_path": "installed/servers/datastore_server/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss": {
+        "relative_path": "installed/servers/datastore_server/lib/server-original-data-store-7.0.0+1782999440.jar",
+        "sha256": "650ade30e0c72ecf5d0ec937fbef639b4e67c829c94ab3a5bf16cdb15b0a4625",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "afs": {
+        "relative_path": "installed/servers/afs-server/lib/server-data-store.jar",
+        "sha256": "43497b0cab8a341af37d436b5d91dd5a84ff4098bd1d1ca9812a7f104ffa33d8",
+        "worker_id": "de9fc67885b21225b44878bd2143e4c3320b866ee5ab3b991556ff09c18c1b56",
+        "worker_started_at": "2026-12-29T07:16:22.842554215+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      }
+    },
+    "compatibility_certified": false
+  }
+}

@@ -18,7 +18,10 @@ use crate::openbis_7_0::{
         record_resource,
     },
 };
-pub use create::{CreatePlacement, CreationKind, DatasetOwner, PlannedCreation, ResearchCreation};
+pub use create::{
+    CreatePlacement, CreationKind, DatasetOwner, PhysicalRegistration, PlannedCreation,
+    ResearchCreation,
+};
 pub use movement::Movement;
 use openmis_domain::{
     entities::{
@@ -155,13 +158,12 @@ impl<B: ReadBarrier> ResearchWriter<B> {
             return Err(MutationError::Changed);
         }
         let current = read(c, &head).await?;
-        check_lifecycle(c, &head).await?;
         if command.expected_revision.is_empty() || command.expected_revision.len() > 256 {
             return Err(MutationError::Precondition);
         }
         let canonical = self
             .reader
-            .detail(actor, now, kind, &command.id)
+            .transaction_record(c, actor, kind, &command.id)
             .await
             .map_err(|e| match e {
                 crate::openbis_7_0::records::ReadError::NotFound => MutationError::NotFound,
@@ -170,6 +172,7 @@ impl<B: ReadBarrier> ResearchWriter<B> {
         if canonical.revision() != command.expected_revision {
             return Err(MutationError::Precondition);
         }
+        check_lifecycle(c, &head).await?;
         let movement = match &command.movement {
             Some(destination) => Some(
                 movement::Plan::prepare_in(c, &context, now, &head, destination, &self.rules)
@@ -205,6 +208,9 @@ impl<B: ReadBarrier> ResearchWriter<B> {
                 }
             }
         }
+        let referenced_scopes: BTreeSet<_> = reference_scopes(previous)
+            .chain(reference_scopes(&proposed))
+            .collect();
         let validated = behaviors::validate_in(
             c,
             &self.access,
@@ -233,11 +239,15 @@ impl<B: ReadBarrier> ResearchWriter<B> {
         .await?;
         let allocations = properties.allocated_ids();
         let mut scopes = vec![query_resource(kind), record_resource(kind, &command.id)];
+        if !referenced_scopes.is_empty() {
+            scopes.push(query_resource(RecordKind::Objects));
+            scopes.extend(referenced_scopes);
+        }
         if let Some(movement) = &movement {
             scopes.extend(movement.publication_scopes());
-            scopes.sort();
-            scopes.dedup();
         }
+        scopes.sort();
+        scopes.dedup();
         let seal = TransactionSeal::capture(c).await?;
         Ok(PlannedResearch {
             command,
@@ -385,6 +395,15 @@ fn comparable(values: &Properties) -> Properties {
         }
     }
     values
+}
+fn reference_scopes(values: &Properties) -> impl Iterator<Item = String> + '_ {
+    values
+        .values()
+        .flat_map(|property| &property.values)
+        .filter_map(|value| match value {
+            ScalarValue::Object(id) => Some(record_resource(RecordKind::Objects, id)),
+            _ => None,
+        })
 }
 pub(super) fn record_properties(record: &CanonicalRecord) -> Result<&Properties, MutationError> {
     match record {

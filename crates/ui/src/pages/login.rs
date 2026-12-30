@@ -111,6 +111,40 @@ pub async fn complete_redirect(context: &Context) -> Result<(), UiError> {
         .map_err(|_| UiError::Configuration)?;
     Ok(())
 }
+async fn begin_browser_login(
+    context: &Context,
+    provider: String,
+) -> Result<Option<dto::LoginChallenge>, UiError> {
+    if crate::desktop::available() {
+        crate::desktop::invoke::<()>("desktop_sign_in", &serde_json::json!({"provider":provider}))
+            .await?;
+        return Ok(None);
+    }
+    let page = browser::window()?
+        .location()
+        .href()
+        .map_err(|_| UiError::Configuration)?;
+    let redirect_uri = url::Url::parse(&page)
+        .map_err(|_| UiError::Configuration)?
+        .join(&context.bootstrap.login_redirect_path)
+        .map_err(|_| UiError::Configuration)?
+        .to_string();
+    match context
+        .client
+        .create_session(&dto::CreateSessionRequest {
+            provider_id: provider,
+            mode: dto::CreateSessionRequestMode::BrowserRedirect,
+            user_name: Presence::Missing,
+            password: Presence::Missing,
+            redirect_uri: Presence::Present(redirect_uri),
+            session_mode: dto::CreateSessionRequestSessionMode::Cookie,
+        })
+        .await?
+    {
+        dto::SessionInitiation::Variant2(challenge) => Ok(Some(challenge)),
+        dto::SessionInitiation::Variant1(_) => Ok(None),
+    }
+}
 #[component]
 pub fn Login(message: Option<String>) -> impl IntoView {
     let context = use_context::<Context>().expect("application context");
@@ -119,6 +153,7 @@ pub fn Login(message: Option<String>) -> impl IntoView {
     let username = RwSignal::new(String::new());
     let password = RwSignal::new(String::new());
     let busy = RwSignal::new(false);
+    let browser_pending = RwSignal::new(false);
     let error = RwSignal::new(message);
     let load = context.clone();
     Effect::new(move || {
@@ -142,21 +177,26 @@ pub fn Login(message: Option<String>) -> impl IntoView {
                     view!{<button class="provider" disabled=move||busy.get() || (!browser_login && !credentials) on:click=move |_|{
                         if busy.get_untracked(){return;}error.set(None);
                         if !browser_login {selected.set(Some(id.clone()));return;}
-                        busy.set(true);let context=context.clone();let id=id.clone();let generation=context.generation();
+                        busy.set(true);browser_pending.set(crate::desktop::available());let context=context.clone();let id=id.clone();let generation=context.generation();
                         spawn_local(async move {
-                            let result=async {
-                                let page=browser::window()?.location().href().map_err(|_|UiError::Configuration)?;
-                                let redirect_uri=url::Url::parse(&page).map_err(|_|UiError::Configuration)?.join(&context.bootstrap.login_redirect_path).map_err(|_|UiError::Configuration)?.to_string();
-                                context.client.create_session(&dto::CreateSessionRequest{provider_id:id,mode:dto::CreateSessionRequestMode::BrowserRedirect,user_name:Presence::Missing,password:Presence::Missing,redirect_uri:Presence::Present(redirect_uri),session_mode:dto::CreateSessionRequestSessionMode::Cookie}).await
-                            }.await;
+                            let result=begin_browser_login(&context,id).await;
                             if !context.current(generation){return;}
-                            let result=match result {Ok(dto::SessionInitiation::Variant2(challenge))=>redirect(&context,challenge),Ok(dto::SessionInitiation::Variant1(_))=>{context.load_session();Ok(())},Err(error)=>Err(error)};
+                            browser_pending.set(false);
+                            let result=match result {Ok(Some(challenge))=>redirect(&context,challenge),Ok(None)=>{context.load_session();Ok(())},Err(error)=>Err(error)};
                             if let Err(failure)=result {error.set(Some(failure.message().into()));busy.set(false);}
                         });
                     }>{format!("Continue with {}",provider.label)}<span aria-hidden="true">" →"</span></button>}
                 }).collect_view().into_any()
             }
         }}}
+        <Show when=move||browser_pending.get()>
+            <p role="status">"Continue signing in in your browser, then return to OpenMIS."</p>
+            <button type="button" on:click=move|_|spawn_local(async move {
+                if let Err(failure)=crate::desktop::invoke::<()>("desktop_cancel_sign_in",&serde_json::json!({})).await {
+                    error.set(Some(failure.message().into()));
+                }
+            })>"Cancel sign-in"</button>
+        </Show>
         <Show when=move||selected.get().is_some()>
             <form on:submit={let context=submit.clone();move|event|{
                 event.prevent_default();if busy.get_untracked(){return;}let Some(id)=selected.get_untracked()else{return;};busy.set(true);error.set(None);

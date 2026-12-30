@@ -21,7 +21,10 @@ impl PlannedCreation {
                 sqlx::query("INSERT INTO samples_all(id,perm_id,code,saty_id,space_id,proj_id,expe_id,samp_id_part_of,sample_identifier,pers_id_registerer,pers_id_modifier,meta_data,version) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$10,$11::text::jsonb,$12)").bind(self.key).bind(&self.id).bind(&self.code).bind(self.type_key).bind(self.target.space).bind(self.target.project).bind(self.target.collection).bind(self.target.container).bind(identifier).bind(self.actor_key).bind(&self.metadata).bind(i32::from(self.target.container.is_some())).execute(&mut *c).await.map_err(database_error)?;
             }
             EntityKind::Dataset => {
-                sqlx::query("INSERT INTO data_all(id,code,data_set_kind,dsty_id,dast_id,samp_id,expe_id,is_valid,is_derived,afs_data,access_timestamp,pers_id_registerer,pers_id_modifier,meta_data) VALUES($1,$2,'CONTAINER',$3,$4,$5,$6,false,true,false,date_trunc('milliseconds',clock_timestamp()),$7,$7,$8::text::jsonb)").bind(self.key).bind(&self.code).bind(self.type_key).bind(self.target.store).bind(self.target.object).bind(self.target.collection).bind(self.actor_key).bind(&self.metadata).execute(&mut *c).await.map_err(database_error)?;
+                sqlx::query("INSERT INTO data_all(id,code,data_set_kind,dsty_id,dast_id,samp_id,expe_id,is_valid,is_derived,afs_data,access_timestamp,pers_id_registerer,pers_id_modifier,meta_data) VALUES($1,$2,$3,$4,$5,$6,$7,false,$8,false,date_trunc('milliseconds',clock_timestamp()),$9,$9,$10::text::jsonb)").bind(self.key).bind(&self.code).bind(if self.physical.is_some() { "PHYSICAL" } else { "CONTAINER" }).bind(self.type_key).bind(self.target.store).bind(self.target.object).bind(self.target.collection).bind(self.physical.is_none()).bind(self.actor_key).bind(&self.metadata).execute(&mut *c).await.map_err(database_error)?;
+                if let Some(physical) = &self.physical {
+                    physical.apply(c, self.key).await?;
+                }
             }
         }
         self.properties.apply_in(c).await?;

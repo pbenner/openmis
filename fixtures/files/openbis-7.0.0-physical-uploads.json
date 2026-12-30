@@ -1,0 +1,1960 @@
+{
+  "format": "openmis.native-upload-observations/1",
+  "state": "complete",
+  "fixture_only": true,
+  "compatibility_certified": false,
+  "namespace": "OM_UPLOAD_4AA4F68F20B1",
+  "native_before": {
+    "patch_id": "openbis-7.0.0-openmis-null-array-history-1",
+    "profile_id": "openbis-7.0.0-openmis-null-array-history-1-forms-candidate",
+    "server_sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+    "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+    "libraries": {
+      "as": {
+        "relative_path": "installed/servers/openBIS-server/jetty/webapps/openbis/WEB-INF/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "11b18f2be6f15094699b0e894be50719e302d122ccae93621cd4678a65c7abcd",
+        "worker_started_at": "2026-12-29T07:16:09.674170653+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss_as": {
+        "relative_path": "installed/servers/datastore_server/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss": {
+        "relative_path": "installed/servers/datastore_server/lib/server-original-data-store-7.0.0+1782999440.jar",
+        "sha256": "650ade30e0c72ecf5d0ec937fbef639b4e67c829c94ab3a5bf16cdb15b0a4625",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "afs": {
+        "relative_path": "installed/servers/afs-server/lib/server-data-store.jar",
+        "sha256": "43497b0cab8a341af37d436b5d91dd5a84ff4098bd1d1ca9812a7f104ffa33d8",
+        "worker_id": "de9fc67885b21225b44878bd2143e4c3320b866ee5ab3b991556ff09c18c1b56",
+        "worker_started_at": "2026-12-29T07:16:22.842554215+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      }
+    },
+    "compatibility_certified": false
+  },
+  "observer_helpers": {
+    "native_transfer_observations.py": "8975e7c9144752e291e0223adce8a00f4cb962ae30e9e3b6dc83897604e4d3a3",
+    "native_transfer_upload.py": "25727be55a89576ca46a4b18730ade19b41df36f9d31867ebb5efe4fbafcdadd",
+    "native_transfer_catalog.py": "f952e122856d4b1174e1c055e0f207c0eb148a777715b825e96d6bc0b8d088cd",
+    "native_transfer_verify.py": "d2fbc19bc11f93cb9948cee4656de5b5c60f5afecd648f478797e82ef8d18ca7",
+    "native_lifecycle_physical.py": "1a968dda37e09fe90eee5d7bbb74c7373d0d580a88039462784c4f54d97e5947",
+    "native_file_catalog.py": "1a886e6c92487fe3074b1d2a4c4c88cd2f2c75e061d84f2ffc7ea379f1aedc91",
+    "native_oracle.py": "9a0173231d1ec358bf5131eb4a95d7d637a1b9607c27597d4f1df3b2ba267a5e"
+  },
+  "cases": {
+    "collection": {
+      "owners_before": {
+        "collection": [
+          {
+            "id": 34,
+            "code": "UPLOAD",
+            "del_id": null,
+            "frozen": false,
+            "exty_id": 8,
+            "perm_id": "20261229110837550-321",
+            "proj_id": 35,
+            "version": 0,
+            "orig_del": null,
+            "is_public": false,
+            "meta_data": null,
+            "proj_frozen": false,
+            "frozen_for_data": false,
+            "frozen_for_samp": false,
+            "pers_id_modifier": 2,
+            "tsvector_document": "'/om_upload_4aa4f68f20b1/upload/upload':2A '20261229110837550-321':1A 'fixture_admin':5,6 'om_upload_4aa4f68f20b1':4 'upload':3B",
+            "pers_id_registerer": 2,
+            "modification_timestamp": "2026-12-29T11:08:37.709621+00:00",
+            "registration_timestamp": "2026-12-29T11:08:37.550996+00:00",
+            "immutable_data_timestamp": null
+          }
+        ]
+      },
+      "identity": {
+        "@type": "as.dto.dataset.id.DataSetPermId",
+        "@id": 1,
+        "permId": "20261229110838308-324"
+      },
+      "owners_after": {
+        "collection": [
+          {
+            "id": 34,
+            "code": "UPLOAD",
+            "del_id": null,
+            "frozen": false,
+            "exty_id": 8,
+            "perm_id": "20261229110837550-321",
+            "proj_id": 35,
+            "version": 0,
+            "orig_del": null,
+            "is_public": false,
+            "meta_data": null,
+            "proj_frozen": false,
+            "frozen_for_data": false,
+            "frozen_for_samp": false,
+            "pers_id_modifier": 2,
+            "tsvector_document": "'/om_upload_4aa4f68f20b1/upload/upload':2A '20261229110837550-321':1A 'fixture_admin':5,6 'om_upload_4aa4f68f20b1':4 'upload':3B",
+            "pers_id_registerer": 2,
+            "modification_timestamp": "2026-12-29T11:08:38.69506+00:00",
+            "registration_timestamp": "2026-12-29T11:08:37.550996+00:00",
+            "immutable_data_timestamp": null
+          }
+        ]
+      },
+      "catalog": {
+        "dataset": [
+          {
+            "id": 78,
+            "code": "20261229110838308-324",
+            "del_id": null,
+            "frozen": false,
+            "dast_id": 1,
+            "dsty_id": 6,
+            "expe_id": 34,
+            "samp_id": null,
+            "version": 0,
+            "afs_data": false,
+            "is_valid": false,
+            "orig_del": null,
+            "meta_data": null,
+            "is_derived": false,
+            "expe_frozen": false,
+            "samp_frozen": false,
+            "data_set_kind": "PHYSICAL",
+            "access_timestamp": "2026-12-29T11:08:53.385362+00:00",
+            "frozen_for_comps": false,
+            "frozen_for_conts": false,
+            "pers_id_modifier": 2,
+            "tsvector_document": "'/20261229110838308-324':1A '20261229110838308-324':2B 'fixture_admin':4,5 'om_upload_4aa4f68f20b1':3",
+            "data_producer_code": null,
+            "frozen_for_parents": false,
+            "pers_id_registerer": 2,
+            "frozen_for_children": false,
+            "production_timestamp": null,
+            "modification_timestamp": "2026-12-29T11:08:38.69506+00:00",
+            "registration_timestamp": "2026-12-29T11:08:38.69506+00:00"
+          }
+        ],
+        "physical": [
+          {
+            "id": 78,
+            "size": 58,
+            "status": "AVAILABLE",
+            "loty_id": 1,
+            "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/c4/b1/45/20261229110838308-324",
+            "share_id": "1",
+            "h5_folders": false,
+            "speed_hint": -50,
+            "is_complete": "U",
+            "h5ar_folders": true,
+            "cvte_id_store": null,
+            "cvte_id_stor_fmt": 1,
+            "present_in_archive": false,
+            "archiving_requested": false,
+            "storage_confirmation": true,
+            "unarchiving_requested": false
+          }
+        ],
+        "properties": [],
+        "property_history": [],
+        "relationship_history": [
+          {
+            "id": 214,
+            "data_id": null,
+            "expe_id": 34,
+            "ordinal": null,
+            "samp_id": null,
+            "entity_kind": "EXPERIMENT",
+            "main_data_id": 78,
+            "relation_type": "OWNED",
+            "entity_perm_id": "20261229110837550-321",
+            "pers_id_author": 2,
+            "valid_from_timestamp": "2026-12-29T11:08:38.69506+00:00",
+            "valid_until_timestamp": null
+          }
+        ],
+        "copy_history": [],
+        "events": [],
+        "messages": [
+          {
+            "id": 72,
+            "type": "openbis.common.dataSetCreated",
+            "meta_data": {
+              "dataSetCodes": [
+                "java.util.ArrayList",
+                [
+                  "20261229110838308-324"
+                ]
+              ]
+            },
+            "process_id": "8dc132f7-c8ac-449e-b6f0-9cb5f35397a2",
+            "description": "Created [20261229110838308-324] data sets",
+            "creation_timestamp": "2026-12-29T11:08:38.711693+00:00",
+            "consumption_timestamp": null
+          }
+        ],
+        "pathinfo_datasets": [
+          {
+            "id": 7,
+            "code": "20261229110838308-324",
+            "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/c4/b1/45/20261229110838308-324"
+          }
+        ],
+        "pathinfo_files": [
+          {
+            "id": 37,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "20261229110838308-324",
+            "parent_id": null,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:38.727+00:00",
+            "relative_path": "",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 38,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "original",
+            "parent_id": 37,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:38.682+00:00",
+            "relative_path": "original",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 39,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "payload",
+            "parent_id": 38,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:38.112+00:00",
+            "relative_path": "original/payload",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 40,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "nested ü",
+            "parent_id": 39,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:38.035+00:00",
+            "relative_path": "original/payload/nested ü",
+            "size_in_bytes": 13,
+            "checksum_crc32": null
+          },
+          {
+            "id": 41,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "sample:1",
+            "parent_id": 39,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:38.112+00:00",
+            "relative_path": "original/payload/sample:1",
+            "size_in_bytes": 11,
+            "checksum_crc32": null
+          },
+          {
+            "id": 42,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "empty.bin",
+            "parent_id": 40,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:37.967+00:00",
+            "relative_path": "original/payload/nested ü/empty.bin",
+            "size_in_bytes": 0,
+            "checksum_crc32": 0
+          },
+          {
+            "id": 43,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "value.bin",
+            "parent_id": 40,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:38.035+00:00",
+            "relative_path": "original/payload/nested ü/value.bin",
+            "size_in_bytes": 13,
+            "checksum_crc32": -1559746663
+          },
+          {
+            "id": 44,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "root.bin",
+            "parent_id": 39,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:37.893+00:00",
+            "relative_path": "original/payload/root.bin",
+            "size_in_bytes": 34,
+            "checksum_crc32": 250603053
+          },
+          {
+            "id": 45,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "measurement",
+            "parent_id": 41,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:38.112+00:00",
+            "relative_path": "original/payload/sample:1/measurement",
+            "size_in_bytes": 11,
+            "checksum_crc32": -1985653611
+          }
+        ],
+        "physical_codes": [
+          {
+            "uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+            "store": "DSS1",
+            "format": "PROPRIETARY",
+            "locator": "RELATIVE_LOCATION"
+          }
+        ]
+      },
+      "filesystem": [
+        {
+          "path": "",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542518727,
+          "sha256": null
+        },
+        {
+          "path": "original",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542518682,
+          "sha256": null
+        },
+        {
+          "path": "original/payload",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542518112,
+          "sha256": null
+        },
+        {
+          "path": "original/payload/nested ü",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542518035,
+          "sha256": null
+        },
+        {
+          "path": "original/payload/nested ü/empty.bin",
+          "directory": false,
+          "size_bytes": 0,
+          "modified_epoch_ms": 1798542517967,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "original/payload/nested ü/value.bin",
+          "directory": false,
+          "size_bytes": 13,
+          "modified_epoch_ms": 1798542518035,
+          "sha256": "6da820e49e678bf970b9b178a8e0131eba99735ad76e6db97d7fd145464376fc"
+        },
+        {
+          "path": "original/payload/root.bin",
+          "directory": false,
+          "size_bytes": 34,
+          "modified_epoch_ms": 1798542517893,
+          "sha256": "056af87c1d7a145df6960ff3a89741592071983becb89eca320214b72e03322d"
+        },
+        {
+          "path": "original/payload/sample:1",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542518112,
+          "sha256": null
+        },
+        {
+          "path": "original/payload/sample:1/measurement",
+          "directory": false,
+          "size_bytes": 11,
+          "modified_epoch_ms": 1798542518112,
+          "sha256": "93c4e0c87419867040a7485c5e05f52633990d3a46fc6459184c71338b20f499"
+        }
+      ],
+      "downloads": {
+        "root.bin": {
+          "size_bytes": 34,
+          "sha256": "056af87c1d7a145df6960ff3a89741592071983becb89eca320214b72e03322d"
+        },
+        "nested ü/empty.bin": {
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "nested ü/value.bin": {
+          "size_bytes": 13,
+          "sha256": "6da820e49e678bf970b9b178a8e0131eba99735ad76e6db97d7fd145464376fc"
+        },
+        "sample:1/measurement": {
+          "size_bytes": 11,
+          "sha256": "93c4e0c87419867040a7485c5e05f52633990d3a46fc6459184c71338b20f499"
+        }
+      },
+      "download_paths": {
+        "root.bin": "original/payload/root.bin",
+        "nested ü/empty.bin": "original/payload/nested ü/empty.bin",
+        "nested ü/value.bin": "original/payload/nested ü/value.bin",
+        "sample:1/measurement": "original/payload/sample:1/measurement"
+      },
+      "registration_catalog": {
+        "dataset": [
+          {
+            "id": 78,
+            "code": "20261229110838308-324",
+            "del_id": null,
+            "frozen": false,
+            "dast_id": 1,
+            "dsty_id": 6,
+            "expe_id": 34,
+            "samp_id": null,
+            "version": 0,
+            "afs_data": false,
+            "is_valid": false,
+            "orig_del": null,
+            "meta_data": null,
+            "is_derived": false,
+            "expe_frozen": false,
+            "samp_frozen": false,
+            "data_set_kind": "PHYSICAL",
+            "access_timestamp": "2026-12-29T11:08:38.706+00:00",
+            "frozen_for_comps": false,
+            "frozen_for_conts": false,
+            "pers_id_modifier": 2,
+            "tsvector_document": "'/20261229110838308-324':1A '20261229110838308-324':2B 'fixture_admin':4,5 'om_upload_4aa4f68f20b1':3",
+            "data_producer_code": null,
+            "frozen_for_parents": false,
+            "pers_id_registerer": 2,
+            "frozen_for_children": false,
+            "production_timestamp": null,
+            "modification_timestamp": "2026-12-29T11:08:38.69506+00:00",
+            "registration_timestamp": "2026-12-29T11:08:38.69506+00:00"
+          }
+        ],
+        "physical": [
+          {
+            "id": 78,
+            "size": null,
+            "status": "AVAILABLE",
+            "loty_id": 1,
+            "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/c4/b1/45/20261229110838308-324",
+            "share_id": "1",
+            "h5_folders": false,
+            "speed_hint": -50,
+            "is_complete": "U",
+            "h5ar_folders": true,
+            "cvte_id_store": null,
+            "cvte_id_stor_fmt": 1,
+            "present_in_archive": false,
+            "archiving_requested": false,
+            "storage_confirmation": true,
+            "unarchiving_requested": false
+          }
+        ],
+        "properties": [],
+        "property_history": [],
+        "relationship_history": [
+          {
+            "id": 214,
+            "data_id": null,
+            "expe_id": 34,
+            "ordinal": null,
+            "samp_id": null,
+            "entity_kind": "EXPERIMENT",
+            "main_data_id": 78,
+            "relation_type": "OWNED",
+            "entity_perm_id": "20261229110837550-321",
+            "pers_id_author": 2,
+            "valid_from_timestamp": "2026-12-29T11:08:38.69506+00:00",
+            "valid_until_timestamp": null
+          }
+        ],
+        "copy_history": [],
+        "events": [],
+        "messages": [
+          {
+            "id": 72,
+            "type": "openbis.common.dataSetCreated",
+            "meta_data": {
+              "dataSetCodes": [
+                "java.util.ArrayList",
+                [
+                  "20261229110838308-324"
+                ]
+              ]
+            },
+            "process_id": "8dc132f7-c8ac-449e-b6f0-9cb5f35397a2",
+            "description": "Created [20261229110838308-324] data sets",
+            "creation_timestamp": "2026-12-29T11:08:38.711693+00:00",
+            "consumption_timestamp": null
+          }
+        ],
+        "pathinfo_datasets": [
+          {
+            "id": 7,
+            "code": "20261229110838308-324",
+            "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/c4/b1/45/20261229110838308-324"
+          }
+        ],
+        "pathinfo_files": [
+          {
+            "id": 37,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "20261229110838308-324",
+            "parent_id": null,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:38.727+00:00",
+            "relative_path": "",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 38,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "original",
+            "parent_id": 37,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:38.682+00:00",
+            "relative_path": "original",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 39,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "payload",
+            "parent_id": 38,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:38.112+00:00",
+            "relative_path": "original/payload",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 40,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "nested ü",
+            "parent_id": 39,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:38.035+00:00",
+            "relative_path": "original/payload/nested ü",
+            "size_in_bytes": 13,
+            "checksum_crc32": null
+          },
+          {
+            "id": 41,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "sample:1",
+            "parent_id": 39,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:38.112+00:00",
+            "relative_path": "original/payload/sample:1",
+            "size_in_bytes": 11,
+            "checksum_crc32": null
+          },
+          {
+            "id": 42,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "empty.bin",
+            "parent_id": 40,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:37.967+00:00",
+            "relative_path": "original/payload/nested ü/empty.bin",
+            "size_in_bytes": 0,
+            "checksum_crc32": 0
+          },
+          {
+            "id": 43,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "value.bin",
+            "parent_id": 40,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:38.035+00:00",
+            "relative_path": "original/payload/nested ü/value.bin",
+            "size_in_bytes": 13,
+            "checksum_crc32": -1559746663
+          },
+          {
+            "id": 44,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "root.bin",
+            "parent_id": 39,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:37.893+00:00",
+            "relative_path": "original/payload/root.bin",
+            "size_in_bytes": 34,
+            "checksum_crc32": 250603053
+          },
+          {
+            "id": 45,
+            "dase_id": 7,
+            "checksum": null,
+            "file_name": "measurement",
+            "parent_id": 41,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:38.112+00:00",
+            "relative_path": "original/payload/sample:1/measurement",
+            "size_in_bytes": 11,
+            "checksum_crc32": -1985653611
+          }
+        ],
+        "physical_codes": [
+          {
+            "uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+            "store": "DSS1",
+            "format": "PROPRIETARY",
+            "locator": "RELATIVE_LOCATION"
+          }
+        ]
+      }
+    },
+    "space_object": {
+      "owners_before": {
+        "object": [
+          {
+            "id": 205,
+            "code": "SPACE_OBJECT",
+            "del_id": null,
+            "frozen": false,
+            "expe_id": null,
+            "perm_id": "20261229110837629-322",
+            "proj_id": null,
+            "saty_id": 26,
+            "version": 0,
+            "orig_del": null,
+            "space_id": 59,
+            "meta_data": null,
+            "cont_frozen": false,
+            "expe_frozen": false,
+            "proj_frozen": false,
+            "space_frozen": false,
+            "frozen_for_comp": false,
+            "frozen_for_data": false,
+            "samp_id_part_of": null,
+            "pers_id_modifier": 2,
+            "code_unique_check": "SPACE_OBJECT,-1,-1,59",
+            "sample_identifier": "/OM_UPLOAD_4AA4F68F20B1/SPACE_OBJECT",
+            "tsvector_document": "'/om_upload_4aa4f68f20b1/space_object':2A '20261229110837629-322':1A 'fixture_admin':5,6 'om_upload_4aa4f68f20b1':4 'space_object':3B",
+            "frozen_for_parents": false,
+            "pers_id_registerer": 2,
+            "frozen_for_children": false,
+            "subcode_unique_check": null,
+            "modification_timestamp": "2026-12-29T11:08:37.629742+00:00",
+            "registration_timestamp": "2026-12-29T11:08:37.629742+00:00",
+            "immutable_data_timestamp": null
+          }
+        ]
+      },
+      "identity": {
+        "@type": "as.dto.dataset.id.DataSetPermId",
+        "@id": 1,
+        "permId": "20261229110855089-325"
+      },
+      "owners_after": {
+        "object": [
+          {
+            "id": 205,
+            "code": "SPACE_OBJECT",
+            "del_id": null,
+            "frozen": false,
+            "expe_id": null,
+            "perm_id": "20261229110837629-322",
+            "proj_id": null,
+            "saty_id": 26,
+            "version": 0,
+            "orig_del": null,
+            "space_id": 59,
+            "meta_data": null,
+            "cont_frozen": false,
+            "expe_frozen": false,
+            "proj_frozen": false,
+            "space_frozen": false,
+            "frozen_for_comp": false,
+            "frozen_for_data": false,
+            "samp_id_part_of": null,
+            "pers_id_modifier": 2,
+            "code_unique_check": "SPACE_OBJECT,-1,-1,59",
+            "sample_identifier": "/OM_UPLOAD_4AA4F68F20B1/SPACE_OBJECT",
+            "tsvector_document": "'/om_upload_4aa4f68f20b1/space_object':2A '20261229110837629-322':1A 'fixture_admin':5,6 'om_upload_4aa4f68f20b1':4 'space_object':3B",
+            "frozen_for_parents": false,
+            "pers_id_registerer": 2,
+            "frozen_for_children": false,
+            "subcode_unique_check": null,
+            "modification_timestamp": "2026-12-29T11:08:55.844279+00:00",
+            "registration_timestamp": "2026-12-29T11:08:37.629742+00:00",
+            "immutable_data_timestamp": null
+          }
+        ]
+      },
+      "catalog": {
+        "dataset": [
+          {
+            "id": 79,
+            "code": "20261229110855089-325",
+            "del_id": null,
+            "frozen": false,
+            "dast_id": 1,
+            "dsty_id": 6,
+            "expe_id": null,
+            "samp_id": 205,
+            "version": 0,
+            "afs_data": false,
+            "is_valid": false,
+            "orig_del": null,
+            "meta_data": null,
+            "is_derived": false,
+            "expe_frozen": false,
+            "samp_frozen": false,
+            "data_set_kind": "PHYSICAL",
+            "access_timestamp": "2026-12-29T11:09:23.848415+00:00",
+            "frozen_for_comps": false,
+            "frozen_for_conts": false,
+            "pers_id_modifier": 2,
+            "tsvector_document": "'/20261229110855089-325':1A '20261229110855089-325':2B 'fixture_admin':4,5 'om_upload_4aa4f68f20b1':3",
+            "data_producer_code": null,
+            "frozen_for_parents": false,
+            "pers_id_registerer": 2,
+            "frozen_for_children": false,
+            "production_timestamp": null,
+            "modification_timestamp": "2026-12-29T11:08:55.844279+00:00",
+            "registration_timestamp": "2026-12-29T11:08:55.844279+00:00"
+          }
+        ],
+        "physical": [
+          {
+            "id": 79,
+            "size": 58,
+            "status": "AVAILABLE",
+            "loty_id": 1,
+            "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/20/7b/7f/20261229110855089-325",
+            "share_id": "1",
+            "h5_folders": false,
+            "speed_hint": -50,
+            "is_complete": "U",
+            "h5ar_folders": true,
+            "cvte_id_store": null,
+            "cvte_id_stor_fmt": 1,
+            "present_in_archive": false,
+            "archiving_requested": false,
+            "storage_confirmation": true,
+            "unarchiving_requested": false
+          }
+        ],
+        "properties": [],
+        "property_history": [],
+        "relationship_history": [
+          {
+            "id": 215,
+            "data_id": null,
+            "expe_id": null,
+            "ordinal": null,
+            "samp_id": 205,
+            "entity_kind": "SAMPLE",
+            "main_data_id": 79,
+            "relation_type": "OWNED",
+            "entity_perm_id": "20261229110837629-322",
+            "pers_id_author": 2,
+            "valid_from_timestamp": "2026-12-29T11:08:55.844279+00:00",
+            "valid_until_timestamp": null
+          }
+        ],
+        "copy_history": [],
+        "events": [],
+        "messages": [
+          {
+            "id": 73,
+            "type": "openbis.common.dataSetCreated",
+            "meta_data": {
+              "dataSetCodes": [
+                "java.util.ArrayList",
+                [
+                  "20261229110855089-325"
+                ]
+              ]
+            },
+            "process_id": "56a5567f-46c7-4cd6-a1dc-fa8020dc383d",
+            "description": "Created [20261229110855089-325] data sets",
+            "creation_timestamp": "2026-12-29T11:08:55.861145+00:00",
+            "consumption_timestamp": null
+          }
+        ],
+        "pathinfo_datasets": [
+          {
+            "id": 8,
+            "code": "20261229110855089-325",
+            "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/20/7b/7f/20261229110855089-325"
+          }
+        ],
+        "pathinfo_files": [
+          {
+            "id": 46,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "20261229110855089-325",
+            "parent_id": null,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:55.877+00:00",
+            "relative_path": "",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 47,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "original",
+            "parent_id": 46,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:55.829+00:00",
+            "relative_path": "original",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 48,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "payload",
+            "parent_id": 47,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:54.899+00:00",
+            "relative_path": "original/payload",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 49,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "nested ü",
+            "parent_id": 48,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:54.818+00:00",
+            "relative_path": "original/payload/nested ü",
+            "size_in_bytes": 13,
+            "checksum_crc32": null
+          },
+          {
+            "id": 50,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "sample:1",
+            "parent_id": 48,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:54.899+00:00",
+            "relative_path": "original/payload/sample:1",
+            "size_in_bytes": 11,
+            "checksum_crc32": null
+          },
+          {
+            "id": 51,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "empty.bin",
+            "parent_id": 49,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:54.744+00:00",
+            "relative_path": "original/payload/nested ü/empty.bin",
+            "size_in_bytes": 0,
+            "checksum_crc32": 0
+          },
+          {
+            "id": 52,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "value.bin",
+            "parent_id": 49,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:54.818+00:00",
+            "relative_path": "original/payload/nested ü/value.bin",
+            "size_in_bytes": 13,
+            "checksum_crc32": -1559746663
+          },
+          {
+            "id": 53,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "root.bin",
+            "parent_id": 48,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:54.669+00:00",
+            "relative_path": "original/payload/root.bin",
+            "size_in_bytes": 34,
+            "checksum_crc32": 250603053
+          },
+          {
+            "id": 54,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "measurement",
+            "parent_id": 50,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:54.899+00:00",
+            "relative_path": "original/payload/sample:1/measurement",
+            "size_in_bytes": 11,
+            "checksum_crc32": -1985653611
+          }
+        ],
+        "physical_codes": [
+          {
+            "uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+            "store": "DSS1",
+            "format": "PROPRIETARY",
+            "locator": "RELATIVE_LOCATION"
+          }
+        ]
+      },
+      "filesystem": [
+        {
+          "path": "",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542535877,
+          "sha256": null
+        },
+        {
+          "path": "original",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542535829,
+          "sha256": null
+        },
+        {
+          "path": "original/payload",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542534899,
+          "sha256": null
+        },
+        {
+          "path": "original/payload/nested ü",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542534818,
+          "sha256": null
+        },
+        {
+          "path": "original/payload/nested ü/empty.bin",
+          "directory": false,
+          "size_bytes": 0,
+          "modified_epoch_ms": 1798542534744,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "original/payload/nested ü/value.bin",
+          "directory": false,
+          "size_bytes": 13,
+          "modified_epoch_ms": 1798542534818,
+          "sha256": "6da820e49e678bf970b9b178a8e0131eba99735ad76e6db97d7fd145464376fc"
+        },
+        {
+          "path": "original/payload/root.bin",
+          "directory": false,
+          "size_bytes": 34,
+          "modified_epoch_ms": 1798542534669,
+          "sha256": "056af87c1d7a145df6960ff3a89741592071983becb89eca320214b72e03322d"
+        },
+        {
+          "path": "original/payload/sample:1",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542534899,
+          "sha256": null
+        },
+        {
+          "path": "original/payload/sample:1/measurement",
+          "directory": false,
+          "size_bytes": 11,
+          "modified_epoch_ms": 1798542534899,
+          "sha256": "93c4e0c87419867040a7485c5e05f52633990d3a46fc6459184c71338b20f499"
+        }
+      ],
+      "downloads": {
+        "root.bin": {
+          "size_bytes": 34,
+          "sha256": "056af87c1d7a145df6960ff3a89741592071983becb89eca320214b72e03322d"
+        },
+        "nested ü/empty.bin": {
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "nested ü/value.bin": {
+          "size_bytes": 13,
+          "sha256": "6da820e49e678bf970b9b178a8e0131eba99735ad76e6db97d7fd145464376fc"
+        },
+        "sample:1/measurement": {
+          "size_bytes": 11,
+          "sha256": "93c4e0c87419867040a7485c5e05f52633990d3a46fc6459184c71338b20f499"
+        }
+      },
+      "download_paths": {
+        "root.bin": "original/payload/root.bin",
+        "nested ü/empty.bin": "original/payload/nested ü/empty.bin",
+        "nested ü/value.bin": "original/payload/nested ü/value.bin",
+        "sample:1/measurement": "original/payload/sample:1/measurement"
+      },
+      "registration_catalog": {
+        "dataset": [
+          {
+            "id": 79,
+            "code": "20261229110855089-325",
+            "del_id": null,
+            "frozen": false,
+            "dast_id": 1,
+            "dsty_id": 6,
+            "expe_id": null,
+            "samp_id": 205,
+            "version": 0,
+            "afs_data": false,
+            "is_valid": false,
+            "orig_del": null,
+            "meta_data": null,
+            "is_derived": false,
+            "expe_frozen": false,
+            "samp_frozen": false,
+            "data_set_kind": "PHYSICAL",
+            "access_timestamp": "2026-12-29T11:08:55.856+00:00",
+            "frozen_for_comps": false,
+            "frozen_for_conts": false,
+            "pers_id_modifier": 2,
+            "tsvector_document": "'/20261229110855089-325':1A '20261229110855089-325':2B 'fixture_admin':4,5 'om_upload_4aa4f68f20b1':3",
+            "data_producer_code": null,
+            "frozen_for_parents": false,
+            "pers_id_registerer": 2,
+            "frozen_for_children": false,
+            "production_timestamp": null,
+            "modification_timestamp": "2026-12-29T11:08:55.844279+00:00",
+            "registration_timestamp": "2026-12-29T11:08:55.844279+00:00"
+          }
+        ],
+        "physical": [
+          {
+            "id": 79,
+            "size": 58,
+            "status": "AVAILABLE",
+            "loty_id": 1,
+            "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/20/7b/7f/20261229110855089-325",
+            "share_id": "1",
+            "h5_folders": false,
+            "speed_hint": -50,
+            "is_complete": "U",
+            "h5ar_folders": true,
+            "cvte_id_store": null,
+            "cvte_id_stor_fmt": 1,
+            "present_in_archive": false,
+            "archiving_requested": false,
+            "storage_confirmation": true,
+            "unarchiving_requested": false
+          }
+        ],
+        "properties": [],
+        "property_history": [],
+        "relationship_history": [
+          {
+            "id": 215,
+            "data_id": null,
+            "expe_id": null,
+            "ordinal": null,
+            "samp_id": 205,
+            "entity_kind": "SAMPLE",
+            "main_data_id": 79,
+            "relation_type": "OWNED",
+            "entity_perm_id": "20261229110837629-322",
+            "pers_id_author": 2,
+            "valid_from_timestamp": "2026-12-29T11:08:55.844279+00:00",
+            "valid_until_timestamp": null
+          }
+        ],
+        "copy_history": [],
+        "events": [],
+        "messages": [
+          {
+            "id": 73,
+            "type": "openbis.common.dataSetCreated",
+            "meta_data": {
+              "dataSetCodes": [
+                "java.util.ArrayList",
+                [
+                  "20261229110855089-325"
+                ]
+              ]
+            },
+            "process_id": "56a5567f-46c7-4cd6-a1dc-fa8020dc383d",
+            "description": "Created [20261229110855089-325] data sets",
+            "creation_timestamp": "2026-12-29T11:08:55.861145+00:00",
+            "consumption_timestamp": null
+          }
+        ],
+        "pathinfo_datasets": [
+          {
+            "id": 8,
+            "code": "20261229110855089-325",
+            "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/20/7b/7f/20261229110855089-325"
+          }
+        ],
+        "pathinfo_files": [
+          {
+            "id": 46,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "20261229110855089-325",
+            "parent_id": null,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:55.877+00:00",
+            "relative_path": "",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 47,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "original",
+            "parent_id": 46,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:55.829+00:00",
+            "relative_path": "original",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 48,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "payload",
+            "parent_id": 47,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:54.899+00:00",
+            "relative_path": "original/payload",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 49,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "nested ü",
+            "parent_id": 48,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:54.818+00:00",
+            "relative_path": "original/payload/nested ü",
+            "size_in_bytes": 13,
+            "checksum_crc32": null
+          },
+          {
+            "id": 50,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "sample:1",
+            "parent_id": 48,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:08:54.899+00:00",
+            "relative_path": "original/payload/sample:1",
+            "size_in_bytes": 11,
+            "checksum_crc32": null
+          },
+          {
+            "id": 51,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "empty.bin",
+            "parent_id": 49,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:54.744+00:00",
+            "relative_path": "original/payload/nested ü/empty.bin",
+            "size_in_bytes": 0,
+            "checksum_crc32": 0
+          },
+          {
+            "id": 52,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "value.bin",
+            "parent_id": 49,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:54.818+00:00",
+            "relative_path": "original/payload/nested ü/value.bin",
+            "size_in_bytes": 13,
+            "checksum_crc32": -1559746663
+          },
+          {
+            "id": 53,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "root.bin",
+            "parent_id": 48,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:54.669+00:00",
+            "relative_path": "original/payload/root.bin",
+            "size_in_bytes": 34,
+            "checksum_crc32": 250603053
+          },
+          {
+            "id": 54,
+            "dase_id": 8,
+            "checksum": null,
+            "file_name": "measurement",
+            "parent_id": 50,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:08:54.899+00:00",
+            "relative_path": "original/payload/sample:1/measurement",
+            "size_in_bytes": 11,
+            "checksum_crc32": -1985653611
+          }
+        ],
+        "physical_codes": [
+          {
+            "uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+            "store": "DSS1",
+            "format": "PROPRIETARY",
+            "locator": "RELATIVE_LOCATION"
+          }
+        ]
+      }
+    },
+    "bound_object": {
+      "owners_before": {
+        "object": [
+          {
+            "id": 206,
+            "code": "BOUND_OBJECT",
+            "del_id": null,
+            "frozen": false,
+            "expe_id": 34,
+            "perm_id": "20261229110837709-323",
+            "proj_id": 35,
+            "saty_id": 26,
+            "version": 0,
+            "orig_del": null,
+            "space_id": 59,
+            "meta_data": null,
+            "cont_frozen": false,
+            "expe_frozen": false,
+            "proj_frozen": false,
+            "space_frozen": false,
+            "frozen_for_comp": false,
+            "frozen_for_data": false,
+            "samp_id_part_of": null,
+            "pers_id_modifier": 2,
+            "code_unique_check": "BOUND_OBJECT,-1,35,59",
+            "sample_identifier": "/OM_UPLOAD_4AA4F68F20B1/UPLOAD/BOUND_OBJECT",
+            "tsvector_document": "'/om_upload_4aa4f68f20b1/upload/bound_object':2A '20261229110837709-323':1A 'bound_object':3B 'fixture_admin':5,6 'om_upload_4aa4f68f20b1':4",
+            "frozen_for_parents": false,
+            "pers_id_registerer": 2,
+            "frozen_for_children": false,
+            "subcode_unique_check": null,
+            "modification_timestamp": "2026-12-29T11:08:37.709621+00:00",
+            "registration_timestamp": "2026-12-29T11:08:37.709621+00:00",
+            "immutable_data_timestamp": null
+          }
+        ],
+        "collection": [
+          {
+            "id": 34,
+            "code": "UPLOAD",
+            "del_id": null,
+            "frozen": false,
+            "exty_id": 8,
+            "perm_id": "20261229110837550-321",
+            "proj_id": 35,
+            "version": 0,
+            "orig_del": null,
+            "is_public": false,
+            "meta_data": null,
+            "proj_frozen": false,
+            "frozen_for_data": false,
+            "frozen_for_samp": false,
+            "pers_id_modifier": 2,
+            "tsvector_document": "'/om_upload_4aa4f68f20b1/upload/upload':2A '20261229110837550-321':1A 'fixture_admin':5,6 'om_upload_4aa4f68f20b1':4 'upload':3B",
+            "pers_id_registerer": 2,
+            "modification_timestamp": "2026-12-29T11:08:38.69506+00:00",
+            "registration_timestamp": "2026-12-29T11:08:37.550996+00:00",
+            "immutable_data_timestamp": null
+          }
+        ]
+      },
+      "identity": {
+        "@type": "as.dto.dataset.id.DataSetPermId",
+        "@id": 1,
+        "permId": "20261229110925698-326"
+      },
+      "owners_after": {
+        "object": [
+          {
+            "id": 206,
+            "code": "BOUND_OBJECT",
+            "del_id": null,
+            "frozen": false,
+            "expe_id": 34,
+            "perm_id": "20261229110837709-323",
+            "proj_id": 35,
+            "saty_id": 26,
+            "version": 0,
+            "orig_del": null,
+            "space_id": 59,
+            "meta_data": null,
+            "cont_frozen": false,
+            "expe_frozen": false,
+            "proj_frozen": false,
+            "space_frozen": false,
+            "frozen_for_comp": false,
+            "frozen_for_data": false,
+            "samp_id_part_of": null,
+            "pers_id_modifier": 2,
+            "code_unique_check": "BOUND_OBJECT,-1,35,59",
+            "sample_identifier": "/OM_UPLOAD_4AA4F68F20B1/UPLOAD/BOUND_OBJECT",
+            "tsvector_document": "'/om_upload_4aa4f68f20b1/upload/bound_object':2A '20261229110837709-323':1A 'bound_object':3B 'fixture_admin':5,6 'om_upload_4aa4f68f20b1':4",
+            "frozen_for_parents": false,
+            "pers_id_registerer": 2,
+            "frozen_for_children": false,
+            "subcode_unique_check": null,
+            "modification_timestamp": "2026-12-29T11:09:26.84659+00:00",
+            "registration_timestamp": "2026-12-29T11:08:37.709621+00:00",
+            "immutable_data_timestamp": null
+          }
+        ],
+        "collection": [
+          {
+            "id": 34,
+            "code": "UPLOAD",
+            "del_id": null,
+            "frozen": false,
+            "exty_id": 8,
+            "perm_id": "20261229110837550-321",
+            "proj_id": 35,
+            "version": 0,
+            "orig_del": null,
+            "is_public": false,
+            "meta_data": null,
+            "proj_frozen": false,
+            "frozen_for_data": false,
+            "frozen_for_samp": false,
+            "pers_id_modifier": 2,
+            "tsvector_document": "'/om_upload_4aa4f68f20b1/upload/upload':2A '20261229110837550-321':1A 'fixture_admin':5,6 'om_upload_4aa4f68f20b1':4 'upload':3B",
+            "pers_id_registerer": 2,
+            "modification_timestamp": "2026-12-29T11:09:26.84659+00:00",
+            "registration_timestamp": "2026-12-29T11:08:37.550996+00:00",
+            "immutable_data_timestamp": null
+          }
+        ]
+      },
+      "catalog": {
+        "dataset": [
+          {
+            "id": 80,
+            "code": "20261229110925698-326",
+            "del_id": null,
+            "frozen": false,
+            "dast_id": 1,
+            "dsty_id": 6,
+            "expe_id": 34,
+            "samp_id": 206,
+            "version": 0,
+            "afs_data": false,
+            "is_valid": false,
+            "orig_del": null,
+            "meta_data": null,
+            "is_derived": false,
+            "expe_frozen": false,
+            "samp_frozen": false,
+            "data_set_kind": "PHYSICAL",
+            "access_timestamp": "2026-12-29T11:09:52.861206+00:00",
+            "frozen_for_comps": false,
+            "frozen_for_conts": false,
+            "pers_id_modifier": 2,
+            "tsvector_document": "'/20261229110925698-326':1A '20261229110925698-326':2B 'fixture_admin':4,5 'om_upload_4aa4f68f20b1':3",
+            "data_producer_code": null,
+            "frozen_for_parents": false,
+            "pers_id_registerer": 2,
+            "frozen_for_children": false,
+            "production_timestamp": null,
+            "modification_timestamp": "2026-12-29T11:09:26.84659+00:00",
+            "registration_timestamp": "2026-12-29T11:09:26.84659+00:00"
+          }
+        ],
+        "physical": [
+          {
+            "id": 80,
+            "size": 58,
+            "status": "AVAILABLE",
+            "loty_id": 1,
+            "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/8d/2f/e1/20261229110925698-326",
+            "share_id": "1",
+            "h5_folders": false,
+            "speed_hint": -50,
+            "is_complete": "U",
+            "h5ar_folders": true,
+            "cvte_id_store": null,
+            "cvte_id_stor_fmt": 1,
+            "present_in_archive": false,
+            "archiving_requested": false,
+            "storage_confirmation": true,
+            "unarchiving_requested": false
+          }
+        ],
+        "properties": [],
+        "property_history": [],
+        "relationship_history": [
+          {
+            "id": 216,
+            "data_id": null,
+            "expe_id": null,
+            "ordinal": null,
+            "samp_id": 206,
+            "entity_kind": "SAMPLE",
+            "main_data_id": 80,
+            "relation_type": "OWNED",
+            "entity_perm_id": "20261229110837709-323",
+            "pers_id_author": 2,
+            "valid_from_timestamp": "2026-12-29T11:09:26.84659+00:00",
+            "valid_until_timestamp": null
+          }
+        ],
+        "copy_history": [],
+        "events": [],
+        "messages": [
+          {
+            "id": 74,
+            "type": "openbis.common.dataSetCreated",
+            "meta_data": {
+              "dataSetCodes": [
+                "java.util.ArrayList",
+                [
+                  "20261229110925698-326"
+                ]
+              ]
+            },
+            "process_id": "65e0f413-589c-4689-9207-89ad383fe17c",
+            "description": "Created [20261229110925698-326] data sets",
+            "creation_timestamp": "2026-12-29T11:09:26.874732+00:00",
+            "consumption_timestamp": null
+          }
+        ],
+        "pathinfo_datasets": [
+          {
+            "id": 9,
+            "code": "20261229110925698-326",
+            "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/8d/2f/e1/20261229110925698-326"
+          }
+        ],
+        "pathinfo_files": [
+          {
+            "id": 55,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "20261229110925698-326",
+            "parent_id": null,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:09:26.892+00:00",
+            "relative_path": "",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 56,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "original",
+            "parent_id": 55,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:09:26.836+00:00",
+            "relative_path": "original",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 57,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "payload",
+            "parent_id": 56,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:09:25.387+00:00",
+            "relative_path": "original/payload",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 58,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "nested ü",
+            "parent_id": 57,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:09:25.288+00:00",
+            "relative_path": "original/payload/nested ü",
+            "size_in_bytes": 13,
+            "checksum_crc32": null
+          },
+          {
+            "id": 59,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "sample:1",
+            "parent_id": 57,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:09:25.387+00:00",
+            "relative_path": "original/payload/sample:1",
+            "size_in_bytes": 11,
+            "checksum_crc32": null
+          },
+          {
+            "id": 60,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "empty.bin",
+            "parent_id": 58,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:09:25.22+00:00",
+            "relative_path": "original/payload/nested ü/empty.bin",
+            "size_in_bytes": 0,
+            "checksum_crc32": 0
+          },
+          {
+            "id": 61,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "value.bin",
+            "parent_id": 58,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:09:25.288+00:00",
+            "relative_path": "original/payload/nested ü/value.bin",
+            "size_in_bytes": 13,
+            "checksum_crc32": -1559746663
+          },
+          {
+            "id": 62,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "root.bin",
+            "parent_id": 57,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:09:25.141+00:00",
+            "relative_path": "original/payload/root.bin",
+            "size_in_bytes": 34,
+            "checksum_crc32": 250603053
+          },
+          {
+            "id": 63,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "measurement",
+            "parent_id": 59,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:09:25.387+00:00",
+            "relative_path": "original/payload/sample:1/measurement",
+            "size_in_bytes": 11,
+            "checksum_crc32": -1985653611
+          }
+        ],
+        "physical_codes": [
+          {
+            "uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+            "store": "DSS1",
+            "format": "PROPRIETARY",
+            "locator": "RELATIVE_LOCATION"
+          }
+        ]
+      },
+      "filesystem": [
+        {
+          "path": "",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542566892,
+          "sha256": null
+        },
+        {
+          "path": "original",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542566836,
+          "sha256": null
+        },
+        {
+          "path": "original/payload",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542565387,
+          "sha256": null
+        },
+        {
+          "path": "original/payload/nested ü",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542565288,
+          "sha256": null
+        },
+        {
+          "path": "original/payload/nested ü/empty.bin",
+          "directory": false,
+          "size_bytes": 0,
+          "modified_epoch_ms": 1798542565220,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "original/payload/nested ü/value.bin",
+          "directory": false,
+          "size_bytes": 13,
+          "modified_epoch_ms": 1798542565288,
+          "sha256": "6da820e49e678bf970b9b178a8e0131eba99735ad76e6db97d7fd145464376fc"
+        },
+        {
+          "path": "original/payload/root.bin",
+          "directory": false,
+          "size_bytes": 34,
+          "modified_epoch_ms": 1798542565141,
+          "sha256": "056af87c1d7a145df6960ff3a89741592071983becb89eca320214b72e03322d"
+        },
+        {
+          "path": "original/payload/sample:1",
+          "directory": true,
+          "size_bytes": null,
+          "modified_epoch_ms": 1798542565387,
+          "sha256": null
+        },
+        {
+          "path": "original/payload/sample:1/measurement",
+          "directory": false,
+          "size_bytes": 11,
+          "modified_epoch_ms": 1798542565387,
+          "sha256": "93c4e0c87419867040a7485c5e05f52633990d3a46fc6459184c71338b20f499"
+        }
+      ],
+      "downloads": {
+        "root.bin": {
+          "size_bytes": 34,
+          "sha256": "056af87c1d7a145df6960ff3a89741592071983becb89eca320214b72e03322d"
+        },
+        "nested ü/empty.bin": {
+          "size_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "nested ü/value.bin": {
+          "size_bytes": 13,
+          "sha256": "6da820e49e678bf970b9b178a8e0131eba99735ad76e6db97d7fd145464376fc"
+        },
+        "sample:1/measurement": {
+          "size_bytes": 11,
+          "sha256": "93c4e0c87419867040a7485c5e05f52633990d3a46fc6459184c71338b20f499"
+        }
+      },
+      "download_paths": {
+        "root.bin": "original/payload/root.bin",
+        "nested ü/empty.bin": "original/payload/nested ü/empty.bin",
+        "nested ü/value.bin": "original/payload/nested ü/value.bin",
+        "sample:1/measurement": "original/payload/sample:1/measurement"
+      },
+      "registration_catalog": {
+        "dataset": [
+          {
+            "id": 80,
+            "code": "20261229110925698-326",
+            "del_id": null,
+            "frozen": false,
+            "dast_id": 1,
+            "dsty_id": 6,
+            "expe_id": 34,
+            "samp_id": 206,
+            "version": 0,
+            "afs_data": false,
+            "is_valid": false,
+            "orig_del": null,
+            "meta_data": null,
+            "is_derived": false,
+            "expe_frozen": false,
+            "samp_frozen": false,
+            "data_set_kind": "PHYSICAL",
+            "access_timestamp": "2026-12-29T11:09:26.862+00:00",
+            "frozen_for_comps": false,
+            "frozen_for_conts": false,
+            "pers_id_modifier": 2,
+            "tsvector_document": "'/20261229110925698-326':1A '20261229110925698-326':2B 'fixture_admin':4,5 'om_upload_4aa4f68f20b1':3",
+            "data_producer_code": null,
+            "frozen_for_parents": false,
+            "pers_id_registerer": 2,
+            "frozen_for_children": false,
+            "production_timestamp": null,
+            "modification_timestamp": "2026-12-29T11:09:26.84659+00:00",
+            "registration_timestamp": "2026-12-29T11:09:26.84659+00:00"
+          }
+        ],
+        "physical": [
+          {
+            "id": 80,
+            "size": null,
+            "status": "AVAILABLE",
+            "loty_id": 1,
+            "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/8d/2f/e1/20261229110925698-326",
+            "share_id": "1",
+            "h5_folders": false,
+            "speed_hint": -50,
+            "is_complete": "U",
+            "h5ar_folders": true,
+            "cvte_id_store": null,
+            "cvte_id_stor_fmt": 1,
+            "present_in_archive": false,
+            "archiving_requested": false,
+            "storage_confirmation": true,
+            "unarchiving_requested": false
+          }
+        ],
+        "properties": [],
+        "property_history": [],
+        "relationship_history": [
+          {
+            "id": 216,
+            "data_id": null,
+            "expe_id": null,
+            "ordinal": null,
+            "samp_id": 206,
+            "entity_kind": "SAMPLE",
+            "main_data_id": 80,
+            "relation_type": "OWNED",
+            "entity_perm_id": "20261229110837709-323",
+            "pers_id_author": 2,
+            "valid_from_timestamp": "2026-12-29T11:09:26.84659+00:00",
+            "valid_until_timestamp": null
+          }
+        ],
+        "copy_history": [],
+        "events": [],
+        "messages": [
+          {
+            "id": 74,
+            "type": "openbis.common.dataSetCreated",
+            "meta_data": {
+              "dataSetCodes": [
+                "java.util.ArrayList",
+                [
+                  "20261229110925698-326"
+                ]
+              ]
+            },
+            "process_id": "65e0f413-589c-4689-9207-89ad383fe17c",
+            "description": "Created [20261229110925698-326] data sets",
+            "creation_timestamp": "2026-12-29T11:09:26.874732+00:00",
+            "consumption_timestamp": null
+          }
+        ],
+        "pathinfo_datasets": [
+          {
+            "id": 9,
+            "code": "20261229110925698-326",
+            "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/8d/2f/e1/20261229110925698-326"
+          }
+        ],
+        "pathinfo_files": [
+          {
+            "id": 55,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "20261229110925698-326",
+            "parent_id": null,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:09:26.892+00:00",
+            "relative_path": "",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 56,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "original",
+            "parent_id": 55,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:09:26.836+00:00",
+            "relative_path": "original",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 57,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "payload",
+            "parent_id": 56,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:09:25.387+00:00",
+            "relative_path": "original/payload",
+            "size_in_bytes": 58,
+            "checksum_crc32": null
+          },
+          {
+            "id": 58,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "nested ü",
+            "parent_id": 57,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:09:25.288+00:00",
+            "relative_path": "original/payload/nested ü",
+            "size_in_bytes": 13,
+            "checksum_crc32": null
+          },
+          {
+            "id": 59,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "sample:1",
+            "parent_id": 57,
+            "is_directory": true,
+            "last_modified": "2026-12-29T11:09:25.387+00:00",
+            "relative_path": "original/payload/sample:1",
+            "size_in_bytes": 11,
+            "checksum_crc32": null
+          },
+          {
+            "id": 60,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "empty.bin",
+            "parent_id": 58,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:09:25.22+00:00",
+            "relative_path": "original/payload/nested ü/empty.bin",
+            "size_in_bytes": 0,
+            "checksum_crc32": 0
+          },
+          {
+            "id": 61,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "value.bin",
+            "parent_id": 58,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:09:25.288+00:00",
+            "relative_path": "original/payload/nested ü/value.bin",
+            "size_in_bytes": 13,
+            "checksum_crc32": -1559746663
+          },
+          {
+            "id": 62,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "root.bin",
+            "parent_id": 57,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:09:25.141+00:00",
+            "relative_path": "original/payload/root.bin",
+            "size_in_bytes": 34,
+            "checksum_crc32": 250603053
+          },
+          {
+            "id": 63,
+            "dase_id": 9,
+            "checksum": null,
+            "file_name": "measurement",
+            "parent_id": 59,
+            "is_directory": false,
+            "last_modified": "2026-12-29T11:09:25.387+00:00",
+            "relative_path": "original/payload/sample:1/measurement",
+            "size_in_bytes": 11,
+            "checksum_crc32": -1985653611
+          }
+        ],
+        "physical_codes": [
+          {
+            "uuid": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB",
+            "store": "DSS1",
+            "format": "PROPRIETARY",
+            "locator": "RELATIVE_LOCATION"
+          }
+        ]
+      }
+    }
+  },
+  "owners": {
+    "collection": {
+      "collection": {
+        "@type": "as.dto.experiment.id.ExperimentPermId",
+        "@id": 1,
+        "permId": "20261229110837550-321"
+      }
+    },
+    "space_object": {
+      "object": {
+        "@type": "as.dto.sample.id.SamplePermId",
+        "@id": 1,
+        "permId": "20261229110837629-322"
+      }
+    },
+    "bound_object": {
+      "object": {
+        "@type": "as.dto.sample.id.SamplePermId",
+        "@id": 1,
+        "permId": "20261229110837709-323"
+      },
+      "collection": {
+        "@type": "as.dto.experiment.id.ExperimentPermId",
+        "@id": 1,
+        "permId": "20261229110837550-321"
+      }
+    }
+  },
+  "native_after": {
+    "patch_id": "openbis-7.0.0-openmis-null-array-history-1",
+    "profile_id": "openbis-7.0.0-openmis-null-array-history-1-forms-candidate",
+    "server_sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+    "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+    "libraries": {
+      "as": {
+        "relative_path": "installed/servers/openBIS-server/jetty/webapps/openbis/WEB-INF/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "11b18f2be6f15094699b0e894be50719e302d122ccae93621cd4678a65c7abcd",
+        "worker_started_at": "2026-12-29T07:16:09.674170653+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss_as": {
+        "relative_path": "installed/servers/datastore_server/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss": {
+        "relative_path": "installed/servers/datastore_server/lib/server-original-data-store-7.0.0+1782999440.jar",
+        "sha256": "650ade30e0c72ecf5d0ec937fbef639b4e67c829c94ab3a5bf16cdb15b0a4625",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "afs": {
+        "relative_path": "installed/servers/afs-server/lib/server-data-store.jar",
+        "sha256": "43497b0cab8a341af37d436b5d91dd5a84ff4098bd1d1ca9812a7f104ffa33d8",
+        "worker_id": "de9fc67885b21225b44878bd2143e4c3320b866ee5ab3b991556ff09c18c1b56",
+        "worker_started_at": "2026-12-29T07:16:22.842554215+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      }
+    },
+    "compatibility_certified": false
+  }
+}

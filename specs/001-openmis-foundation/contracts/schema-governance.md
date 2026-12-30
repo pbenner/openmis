@@ -35,6 +35,12 @@ baseline in a local process does not trigger a new upstream review. New or modif
 definitions, including extensions derived from a governed model, require source approval.
 The declarative bundle's metadata is never itself proof that approval exists.
 
+An explicit provider withdrawal does not retroactively disable a published process
+using its pinned approved release. Existing processes remain usable for new research
+submissions and staged dataset finalization under current access and native constraints.
+Retain the immutable catalog artifact and its original approval/provenance. This rule
+does not relax current source approval checks for metadata additions or changes.
+
 Existing model-preview/apply operations become internal-to-the-workflow activation tools:
 they resolve a supplied catalog entry or a verified approved proposal. They no longer
 accept an arbitrary bundle for direct activation. The metadata model/proposal and API contracts

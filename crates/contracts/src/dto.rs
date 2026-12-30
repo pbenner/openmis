@@ -280,6 +280,9 @@ pub struct CreateEntityRequest {
     #[serde(rename = "metadata")]
     #[serde(default, skip_serializing_if = "Presence::is_missing")]
     pub metadata: Presence<JsonText>,
+    #[serde(rename = "process_context")]
+    #[serde(default, skip_serializing_if = "Presence::is_missing")]
+    pub process_context: Presence<ProcessSubmissionContext>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -300,6 +303,9 @@ pub struct UpdateEntityRequest {
     #[serde(rename = "metadata")]
     #[serde(default, skip_serializing_if = "Presence::is_missing")]
     pub metadata: Presence<JsonText>,
+    #[serde(rename = "process_context")]
+    #[serde(default, skip_serializing_if = "Presence::is_missing")]
+    pub process_context: Presence<ProcessSubmissionContext>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -461,6 +467,9 @@ pub struct PageInfo {
     #[serde(rename = "index_status")]
     #[serde(default, skip_serializing_if = "Presence::is_missing")]
     pub index_status: Presence<PageInfoIndexStatus>,
+    #[serde(rename = "index_generation")]
+    #[serde(default, skip_serializing_if = "Presence::is_missing")]
+    pub index_generation: Presence<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -1506,6 +1515,15 @@ pub struct EntityFile {
     pub size_bytes: Presence<UnsignedString>,
     #[serde(rename = "state")]
     pub state: EntityFileState,
+    #[serde(rename = "description")]
+    #[serde(default, skip_serializing_if = "Presence::is_missing")]
+    pub description: Presence<String>,
+    #[serde(rename = "metadata")]
+    #[serde(default, skip_serializing_if = "Presence::is_missing")]
+    pub metadata: Presence<JsonText>,
+    #[serde(rename = "annotation_modified")]
+    #[serde(default, skip_serializing_if = "Presence::is_missing")]
+    pub annotation_modified: Presence<Attribution>,
     #[serde(rename = "modified")]
     #[serde(default, skip_serializing_if = "Presence::is_missing")]
     pub modified: Presence<Attribution>,
@@ -1643,6 +1661,9 @@ pub enum TransferTarget {
         type_code: String,
         #[serde(rename = "properties")]
         properties: Properties,
+        #[serde(default, skip_serializing_if = "Presence::is_missing")]
+        #[serde(rename = "process_context")]
+        process_context: Presence<ProcessSubmissionContext>,
     },
     #[serde(rename = "entity_files")]
     EntityFiles {
@@ -2548,6 +2569,29 @@ pub struct CompatibilityProfileSummary {
     pub label: String,
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub enum ProcessSubmissionContextBindingRole {
+    #[serde(rename = "input")]
+    Input,
+    #[serde(rename = "output")]
+    Output,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ProcessSubmissionContext {
+    #[serde(rename = "process_id")]
+    pub process_id: Id,
+    #[serde(rename = "process_revision")]
+    pub process_revision: Revision,
+    #[serde(rename = "node_id")]
+    pub node_id: Id,
+    #[serde(rename = "binding_role")]
+    pub binding_role: ProcessSubmissionContextBindingRole,
+    #[serde(rename = "binding")]
+    pub binding: ProcessTypeRef,
+}
+
 impl crate::Wire for Id {
     const SCHEMA: &'static str = "openapi.json#/components/schemas/Id";
 }
@@ -3074,4 +3118,8 @@ impl crate::Wire for DatasetStorageView {
 
 impl crate::Wire for CompatibilityProfileSummary {
     const SCHEMA: &'static str = "openapi.json#/components/schemas/CompatibilityProfileSummary";
+}
+
+impl crate::Wire for ProcessSubmissionContext {
+    const SCHEMA: &'static str = "openapi.json#/components/schemas/ProcessSubmissionContext";
 }

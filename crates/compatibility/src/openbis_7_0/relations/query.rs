@@ -37,7 +37,7 @@ fn entity(code: i32) -> Result<EntityKind, ReadError> {
 }
 // The pinned native rows contain timezone-dependent JSON timestamps and a
 // derived tsvector. Normalize them before hashing the authoritative state.
-fn canonical(alias: &str) -> String {
+pub(crate) fn canonical(alias: &str) -> String {
     let fields = [
         "registration_timestamp",
         "modification_timestamp",

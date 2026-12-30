@@ -1,0 +1,55 @@
+{
+  "format": "openmis.fixture-review-policies/1",
+  "revision": "fixture-policy-1",
+  "fixture_only": true,
+  "verification_provider": "controlled-source-review-fixture",
+  "local_admin_may_substitute": false,
+  "all_affected_authorities_required": true,
+  "exact_candidate_and_bases_required": true,
+  "revocation_check_required": true,
+  "freshness_seconds": 300,
+  "authorities": [
+    {
+      "id": "bam-masterdata-maintainers",
+      "repository": "https://github.com/BAMresearch/bam-masterdata",
+      "reviewer_requirement": "source-maintainer",
+      "fixture_reviewers": [
+        "bam-maintainer-fixture"
+      ]
+    },
+    {
+      "id": "quality-model-maintainers",
+      "repository": "https://example.invalid/openmis-fixtures/quality-model",
+      "reviewer_requirement": "source-maintainer",
+      "fixture_reviewers": [
+        "quality-maintainer-fixture"
+      ]
+    }
+  ],
+  "providers": [
+    {
+      "package_id": "org.bamresearch.bam-masterdata",
+      "source_repository": "https://github.com/BAMresearch/bam-masterdata",
+      "authority": "bam-masterdata-maintainers",
+      "baseline": {
+        "release": "v0.20.0",
+        "source_commit": "97ed0e97f6d0a257fd1654fbe2f6bc1244e44b14",
+        "source_manifest": "fixtures/manifests/bam-v0.json"
+      }
+    },
+    {
+      "package_id": "org.openmis.fixtures.quality",
+      "source_repository": "https://example.invalid/openmis-fixtures/quality-model",
+      "authority": "quality-model-maintainers",
+      "baseline": {
+        "release": "fixture-1.0.0",
+        "bundle_path": "fixtures/metadata/second-provider.bundle.json",
+        "bundle_sha256": "6c7a1a44b146951d68d9f06192d375b01b0af3d4f17d4c114c1d091b8fcab664",
+        "source_path": "fixtures/metadata/second-provider-source.json",
+        "source_sha256": "66ad4352a7a251b53560055e0e3c443455f8324d6c11ad9c3832c4f54f664e15",
+        "source_archive_path": "fixtures/metadata/second-provider-source.tar",
+        "source_archive_sha256": "2d70fa50e6ffe1e6704a668c988875399214bb03c1bb2e2d1c5e539dbbc82234"
+      }
+    }
+  ]
+}

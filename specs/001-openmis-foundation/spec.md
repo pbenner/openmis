@@ -45,6 +45,12 @@ code without hard-coded deployment paths. OpenBIS supplies compatibility evidenc
 OpenMIS defines its own module boundaries and portable configuration. NFR-001–NFR-004
 and SC-017–SC-018 make this requirement explicit and testable.
 
+**Approved-release continuity clarification**: 2026-12-29 — the user confirmed that
+provider withdrawal of an approved metadata model release does not disable existing
+published processes pinned to it. New submissions through those processes remain
+permitted, subject to current access and native validation. Metadata definition
+changes still require source-maintainer review and approval.
+
 OpenMIS lets research teams continue using their existing research records while adopting
 domain-specific metadata models and a clearer interface for everyday work. The initial product
 covers researchers recording and finding data, data stewards defining processes, and
@@ -174,6 +180,11 @@ then make the approved addition available without changing existing records.
 10. **Given** process and metadata model changes, **When** an authorized user inspects their
     history, **Then** source revisions, proposal revisions, reviewers, decisions,
     evidence, and activation outcomes are traceable.
+11. **Given** a published process pinned to an approved metadata model release,
+    **When** its provider withdraws that release, **Then** the process remains usable
+    for new submissions, including finalizing an already staged dataset registration.
+    Its pinned definitions and historical records remain intact. Current permissions
+    and native constraints still apply; additions or changes require maintainer approval.
 
 ---
 
@@ -429,6 +440,9 @@ service contract.
   be approved by BAM masterdata maintainers. Technical validation or local administrative
   approval MUST NOT substitute for source review. Approval does not waive compatibility
   checks or permit discarding or invalidating existing records.
+  Provider withdrawal of a previously approved release MUST NOT disable existing
+  published processes pinned to it or their otherwise valid new submissions. It does
+  not authorize unreviewed additions, changes or incompatible native definitions.
 - **FR-013**: Metadata model and process history MUST record source/base revisions, proposal
   content revision, proposer, authoritative reviewers, decisions, evidence, and activation
   outcome. Extensions MUST retain their source lineage and review obligations.
@@ -491,6 +505,10 @@ service contract.
 - **FR-032**: OpenMIS MUST preserve and expose openBIS 7.x mutable entity files, including
   supported rename, movement, deletion/restoration, snapshot, and history semantics,
   alongside immutable datasets. Compatibility claims MUST cover the required file services.
+  Per-file descriptions and snapshot-group labels MUST be stored in the OpenMIS control
+  database and remain OpenMIS-only (user decision, 2026-12-29). Clients MUST distinguish
+  these annotations and their attribution from native file metadata and history. Native
+  snapshot bytes and layout remain compatible; labels need not appear in openBIS.
 - **FR-033**: Authorized administrators MUST be able to inspect and manage supported
   existing identities, groups, memberships, and access assignments through the graphical
   clients and both libraries, with the same effective-role rules and attribution.

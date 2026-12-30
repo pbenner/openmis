@@ -1,0 +1,5710 @@
+{
+  "format": "openmis.native-file-lifecycle/1",
+  "state": "complete",
+  "fixture_only": true,
+  "namespace": "OM_FILES_E38456FEC95E",
+  "observer_sha256": "7afa486a6d26abd786c74ddd9e1dfa631d4732d9b7016e99a2be746ee0214828",
+  "native_before": {
+    "patch_id": "openbis-7.0.0-openmis-null-array-history-1",
+    "profile_id": "openbis-7.0.0-openmis-null-array-history-1-forms-candidate",
+    "server_sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+    "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+    "libraries": {
+      "as": {
+        "relative_path": "installed/servers/openBIS-server/jetty/webapps/openbis/WEB-INF/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "11b18f2be6f15094699b0e894be50719e302d122ccae93621cd4678a65c7abcd",
+        "worker_started_at": "2026-12-29T07:16:09.674170653+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss_as": {
+        "relative_path": "installed/servers/datastore_server/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss": {
+        "relative_path": "installed/servers/datastore_server/lib/server-original-data-store-7.0.0+1782999440.jar",
+        "sha256": "650ade30e0c72ecf5d0ec937fbef639b4e67c829c94ab3a5bf16cdb15b0a4625",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "afs": {
+        "relative_path": "installed/servers/afs-server/lib/server-data-store.jar",
+        "sha256": "43497b0cab8a341af37d436b5d91dd5a84ff4098bd1d1ca9812a7f104ffa33d8",
+        "worker_id": "de9fc67885b21225b44878bd2143e4c3320b866ee5ab3b991556ff09c18c1b56",
+        "worker_started_at": "2026-12-29T07:16:22.842554215+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      }
+    },
+    "compatibility_certified": false
+  },
+  "filesystem_library_sha256": "abed033b97b0c9610e25adee0c90bbcfb230e57c67897c9d9b7b1b3fdb17fcf4",
+  "compatibility_certified": false,
+  "stages": {
+    "created": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532667908,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532667908
+      }
+    ],
+    "snapshot_once": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532667908,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_08_24_29_199",
+        "name": "2026_12_29_08_24_29_199",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532669198,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532669198
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532669199
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532669199
+      }
+    ],
+    "snapshot_twice": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532667908,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_08_24_29_199",
+        "name": "2026_12_29_08_24_29_199",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532669198,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_08_24_30_541",
+        "name": "2026_12_29_08_24_30_541",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532670540,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532670541
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532669199
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532669199
+      }
+    ],
+    "short_write": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532671882,
+        "sha256": "90554ab95fda4cec15b6daa3c99d5b86bdb9c4fd18d8446d349106839d504768"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_08_24_29_199",
+        "name": "2026_12_29_08_24_29_199",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532669198,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_08_24_30_541",
+        "name": "2026_12_29_08_24_30_541",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532670540,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532670541
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532669199
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532669199
+      }
+    ],
+    "replaced": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532673418,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_08_24_29_199",
+        "name": "2026_12_29_08_24_29_199",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532669198,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_08_24_30_541",
+        "name": "2026_12_29_08_24_30_541",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532670540,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532670541
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532669199
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532669199
+      }
+    ],
+    "copied": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532673418,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_08_24_29_199",
+        "name": "2026_12_29_08_24_29_199",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532669198,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin/2026_12_29_08_24_30_541",
+        "name": "2026_12_29_08_24_30_541",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532670540,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532670541
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532669199
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532669199
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      }
+    ],
+    "moved": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/moved.bin",
+        "name": "moved.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532673418,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.snapshots/moved.bin/2026_12_29_08_24_29_199",
+        "name": "2026_12_29_08_24_29_199",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532669198,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.snapshots/moved.bin/2026_12_29_08_24_30_541",
+        "name": "2026_12_29_08_24_30_541",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532670540,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.snapshots/moved.bin",
+        "name": "moved.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532670541
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      }
+    ],
+    "trashed": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/moved.bin",
+        "name": "moved.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532673418,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/moved.bin/2026_12_29_08_24_29_199",
+        "name": "2026_12_29_08_24_29_199",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532669198,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/moved.bin/2026_12_29_08_24_30_541",
+        "name": "2026_12_29_08_24_30_541",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532670540,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/moved.bin",
+        "name": "moved.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532670541
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532677992
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532677992
+      }
+    ],
+    "restored": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532679687
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/restored.bin",
+        "name": "restored.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532673418,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.snapshots/restored.bin/2026_12_29_08_24_29_199",
+        "name": "2026_12_29_08_24_29_199",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532669198,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.snapshots/restored.bin/2026_12_29_08_24_30_541",
+        "name": "2026_12_29_08_24_30_541",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532670540,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.snapshots/restored.bin",
+        "name": "restored.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532670541
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532679687
+      }
+    ],
+    "purged": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532679687
+      }
+    ],
+    "directory_created": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532679687
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532682634,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532682708,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682708
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682709
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682708
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree",
+        "name": "tree",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682634
+      }
+    ],
+    "directory_moved": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532679687
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-moved/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532682634,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-moved/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532682708,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-moved/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682708
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-moved/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682709
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-moved/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682708
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-moved",
+        "name": "tree-moved",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682634
+      }
+    ],
+    "directory_copied": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532679687
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-moved/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532682634,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-moved/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532682708,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-moved/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682708
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-moved/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682709
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-moved/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682708
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-moved",
+        "name": "tree-moved",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682634
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      }
+    ],
+    "directory_trashed": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/tree-moved/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532682634,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/tree-moved/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532682708,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/tree-moved/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682708
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/tree-moved/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682709
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/tree-moved/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682708
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/tree-moved",
+        "name": "tree-moved",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682634
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532687010
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      }
+    ],
+    "directory_restored": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532688734
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/restored-tree/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532682634,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/restored-tree/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532682708,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/restored-tree/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682708
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/restored-tree/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682709
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/restored-tree/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682708
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/restored-tree",
+        "name": "restored-tree",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532682634
+      }
+    ],
+    "directory_purged": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532688734
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      }
+    ],
+    "collision_first": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/collision.bin",
+        "name": "collision.bin",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691843,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin/2026_12_29_08_24_51_917",
+        "name": "2026_12_29_08_24_51_917",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691916,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin",
+        "name": "collision.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532691916
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532692012
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532692012
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      }
+    ],
+    "collision_incoming": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/collision.bin",
+        "name": "collision.bin",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691843,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin/2026_12_29_08_24_51_917",
+        "name": "2026_12_29_08_24_51_917",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691916,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin",
+        "name": "collision.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532691916
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532692012
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532692012
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/collision.bin",
+        "name": "collision.bin",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532693629,
+        "sha256": "804f51f71254c4081e37e7c887073560f4a6fa6cdad202e9ac67e032c43ed1e1"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.snapshots/collision.bin/2026_12_29_08_24_53_699",
+        "name": "2026_12_29_08_24_53_699",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532693699,
+        "sha256": "804f51f71254c4081e37e7c887073560f4a6fa6cdad202e9ac67e032c43ed1e1"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.snapshots/collision.bin",
+        "name": "collision.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532693699
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532693699
+      }
+    ],
+    "collision_second": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin#2026_12_29_08_24_51_843/2026_12_29_08_24_51_917",
+        "name": "2026_12_29_08_24_51_917",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691916,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin#2026_12_29_08_24_51_843",
+        "name": "collision.bin#2026_12_29_08_24_51_843",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532691916
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin/2026_12_29_08_24_53_699",
+        "name": "2026_12_29_08_24_53_699",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532693699,
+        "sha256": "804f51f71254c4081e37e7c887073560f4a6fa6cdad202e9ac67e032c43ed1e1"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin",
+        "name": "collision.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532693699
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532695374
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/collision.bin#2026_12_29_08_24_51_843",
+        "name": "collision.bin#2026_12_29_08_24_51_843",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691843,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/collision.bin",
+        "name": "collision.bin",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532693629,
+        "sha256": "804f51f71254c4081e37e7c887073560f4a6fa6cdad202e9ac67e032c43ed1e1"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532695374
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      }
+    ],
+    "merge_first": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin#2026_12_29_08_24_51_843/2026_12_29_08_24_51_917",
+        "name": "2026_12_29_08_24_51_917",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691916,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin#2026_12_29_08_24_51_843",
+        "name": "collision.bin#2026_12_29_08_24_51_843",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532691916
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin/2026_12_29_08_24_53_699",
+        "name": "2026_12_29_08_24_53_699",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532693699,
+        "sha256": "804f51f71254c4081e37e7c887073560f4a6fa6cdad202e9ac67e032c43ed1e1"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin",
+        "name": "collision.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532693699
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532695374
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/collision.bin#2026_12_29_08_24_51_843",
+        "name": "collision.bin#2026_12_29_08_24_51_843",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691843,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/collision.bin",
+        "name": "collision.bin",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532693629,
+        "sha256": "804f51f71254c4081e37e7c887073560f4a6fa6cdad202e9ac67e032c43ed1e1"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/same.bin",
+        "name": "same.bin",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532697166,
+        "sha256": "81c2c308c9cd32dcd88ad24b85142944b5c00868b618806aab35a73a7b2a463e"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots/same.bin/2026_12_29_08_24_57_382",
+        "name": "2026_12_29_08_24_57_382",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532697382,
+        "sha256": "81c2c308c9cd32dcd88ad24b85142944b5c00868b618806aab35a73a7b2a463e"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots/same.bin",
+        "name": "same.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697381
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697382
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697382
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/only-old.bin",
+        "name": "only-old.bin",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532697312,
+        "sha256": "9e9184eab549b9cbb066227cbc86fb92a16b894ea7bc7293660524d4aae59fb7"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge",
+        "name": "merge",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697312
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697477
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      }
+    ],
+    "merge_incoming": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin#2026_12_29_08_24_51_843/2026_12_29_08_24_51_917",
+        "name": "2026_12_29_08_24_51_917",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691916,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin#2026_12_29_08_24_51_843",
+        "name": "collision.bin#2026_12_29_08_24_51_843",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532691916
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin/2026_12_29_08_24_53_699",
+        "name": "2026_12_29_08_24_53_699",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532693699,
+        "sha256": "804f51f71254c4081e37e7c887073560f4a6fa6cdad202e9ac67e032c43ed1e1"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin",
+        "name": "collision.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532693699
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532695374
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/collision.bin#2026_12_29_08_24_51_843",
+        "name": "collision.bin#2026_12_29_08_24_51_843",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691843,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/collision.bin",
+        "name": "collision.bin",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532693629,
+        "sha256": "804f51f71254c4081e37e7c887073560f4a6fa6cdad202e9ac67e032c43ed1e1"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/same.bin",
+        "name": "same.bin",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532697166,
+        "sha256": "81c2c308c9cd32dcd88ad24b85142944b5c00868b618806aab35a73a7b2a463e"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots/same.bin/2026_12_29_08_24_57_382",
+        "name": "2026_12_29_08_24_57_382",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532697382,
+        "sha256": "81c2c308c9cd32dcd88ad24b85142944b5c00868b618806aab35a73a7b2a463e"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots/same.bin",
+        "name": "same.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697381
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697382
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697382
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/only-old.bin",
+        "name": "only-old.bin",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532697312,
+        "sha256": "9e9184eab549b9cbb066227cbc86fb92a16b894ea7bc7293660524d4aae59fb7"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge",
+        "name": "merge",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697312
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697477
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/merge/nested/same.bin",
+        "name": "same.bin",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532699626,
+        "sha256": "41137a690313133f3ed9d7af9675796776c160289696ef7c8e4aa851f5b0239d"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/merge/nested/.afs.snapshots/same.bin/2026_12_29_08_24_59_847",
+        "name": "2026_12_29_08_24_59_847",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532699846,
+        "sha256": "41137a690313133f3ed9d7af9675796776c160289696ef7c8e4aa851f5b0239d"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/merge/nested/.afs.snapshots/same.bin",
+        "name": "same.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532699846
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/merge/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532699847
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/merge/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532699847
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/merge/only-new.bin",
+        "name": "only-new.bin",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532699776,
+        "sha256": "00dad5656bf7285609182ebcc95e89bf210ef90c10406e315afad6cf6923ae3f"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/merge",
+        "name": "merge",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532699776
+      }
+    ],
+    "merge_second": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin#2026_12_29_08_24_51_843/2026_12_29_08_24_51_917",
+        "name": "2026_12_29_08_24_51_917",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691916,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin#2026_12_29_08_24_51_843",
+        "name": "collision.bin#2026_12_29_08_24_51_843",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532691916
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin/2026_12_29_08_24_53_699",
+        "name": "2026_12_29_08_24_53_699",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532693699,
+        "sha256": "804f51f71254c4081e37e7c887073560f4a6fa6cdad202e9ac67e032c43ed1e1"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin",
+        "name": "collision.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532693699
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532695374
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/collision.bin#2026_12_29_08_24_51_843",
+        "name": "collision.bin#2026_12_29_08_24_51_843",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691843,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/collision.bin",
+        "name": "collision.bin",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532693629,
+        "sha256": "804f51f71254c4081e37e7c887073560f4a6fa6cdad202e9ac67e032c43ed1e1"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots/same.bin#2026_12_29_08_24_57_166/2026_12_29_08_24_57_382",
+        "name": "2026_12_29_08_24_57_382",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532697382,
+        "sha256": "81c2c308c9cd32dcd88ad24b85142944b5c00868b618806aab35a73a7b2a463e"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots/same.bin#2026_12_29_08_24_57_166",
+        "name": "same.bin#2026_12_29_08_24_57_166",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697381
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots/same.bin/2026_12_29_08_24_59_847",
+        "name": "2026_12_29_08_24_59_847",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532699846,
+        "sha256": "41137a690313133f3ed9d7af9675796776c160289696ef7c8e4aa851f5b0239d"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots/same.bin",
+        "name": "same.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532699846
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532702287
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/same.bin#2026_12_29_08_24_57_166",
+        "name": "same.bin#2026_12_29_08_24_57_166",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532697166,
+        "sha256": "81c2c308c9cd32dcd88ad24b85142944b5c00868b618806aab35a73a7b2a463e"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/same.bin",
+        "name": "same.bin",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532699626,
+        "sha256": "41137a690313133f3ed9d7af9675796776c160289696ef7c8e4aa851f5b0239d"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532702286
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/only-old.bin",
+        "name": "only-old.bin",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532697312,
+        "sha256": "9e9184eab549b9cbb066227cbc86fb92a16b894ea7bc7293660524d4aae59fb7"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/only-new.bin",
+        "name": "only-new.bin",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532699776,
+        "sha256": "00dad5656bf7285609182ebcc95e89bf210ef90c10406e315afad6cf6923ae3f"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge",
+        "name": "merge",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532702286
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697477
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      }
+    ],
+    "hash_replaced": [
+      {
+        "owner": "20261229082426045-280",
+        "path": "/folder ü",
+        "name": "folder ü",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532676475
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/copy.bin",
+        "name": "copy.bin",
+        "directory": false,
+        "size": 3,
+        "modified_epoch_ms": 1798532674835,
+        "sha256": "11507a0e2f5e69d5dfa40a62a1bd7b6ee57e6bcd85c67c9b8431b36fff21c437"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin#2026_12_29_08_24_51_843/2026_12_29_08_24_51_917",
+        "name": "2026_12_29_08_24_51_917",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691916,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin#2026_12_29_08_24_51_843",
+        "name": "collision.bin#2026_12_29_08_24_51_843",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532691916
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin/2026_12_29_08_24_53_699",
+        "name": "2026_12_29_08_24_53_699",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532693699,
+        "sha256": "804f51f71254c4081e37e7c887073560f4a6fa6cdad202e9ac67e032c43ed1e1"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots/collision.bin",
+        "name": "collision.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532693699
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532695374
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/collision.bin#2026_12_29_08_24_51_843",
+        "name": "collision.bin#2026_12_29_08_24_51_843",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532691843,
+        "sha256": "da925a30e31f7fdaa7044e3e5ba4ae17670de82d677b0e7adf5700428a137a36"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/collision.bin",
+        "name": "collision.bin",
+        "directory": false,
+        "size": 5,
+        "modified_epoch_ms": 1798532693629,
+        "sha256": "804f51f71254c4081e37e7c887073560f4a6fa6cdad202e9ac67e032c43ed1e1"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots/same.bin#2026_12_29_08_24_57_166/2026_12_29_08_24_57_382",
+        "name": "2026_12_29_08_24_57_382",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532697382,
+        "sha256": "81c2c308c9cd32dcd88ad24b85142944b5c00868b618806aab35a73a7b2a463e"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots/same.bin#2026_12_29_08_24_57_166",
+        "name": "same.bin#2026_12_29_08_24_57_166",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697381
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots/same.bin/2026_12_29_08_24_59_847",
+        "name": "2026_12_29_08_24_59_847",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532699846,
+        "sha256": "41137a690313133f3ed9d7af9675796776c160289696ef7c8e4aa851f5b0239d"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots/same.bin",
+        "name": "same.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532699846
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532702287
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/same.bin#2026_12_29_08_24_57_166",
+        "name": "same.bin#2026_12_29_08_24_57_166",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532697166,
+        "sha256": "81c2c308c9cd32dcd88ad24b85142944b5c00868b618806aab35a73a7b2a463e"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested/same.bin",
+        "name": "same.bin",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532699626,
+        "sha256": "41137a690313133f3ed9d7af9675796776c160289696ef7c8e4aa851f5b0239d"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532702286
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/only-old.bin",
+        "name": "only-old.bin",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532697312,
+        "sha256": "9e9184eab549b9cbb066227cbc86fb92a16b894ea7bc7293660524d4aae59fb7"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge/only-new.bin",
+        "name": "only-new.bin",
+        "directory": false,
+        "size": 8,
+        "modified_epoch_ms": 1798532699776,
+        "sha256": "00dad5656bf7285609182ebcc95e89bf210ef90c10406e315afad6cf6923ae3f"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash/merge",
+        "name": "merge",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532702286
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/.afs.trash",
+        "name": ".afs.trash",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532697477
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/value.bin",
+        "name": "value.bin",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin/2026_12_29_08_24_42_708",
+        "name": "2026_12_29_08_24_42_708",
+        "directory": false,
+        "size": 15,
+        "modified_epoch_ms": 1798532685495,
+        "sha256": "fdaa39b330e432b48e38a90fed9ed3bf07ba919a050551c871c1696738e41124"
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots/value.bin",
+        "name": "value.bin",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested/.afs.snapshots",
+        "name": ".afs.snapshots",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy/nested",
+        "name": "nested",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/tree-copy",
+        "name": "tree-copy",
+        "directory": true,
+        "size": null,
+        "modified_epoch_ms": 1798532685495
+      },
+      {
+        "owner": "20261229082426045-280",
+        "path": "/hash.bin",
+        "name": "hash.bin",
+        "directory": false,
+        "size": 12,
+        "modified_epoch_ms": 1798532704915,
+        "sha256": "c67438b243c98d51b2bedbde44d2460bb4eb1c2eef64dc1367378fdfb6ae3f4a"
+      }
+    ]
+  },
+  "observer_helpers": {
+    "native_file_catalog.py": "a7c7ffe5f51bfd8a653af6d0806097c4d59caceab8623fb53d845c617cf7274a",
+    "native_file_edges.py": "dfeb552b75ba7e1ae6a3421ab7377880e64a7addbb1b71bc181c6b4c4ce81c07",
+    "native_file_access.py": "5121be2754466990e008b4a143f98a8ee266340dfc79de612c38336ee9d4327a"
+  },
+  "owner": "20261229082426045-280",
+  "catalog": {
+    "before_files": {
+      "dataset": [],
+      "physical": [],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [],
+      "copy_history": [],
+      "events": [],
+      "messages": [],
+      "pathinfo_datasets": []
+    },
+    "created": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "snapshot_once": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "snapshot_twice": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "short_write": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "replaced": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "copied": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "moved": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "trashed": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "restored": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "purged": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "directory_created": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "directory_moved": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "directory_copied": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "directory_trashed": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "directory_restored": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "directory_purged": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "collision_first": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "collision_incoming": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "collision_second": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "merge_first": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "merge_incoming": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "merge_second": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    },
+    "hash_replaced": {
+      "dataset": [
+        {
+          "id": 50,
+          "code": "20261229082426045-280",
+          "del_id": null,
+          "frozen": false,
+          "dast_id": 2,
+          "dsty_id": 2,
+          "expe_id": null,
+          "samp_id": 176,
+          "version": 1,
+          "afs_data": true,
+          "is_valid": false,
+          "orig_del": null,
+          "meta_data": null,
+          "is_derived": true,
+          "expe_frozen": false,
+          "samp_frozen": false,
+          "data_set_kind": "PHYSICAL",
+          "access_timestamp": "2026-12-29T08:24:27.523+00:00",
+          "frozen_for_comps": false,
+          "frozen_for_conts": false,
+          "pers_id_modifier": 2,
+          "tsvector_document": "'/20261229082426045-280':1A '20261229082426045-280':2B 'files':3 'fixture_admin':4,5",
+          "data_producer_code": null,
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "production_timestamp": null,
+          "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "registration_timestamp": "2026-12-29T08:24:27.517942+00:00"
+        }
+      ],
+      "physical": [
+        {
+          "id": 50,
+          "size": null,
+          "status": "AVAILABLE",
+          "loty_id": 1,
+          "location": "CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280",
+          "share_id": "1",
+          "h5_folders": false,
+          "speed_hint": -50,
+          "is_complete": "U",
+          "h5ar_folders": false,
+          "cvte_id_store": null,
+          "cvte_id_stor_fmt": 1,
+          "present_in_archive": false,
+          "archiving_requested": false,
+          "storage_confirmation": true,
+          "unarchiving_requested": false
+        }
+      ],
+      "properties": [],
+      "property_history": [],
+      "relationship_history": [
+        {
+          "id": 186,
+          "data_id": null,
+          "expe_id": null,
+          "ordinal": null,
+          "samp_id": 176,
+          "entity_kind": "SAMPLE",
+          "main_data_id": 50,
+          "relation_type": "OWNED",
+          "entity_perm_id": "20261229082426045-280",
+          "pers_id_author": 2,
+          "valid_from_timestamp": "2026-12-29T08:24:27.517942+00:00",
+          "valid_until_timestamp": null
+        }
+      ],
+      "copy_history": [],
+      "events": [],
+      "messages": [
+        {
+          "id": 44,
+          "type": "openbis.common.dataSetCreated",
+          "meta_data": {
+            "dataSetCodes": [
+              "java.util.ArrayList",
+              [
+                "20261229082426045-280"
+              ]
+            ]
+          },
+          "process_id": "29949dad-fc17-400c-b5c2-d063d3c5ada5",
+          "description": "Created [20261229082426045-280] data sets",
+          "creation_timestamp": "2026-12-29T08:24:27.540505+00:00",
+          "consumption_timestamp": null
+        }
+      ],
+      "pathinfo_datasets": []
+    }
+  },
+  "owner_rows": {
+    "before_files": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "created": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "snapshot_once": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "snapshot_twice": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "short_write": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "replaced": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "copied": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "moved": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "trashed": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "restored": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "purged": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "directory_created": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "directory_moved": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "directory_copied": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "directory_trashed": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "directory_restored": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "directory_purged": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "collision_first": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "collision_incoming": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "collision_second": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "merge_first": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "merge_incoming": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "merge_second": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ],
+    "hash_replaced": [
+      {
+        "id": 176,
+        "code": "FILES",
+        "del_id": null,
+        "frozen": false,
+        "expe_id": null,
+        "perm_id": "20261229082426045-280",
+        "proj_id": null,
+        "saty_id": 15,
+        "version": 0,
+        "orig_del": null,
+        "space_id": 48,
+        "meta_data": null,
+        "cont_frozen": false,
+        "expe_frozen": false,
+        "proj_frozen": false,
+        "space_frozen": false,
+        "frozen_for_comp": false,
+        "frozen_for_data": false,
+        "samp_id_part_of": null,
+        "pers_id_modifier": 2,
+        "code_unique_check": "FILES,-1,-1,48",
+        "sample_identifier": "/OM_FILES_E38456FEC95E/FILES",
+        "tsvector_document": "'/om_files_e38456fec95e/files':2A '20261229082426045-280':1A 'files':3B 'fixture_admin':5,6 'om_files_e38456fec95e':4",
+        "frozen_for_parents": false,
+        "pers_id_registerer": 2,
+        "frozen_for_children": false,
+        "subcode_unique_check": null,
+        "modification_timestamp": "2026-12-29T08:24:27.517942+00:00",
+        "registration_timestamp": "2026-12-29T08:24:26.045184+00:00",
+        "immutable_data_timestamp": null
+      }
+    ]
+  },
+  "short_write_bytes_hex": "6e65777469616c00ff206279746573",
+  "directory_snapshot_rejection": {
+    "status": 400,
+    "body": "{\n  \"id\" : \"1\",\n  \"result\" : null,\n  \"error\" : [ \"ch.ethz.sis.afs.api.dto.ExceptionReason\", {\n    \"componentCode\" : 1,\n    \"exceptionCode\" : 10014,\n    \"javaClassName\" : \"java.lang.RuntimeException\",\n    \"types\" : [ \"java.util.ImmutableCollections$List12\", [ \"ClientDeveloperCodingError\" ] ],\n    \"message\" : \"Path can't be operated by: Snapshot - 1/CEF5E91D-41D6-48B6-B89B-9BB1E1E1BABB/0f/9a/60/20261229082426045-280/folder ü is not a regular file\"\n  } ]\n}"
+  },
+  "edges": {
+    "hash_before": "53008b8ada72773c70292cbfdaa73249",
+    "hash_after": "b19c927a57733f2edb24b01de22f3290"
+  },
+  "owner_access": {
+    "immutable": {
+      "owner": "20261229082507231-281",
+      "flags": {
+        "immutableData": true
+      },
+      "row": [
+        {
+          "id": 177,
+          "code": "IMMUTABLE",
+          "del_id": null,
+          "frozen": false,
+          "expe_id": null,
+          "perm_id": "20261229082507231-281",
+          "proj_id": null,
+          "saty_id": 15,
+          "version": 1,
+          "orig_del": null,
+          "space_id": 48,
+          "meta_data": null,
+          "cont_frozen": false,
+          "expe_frozen": false,
+          "proj_frozen": false,
+          "space_frozen": false,
+          "frozen_for_comp": false,
+          "frozen_for_data": false,
+          "samp_id_part_of": null,
+          "pers_id_modifier": 2,
+          "code_unique_check": "IMMUTABLE,-1,-1,48",
+          "sample_identifier": "/OM_FILES_E38456FEC95E/IMMUTABLE",
+          "tsvector_document": "'/om_files_e38456fec95e/immutable':2A '20261229082507231-281':1A 'fixture_admin':5,6 'immutable':3B 'om_files_e38456fec95e':4",
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "subcode_unique_check": null,
+          "modification_timestamp": "2026-12-29T08:25:08.012757+00:00",
+          "registration_timestamp": "2026-12-29T08:25:07.231386+00:00",
+          "immutable_data_timestamp": "2026-12-29T08:25:08.014+00:00"
+        }
+      ],
+      "rights": {
+        "20261229082507231-281": {
+          "@type": "as.dto.rights.Rights",
+          "@id": 1,
+          "rights": [
+            "UPDATE",
+            "DELETE"
+          ]
+        }
+      },
+      "write_status": 200,
+      "write_response": "true",
+      "bytes_hex": "65646974",
+      "fresh_session": {
+        "write_status": 400,
+        "write_response": "{\n  \"id\" : \"1\",\n  \"result\" : null,\n  \"error\" : [ \"ch.ethz.sis.afs.api.dto.ExceptionReason\", {\n    \"componentCode\" : 4,\n    \"exceptionCode\" : 40001,\n    \"javaClassName\" : \"java.lang.RuntimeException\",\n    \"types\" : [ \"java.util.ImmutableCollections$List12\", [ \"ClientDeveloperCodingError\" ] ],\n    \"message\" : \"Session [REDACTED] don't have rights [Write] over 20261229082507231-281 /file to perform the operation Write\"\n  } ]\n}",
+        "bytes_hex": "65646974"
+      }
+    },
+    "frozen": {
+      "owner": "20261229082509235-282",
+      "flags": {
+        "freeze": true
+      },
+      "row": [
+        {
+          "id": 178,
+          "code": "FROZEN",
+          "del_id": null,
+          "frozen": true,
+          "expe_id": null,
+          "perm_id": "20261229082509235-282",
+          "proj_id": null,
+          "saty_id": 15,
+          "version": 1,
+          "orig_del": null,
+          "space_id": 48,
+          "meta_data": null,
+          "cont_frozen": false,
+          "expe_frozen": false,
+          "proj_frozen": false,
+          "space_frozen": false,
+          "frozen_for_comp": false,
+          "frozen_for_data": false,
+          "samp_id_part_of": null,
+          "pers_id_modifier": 2,
+          "code_unique_check": "FROZEN,-1,-1,48",
+          "sample_identifier": "/OM_FILES_E38456FEC95E/FROZEN",
+          "tsvector_document": "'/om_files_e38456fec95e/frozen':2A '20261229082509235-282':1A 'fixture_admin':5,6 'frozen':3B 'om_files_e38456fec95e':4",
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "subcode_unique_check": null,
+          "modification_timestamp": "2026-12-29T08:25:09.706806+00:00",
+          "registration_timestamp": "2026-12-29T08:25:09.235985+00:00",
+          "immutable_data_timestamp": "2026-12-29T08:25:09.709+00:00"
+        }
+      ],
+      "rights": {
+        "20261229082509235-282": {
+          "@type": "as.dto.rights.Rights",
+          "@id": 1,
+          "rights": [
+            "UPDATE",
+            "DELETE"
+          ]
+        }
+      },
+      "write_status": 200,
+      "write_response": "true",
+      "bytes_hex": "65646974",
+      "fresh_session": {
+        "write_status": 400,
+        "write_response": "{\n  \"id\" : \"1\",\n  \"result\" : null,\n  \"error\" : [ \"ch.ethz.sis.afs.api.dto.ExceptionReason\", {\n    \"componentCode\" : 4,\n    \"exceptionCode\" : 40001,\n    \"javaClassName\" : \"java.lang.RuntimeException\",\n    \"types\" : [ \"java.util.ImmutableCollections$List12\", [ \"ClientDeveloperCodingError\" ] ],\n    \"message\" : \"Session [REDACTED] don't have rights [Write] over 20261229082509235-282 /file to perform the operation Write\"\n  } ]\n}",
+        "bytes_hex": "65646974"
+      }
+    },
+    "frozen_immutable": {
+      "owner": "20261229082510435-283",
+      "flags": {
+        "freeze": true,
+        "immutableData": true
+      },
+      "row": [
+        {
+          "id": 179,
+          "code": "FROZEN_IMMUTABLE",
+          "del_id": null,
+          "frozen": true,
+          "expe_id": null,
+          "perm_id": "20261229082510435-283",
+          "proj_id": null,
+          "saty_id": 15,
+          "version": 1,
+          "orig_del": null,
+          "space_id": 48,
+          "meta_data": null,
+          "cont_frozen": false,
+          "expe_frozen": false,
+          "proj_frozen": false,
+          "space_frozen": false,
+          "frozen_for_comp": false,
+          "frozen_for_data": false,
+          "samp_id_part_of": null,
+          "pers_id_modifier": 2,
+          "code_unique_check": "FROZEN_IMMUTABLE,-1,-1,48",
+          "sample_identifier": "/OM_FILES_E38456FEC95E/FROZEN_IMMUTABLE",
+          "tsvector_document": "'/om_files_e38456fec95e/frozen_immutable':2A '20261229082510435-283':1A 'fixture_admin':5,6 'frozen_immutable':3B 'om_files_e38456fec95e':4",
+          "frozen_for_parents": false,
+          "pers_id_registerer": 2,
+          "frozen_for_children": false,
+          "subcode_unique_check": null,
+          "modification_timestamp": "2026-12-29T08:25:10.963304+00:00",
+          "registration_timestamp": "2026-12-29T08:25:10.435514+00:00",
+          "immutable_data_timestamp": "2026-12-29T08:25:10.965+00:00"
+        }
+      ],
+      "rights": {
+        "20261229082510435-283": {
+          "@type": "as.dto.rights.Rights",
+          "@id": 1,
+          "rights": [
+            "UPDATE",
+            "DELETE"
+          ]
+        }
+      },
+      "write_status": 200,
+      "write_response": "true",
+      "bytes_hex": "65646974",
+      "fresh_session": {
+        "write_status": 400,
+        "write_response": "{\n  \"id\" : \"1\",\n  \"result\" : null,\n  \"error\" : [ \"ch.ethz.sis.afs.api.dto.ExceptionReason\", {\n    \"componentCode\" : 4,\n    \"exceptionCode\" : 40001,\n    \"javaClassName\" : \"java.lang.RuntimeException\",\n    \"types\" : [ \"java.util.ImmutableCollections$List12\", [ \"ClientDeveloperCodingError\" ] ],\n    \"message\" : \"Session [REDACTED] don't have rights [Write] over 20261229082510435-283 /file to perform the operation Write\"\n  } ]\n}",
+        "bytes_hex": "65646974"
+      }
+    }
+  },
+  "native_after": {
+    "patch_id": "openbis-7.0.0-openmis-null-array-history-1",
+    "profile_id": "openbis-7.0.0-openmis-null-array-history-1-forms-candidate",
+    "server_sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+    "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+    "libraries": {
+      "as": {
+        "relative_path": "installed/servers/openBIS-server/jetty/webapps/openbis/WEB-INF/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "11b18f2be6f15094699b0e894be50719e302d122ccae93621cd4678a65c7abcd",
+        "worker_started_at": "2026-12-29T07:16:09.674170653+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss_as": {
+        "relative_path": "installed/servers/datastore_server/lib/server-application-server-7.0.0+1782999440.jar",
+        "sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "dss": {
+        "relative_path": "installed/servers/datastore_server/lib/server-original-data-store-7.0.0+1782999440.jar",
+        "sha256": "650ade30e0c72ecf5d0ec937fbef639b4e67c829c94ab3a5bf16cdb15b0a4625",
+        "worker_id": "16d5c6c539fed5c686cf86d92292351c49309a6f7d50028e403bb9a07c395453",
+        "worker_started_at": "2026-12-29T07:16:18.327571853+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      },
+      "afs": {
+        "relative_path": "installed/servers/afs-server/lib/server-data-store.jar",
+        "sha256": "43497b0cab8a341af37d436b5d91dd5a84ff4098bd1d1ca9812a7f104ffa33d8",
+        "worker_id": "de9fc67885b21225b44878bd2143e4c3320b866ee5ab3b991556ff09c18c1b56",
+        "worker_started_at": "2026-12-29T07:16:22.842554215+01:00",
+        "image": "27c529d45389676acff7c9424fc5b02d9dc3e7772ad6bb418ab5c58600c2e0e5"
+      }
+    },
+    "compatibility_certified": false
+  }
+}

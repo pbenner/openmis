@@ -1,86 +1,11 @@
-# Server configuration and read-only startup
+# Server configuration and authentication
 
-`openmis-server config check`, `serve`, and `worker` share the typed configuration
-loader. Select a file with `--config PATH`; `--set section.key=value` overrides one
-setting. Precedence is options, environment, selected TOML file, portable defaults.
-Unknown keys and malformed provided values fail, including an invalid lower-priority
-override. Each environment name is `OPENMIS_` plus the uppercased key with dots
-replaced by underscores, for example `OPENMIS_HTTP_ACTIVE_REQUESTS`.
-
-A relative `--config` argument is resolved once by the entry point. Every relative
-path setting, including options/environment overrides, uses that file's directory.
-With no file, supply an absolute `--base` for relative paths; absolute path settings
-need no base. No application configuration is discovered from the checkout or CWD.
-
-| Setting | Type | Default / required |
-| --- | --- | --- |
-| installation.profile_id | string | Required; current startup supports `openbis-7.0.0` |
-| installation.manifest | file path | Required, readable JSON release manifest |
-| installation.write_admission | boolean | false; true rejected until verified fencing exists |
-| http.bind | IP socket address | Required; port zero allows an OS-selected listener |
-| http.active_requests | positive integer ≤65536 | 128 |
-| http.file_streams | positive integer ≤4096 and ≤active requests | 16; reserved for future file handlers |
-| http.request_timeout_seconds | positive integer ≤3600 | 30 |
-| http.max_request_bytes | positive integer ≤1 GiB | 16777216 |
-| legacy.read_url_env | environment variable name | OPENMIS_LEGACY_READ_DATABASE_URL |
-| legacy.max_connections | positive integer ≤1024 | 12 |
-| control.url_env | environment variable name | OPENMIS_CONTROL_DATABASE_URL |
-| control.database_name | string | Required; must match URL and initialized control identity |
-| control.max_connections | positive integer ≤1024 | 8 |
-| worker.mutation_url_env | environment variable name | OPENMIS_WORKER_DATABASE_URL |
-| worker.max_connections | positive integer ≤1024 | 8; future mutation connections |
-| worker.max_concurrent_jobs | positive integer ≤4096 | 8; future durable dispatch |
-| storage.committed_root | native directory path | Required; never created or written during inspection |
-| storage.state_root | owned directory path | Required |
-| storage.staging_root | owned directory path | Required |
-| storage.cache_root | owned directory path | Required |
-| storage.temporary_root | owned directory path | Required |
-| storage.log_root | owned directory path | Optional; absent means stderr |
-| storage.chunk_bytes | positive integer | 8388608; current wire contract requires exactly this value |
-| storage.max_payload_buffer_bytes | positive integer ≤2 GiB and ≥chunk size | 16777216; future streaming bound |
-| resources.static_assets_root | directory path | Optional; serving assets belongs to T031 |
-| auth.providers_file | file path | Optional; selected authentication provider/binding TOML |
-
-All path values share the explicit base rule above. Required directories must already
-exist. Resolve symlinks before checking overlaps: native storage, each owned directory,
-configuration/manifest files and static assets cannot overlap unsafely. Owned directories
-must belong to the effective process user and cannot be world writable. After validating
-all settings/roots, permission probes create and remove a temporary file only in owned
-directories. Logical-name validation rejects traversal and escaping links; later file
-adapters must also use race-safe anchored opens, not just this path resolver.
-
-The three database source variables are distinct and contain sensitive PostgreSQL URLs
-with an explicit host, database and user. They are omitted from debug/effective JSON
-and errors. `serve` loads only the reader/control values; `worker` and `config check`
-also validate the mutation value. The foundation worker does not connect through it.
-The reader and writer principals must differ. URLs are configuration inputs only:
-startup separately checks actual database/user identity and privileges. Reserved
-tooling variables `OPENMIS_FIXTURE_CONFIG` and `OPENMIS_FIXTURE_MANIFEST` are ignored;
-other unknown `OPENMIS_*` variables fail. Compose substitutions belong to Compose,
-not the server's exported environment.
-
-Startup requires an explicitly initialized control store and registered installation
-whose release identity matches the selected manifest. It performs no migrations or
-automatic registration. The native pool uses read-only transactions and statement
-deadlines; admission rejects superuser/owner/write access, including reachable roles,
-schema creation, sequences and executable security-definer application functions.
-This establishes a restricted connection, not full native behavior compatibility.
-Pool acquisition is bounded to 10 seconds, startup connections to 15 seconds, and all
-currently implemented HTTP bodies/deadlines/concurrency to their configured limits.
-
-`GET /api/v1/health` is public process liveness. Capabilities require a verified
-persisted session and reread installation state. Without configured authentication,
-missing credentials yield 401 and supplied credentials yield 503. With authentication,
-invalid or revoked credentials yield 401. Only health, capabilities, provider discovery
-and configured session routes are advertised. Writes remain disabled, search unavailable,
-and model revision empty until its adapter exists. The worker waits for shutdown with
-dispatch disabled. SIGINT/SIGTERM stop both entry points.
-
-Tracing emits JSON for explicit OpenMIS targets only. Request records contain generated
-trace IDs, matched route templates, method, status and elapsed time. They never include
-raw URLs, query strings, headers, bodies or SQL errors. An optional log directory receives
-a newly created `openmis-PID.jsonl`; existing files are preserved. No environment-driven
-logging filter is loaded. Changes to paths/ownership settings require stop/reconfigure/start.
+The complete, current setting inventory, precedence, path bases, resource ownership
+and lifecycle rules are in [configuration.md](configuration.md). The ordinary server
+executable remains read-only; implemented mutation services are assembled separately
+by the fenced native acceptance harness. See [operations.md](operations.md) for the
+current deployment scope. This page describes authentication behavior shared by those
+assemblies.
 
 ## Authentication provider configuration
 

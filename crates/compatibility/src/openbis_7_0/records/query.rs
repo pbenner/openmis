@@ -217,7 +217,10 @@ pub(crate) async fn native_bytes(
             .bind(head.technical_id).fetch_one(&mut *connection).await.map_err(|_|ReadError::Unavailable)?;
         total = total.checked_add(extra).ok_or(ReadError::Capacity)?;
     }
-    usize::try_from(total).map_err(|_| ReadError::Capacity)
+    usize::try_from(total)
+        .map_err(|_| ReadError::Capacity)?
+        .checked_add(super::associated::bytes(connection, head).await?)
+        .ok_or(ReadError::Capacity)
 }
 
 pub(crate) async fn definition_bytes(
@@ -282,10 +285,14 @@ pub(crate) async fn record(
             .await
             .map(|r| r.map(CanonicalRecord::Dataset)),
     };
-    record
+    let mut record = record
         .map_err(|e| match e {
             crate::openbis_7_0::MappingError::InvalidBudget => ReadError::Capacity,
             _ => ReadError::Unavailable,
         })?
-        .ok_or(ReadError::NotFound)
+        .ok_or(ReadError::NotFound)?;
+    if let Some(revision) = super::associated::revision(connection, head).await? {
+        record.add_revision(&revision);
+    }
+    Ok(record)
 }

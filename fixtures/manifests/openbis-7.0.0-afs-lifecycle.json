@@ -1,0 +1,84 @@
+{
+  "format": "openmis.native-file-reference/1",
+  "release": "7.0.0",
+  "build": "7.0.0:1782999440:clean",
+  "source_commit": null,
+  "release_bundle_sha256": "7e213dfa00cff20d514acd0ce2b1c4b4a9cffe944372e598df00c6b4baedd80c",
+  "patch_id": "openbis-7.0.0-openmis-null-array-history-1",
+  "server_sha256": "8188c218ef15941af5992c7d7dedf018ba3bff0bc8c4e93de71c4ca6c6d70cab",
+  "afs_server_sha256": "43497b0cab8a341af37d436b5d91dd5a84ff4098bd1d1ca9812a7f104ffa33d8",
+  "filesystem_library_sha256": "abed033b97b0c9610e25adee0c90bbcfb230e57c67897c9d9b7b1b3fdb17fcf4",
+  "observer": {
+    "path": "tools/native_file_observations.py",
+    "sha256": "e8b9ffa6322abe083bd5724b03231faa5198ad60384af5ce5760adafbac5f1e0"
+  },
+  "observations": {
+    "path": "fixtures/files/openbis-7.0.0-afs-lifecycle.json",
+    "sha256": "cb891c22c76204a22b3d669b0e5de844c1e4581b7a6b15c40ea3c3b98cf1adb0",
+    "original_report": "artifacts/t098-afs-lifecycle-verified/observations.json",
+    "original_report_sha256": "65a8dc71f52990b9b3ee2227494a0ea5c9a01f22176a7a9100e879f18dbce58b",
+    "native_writer_generation": 92,
+    "stage_count": 16
+  },
+  "methods": [
+    "OperationExecutor.getSnapshotsDirectoryForSource",
+    "OperationExecutor.checkNotInTrashOrSnapshots",
+    "SnapshotOperationExecutor.prepare",
+    "MoveOperationExecutor.commit",
+    "CopyOperationExecutor.commit",
+    "DeleteOperationExecutor.commit",
+    "WriteOperationExecutor.commit"
+  ],
+  "scope": "Native-only observations in newly created synthetic owners. Domain rules and layout mappings are tested separately. No Rust AFS mutation, publication recovery or full compatibility qualification is claimed.",
+  "native_metadata_mapping_verified": false,
+  "native_owner_snapshot_labels_verified": false,
+  "catalog_observations": {
+    "path": "fixtures/files/openbis-7.0.0-afs-catalog.json",
+    "sha256": "b71231ec9c75c0036a73fc1652f5f582bc264e80aff3bb2e6a99f4847bd0c324",
+    "original_report": "artifacts/t099-afs-native-catalog/observations.json",
+    "original_report_sha256": "1650e6931444cddd03fcffe1a5c374630f8c1494e58c72398b28c61ff764ad50",
+    "scope": "Native API file lifecycle in a fresh owner, read-only SQL snapshots across main/messages/path-info databases; no new native history is invented."
+  },
+  "edge_observations": {
+    "path": "fixtures/files/openbis-7.0.0-afs-edges.json",
+    "sha256": "9da299cb633bf70d0724cc3504f0a2f17e9ed66f54e5afe3dc9002560b786c2a",
+    "original_report": "artifacts/t099-afs-native-planning/observations.json",
+    "original_report_sha256": "9da299cb633bf70d0724cc3504f0a2f17e9ed66f54e5afe3dc9002560b786c2a",
+    "scope": "Native-only file trash collisions, directory merges and hash invalidation. Helper sources and digests retained beside the report."
+  },
+  "owner_observations": {
+    "path": "fixtures/files/openbis-7.0.0-afs-owners.json",
+    "sha256": "061079d398ec5b39bc0775f432dfd4f4ddd49088d17c1ec39834cafcf3e836fd",
+    "original_report": "artifacts/t099-afs-native-owners-fresh/observations.json",
+    "original_report_sha256": "061079d398ec5b39bc0775f432dfd4f4ddd49088d17c1ec39834cafcf3e836fd",
+    "scope": "Native-only initial owner modification timestamp and immutable-data write rejection in fresh sessions; cached grants are not current-state authorization."
+  },
+  "attribution_observations": {
+    "path": "fixtures/files/openbis-7.0.0-afs-attribution.json",
+    "sha256": "6e2c12f9d903ad3adb8cf2365020c8ab8c8f2481cc47b73232b1f9c9cdc9531f",
+    "original_report": "artifacts/t099-afs-native-attribution-verified/observations.json",
+    "original_report_sha256": "6e2c12f9d903ad3adb8cf2365020c8ab8c8f2481cc47b73232b1f9c9cdc9531f",
+    "scope": "Native-only first AFS registration by a different space-authorized writer; owner, dataset and ownership history attribution checked. Credentials are retained only in the private fixture directory."
+  },
+  "placement_observations": {
+    "path": "fixtures/files/openbis-7.0.0-afs-placements.json",
+    "sha256": "1e877a22993e5352b1dca84007b58ffc82e057ebb2549fecd73614262ba59d06",
+    "original_report": "artifacts/t099-afs-native-placements-verified/observations.json",
+    "original_report_sha256": "1e877a22993e5352b1dca84007b58ffc82e057ebb2549fecd73614262ba59d06",
+    "scope": "Native-only first AFS registration on collection owners and collection-bound objects; exact ownership links and owner modification effects, followed by unchanged later file-edit rows."
+  },
+  "kind_collision_observations": {
+    "path": "fixtures/files/openbis-7.0.0-afs-kind-collisions.json",
+    "sha256": "4fcc27dbadf9b8c0b36de649d56bf64823dd4891ea080ec1b995cb7281fca9cc",
+    "original_report": "artifacts/t099-afs-native-kind-collisions-verified/observations.json",
+    "original_report_sha256": "4fcc27dbadf9b8c0b36de649d56bf64823dd4891ea080ec1b995cb7281fca9cc",
+    "scope": "Native-only mixed file/directory trash collisions; preserves older entries under their observed modification timestamp suffix and retains incoming entries at the original trash path."
+  },
+  "cross_owner_observations": {
+    "path": "fixtures/files/openbis-7.0.0-afs-cross-owner.json",
+    "sha256": "7de74d57473224fcc450aa5410d04dcb6d50768cc49b81fa1038629ddb0fde63",
+    "original_report": "artifacts/t099-afs-native-cross-owner-verified/observations.json",
+    "original_report_sha256": "7de74d57473224fcc450aa5410d04dcb6d50768cc49b81fa1038629ddb0fde63",
+    "scope": "Native-only file and directory copy/move across two fresh owners; exact bytes, retained snapshots, first destination registration and unchanged subsequent catalog/owner rows. Both owners use the same native AFS storage; cross-filesystem semantics are not established."
+  }
+}

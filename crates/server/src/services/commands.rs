@@ -130,7 +130,7 @@ fn metadata(value: Option<dto::JsonText>) -> Result<Option<Metadata>, MutationEr
         .map(|v| serde_json::from_str(&v.0).map_err(|_| MutationError::Invalid))
         .transpose()
 }
-fn properties(
+pub(super) fn properties(
     value: Option<dto::Properties>,
     definition: &EntityType,
 ) -> Result<BTreeMap<String, Option<openmis_domain::entities::values::PropertyValue>>, MutationError>
@@ -176,6 +176,15 @@ pub fn decode(
     definition: Option<&EntityType>,
     datastore: Option<&str>,
 ) -> Result<Command, MutationError> {
+    // Independent worker guard: a durable request must not lose guided intent
+    // even when it did not arrive through the current HTTP admission boundary.
+    if matches!(
+        request.identity.operation_id.as_str(),
+        "create_entity" | "update_entity"
+    ) && request.identity.payload.get("process_context").is_some()
+    {
+        return Err(MutationError::Unsupported);
+    }
     match request.identity.operation_id.as_str() {
         "create_entity" => {
             if !request.identity.preconditions.is_empty() {

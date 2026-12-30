@@ -34,6 +34,15 @@ poll_interval_ms = 100
 max_job_seconds = 300
 shutdown_grace_seconds = 30
 
+[search]
+batch_size = 32
+lease_seconds = 120
+poll_interval_ms = 1000
+max_scan = 8192
+max_native_bytes = 8388608
+max_response_bytes = 8388608
+deadline_seconds = 30
+
 [storage]
 committed_root = "../artifacts/fixtures/openbis-7.0.0/content"
 state_root = "local/openmis/state"
@@ -44,6 +53,8 @@ chunk_bytes = 8388608
 max_payload_buffer_bytes = 16777216
 
 [resources]
+# Set catalog_root to the packaged catalog directory, relative to this file.
+# See docs/governance-development.md for the pinned product build.
 # Set static_assets_root to the packaged UI directory, relative to this file.
 api_base = "/api/v1/"
 login_redirect_path = "/login/callback"

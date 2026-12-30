@@ -337,14 +337,16 @@ pub async fn run(fixture: Fixture<'_>) {
             .execute(&mut *tx)
             .await
             .unwrap();
-        let result = writer
-            .update_in(
-                &mut tx,
-                actor,
-                command(CreatePlacement::Collection(destination_collection.clone())),
-            )
+        // The native guard change can also change the full record revision.
+        // Observe it in this transaction so this case tests the parent guard;
+        // stale revisions are rejected separately before business validation.
+        let current = reader(pool, publication)
+            .transaction_record(&mut tx, actor, RecordKind::Objects, &object)
             .await
-            .err();
+            .unwrap();
+        let mut guarded = command(CreatePlacement::Collection(destination_collection.clone()));
+        guarded.expected_revision = current.revision().into();
+        let result = writer.update_in(&mut tx, actor, guarded).await.err();
         assert_eq!(
             result,
             Some(MutationError::Protected),

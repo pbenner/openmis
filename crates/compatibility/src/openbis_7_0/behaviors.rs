@@ -7,7 +7,7 @@ use openmis_domain::{
     entities::values::{Properties, ScalarValue},
     metadata::{
         definitions::{EntityKind, PropertyAssignment},
-        validation::{Reason, ValidationError, validate_shape},
+        validation::{Reason, ValidationError, validate_shape_with_capabilities},
     },
 };
 use sqlx::{PgConnection, Row};
@@ -117,10 +117,11 @@ pub async fn validate_in(
         .entity;
     authorize_definition(&access, Action::Read, definition.internal, request.now)
         .map_err(|_| error(Reason::ReferenceUnavailable))?;
-    validate_shape(
+    validate_shape_with_capabilities(
         &definition,
         request.values,
         request.previous.map(|(_, v)| v),
+        |requirement| super::bam_behaviors::supports_requirement(&definition, requirement),
     )?;
     let mut bytes = 0_usize;
     for item in request.values.values().flat_map(|v| &v.values) {
@@ -213,6 +214,7 @@ pub async fn validate_in(
             }
         }
     }
+    super::bam_behaviors::validate(&definition, &values)?;
     Ok(ValidatedProperties {
         values,
         definition_revision: definition.revision,
