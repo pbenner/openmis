@@ -13,6 +13,7 @@ class Progress:
     http_requests: int = 0
     operation_id: str | None = None
     http_errors: dict[str, int] = field(default_factory=dict)
+    problem_codes: dict[str, int] = field(default_factory=dict)
 
 
 async def run_window(
@@ -46,6 +47,7 @@ async def run_window(
                 "retries": progress.retries,
                 "http_requests": progress.http_requests,
                 "http_errors": dict(progress.http_errors),
+                "problem_codes": dict(progress.problem_codes),
                 "operation_id": progress.operation_id,
                 **result,
             }

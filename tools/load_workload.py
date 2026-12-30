@@ -80,7 +80,7 @@ async def execute(plan, bindings, root, report):
                     histogram = Measurements(
                         plan["latency_targets_ms"], plan["required_success_within_target_percent"]
                     )
-                    error_counts, http_errors = Counter(), Counter()
+                    error_counts, http_errors, problem_codes = Counter(), Counter(), Counter()
                     with Lines(root / (phase + ".jsonl")) as raw:
 
                         def record(
@@ -89,11 +89,13 @@ async def execute(plan, bindings, root, report):
                             histogram=histogram,
                             error_counts=error_counts,
                             http_errors=http_errors,
+                            problem_codes=problem_codes,
                         ):
                             raw.write(value)
                             if not value["succeeded"]:
                                 error_counts[value.get("error", "unspecified")] += 1
                             http_errors.update(value["http_errors"])
+                            problem_codes.update(value["problem_codes"])
                             histogram.observe(
                                 value["kind"],
                                 value["elapsed_ns"],
@@ -132,7 +134,10 @@ async def execute(plan, bindings, root, report):
                             "raw_observations": raw.count,
                             "interaction_errors": dict(error_counts),
                             "http_attempt_errors": dict(http_errors),
+                            "http_problem_codes": dict(problem_codes),
                         }
+                        if phase == "measurement":
+                            report["measurement_window_completed"] = True
                     print(
                         f"Load {phase} completed: {window['offered']} offered interactions",
                         flush=True,
@@ -145,7 +150,6 @@ async def execute(plan, bindings, root, report):
                         return native.effects(bindings["inventory"], retained, seed)
 
                 report["effects"] = await asyncio.to_thread(verify_effects)
-                report["measurement_window_completed"] = True
             finally:
                 monitor.stopped.set()
                 await metric_task

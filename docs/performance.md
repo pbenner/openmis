@@ -83,6 +83,94 @@ All 1011 stable resumed-upload searches and 682 stable download searches succeed
 All-attempt interaction p95 was 62.81 ms. This single observer does not establish
 the baseline/scaled populations, arrival mix, or latency acceptance criteria.
 
+## Local 100000-record baseline
+
+The first full-baseline preparation seeded 100000 records but did not reach warmup
+or measurement. The seed generator had concentrated 33248 object-property references
+and 9974 parent links on one anchor. A [read-only diagnostic](../artifacts/t143-baseline-local-first/indexing-readonly-diagnostic.json)
+observed `native_read_capacity` for that record and a search checkpoint stuck at the
+first object page. The bounded canonical reader rejected it; no incomplete search
+projection was treated as ready. The attempt was interrupted during preflight and
+returned normally to Java 5. Its failed report and original populated fixture remain
+in `artifacts/t143-baseline-local-first/`.
+
+The corrected generator retains the record count, property values and link counts,
+distributing links across existing records from the preceding creation batch. A
+100000-record regression verifies that each generated record receives at most one
+property reference and one parent link. Server capacity limits and workload targets
+are unchanged. The retry used a separate fresh physical fixture; native SQL verified
+33248 distinct reference targets and 9974 distinct parent targets, each with a maximum
+incoming count of one. Its search projection reached ready before warmup.
+
+The [second fixture's run](../artifacts/t143-baseline-local-second/attempt-1/run.json)
+used 100000 records, 50 independently issued sessions, one API and two persistent
+workers. Sixteen file-metadata targets were published and read by the load principal
+before measurement. The exact 50/25/15/10 interaction mix ran for 300 seconds warmup
+and 1200 seconds measurement. Builds and automated checks finished beforehand;
+private sockets and unconstrained shared-host processes still do not establish the
+reference environment. All measurement inputs and the worker were frozen for the run.
+
+Warmup offered 28209 interactions, of which 22441 succeeded. The measured window
+offered **90024 interactions**, with 77819 successful completions inside the window
+and 49 more in its completion tail. All 12156 failures remain in the denominator.
+Baseline is closed-loop and has no separate offered-rate target.
+
+| Interaction | Offered | Successful | p95 including failures | Successful within target |
+| --- | ---: | ---: | ---: | ---: |
+| Browse/detail | 45010 | 43977 | 185 ms | 97.70% within 2000 ms |
+| Typed search | 22507 | 22085 | 194 ms | 98.12% within 3000 ms |
+| Mutation | 13505 | 5204 | 7861 ms | 0.111% within 2000 ms |
+| Operation/file metadata | 9002 | 6602 | 373 ms | No separate target |
+
+The full local baseline's latency target result is **failed**. Across 501535 HTTP
+attempts, the runner recorded 80621 `request_capacity_exceeded`, 11202
+`native_read_capacity`, 16734 `operation_unavailable` and 6878
+`native_read_unavailable` responses. These bounded machine codes distinguish errors
+without retaining Problem details or credentials. They do not establish every
+underlying cause.
+
+The fixture has 16 HTTP admission slots, eight publication-read slots and four
+connections per listed pool. The API native pool was fully occupied in 154 of 239
+successful measurement samples; its service-control pool was full in 33. Worker
+pools were never full in those samples. This is occupancy, not measured acquisition
+wait. Queue samples reached 62 waiting jobs. API RSS peaked at 383012864 bytes and
+the API averaged 1.18 CPU cores across sampled measurement timestamps, including
+the completion tail. The control database accumulated 1326768128 temporary-file
+bytes over that span; no database deadlocks were observed. Two measurement resource
+samples failed collection, so complete resource qualification is not established.
+The [resource summary](../artifacts/t143-baseline-local-second/attempt-1/measurement-resource-summary.json)
+retains the sampling scope and underlying observations.
+
+Two jobs were observed with expired leases and no linked operation while later
+jobs continued processing. Their [read-only diagnostic](../artifacts/t143-baseline-local-second/attempt-1/active-job-diagnostic.json)
+preserves the identities and lease state. Ordinary retries cannot reclaim an expired
+claim without verified physical fencing. Stale-revision rejections are also retained;
+the workload never rebases an uncertain request or changes its idempotency key.
+
+The 600-second drain ended with 7430 canonically verified completions, 328 failed
+outcomes, 5044 acknowledged requests still unreconciled by the client and 4368
+uncertain intents. A third unlinked claim was retained during drain. All owned API
+and worker process lifetimes stopped. Normal handback refused to proceed: generation
+4 remains OpenMIS-owned for explicit fenced recovery. The run's full integrity state
+is `unrun`, not passed, and independent Java readback was not performed.
+
+A separate [read-only closure audit](../artifacts/t143-baseline-local-second/postrun-audit.json)
+observed 12402 completed jobs, 458 rejected jobs and three unresolved claims. Every
+completed job matched exactly one native history effect and its original key in the
+native property value; 4972 of these completions had not been reconciled by the client.
+Schemas and the 100000-record population were unchanged. No prepared transactions
+or pending coordinated operations remained. These scoped SQL checks do not resolve
+the three claims or establish zero lost effects for every acknowledged request.
+
+The original run and measurement evidence hashes were verified after closure, as were
+all 19 load sources and the frozen worker. Exact measured sources are archived in
+`artifacts/t143-baseline-local-second/measured-sources/`. Subsequent harness fixes
+compare bounded schema catalogs instead of scanning whole native tables, and record
+timed-window completion before later drain/effect checks. The original measurement's
+`measurement_window_completed: false` is retained: that older flag was set only after
+effect verification, although its returned window and raw observations cover all
+1200 seconds. A regression now verifies completion reporting across later failures.
+
 ## Required remaining runs
 
 The canonical policy in [load-profiles.json](../fixtures/manifests/load-profiles.json)
@@ -95,8 +183,10 @@ input evidence, durable retries, exact denominators and measured resource scope.
 
 Reference conditions are 4 vCPU/8 GiB per API, PostgreSQL 16 vCPU/64 GiB with NVMe,
 two workers sharing 8 vCPU/16 GiB, and a 1 Gbit LAN, with actual storage latency
-recorded. Full environment verification, warm/cold/loss runs and independently
-attributed coordinator/authorization costs remain pending.
+recorded. Fenced recovery of the retained claims, demonstrated-bottleneck fixes and
+a passing fresh baseline must precede further qualification. Full reference-environment
+verification, cold/scaled/loss runs and independently attributed coordinator/authorization
+costs remain pending.
 
 The local transfer result supplies actual interruption/resume/cancellation, allocation
 and independent readback evidence. It does not replace full reference-environment

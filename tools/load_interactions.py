@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import re
 import time
 from collections import Counter
 
@@ -52,6 +53,13 @@ class Interactions:
                     else type(error).__name__
                 )
                 progress.http_errors[category] = progress.http_errors.get(category, 0) + 1
+                if isinstance(error, ApiError):
+                    code = error.problem.code
+                    if not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", code):
+                        code = "unclassified"
+                    if code not in progress.problem_codes and len(progress.problem_codes) >= 64:
+                        code = "other"
+                    progress.problem_codes[code] = progress.problem_codes.get(code, 0) + 1
                 if (
                     attempt == 2
                     or isinstance(error, ApiError)

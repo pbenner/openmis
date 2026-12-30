@@ -2,8 +2,8 @@
 
 T142's runner, measurement tests and reduced native integrity smoke have passed.
 The smoke's separate latency/error target result failed and is retained in
-[performance.md](performance.md). No baseline/scaled performance acceptance
-or 10 GiB buffer qualification is claimed by this document. Participant scheduling
+[performance.md](performance.md), which also records the passing local 10 GiB
+application-buffer diagnostic. Baseline/scaled reference acceptance remains unrun. Participant scheduling
 for T144 is separate; see [the usability protocol](usability/protocol.md).
 
 The canonical policy is [load-profiles.json](../fixtures/manifests/load-profiles.json).
@@ -99,16 +99,53 @@ its workspace, physically hands back to Java, and creates the requested populati
 through native `createSamples`. It verifies native SQL counts and sampled Java
 readback before entering the next OpenMIS generation. Large integers, vocabulary
 values, Unicode text, object references and parent relations are represented.
+References and parent links use the preceding creation batch, bounding their incoming
+counts independently of population size. A single global anchor exceeded the native
+record budget at 100000 records; that failed preparation is retained in the performance
+evidence. The generator does not relax server budgets to admit the artificial star.
 
 `tools/load_smoke.py` is an explicitly reduced 64-record/4-session/20-second native
 integration test. Its `openmis.load-smoke/1` output cannot qualify either full
 profile. Full CLI execution rejects reduced record/session/rate/duration plans.
 
+For a complete local warm-profile attempt on a fresh prepared native copy:
+
+```bash
+uv run --frozen python tools/load_run.py \
+  --settings /ABS/prepared/native-settings.json \
+  --root /ABS/prepared/attempt-1 --profile baseline
+```
+
+Here `--settings` selects the native scenario settings produced by `load_prepare.py`,
+and `--root` is a fresh report directory. The harness shares the file-scenario
+installation lock, derives and validates the exact plan from the frozen worker,
+seeds the full population through Java, and publishes a small real file for each
+metadata-read target through public transfer APIs. It verifies those file listings
+using the ordinary load principal before starting persistent record workers.
+
+The harness issues the full session population, waits for actual search readiness
+in the same enabled generation, and then invokes `xtask load` with private generated
+bindings. Readiness preparation is outside the warmup and timed measurement windows.
+Use `--profile scaled` for the four-API profile; `--terminate-one-replica` selects
+its planned loss injection. This harness does not prepare or claim cold caches.
+
+After execution it stops the owned workers, attempts normal physical handback and,
+when handback succeeds, checks every latest completed mutation against Java readback
+in batches of at most 128 records. The report retains the executor exit code, separate workload and
+integrity outcomes, unchanged native schemas, source/build hashes and transitions.
+A failed workload stays failed even if integrity checks pass. Exceptions retain
+evidence and attempt ordinary handback; unresolved native work still blocks it.
+This local harness never marks reference-environment acceptance as passed.
+Schema comparison reads bounded native catalogs; it does not scan all research rows
+under the separate small-fixture preservation budget. Timed-window completion is
+recorded before drain and effect verification, whose failures remain separate.
+
 ## Durable mutations and uncertain outcomes
 
 Before sending a mutation, the generator commits its exact body, original revision,
 session, target and idempotency key to a private SQLite journal with full synchronous
-durability. Disjoint per-session target sets prevent ordinary generator conflicts.
+durability. Disjoint per-session target sets prevent same-target overlap. Updates to
+related records can still invalidate a revision precondition and remain failures.
 An unresolved target stays reserved. Cross-replica retries preserve the same key,
 body and revision; they do not create a replacement business operation.
 
@@ -140,7 +177,10 @@ or 3 seconds for typed searches. File transfer durations are separate.
 The raw `http_requests` counter counts attempted SDK method calls, including a call
 that client-side validation rejects before transmission. It is not a wire-request or
 network-packet count. `http_attempt_errors` retains SDK-observed HTTP error statuses
-and transport failures; session/capability preflight occurs outside measured windows.
+and transport failures. `http_problem_codes` additionally counts bounded machine
+codes from typed Problem responses, without details, trace identifiers, headers or
+request bodies; invalid codes are classified without retaining their text.
+Session/capability preflight occurs outside measured windows.
 
 Resource observations include:
 

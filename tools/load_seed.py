@@ -11,6 +11,33 @@ from native_fixture import digest, write_json
 from native_oracle import dto, request_identities, type_id
 
 
+def creations(start, stop, previous, space):
+    result = []
+    for index in range(start, stop):
+        properties = {
+            "FORMS_SCORE": str(9_007_199_254_740_993 + index),
+            "FORMS_STAGE": "RECEIVED" if index % 2 else "REVIEWED",
+            "FORMS_NOTES": f"load seed {index}: Größe 測定 — "
+            + "Synthetic specimen metadata. " * (1 + index % 8),
+        }
+        # Link to a distinct existing record from the preceding batch. A global
+        # first-record anchor produced 33k incoming references at baseline scale
+        # and correctly exceeded the bounded canonical-record read budget.
+        anchor = previous[index % len(previous)] if previous else None
+        if anchor is not None and index % 3 == 0:
+            properties["FORMS_REFERENCE"] = anchor
+        creation = dto(
+            "sample.create.SampleCreation",
+            typeId=type_id("FORMS_SPECIMEN"),
+            spaceId=dto("space.id.SpacePermId", permId=space),
+            properties=properties,
+        )
+        if anchor is not None and index % 10 == 0:
+            creation["parentIds"] = [dto("sample.id.SamplePermId", permId=anchor)]
+        result.append(creation)
+    return result
+
+
 def seed(fixture, count):
     if type(count) is not int or not 32 <= count <= 1_000_000:
         raise ValueError("An explicit bounded native load population is required")
@@ -37,33 +64,14 @@ def seed(fixture, count):
     fixture.leave()
     reference = fixture.reference
     token = reference.login()
-    first = None
+    previous = []
     try:
         for start in range(0, count, 256):
-            creations = []
-            for index in range(start, min(start + 256, count)):
-                properties = {
-                    "FORMS_SCORE": str(9_007_199_254_740_993 + index),
-                    "FORMS_STAGE": "RECEIVED" if index % 2 else "REVIEWED",
-                    "FORMS_NOTES": f"load seed {index}: Größe 測定 — "
-                    + "Synthetic specimen metadata. " * (1 + index % 8),
-                }
-                if first is not None and index % 3 == 0:
-                    properties["FORMS_REFERENCE"] = first
-                creation = dto(
-                    "sample.create.SampleCreation",
-                    typeId=type_id("FORMS_SPECIMEN"),
-                    spaceId=dto("space.id.SpacePermId", permId=data["space"]["id"]),
-                    properties=properties,
-                )
-                if first is not None and index % 10 == 0:
-                    creation["parentIds"] = [dto("sample.id.SamplePermId", permId=first)]
-                creations.append(creation)
-            created = reference.rpc("createSamples", request_identities([token, creations]))
-            if not isinstance(created, list) or len(created) != len(creations):
+            batch = creations(start, min(start + 256, count), previous, data["space"]["id"])
+            created = reference.rpc("createSamples", request_identities([token, batch]))
+            if not isinstance(created, list) or len(created) != len(batch):
                 raise ValueError("Native API did not acknowledge the complete seed batch")
-            if first is None:
-                first = created[0]["permId"]
+            previous = [row["permId"] for row in created]
             write_json(
                 fixture.root / "seed-progress.json",
                 {"state": "seeding", "created": start + len(created), "target": count},

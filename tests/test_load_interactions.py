@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 from openmis import AsyncClient, ClientOptions, models
-from openmis.errors import TransportError
+from openmis.errors import ApiError, TransportError
 
 
 @pytest.fixture
@@ -73,6 +73,32 @@ def test_response_loss_replays_the_same_intent_and_records_one_acknowledgement(w
     assert len(peer.bodies) == 2 and peer.bodies[0] == peer.bodies[1]
     assert progress.retries == 1 and progress.operation_id == "operation-1"
     assert journal.summary()["completed"] == journal.summary()["acknowledged_total"] == 1
+
+
+def test_retry_diagnostics_keep_machine_codes_without_problem_details(workload):
+    module, journal = workload
+    peer = Peer()
+
+    async def busy(*_):
+        raise ApiError(
+            models.Problem(
+                type="urn:openmis:busy",
+                title="Busy",
+                status=503,
+                code="publication_busy",
+                detail="private detail",
+                trace_id="private trace",
+                field_errors=[],
+            )
+        )
+
+    peer.get_entity = busy
+    progress = module.Progress()
+    with pytest.raises(ApiError):
+        asyncio.run(build(module, journal, peer).call(0, progress, "get_entity", "objects", "one"))
+    assert progress.problem_codes == {"publication_busy": 3}
+    assert progress.http_errors == {"http_503": 3}
+    assert "private" not in json.dumps(vars(progress))
 
 
 def test_lost_response_and_timeout_leave_a_replayable_reserved_intent(workload):

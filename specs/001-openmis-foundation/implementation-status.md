@@ -16,6 +16,71 @@ The user also confirmed that the reference deployment is unavailable and request
 local diagnostics for now. T143's reference-environment performance qualification
 remains pending; local observations must retain their actual topology and limits.
 
+## T143 full local baseline: failed targets and retained claims
+
+`tools/load_run.py` now orchestrates an exact warm profile on an explicitly prepared
+fixture: shared ownership lock, bounded Java seeding, real file-metadata targets,
+search readiness, frozen inputs, full timing, and independent readback after normal
+handback. Final report hashes bind the finished progress file. HTTP observations
+retain bounded Problem codes without private details or credentials.
+
+The first 100000-record seed concentrated 33248 references and 9974 parent links on
+one record, which exceeded the bounded canonical reader and prevented index readiness.
+That preflight failure returned normally to Java 5 and remains retained. The corrected
+generator distributes links across existing records from the preceding batch. A
+100000-record regression and the second fixture's native SQL both verified maximum
+incoming counts of one, with unchanged total link counts. No server limits were raised.
+
+The second fixture completed 300 seconds warmup and 1200 seconds measurement with
+100000 records, 50 sessions, one API, two workers and the required traffic mix.
+Its 90024 measured interactions included all failures. Browse/detail and typed search
+met their timing targets; mutation p95 was **7861 ms**, and only **0.111%** of offered
+mutations succeeded within two seconds. The local baseline therefore failed.
+[Performance documentation](../../docs/performance.md) records the full table,
+capacity errors, pool observations and two failed resource samples.
+
+Two claims expired without linked operations during measurement, and another retained
+claim appeared during bounded reconciliation. Lease expiry does not authorize reclaim;
+these jobs require verified fencing and recovery. No request has been rebased,
+resubmitted with a different key or marked complete to force handback. Full native
+integrity and normal handback are not established for this attempt.
+
+The 600-second drain ended with 7430 client-verified completions, 328 failed outcomes,
+5044 acknowledged requests awaiting reconciliation and 4368 uncertain intents. All
+owned API/worker lifetimes stopped; normal handback refused unresolved work and retained
+OpenMIS generation 4. A separate read-only audit found 12402 completed jobs with exactly
+12402 matching native history effects and values, 458 rejected jobs and three unresolved
+unlinked claims. Schemas/population were unchanged; no prepared transactions or pending
+coordinated operations remained. This does not qualify every acknowledged request or
+replace independent Java readback. The failed run and original source archive are retained.
+
+Post-run fixes restrict the load harness's schema comparison to bounded catalogs, so
+the full population does not exceed an unrelated whole-table preservation budget.
+Timed-window completion is now recorded before drain/effect verification; the original
+failed measurement remains unchanged. Both fixes have regressions and the new schema
+comparison matched the original schema fingerprints on the retained native fixture.
+
+Before measurement, `artifacts/t143-baseline-full-check-second.log` passed **382 Rust
+and 2108 Python tests**, with 73 external Python cases deselected. The final focused
+load-tool run passed **41 tests**; the final focused suite passes **43** after the
+schema/completion regressions. The first seed-distribution and report-finalization
+regression failures are retained beside the successful runs. T143 remains unchecked;
+the reference environment, scaled/cold/loss profiles and coordinator/authorization
+cost attribution remain pending. No release profile is published.
+
+The final `make check`, after the two post-run fixes, passed **382 Rust and 2110
+Python tests**, with 73 external Python cases deselected
+(`artifacts/t143-baseline-full-check-final.log`). Formatting, lint and type checks passed.
+
+`artifacts/acceptance/t143-baseline-local.json` binds the failed local run, archived
+measurement sources and separate read-only audit. The performance gate retains all
+five reference cases as unrun; its previous version is preserved in
+`performance-before-t143-baseline.json`. The refreshed
+`artifacts/acceptance/readiness-t143-baseline.json` reverified ten historical gates and
+retained five unrun gates with `complete: false`. The complete-release CLI exited 1
+and retained `artifacts/t143-baseline-incomplete-check.json`. No supported profile
+or final release report was written.
+
 ## T143 local transfer diagnostic; full performance gate remains open
 
 The fresh native 10 GiB scenario passed in
