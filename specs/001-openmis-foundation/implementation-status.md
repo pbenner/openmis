@@ -16,6 +16,45 @@ The user also confirmed that the reference deployment is unavailable and request
 local diagnostics for now. T143's reference-environment performance qualification
 remains pending; local observations must retain their actual topology and limits.
 
+## T143 local transfer diagnostic; full performance gate remains open
+
+The fresh native 10 GiB scenario passed in
+`artifacts/t143-native-transfer-first/evidence/transfer-attempt-1/case.json`.
+It rejected a partial chunk, retained 16 receipts across API restart without resending
+accepted chunks, published all 1280 chunks, cancelled another transfer without publication,
+and verified matching full public/native AFS checksums. Physical handback completed
+Java 1 → OpenMIS 2 → Java 3 with unchanged native database schemas. The actual AFS
+JVM resource flags, source stability, optimized worker and input hashes are retained.
+
+The new transfer observer waits for actual server samples after the measured activity
+and preserves both process lifetimes. Per-stream application-payload bounds were
+**745472 bytes upload and 1114112 bytes download**, below 16 MiB, with 56273 upload
+frame observations and 174080 download-allocation samples. Whole-process memory is
+separate: aggregate service/dispatcher RSS peaked at 598360064 bytes. The second
+principal completed 1826 searches; 14 observations fell in the forced service restart.
+All stable resumed-upload/download searches succeeded; all-attempt p95 was 62.81 ms.
+
+`artifacts/acceptance/t143-transfer-local.json` binds the actual evidence; the prior
+performance receipt is retained as `performance-before-t143-transfer.json`.
+The current performance gate records the local transfer as passed while retaining
+`state: unrun`, `reference_environment.verified: false` and all five full profiles
+unrun. [Performance results](../../docs/performance.md) give the timings and limits.
+No reference constraints or cold-cache condition are inferred from this local run.
+
+Validation: `artifacts/t143-full-check-first.log` passed **382 Rust and 2099 Python
+tests**, with 73 external Python cases deselected. The final focused run passed
+17 tests, including two capture-timing/stall checks added after that full run began.
+The initial direct Python invocation failed in 68 SDK-example setups because it used
+the read-only global Rust installation; the successful full check used the documented
+workspace toolchain. Both logs are retained. The optimized build and new measurement
+regressions passed. T143 remains unchecked pending full profiles, reference conditions
+and coordinator/authorization cost attribution.
+
+`artifacts/acceptance/readiness-t143-transfer.json` reverified ten historical gates
+and retained five unrun gates with `complete: false`. The actual complete-release
+CLI request exited 1 (`artifacts/t143-incomplete-check.json` and matching log).
+The passing local transfer does not promote the overall performance or release gate.
+
 ## T142 complete: native workload generation and measurements
 
 The `xtask load` command implements the exact canonical baseline/scaled plans,
@@ -51,7 +90,8 @@ latency-gated class. Full repository checks ran concurrently on the shared local
 This reduced fixture uses private sockets and unconstrained processes; it is not the
 reference environment or either full profile. [Performance results](../../docs/performance.md)
 and `artifacts/acceptance/performance.json` retain these observations and keep T143
-unrun. Full warm/cold/loss profiles, cost attribution and the 10 GiB transfer remain pending.
+unrun. Full warm/cold/loss profiles and cost attribution remain pending. The subsequent
+local 10 GiB transfer result is recorded above.
 
 Earlier smoke attempts are preserved. The first seeded/read back 64 records but failed
 before measurement because Podman top requires cgroups; owned PID-namespace discovery
@@ -106,7 +146,7 @@ run separately exited successfully while still reporting `complete: false`.
 Task-scoped tooling receipts are `artifacts/acceptance/t142.json` and `t148.json`.
 No final release report or supported profile was published.
 
-Remaining tasks are T143 (reference performance, full profiles and 10 GiB transfer),
+Remaining tasks are T143 (reference performance, full profiles and cost attribution),
 T144 (seeded observed sessions), T145 (final accessibility after usability), T149
 (final clean setup/production assembly/portability and client matrices), and T150
 (final qualification). T143/T144 lack the external deployment/participants confirmed

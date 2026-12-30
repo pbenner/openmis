@@ -113,6 +113,7 @@ def run(fixture, client, size):
             assert time.monotonic() < deadline, "Interrupted private chunk was not reclaimed"
             time.sleep(0.05)
         measurements.phase = "service_restart"
+        measurements.capture_payload("before-restart")
         fixture.stop()
         fixture.start()
         client.rebind(fixture.ready)
@@ -174,8 +175,12 @@ def run(fixture, client, size):
         assert status == 202 and result["state"] == "completed", (status, result)
         cancelled = client.get(cpath)
         assert cancelled["state"] == "cancelled" and not cancelled["published_resources"]
+        measurements.capture_payload("completed")
     report = measurements.report()
     assert not report["memory_observer_errors"] and report["peak_aggregate_rss_bytes"] > 0
+    if fixture.settings.get("load_metrics") is True:
+        assert report["payload_allocations"]["services_observed"] == 2
+        assert report["payload_allocation_budget_verified"], report["payload_allocations"]
     for phase in ("resumed_upload", "streaming_download"):
         reads = [
             r

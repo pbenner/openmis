@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from files_http import FileClient
+from files_payload import capture, summarize
 from native_fixture import write_json
 
 
@@ -23,6 +24,7 @@ class Measurements:
         self.phase = "baseline"
         self.reads, self.memory, self.errors = [], [], []
         self.peaks = {}
+        self.payload = []
         value = fixture.reference.engine(
             ["inspect", "--format", "{{.State.Pid}}", fixture.broker]
         ).stdout.strip()
@@ -115,13 +117,15 @@ class Measurements:
 
     def report(self):
         latencies = sorted(r["latency_seconds"] for r in self.reads)
+        payload = summarize(self.payload)
         return {
             "memory_kind": "Linux VmRSS/VmHWM for complete native service and dispatcher processes",
             "sampling_interval_seconds": 0.5,
             "initial_aggregate_rss_bytes": self.memory[0]["aggregate_rss_bytes"]
             if self.memory
             else None,
-            "payload_allocation_budget_verified": False,
+            "payload_allocation_budget_verified": payload["state"] == "passed",
+            "payload_allocations": payload,
             "memory_observer_errors": self.errors,
             "process_peak_rss_bytes": self.peaks,
             "peak_aggregate_rss_bytes": max(
@@ -139,6 +143,10 @@ class Measurements:
             if latencies
             else None,
         }
+
+    def capture_payload(self, label):
+        if self.fixture.settings.get("load_metrics") is True:
+            self.payload.append(capture(self.fixture, label))
 
 
 @contextmanager

@@ -171,3 +171,38 @@ constraints, storage latency, network placement, coordinator/authorization costs
 and cold/warm conditions. T143 still requires full baseline/scaled/loss runs and
 the interrupted/resumed/cancelled 10 GiB case with concurrent interactive work.
 An interactive-run report never substitutes for the complete performance gate.
+
+## Local 10 GiB transfer diagnostic
+
+Use a fresh physical fixture prepared by `tools/load_prepare.py` with a frozen
+optimized worker. Create a separate private file-scenario settings file selecting
+`format: "openmis.files-scenarios/1"`, `load_metrics: true`, a per-file limit of
+at least 10737418240 bytes, and an explicit preservation budget that includes all
+retained fixture content. Keep the fixture's existing absolute bindings and asset
+paths. The native AFS service must have the recorded heap/direct-memory resources
+needed for independent 8 MiB readback; apply runtime changes through the normal
+handover rather than changing a running writer.
+
+Run the scenario with fresh evidence and run identities:
+
+```bash
+OPENMIS_SCENARIO_CASE=transfer-large \
+OPENMIS_SCENARIO_RUN_ID=transfer-attempt-1 \
+uv run --frozen python tools/files_scenarios.py \
+  --settings /absolute/private/files-settings.json --size-bytes 10737418240
+```
+
+The scenario rejects a partial HTTP chunk, restarts the API, verifies the retained
+16 receipts, resumes without resending accepted chunks, publishes all 1280 chunks,
+streams a complete public download, cancels another transfer and verifies native
+AFS bytes after physical handback. A separate principal performs public searches
+throughout; restart errors remain visible in the observations.
+
+With `load_metrics` enabled, immutable payload snapshots are captured before the
+restart and after the completed transfer/download/cancellation. Each capture waits
+for a server sample newer than the completed activity. The summary retains both
+process lifetimes, takes the maximum per-stream component bound, and counts each
+process's cumulative events once. Missing upload/download observations, regressing
+counters, stalled telemetry or a bound above 16 MiB cannot pass. Whole-process RSS
+is retained separately. The case report includes snapshot paths and SHA256 hashes;
+its passing result still does not qualify reference hardware or full load profiles.

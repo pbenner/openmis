@@ -3,7 +3,9 @@
 **Reference-environment acceptance is unrun.** The user confirmed that the reference
 deployment is unavailable and requested local diagnostics for now. The retained
 [performance gate](../artifacts/acceptance/performance.json) records that limitation;
-it does not claim SC-006, SC-013 or the 16 MiB per-stream target has passed.
+it does not claim SC-006 or SC-013 has passed. The separate local 10 GiB diagnostic
+below passed its measured application-payload budget; it does not qualify the
+reference environment or full workload profiles.
 
 ## Local native integration diagnostic
 
@@ -40,6 +42,47 @@ exposed an unquoted SDK revision precondition, so no mutation reached the server
 A real SDK regression reproduces that rejection and now verifies exact quoted-header
 replay. Both fixtures returned cleanly to Java. No prior failure was overwritten.
 
+## Local 10 GiB transfer diagnostic
+
+The [local transfer receipt](../artifacts/acceptance/t143-transfer-local.json) and
+[native case](../artifacts/t143-native-transfer-first/evidence/transfer-attempt-1/case.json)
+record a passing fresh-fixture run with the optimized runner in
+`artifacts/t143-runner-bin/`. It used one API, an on-demand publication dispatcher,
+private Unix sockets and unconstrained shared-host resources. Builds and automated
+test suites completed before measurement; dedicated hardware and cold-cache
+conditions were not established. The native AFS runtime used 1 GiB heap and direct
+memory budgets and two active processors, verified from its actual process after
+normal handback. Native executable code was unchanged.
+
+The run rejected a truncated chunk body, retained the first 16 accepted chunks
+across API restart, resent none of them, and published all 1280 chunks. Both full
+10,737,418,240-byte downloads matched SHA256
+`d93ef4d9656f2243ca8e21018e968b99404ba3eb403b4f16d4f12b3777a3e843`.
+A second transfer was cancelled without publication. Native database schemas
+remained unchanged; the physical ownership sequence was Java 1 → OpenMIS 2 →
+Java 3. Measurement sources and the frozen worker were unchanged during execution.
+
+| Stage | Measured seconds |
+| --- | ---: |
+| Upload including interruption/restart/resume | 305.43 |
+| Publication | 31.66 |
+| Public streaming download and checksum | 199.92 |
+| Independent native AFS readback and checksum | 149.28 |
+
+The two API process lifetimes recorded **745472 bytes (728 KiB)** as the conservative
+upload payload bound and **1114112 bytes (1088 KiB)** for download, both below the
+16777216-byte target. There were 56273 upload-frame observations, 1282 upload
+pipelines and 174080 download-allocation samples. Immutable snapshots taken after
+the relevant activity preserve both lifetimes. These application-component bounds
+exclude allocator/HTTP/TLS/kernel overhead and the generator's buffers. Whole-service
+and dispatcher aggregate RSS was measured separately, peaking at 598360064 bytes.
+
+Another principal completed 1826 public searches; 14 observations occurred while
+the service was stopped for restart. No HTTP or transport failures were recorded.
+All 1011 stable resumed-upload searches and 682 stable download searches succeeded.
+All-attempt interaction p95 was 62.81 ms. This single observer does not establish
+the baseline/scaled populations, arrival mix, or latency acceptance criteria.
+
 ## Required remaining runs
 
 The canonical policy in [load-profiles.json](../fixtures/manifests/load-profiles.json)
@@ -55,9 +98,7 @@ two workers sharing 8 vCPU/16 GiB, and a 1 Gbit LAN, with actual storage latency
 recorded. Full environment verification, warm/cold/loss runs and independently
 attributed coordinator/authorization costs remain pending.
 
-The separate 10 GiB test must exercise interruption, resumption and cancellation
-while another user's interactions continue. It must observe actual upload/download
-payload capacities and verify the conservative per-stream bound at most 16 MiB,
-plus durable publication/cleanup and independent native readback. The current smoke
-does not transfer file payloads; zero allocation observations cannot qualify memory.
-RSS and transport/allocator/kernel buffering remain separate from application payload.
+The local transfer result supplies actual interruption/resume/cancellation, allocation
+and independent readback evidence. It does not replace full reference-environment
+qualification. The earlier interactive smoke transferred no payloads; its zero
+allocation counters remain unqualified and have not been relabeled as passing.
