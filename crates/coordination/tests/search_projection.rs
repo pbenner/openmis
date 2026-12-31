@@ -148,6 +148,9 @@ async fn projection_keys_publication_queue_leases_and_generation_readiness() {
     };
     let sorts = [Direction::Asc, Direction::Desc];
     let kinds = vec!["objects".into()];
+    let Readiness::Ready(by_id) = store.search_readiness_for(&[]).await.unwrap() else {
+        panic!("typed query should be ready")
+    };
     for direction in sorts {
         let sort = SortPlan::compile(
             vec![SortTerm {
@@ -241,6 +244,22 @@ async fn projection_keys_publication_queue_leases_and_generation_readiness() {
         ),
     ] {
         let filter = CompiledFilter::compile(expression, &schema).unwrap();
+        assert_eq!(
+            store
+                .search_candidates(
+                    &by_id,
+                    CandidateQuery {
+                        kinds: &kinds,
+                        filter: Some(&filter),
+                        sort: &sort,
+                        query: None,
+                        after: None,
+                        limit: 64,
+                    }
+                )
+                .await,
+            Err(SearchError::Invalid)
+        );
         let rows = store
             .search_candidates(
                 &stamp,
@@ -314,6 +333,7 @@ async fn projection_keys_publication_queue_leases_and_generation_readiness() {
         .unwrap();
     tx.rollback().await.unwrap();
     assert!(store.search_pending(&lease, 256).await.unwrap().is_empty());
+    store.search_recheck(&by_id).await.unwrap();
     sqlx::query(COMPLETE)
         .bind("synthetic-pending-0001")
         .execute(&owner)
@@ -324,6 +344,8 @@ async fn projection_keys_publication_queue_leases_and_generation_readiness() {
         Readiness::Rebuilding
     );
     assert_eq!(store.search_recheck(&stamp).await, Err(SearchError::Stale));
+    // Older untagged publications can affect any predicate or sort.
+    assert_eq!(store.search_recheck(&by_id).await, Err(SearchError::Stale));
     sqlx::query("UPDATE openmis_control.operation SET revision=revision+1 WHERE id='synthetic-pending-0001'").execute(&owner).await.unwrap();
     assert_eq!(store.search_pending(&lease, 256).await.unwrap().len(), 1);
     // A lower-sorting event committed later must survive acknowledgment of the

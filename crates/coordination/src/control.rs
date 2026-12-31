@@ -463,6 +463,13 @@ fn migrations() -> Migrator {
             include_str!("../migrations/0038_file_mutation_intent.sql").into_sql_str(),
             false,
         ),
+        Migration::new(
+            39,
+            "search field publication revisions".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0039_search_field_revisions.sql").into_sql_str(),
+            false,
+        ),
     ])
 }
 
@@ -568,7 +575,7 @@ pub async fn initialize(config: &DatabaseConfig, runtime_role: &str) -> Result<(
         .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
     sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT ON openmis_control.file_extension_intent, openmis_control.file_annotation_event, openmis_control.file_snapshot, openmis_control.file_snapshot_deletion TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE UPDATE, DELETE ON openmis_control.file_extension_intent, openmis_control.file_annotation_event, openmis_control.file_snapshot, openmis_control.file_snapshot_deletion FROM %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT, INSERT, UPDATE ON openmis_control.file_annotation_head TO %I', current_setting('openmis.runtime_role')); EXECUTE format('REVOKE DELETE ON openmis_control.file_annotation_head FROM %I', current_setting('openmis.runtime_role')); END $$;")
         .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
-    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON openmis_control.search_projection_state, openmis_control.search_record, openmis_control.search_field TO %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT, INSERT, DELETE ON openmis_control.search_pending TO %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT, INSERT, UPDATE ON openmis_control.search_publication_clock TO %I', current_setting('openmis.runtime_role')); END $$;")
+    sqlx::raw_sql("DO $$ BEGIN EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON openmis_control.search_projection_state, openmis_control.search_record, openmis_control.search_field TO %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT, INSERT, DELETE ON openmis_control.search_pending TO %I', current_setting('openmis.runtime_role')); EXECUTE format('GRANT SELECT, INSERT, UPDATE ON openmis_control.search_publication_clock, openmis_control.search_field_revision TO %I', current_setting('openmis.runtime_role')); END $$;")
         .execute(&mut *tx).await.map_err(|_| ControlError::MigrationFailed)?;
     tx.commit()
         .await

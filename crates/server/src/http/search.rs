@@ -11,6 +11,7 @@ use axum::{
 };
 use openmis_contracts::{Wire, dto};
 use serde_json::json;
+use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, sync::Arc};
 
 impl From<SearchFailure> for Failure {
@@ -84,7 +85,11 @@ pub(super) async fn respond(
 ) -> Result<Response, Failure> {
     let service = state.search.as_ref().ok_or(Failure::Unavailable)?;
     let result = service.search(actor, now, query).await?;
-    native::encoded(&result.page, &result.revision)
+    // A canonical property can be newer than the projection used to select
+    // the page. Bind the strong validator to the actual authorized response.
+    let json = native::encode_wire(&result.page)?;
+    let revision = format!("{}:{:x}", result.revision, Sha256::digest(json.as_bytes()));
+    native::encoded_json(json, &revision)
 }
 pub(super) fn listing(
     kind: &str,

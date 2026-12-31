@@ -192,11 +192,14 @@ pub(super) fn paging(query: &BTreeMap<String, String>) -> Result<PageRequest, Fa
     })
 }
 pub(super) fn encoded<T: Wire>(value: &T, revision: &str) -> Result<Response, Failure> {
+    encoded_json(encode_wire(value)?, revision)
+}
+pub(super) fn encode_wire<T: Wire>(value: &T) -> Result<String, Failure> {
     let json = value.to_json().map_err(|_| Failure::Unavailable)?;
     if json.len() > 8 * 1024 * 1024 {
         return Err(Failure::Capacity);
     }
-    encoded_json(json, revision)
+    Ok(json)
 }
 pub(super) fn encoded_json(json: String, revision: &str) -> Result<Response, Failure> {
     let etag = StrongEtag::from_revision(revision).map_err(|_| Failure::Unavailable)?;

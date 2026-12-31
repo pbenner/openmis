@@ -22,6 +22,37 @@ pub struct PreparedQuery {
     binding: Value,
 }
 impl PreparedQuery {
+    /// Free text can inspect any property. Typed predicates, including those
+    /// under NOT, and explicit ordering have a finite set of dependencies.
+    fn properties(request: &dto::SearchRequest) -> Option<Vec<String>> {
+        use std::collections::BTreeSet;
+        if matches!(&request.query, Presence::Present(text) if !text.is_empty()) {
+            return None;
+        }
+        let mut fields = BTreeSet::new();
+        if let Presence::Present(terms) = &request.sort {
+            fields.extend(terms.iter().map(|term| term.field.clone()));
+        }
+        if let Presence::Present(root) = &request.filter {
+            let mut pending: Vec<&dto::FilterExpression> = vec![root];
+            while let Some(node) = pending.pop() {
+                match node {
+                    dto::FilterExpression::Variant1(p) => {
+                        fields.insert(p.field.clone());
+                    }
+                    dto::FilterExpression::Variant2(group) => pending.extend(group.filters.iter()),
+                    dto::FilterExpression::Variant3(negation) => pending.push(&negation.filter),
+                }
+            }
+        }
+        Some(
+            fields
+                .into_iter()
+                .filter(|name| name.starts_with("property:"))
+                .collect(),
+        )
+    }
+
     pub fn matches(&self, record: &openmis_domain::search::Record) -> Result<bool, Error> {
         use openmis_domain::search::{Scalar, Value as SearchValue};
         if let Some(filter) = &self.filter

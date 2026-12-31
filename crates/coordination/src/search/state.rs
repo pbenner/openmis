@@ -34,8 +34,47 @@ impl ControlStore {
             .fetch_optional(&self.pool).await?)
     }
     pub async fn search_readiness(&self) -> Result<Readiness, SearchError> {
-        let row = sqlx::query("SELECT i.epoch,i.active_family,i.mode,coalesce(g.revision,0) AS legacy_revision,s.generation,s.step,s.epoch AS built_epoch,s.legacy_revision AS built_revision,s.scan_complete,coalesce(c.revision,0) AS publication_revision,EXISTS(SELECT 1 FROM openmis_control.search_pending p WHERE p.installation_id=i.id) AS pending,EXISTS(SELECT 1 FROM openmis_control.publication_barrier) AS blocked FROM openmis_control.installation i LEFT JOIN openmis_control.derived_search_generation g ON g.installation_id=i.id LEFT JOIN openmis_control.search_projection_state s ON s.installation_id=i.id LEFT JOIN openmis_control.search_publication_clock c ON c.installation_id=i.id WHERE i.singleton")
-            .fetch_optional(&self.pool).await?;
+        self.readiness_for(None).await
+    }
+
+    /// Check every property used in a typed query's predicates and ordering.
+    /// All changes without an explicit single-property proof remain relevant.
+    pub async fn search_readiness_for(&self, fields: &[String]) -> Result<Readiness, SearchError> {
+        if fields.len() > 69
+            || fields
+                .iter()
+                .any(|f| !f.starts_with("property:") || f.len() > 521)
+        {
+            return Err(SearchError::Invalid);
+        }
+        let mut keys = fields.to_vec();
+        keys.push("*".into());
+        self.readiness_for(Some(&keys)).await
+    }
+
+    async fn readiness_for(&self, fields: Option<&[String]>) -> Result<Readiness, SearchError> {
+        // One MVCC snapshot. A completed publication atomically exchanges its
+        // barrier for a pending event and advances the corresponding clock.
+        let row = sqlx::query(
+            "SELECT i.epoch,i.active_family,i.mode,coalesce(g.revision,0) AS legacy_revision,
+                s.generation,s.step,s.epoch AS built_epoch,s.legacy_revision AS built_revision,
+                s.scan_complete,coalesce(c.revision,0) AS publication_revision,
+                (SELECT coalesce(sum(r.revision),0)::bigint FROM openmis_control.search_field_revision r
+                 WHERE r.installation_id=i.id AND r.field=ANY($1::text[])) AS field_revision,
+                EXISTS(SELECT 1 FROM openmis_control.search_pending p WHERE p.installation_id=i.id
+                    AND ($1 IS NULL OR openmis_control.search_changed_field(p.scopes)=ANY($1))) AS pending,
+                EXISTS(SELECT 1 FROM openmis_control.publication_barrier b
+                    JOIN openmis_control.operation o ON o.id=b.operation_id
+                    WHERE $1 IS NULL OR NOT (o.publication_scopes ? b.resource)
+                       OR openmis_control.search_changed_field(o.publication_scopes)=ANY($1)) AS blocked
+             FROM openmis_control.installation i
+             LEFT JOIN openmis_control.derived_search_generation g ON g.installation_id=i.id
+             LEFT JOIN openmis_control.search_projection_state s ON s.installation_id=i.id
+             LEFT JOIN openmis_control.search_publication_clock c ON c.installation_id=i.id
+             WHERE i.singleton",
+        )
+        .bind(fields)
+        .fetch_optional(&self.pool).await?;
         let Some(row) = row else {
             return Ok(Readiness::Unavailable);
         };
@@ -62,13 +101,25 @@ impl ControlStore {
             legacy_revision,
             publication_revision: row.get("publication_revision"),
             projection_step: row.get("step"),
+            fields: fields.map(<[String]>::to_vec),
+            field_revision: row.get("field_revision"),
         }))
     }
     pub async fn search_recheck(&self, expected: &Stamp) -> Result<(), SearchError> {
-        if self.search_readiness().await? != Readiness::Ready(expected.clone()) {
+        let Readiness::Ready(current) = self.readiness_for(expected.fields.as_deref()).await?
+        else {
             return Err(SearchError::Stale);
-        }
-        Ok(())
+        };
+        let stable = match &expected.fields {
+            None => &current == expected,
+            Some(_) => {
+                current.epoch == expected.epoch
+                    && current.generation == expected.generation
+                    && current.legacy_revision == expected.legacy_revision
+                    && current.field_revision == expected.field_revision
+            }
+        };
+        stable.then_some(()).ok_or(SearchError::Stale)
     }
     pub async fn search_claim(&self, seconds: u32) -> Result<Lease, SearchError> {
         if !(1..=300).contains(&seconds) {

@@ -16,7 +16,9 @@ pub(super) fn worker(
     let publication = Publication::new(
         control.clone(),
         ReadLimits {
-            max_resources: 16,
+            // Delta batches observe one exact record per ID plus access and
+            // definitions. Full scans observe the five classes instead.
+            max_resources: (usize::from(settings.batch_size) + 2).max(7),
             max_response_bytes: settings.max_native_bytes,
             max_active_reads: 1,
             max_wait: Duration::ZERO,

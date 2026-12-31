@@ -37,6 +37,10 @@ pub struct Stamp {
     pub legacy_revision: i64,
     pub publication_revision: i64,
     pub projection_step: i64,
+    // None is the original installation-wide proof used by capabilities
+    // and free text. A selective proof includes the wildcard clock.
+    fields: Option<Vec<String>>,
+    field_revision: i64,
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Readiness {

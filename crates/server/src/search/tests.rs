@@ -29,6 +29,33 @@ fn predicate(field: &str, value: Value) -> Value {
 }
 
 #[test]
+fn typed_readiness_includes_nested_predicates_and_ordering_but_free_text_reads_all_fields() {
+    let mut request = json!({
+        "filter": {"kind":"all", "filters":[
+            {"kind":"predicate","field":"code","operator":"is_set"},
+            {"kind":"not","filter":{"kind":"any","filters":[
+                {"kind":"predicate","field":"property:TIME","operator":"is_set"},
+                {"kind":"predicate","field":"property:SCORE","operator":"is_null"}
+            ]}}
+        ]},
+        "sort":[{"field":"property:SCORE","direction":"desc"},
+                {"field":"property:DATE","direction":"asc"}]
+    });
+    let properties = |value: &Value| {
+        let dto = dto::SearchRequest::from_json(&value.to_string()).unwrap();
+        PreparedQuery::new(&dto, &schema()).unwrap();
+        PreparedQuery::properties(&dto)
+    };
+    assert_eq!(
+        properties(&request).unwrap(),
+        ["property:DATE", "property:SCORE", "property:TIME"]
+    );
+    request["query"] = json!("anything");
+    assert_eq!(properties(&request), None);
+    assert!(properties(&json!({"query":""})).unwrap().is_empty());
+}
+
+#[test]
 fn canonical_defaults_bind_equivalent_requests_without_the_continuation_token() {
     let default = prepare(json!({})).unwrap();
     assert_eq!(default.limit, 50);

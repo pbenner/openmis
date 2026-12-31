@@ -308,6 +308,10 @@ and receipt templates for mutable-file workers and restart recovery. Its runtime
 principal can insert/read intent but cannot update or delete it.
 Annotation events and snapshot manifests publish atomically
 with the completed operation receipt, using sealed pre-decision intent for recovery.
+`0039_search_field_revisions.sql` tracks completed property edits in the control
+store. Typed queries recheck the fields that can affect their results, all broader
+publications and the exact records they read. Free text and capability reporting
+retain installation-wide readiness checks.
 The earlier planned numbers 0005/0006 are already used by coordinator decisions and
 outcomes; existing applied migrations must not be renamed or rewritten.
 

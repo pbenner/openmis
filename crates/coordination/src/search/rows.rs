@@ -3,8 +3,8 @@
 use super::{SearchError, Stamp, valid_id, valid_kind};
 use crate::control::ControlStore;
 use openmis_domain::search::{
-    CompiledFilter, Direction, Kind, Operand, Operator, Scalar, SortPlan, ValidatedExpression,
-    Value,
+    CompiledFilter, Direction, Field, Kind, Operand, Operator, Scalar, SortPlan,
+    ValidatedExpression, Value,
 };
 use sqlx::{Postgres, QueryBuilder, Row};
 
@@ -22,6 +22,26 @@ pub struct CandidateQuery<'a> {
     pub query: Option<&'a str>,
     pub after: Option<&'a Candidate>,
     pub limit: u16,
+}
+impl Stamp {
+    // A caller cannot reuse a selective readiness observation with a query
+    // whose compiled predicates or ordering require another field.
+    fn covers(&self, field: &Field) -> bool {
+        !matches!(field, Field::Property(_))
+            || self
+                .fields
+                .as_ref()
+                .is_none_or(|fields| fields.contains(&field.name()))
+    }
+
+    fn covers_filter(&self, node: &ValidatedExpression) -> bool {
+        use ValidatedExpression::*;
+        match node {
+            Predicate(p, _) => self.covers(&p.field),
+            All(children) | Any(children) => children.iter().all(|n| self.covers_filter(n)),
+            Not(child) => self.covers_filter(child),
+        }
+    }
 }
 fn key(index: usize) -> String {
     format!("coalesce(s{index}.order_key,decode('00','hex'))")
@@ -187,6 +207,9 @@ impl ControlStore {
             || input.kinds.len() > 5
             || input.kinds.iter().any(|k| !valid_kind(k))
             || input.query.is_some_and(|s| s.len() > 4096)
+            || (stamp.fields.is_some() && input.query.is_some_and(|s| !s.is_empty()))
+            || input.sort.terms().any(|term| !stamp.covers(&term.field))
+            || input.filter.is_some_and(|f| !stamp.covers_filter(f.root()))
         {
             return Err(SearchError::Invalid);
         }
@@ -194,10 +217,14 @@ impl ControlStore {
         let mut q = select(input.sort);
         from(&mut q, input.sort);
         q.push(" WHERE r.generation=")
-            .push_bind(stamp.generation.clone())
-            .push(" AND r.kind=ANY(")
-            .push_bind(input.kinds.to_vec())
-            .push(")");
+            .push_bind(stamp.generation.clone());
+        if let [kind] = input.kinds {
+            q.push(" AND r.kind=").push_bind(kind.clone());
+        } else {
+            q.push(" AND r.kind=ANY(")
+                .push_bind(input.kinds.to_vec())
+                .push(")");
+        }
         if let Some(f) = input.filter {
             q.push(" AND ");
             filter(&mut q, f.root(), true)?;
@@ -211,18 +238,8 @@ impl ControlStore {
             after(&mut q, input.sort, anchor)?;
         }
         q.push(" ORDER BY ");
-        for (i, term) in input.sort.terms().enumerate() {
-            if i > 0 {
-                q.push(",");
-            }
-            q.push(key(i)).push(if term.direction == Direction::Asc {
-                " ASC"
-            } else {
-                " DESC"
-            });
-        }
-        q.push(",r.kind ASC LIMIT ")
-            .push_bind(i64::from(input.limit));
+        order(&mut q, input.sort);
+        q.push(" LIMIT ").push_bind(i64::from(input.limit));
         let result = fetch(self, q).await?;
         self.search_recheck(stamp).await?;
         Ok(result)
@@ -235,7 +252,11 @@ impl ControlStore {
         id: &str,
         revision: &str,
     ) -> Result<Candidate, SearchError> {
-        if !valid_kind(kind) || !valid_id(id, 1024) || !valid_id(revision, 2048) {
+        if !valid_kind(kind)
+            || !valid_id(id, 1024)
+            || !valid_id(revision, 2048)
+            || sort.terms().any(|term| !stamp.covers(&term.field))
+        {
             return Err(SearchError::Invalid);
         }
         self.search_recheck(stamp).await?;
@@ -248,7 +269,14 @@ impl ControlStore {
             .push(" AND r.id=")
             .push_bind(id.to_owned())
             .push(" AND r.source_revision=")
-            .push_bind(revision.to_owned());
+            .push_bind(revision.to_owned())
+            // The projected revision may still be the old one until a
+            // worker applies this exact record's completed edit.
+            .push(
+                " AND NOT EXISTS (SELECT 1 FROM openmis_control.search_pending p WHERE p.scopes ? ",
+            )
+            .push_bind(format!("record:{kind}:{}:{id}", id.len()))
+            .push(")");
         let row = fetch(self, q).await?.pop().ok_or(SearchError::Stale)?;
         self.search_recheck(stamp).await?;
         Ok(row)
@@ -264,18 +292,29 @@ fn select(sort: &SortPlan) -> QueryBuilder<Postgres> {
         q.push(key(i));
     }
     q.push("]::bytea[] AS keys,row_number() OVER(ORDER BY ");
+    order(&mut q, sort);
+    q.push(") AS ordinal");
+    q
+}
+fn order(q: &mut QueryBuilder<Postgres>, sort: &SortPlan) {
     for (i, term) in sort.terms().enumerate() {
         if i > 0 {
             q.push(",");
         }
-        q.push(key(i)).push(if term.direction == Direction::Asc {
+        // IDs are non-null UTF-8 text with C collation. Their order keys all
+        // have the same scalar prefix, so the primary key gives this order.
+        if term.field == Field::Id {
+            q.push("r.id");
+        } else {
+            q.push(key(i));
+        }
+        q.push(if term.direction == Direction::Asc {
             " ASC"
         } else {
             " DESC"
         });
     }
-    q.push(",r.kind ASC) AS ordinal");
-    q
+    q.push(",r.kind ASC");
 }
 async fn fetch(
     store: &ControlStore,

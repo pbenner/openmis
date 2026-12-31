@@ -2,7 +2,7 @@
 //! to the private index worker, never directly to an HTTP/SDK response.
 use super::{
     ACCESS_RESOURCE, CanonicalRecord, DEFINITION_RESOURCE, ReadBarrier, ReadError, RecordKind,
-    query, query_resource,
+    query, query_resource, record_resource,
 };
 use openmis_domain::search::{Kind, Multiplicity, Schema, ValueType};
 use serde::{Deserialize, Serialize};
@@ -114,7 +114,12 @@ impl<B: ReadBarrier> IndexSource<B> {
             return Err(ReadError::Invalid);
         }
         tokio::time::timeout(self.deadline, async {
-            let permit = self.barrier.enter(resources()).await?;
+            // A delta reads exact identities. Concurrent edits to other
+            // records must not invalidate this bounded read. A full scan
+            // above still depends on the complete record classes.
+            let mut scopes = vec![ACCESS_RESOURCE.into(), DEFINITION_RESOURCE.into()];
+            scopes.extend(ids.iter().map(|(kind, id)| record_resource(*kind, id)));
+            let permit = self.barrier.enter(scopes).await?;
             let mut tx = self
                 .pool
                 .begin()
@@ -144,7 +149,7 @@ impl<B: ReadBarrier> IndexSource<B> {
     }
     pub async fn schema(&self) -> Result<Schema, ReadError> {
         tokio::time::timeout(self.deadline,async {
-            let permit=self.barrier.enter(resources()).await?;
+            let permit=self.barrier.enter(vec![ACCESS_RESOURCE.into(), DEFINITION_RESOURCE.into()]).await?;
             let mut tx=self.pool.begin().await.map_err(|_|ReadError::Unavailable)?;
             query::snapshot(&mut tx).await?;
             let rows=sqlx::query("SELECT CASE WHEN pt.is_managed_internally THEN '$'||pt.code ELSE pt.code END AS code,dt.code AS datatype,pt.is_multi_value AS multi,CASE WHEN v.is_managed_internally THEN '$'||v.code ELSE v.code END AS vocabulary FROM property_types pt JOIN data_types dt ON dt.id=pt.daty_id LEFT JOIN controlled_vocabularies v ON v.id=pt.covo_id ORDER BY pt.id LIMIT 65537")

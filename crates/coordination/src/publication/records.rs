@@ -125,6 +125,45 @@ impl ReadBarrier for Publication {
 }
 
 impl RecordPermit {
+    /// Extend a page's observation before accessing another candidate batch.
+    /// The original versions stay pinned through the final page recheck.
+    pub async fn include_candidates(
+        &mut self,
+        publication: &Publication,
+        candidates: Vec<String>,
+    ) -> Result<(), ReadError> {
+        if !Arc::ptr_eq(&publication.budget, &self.owner) || Instant::now() >= self.deadline {
+            return Err(ReadError::Unavailable);
+        }
+        let mut extra = publication.resources(candidates).map_err(failure)?;
+        extra.retain(|key| self.resources.binary_search(key).is_err());
+        if extra.is_empty() {
+            return Ok(());
+        }
+        if self.resources.len() + extra.len() > publication.limits.max_resources {
+            return Err(ReadError::Capacity);
+        }
+        let observed = tokio::time::timeout_at(self.deadline, publication.wait_snapshot(&extra))
+            .await
+            .map_err(|_| ReadError::Unavailable)?
+            .map_err(failure)?;
+        if observed.installation != self.before.installation || observed.epoch != self.before.epoch
+        {
+            return Err(ReadError::Unavailable);
+        }
+        let mut entries: Vec<_> = self
+            .resources
+            .drain(..)
+            .zip(self.before.versions.drain(..))
+            .chain(extra.into_iter().zip(observed.versions))
+            .collect();
+        entries.sort_unstable();
+        (self.resources, self.before.versions) = entries.into_iter().unzip();
+        self.revision = revision(&self.resources, &self.before, false);
+        self.cursor_revision = revision(&self.resources, &self.before, true);
+        Ok(())
+    }
+
     pub(super) async fn lock_file_observation(
         &self,
         publication: &Publication,

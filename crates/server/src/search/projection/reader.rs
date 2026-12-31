@@ -5,7 +5,7 @@ use crate::{
 };
 use openmis_compatibility::openbis_7_0::{
     access::AccessDirectory,
-    records::{ReadBarrier, ReadError, index::resources},
+    records::{ACCESS_RESOURCE, DEFINITION_RESOURCE, ReadBarrier, ReadError, record_resource},
 };
 use openmis_contracts::{Wire, dto};
 use openmis_coordination::{
@@ -95,9 +95,16 @@ impl ProjectionReader {
         after: Option<&Position>,
     ) -> Result<SearchPage, SearchError> {
         self.authorize(actor, now).await?;
-        let permit = self
+        let mut resources = vec![ACCESS_RESOURCE.into(), DEFINITION_RESOURCE.into()];
+        if let Some(position) = after {
+            resources.push(record_resource(
+                kind(wire::kind_name(&position.kind))?,
+                &position.id,
+            ));
+        }
+        let mut permit = self
             .publication
-            .enter(resources())
+            .enter(resources)
             .await
             .map_err(native_error)?;
         let mut after = match after {
@@ -140,6 +147,16 @@ impl ProjectionReader {
                 )
                 .await?;
             let end = candidates.len() < 64;
+            if !candidates.is_empty() {
+                let resources = candidates
+                    .iter()
+                    .map(|row| Ok(record_resource(kind(&row.kind)?, &row.id)))
+                    .collect::<Result<Vec<_>, SearchError>>()?;
+                permit
+                    .include_candidates(&self.publication, resources)
+                    .await
+                    .map_err(native_error)?;
+            }
             for candidate in candidates {
                 scanned += 1;
                 if scanned > self.max_scan {

@@ -66,12 +66,14 @@ impl SearchServices {
             .authorize(actor, now)
             .await
             .map_err(|_| SearchFailure::Unavailable)?;
-        let stamp = match self
-            .control
-            .search_readiness()
-            .await
-            .map_err(|_| SearchFailure::Unavailable)?
-        {
+        let readiness = match PreparedQuery::properties(request) {
+            Some(fields) => self.control.search_readiness_for(&fields).await,
+            None => self.control.search_readiness().await,
+        };
+        let stamp = match readiness.map_err(|error| match error {
+            SearchError::Invalid => SearchFailure::InvalidQuery,
+            _ => SearchFailure::Unavailable,
+        })? {
             Readiness::Ready(stamp) => stamp,
             state => {
                 if let Presence::Present(token) = &request.cursor {

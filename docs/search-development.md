@@ -38,9 +38,11 @@ duplicate JSON members, invalid types/operators, and ambiguous page limits fail.
 Queries must fit the shared cursor scope budget (8192 serialized bytes including
 installation and route identity); this is checked before candidate reads.
 
-The initializer applies control-store migration 0028. It adds no native database
-objects and does not migrate historical evidence databases automatically. Runtime
-connections use the existing separate control credential; native index reads use
+Run the control-store initializer before deploying the updated API and workers.
+Migration 0028 creates the projection and 0039 adds property publication revisions.
+Both leave the native database schema unchanged. Historical evidence databases
+are never migrated automatically. Runtime connections use the existing separate
+control credential. Native index reads use
 read-only transactions and the injected publication boundary. The source adapter
 is specific to openBIS 7.0.0. Unredacted source records are private worker inputs.
 
@@ -62,11 +64,28 @@ operations. Repeated record IDs count once toward the batch size. A single
 operation exceeding that size still requires a replacement scan, as do
 definition, permission, organization and unrecognized native scope changes.
 
-Readiness requires a completed scan, a drained event queue, the same writer and
-legacy generation, and no active publication barriers. Candidate results contain
-no public counts. Every public page must pass fresh canonical access, predicate
-and publication checks, including empty pages. Exceeding scan/byte/deadline limits
-fails instead of claiming a partial page is complete. Direct record lookup remains
+All indexed reads require a completed scan and a stable writer epoch, index
+generation and legacy revision. Capabilities and free-text queries also require
+an empty publication queue and no active barriers. Typed filters and ordering
+depend on the properties they use, including predicates under negation. For
+example, a notes edit can proceed while users filter on score and sort by ID.
+
+The native planner identifies an edit to a single property on one existing
+record only when it leaves placement, metadata and references unchanged.
+It retains the existing class and record barriers. Older events and broader
+changes block every query. A completed publication advances a durable revision
+for its property or for all queries in the same transaction that queues the
+event. A page rechecks the relevant revisions even if a worker has already
+removed the event. An edit that can change membership or ordering therefore
+invalidates even an empty page.
+
+Delta workers check the affected record IDs, access and definitions before
+and after reading the native snapshot. Full scans still check all classes.
+For search pages the reader pins candidate versions through the final check
+and rechecks canonical permissions, dependencies, ordering and predicates.
+An active write on a returned record can prevent release even if it changes
+only an unfiltered field. Candidate counts stay private. Exceeding a scan,
+byte or deadline limit fails the request. Direct record lookup remains
 independent of this projection.
 
 Comparison keys use a versioned byte encoding; database collation and floating
@@ -115,7 +134,9 @@ tests are registered in `make test-integration`; `make check` runs component che
 The `openmis-server --test search_http` target uses the same native-copy manifest
 and real controlled sessions to check public search/listing, opaque cursor binding,
 malformed queries, empty-ready versus incomplete states, generation invalidation
-and direct lookup during rebuild.
+and direct lookup during rebuild. It also checks unrelated and matching record
+barriers, property-dependent ordering and negation, edits that drain mid-read,
+and pending changes to continuation anchors.
 
 The T109 physical-copy fixture also runs the `search-predicates`, `search-cursors`
 and `search-authorization-readiness` scenarios with explicit

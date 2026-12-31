@@ -240,6 +240,16 @@ impl<B: ReadBarrier> ResearchWriter<B> {
         if !referenced_scopes.is_empty() {
             scopes.push(query_resource(RecordKind::Objects));
             scopes.extend(referenced_scopes);
+        } else if movement.is_none()
+            && command.metadata.is_none()
+            && command.properties.len() == 1
+            && let Some(code) = command.properties.keys().next()
+            && (1..=512).contains(&code.len())
+        {
+            // Only explicitly supplied assignments are written. A scalar
+            // edit cannot change other predicates, placement or visibility.
+            // Keep the normal record and class barriers for all other readers.
+            scopes.push(format!("search:property:{code}"));
         }
         if let Some(movement) = &movement {
             scopes.extend(movement.publication_scopes());
