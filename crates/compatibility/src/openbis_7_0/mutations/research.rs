@@ -208,9 +208,7 @@ impl<B: ReadBarrier> ResearchWriter<B> {
                 }
             }
         }
-        let referenced_scopes: BTreeSet<_> = reference_scopes(previous)
-            .chain(reference_scopes(&proposed))
-            .collect();
+        let referenced_scopes = patched_reference_scopes(previous, &command.properties);
         let validated = behaviors::validate_in(
             c,
             &self.access,
@@ -396,9 +394,21 @@ fn comparable(values: &Properties) -> Properties {
     }
     values
 }
-fn reference_scopes(values: &Properties) -> impl Iterator<Item = String> + '_ {
+// Incoming-reference revisions include the native property row. Only supplied
+// assignments rewrite rows, including unsets and explicitly repeated values.
+// Keep all dependencies locked and validated independently of publication.
+fn patched_reference_scopes(previous: &Properties, patch: &PropertyPatch) -> BTreeSet<String> {
+    reference_scopes(
+        patch
+            .iter()
+            .flat_map(|(code, value)| previous.get(code).into_iter().chain(value.as_ref())),
+    )
+    .collect()
+}
+fn reference_scopes<'a>(
+    values: impl Iterator<Item = &'a PropertyValue> + 'a,
+) -> impl Iterator<Item = String> + 'a {
     values
-        .values()
         .flat_map(|property| &property.values)
         .filter_map(|value| match value {
             ScalarValue::Object(id) => Some(record_resource(RecordKind::Objects, id)),
@@ -479,4 +489,41 @@ fn encode_metadata(metadata: &Metadata) -> Result<Option<String>, MutationError>
         return Err(MutationError::Invalid);
     }
     Ok(Some(encoded))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_rewritten_reference_rows_publish_incoming_changes() {
+        let reference = |id: &str| PropertyValue {
+            native_datatype: "SAMPLE".into(),
+            multiplicity: Multiplicity::Single,
+            values: vec![ScalarValue::Object(id.into())],
+        };
+        let previous = Properties::from([
+            ("LINK".into(), reference("old")),
+            ("OTHER".into(), reference("untouched")),
+        ]);
+        let scopes = |patch| patched_reference_scopes(&previous, &patch);
+        let resource = |id| record_resource(RecordKind::Objects, id);
+        let notes = PropertyValue {
+            native_datatype: "MULTILINE_VARCHAR".into(),
+            multiplicity: Multiplicity::Single,
+            values: vec![ScalarValue::MultilineText("changed".into())],
+        };
+        assert!(scopes(PropertyPatch::from([("NOTES".into(), Some(notes))])).is_empty());
+        for (code, value, expected) in [
+            ("NEW", Some(reference("new")), vec!["new"]),
+            ("LINK", Some(reference("new")), vec!["old", "new"]),
+            ("LINK", Some(reference("old")), vec!["old"]),
+            ("LINK", None, vec!["old"]),
+        ] {
+            assert_eq!(
+                scopes(PropertyPatch::from([(code.into(), value)])),
+                expected.into_iter().map(resource).collect()
+            );
+        }
+    }
 }

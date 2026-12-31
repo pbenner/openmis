@@ -53,7 +53,7 @@ impl JobQueue {
         } else {
             operation::owner(&mut tx, epoch, true).await?;
         }
-        let row=sqlx::query("SELECT * FROM openmis_control.job WHERE epoch=$1 AND state=$2 AND owner IS NULL AND kind=ANY($3) ORDER BY created_at,id LIMIT 1 FOR UPDATE SKIP LOCKED")
+        let row=sqlx::query("SELECT * FROM openmis_control.job WHERE epoch=$1 AND state IN ('queued','recovering') AND state=$2 AND owner IS NULL AND kind=ANY($3) ORDER BY created_at,id LIMIT 1 FOR UPDATE SKIP LOCKED")
             .bind(epoch).bind(if recovering {"recovering"}else{"queued"}).bind(kinds).fetch_optional(&mut *tx).await.map_err(|_|JobError::Unavailable)?;
         let Some(row) = row else {
             return Ok(None);

@@ -5,6 +5,7 @@ fn error_status(code: Option<&str>) -> u16 {
         Some("forbidden" | "protected") => 403,
         Some("not_found" | "process_context_unavailable") => 404,
         Some("precondition_failed") => 412,
+        Some("temporarily_unavailable") => 503,
         Some(
             "unsupported_native_behavior"
             | "unsupported_process_context"

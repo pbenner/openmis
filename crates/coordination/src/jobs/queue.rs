@@ -17,7 +17,7 @@ impl JobQueue {
         if let Some(record) = operation::lookup(&mut c, request, &digest).await? {
             return Ok(Some(Submission::ExistingOperation(Box::new(record))));
         }
-        let row=sqlx::query("SELECT id,kind,operation_id,state,epoch,attempt,progress,revision,error_code,request_digest FROM openmis_control.job WHERE principal=$1 AND idempotency_key=$2")
+        let row=sqlx::query("SELECT id,kind,operation_id,state,epoch,attempt,progress,revision,error_code,request_digest FROM openmis_control.job WHERE installation_id=(SELECT id FROM openmis_control.installation WHERE singleton) AND principal=$1 AND idempotency_key=$2")
             .bind(&request.principal).bind(&request.idempotency_key).fetch_optional(&mut *c).await.map_err(|_|JobError::Unavailable)?;
         row.map(|row| {
             if row.get::<Vec<u8>, _>("request_digest") != digest {
@@ -100,7 +100,7 @@ impl JobQueue {
             return Ok(Submission::ExistingOperation(Box::new(record)));
         }
         let existing = sqlx::query(
-            "SELECT * FROM openmis_control.job WHERE principal=$1 AND idempotency_key=$2",
+            "SELECT * FROM openmis_control.job WHERE installation_id=(SELECT id FROM openmis_control.installation WHERE singleton) AND principal=$1 AND idempotency_key=$2",
         )
         .bind(&request.principal)
         .bind(&request.idempotency_key)
@@ -124,7 +124,7 @@ impl JobQueue {
         let epoch = epoch.ok_or(JobError::StaleClaim)?;
         operation::owner(&mut tx, epoch, false).await?;
         let pending: i64 = sqlx::query_scalar(
-            "SELECT count(*) FROM openmis_control.job WHERE state NOT IN ('completed','rejected')",
+            "SELECT count(*) FROM openmis_control.job WHERE state IN ('queued','running','recovering')",
         )
         .fetch_one(&mut *tx)
         .await
@@ -162,7 +162,7 @@ impl JobQueue {
         if !(1..=1024).contains(&limit) {
             return Err(JobError::Invalid);
         }
-        let changed=sqlx::query("WITH ready AS (SELECT j.id FROM openmis_control.job j JOIN openmis_control.operation o ON o.id=j.operation_id WHERE j.state NOT IN ('completed','rejected') AND o.state IN ('completed','failed','cancelled') ORDER BY j.created_at,j.id LIMIT $1 FOR UPDATE OF j SKIP LOCKED) UPDATE openmis_control.job j SET state='completed',request_body=NULL,lease_until=NULL,progress=10000,revision=revision+1,updated_at=clock_timestamp() FROM ready WHERE j.id=ready.id")
+        let changed=sqlx::query("WITH ready AS (SELECT j.id FROM openmis_control.job j JOIN openmis_control.operation o ON o.id=j.operation_id WHERE j.state IN ('queued','running','recovering') AND o.state IN ('completed','failed','cancelled') ORDER BY j.created_at,j.id LIMIT $1 FOR UPDATE OF j SKIP LOCKED) UPDATE openmis_control.job j SET state='completed',request_body=NULL,lease_until=NULL,progress=10000,revision=revision+1,updated_at=clock_timestamp() FROM ready WHERE j.id=ready.id")
             .bind(i64::from(limit)).execute(&self.store.pool).await.map_err(|_|JobError::Unavailable)?;
         Ok(changed.rows_affected())
     }

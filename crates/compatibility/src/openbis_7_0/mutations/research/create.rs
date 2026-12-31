@@ -222,7 +222,7 @@ impl<B: ReadBarrier> ResearchWriter<B> {
             query_resource(record_kind(kind)),
             record_resource(record_kind(kind), &id),
         ];
-        let references: Vec<_> = super::reference_scopes(validated.values()).collect();
+        let references: Vec<_> = super::reference_scopes(validated.values().values()).collect();
         if !references.is_empty() {
             scopes.push(query_resource(RecordKind::Objects));
             scopes.extend(references);
