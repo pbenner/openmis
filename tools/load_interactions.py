@@ -12,6 +12,15 @@ from openmis import models
 from openmis.errors import ApiError, TransportError
 
 
+def mutation_position(population, sessions, session, ordinal):
+    # Rotate each session's disjoint progression to start across the population.
+    # Starting all of them at the front concentrates writes in adjacent seed
+    # batches, whose specimens deliberately reference one another.
+    count = len(range(session, population, sessions))
+    start = session * count // sessions
+    return session + (start + ordinal) % count * sessions
+
+
 class Interactions:
     def __init__(self, inventory, clients, journal, run_id):
         self.inventory, self.clients, self.journal, self.run_id = (
@@ -153,10 +162,9 @@ class Interactions:
                     session, progress, "list_entity_files", owner["kind"], owner["id"], limit=50
                 )
         elif kind == "mutation":
-            # Each session owns a disjoint arithmetic progression through the
-            # seeded population. Uncertain targets remain reserved across phases.
-            local_count = len(range(session, len(ids), len(self.clients)))
-            position = session + self.mutations[session] % local_count * len(self.clients)
+            position = mutation_position(
+                len(ids), len(self.clients), session, self.mutations[session]
+            )
             self.mutations[session] += 1
             target = ids[position]
             if self.journal.reserved(target):
@@ -200,16 +208,18 @@ class Interactions:
             except Exception as error:
                 failures[type(error).__name__] += 1
 
-        batch = []
-        for intent in self.journal.pending():
-            batch.append(intent)
-            if len(batch) == 16:
-                await asyncio.gather(*(resolve(row) for row in batch))
-                batch.clear()
-                if time.monotonic() >= deadline:
-                    break
-        if batch and time.monotonic() < deadline:
-            await asyncio.gather(*(resolve(row) for row in batch))
+        # Share the iterator on this event loop so a slow receipt occupies one
+        # slot without keeping later keys behind an entire batch.
+        pending = iter(self.journal.pending())
+
+        async def worker():
+            while time.monotonic() < deadline:
+                intent = next(pending, None)
+                if intent is None:
+                    return
+                await resolve(intent)
+
+        await asyncio.gather(*(worker() for _ in range(16)))
         return {
             "seconds": time.monotonic() - started,
             "errors": dict(failures),

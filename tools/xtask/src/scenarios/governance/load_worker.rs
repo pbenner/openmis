@@ -101,7 +101,7 @@ pub(super) async fn run(settings: &Settings, base: &Path) -> Result<(), String> 
         owner,
         WorkerMode::Dispatch(settings.core.epoch),
         WorkerLimits {
-            max_concurrent: 1,
+            max_concurrent: 2,
             poll_interval: Duration::from_millis(10),
             heartbeat_interval: Duration::from_secs(30),
             job_deadline: Duration::from_secs(300),
@@ -115,7 +115,7 @@ pub(super) async fn run(settings: &Settings, base: &Path) -> Result<(), String> 
         .map_err(|_| "Cannot bind load worker shutdown")?;
     let value = json!({"format":"openmis.load-worker/1","fixture_only":true,"pid":std::process::id(),
         "epoch":settings.core.epoch,"installation_id":settings.core.installation,
-        "max_concurrent":1,"scope":"native-record-operations"});
+        "max_concurrent":2,"scope":"native-record-operations"});
     let mut ready = std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)

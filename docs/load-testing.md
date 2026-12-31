@@ -91,7 +91,10 @@ in PostgreSQL C order and joined with a newline, without a trailing newline.
 
 The maintained `tools/load_prepare.py` makes a fresh physical copy, applies the
 exact independently built history patch, provisions a separate control store and
-binds a frozen worker. It requires explicit source/scenario settings, patch-build
+binds a frozen worker. Preparation writes a fresh candidate profile and adapter
+file inventory from the checkout, clearing any previous acceptance evidence.
+Build the frozen worker from that same checkout. The compiled adapter revision
+must match the new inventory. Preparation requires explicit source/scenario settings, patch-build
 manifest, output root, container names/mounts and control port. It does not seed a
 population or claim compatibility. `tools/load_seed.py` activates the existing
 synthetic form metadata, grants the existing fixture researcher USER access to
@@ -123,6 +126,12 @@ seeds the full population through Java, and publishes a small real file for each
 metadata-read target through public transfer APIs. It verifies those file listings
 using the ordinary load principal before starting persistent record workers.
 
+Persistent load replicas use 64 HTTP slots, 64 publication reads, a 250 ms
+maximum wait for an initial publication snapshot, 12 native reader connections
+and eight connections per control pool. Each of the two record workers can
+dispatch two jobs at once, within the shared four-job limit. These settings
+apply to the load fixture only. Production capacity remains configurable.
+
 The harness issues the full session population, waits for actual search readiness
 in the same enabled generation, and then invokes `xtask load` with private generated
 bindings. Readiness preparation is outside the warmup and timed measurement windows.
@@ -144,8 +153,11 @@ recorded before drain and effect verification, whose failures remain separate.
 
 Before sending a mutation, the generator commits its exact body, original revision,
 session, target and idempotency key to a private SQLite journal with full synchronous
-durability. Disjoint per-session target sets prevent same-target overlap. Updates to
-related records can still invalidate a revision precondition and remain failures.
+durability. Disjoint per-session target sets prevent same-target overlap. Sessions
+start at evenly spaced offsets within their sets so edits sample the full population
+from the beginning. Each session still visits every one of its original targets
+before repeating. Updates to related records can still invalidate a revision
+precondition and remain failures.
 An unresolved target stays reserved. Cross-replica retries preserve the same key,
 body and revision; they do not create a replacement business operation.
 
@@ -155,6 +167,9 @@ same property value as the canonical entity. A client timeout remains a failure
 in the timed results even if the server later completes its operation. It does
 not cancel server work. After measurement, a separately reported bounded drain
 resolves retained uncertain requests using their original keys.
+Up to 16 drain tasks share the pending journal and the same 600-second deadline.
+A slow receipt occupies one task while others continue checking later keys.
+Drain results never change the timed success count.
 
 Independent read-only native checks compare the population digest, one durable
 job per acknowledged key and exact per-record history increments. Prepared native

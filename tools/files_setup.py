@@ -1,14 +1,13 @@
 """Bind file acceptance to an explicit isolated native copy and control database."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 from types import SimpleNamespace
 
 from compatibility_fixture import private
 from compatibility_scenarios import load
-from compatibility_setup import prepare
+from compatibility_setup import candidate_profile, prepare
 from native_fixture import digest, write_json
 
 
@@ -63,30 +62,9 @@ def run(args):
     if not root.is_absolute() or root.exists() or root.is_symlink():
         raise ValueError("A fresh absolute file setup directory is required")
     root.mkdir(mode=0o700)
-    workspace = Path(__file__).resolve().parent.parent
     previous = load(args.forms_settings)
     original = load(Path(previous["native_bindings"]))
-    profile = load(Path(previous["profile"]))
-    adapter = workspace / "crates/compatibility/src"
-    inventory = {
-        str(p.relative_to(adapter)): digest(p) for p in sorted(adapter.rglob("*")) if p.is_file()
-    }
-    inventory.update(
-        {
-            "workspace-manifest": digest(workspace / "Cargo.toml"),
-            "dependency-lock": digest(workspace / "Cargo.lock"),
-        }
-    )
-    profile.update(
-        id="openbis-7.0.0-openmis-null-array-history-1-files-candidate",
-        adapter_revision=hashlib.sha256(
-            json.dumps(inventory, sort_keys=True, separators=(",", ":")).encode()
-        ).hexdigest(),
-        acceptance={},
-    )
-    selected = root / "candidate-profile.json"
-    write_json(selected, profile)
-    write_json(root / "adapter-files.json", inventory)
+    selected = candidate_profile(Path(previous["profile"]), root, "files")
     bindings = root / "native"
     prepare(
         SimpleNamespace(

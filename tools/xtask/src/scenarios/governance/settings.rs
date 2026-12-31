@@ -24,25 +24,33 @@ impl Connection {
         let path = crate::fencing::path(base, &self.url_file)?;
         let text = crate::fencing::private_text(&path, 16_384)?;
         let text = text.trim().to_owned();
-        self.configuration(text.clone())?;
+        self.configuration(text.clone(), 4)?;
         Ok(text)
     }
-    pub fn configuration(&self, text: String) -> Result<DatabaseConfig, String> {
-        DatabaseConfig::new(text, self.database.clone(), self.role.clone(), 4)
+    fn configuration(&self, text: String, capacity: u32) -> Result<DatabaseConfig, String> {
+        DatabaseConfig::new(text, self.database.clone(), self.role.clone(), capacity)
             .map_err(|_| "Invalid fixture database binding".into())
     }
     pub async fn pool(&self, base: &Path, read_only: bool) -> Result<PgPool, String> {
+        self.sized_pool(base, read_only, 4).await
+    }
+    pub async fn sized_pool(
+        &self,
+        base: &Path,
+        read_only: bool,
+        capacity: u32,
+    ) -> Result<PgPool, String> {
         let options: PgConnectOptions = self
             .endpoint(base)?
             .parse()
             .map_err(|_| "Invalid fixture endpoint")?;
         if read_only {
-            openmis_compatibility::connection::read_pool(options, 4, 60)
+            openmis_compatibility::connection::read_pool(options, capacity, 60)
                 .await
                 .map_err(|_| "Native fixture reader privileges rejected".into())
         } else {
             let pool = PgPoolOptions::new()
-                .max_connections(4)
+                .max_connections(capacity)
                 .connect_with(options.disable_statement_logging())
                 .await
                 .map_err(|_| "Fixture connection unavailable")?;
@@ -68,6 +76,9 @@ pub(super) struct ControlledAuthority {
 pub(super) struct Core {
     pub installation: String,
     pub epoch: i64,
+    /// Opt in only for persistent load replicas and their workers.
+    #[serde(default)]
+    pub load_profile: bool,
     pub control: Connection,
     pub review_database: String,
     pub native_read: Connection,
@@ -139,10 +150,12 @@ impl Core {
     }
     pub async fn store(&self, base: &Path) -> Result<ControlStore, String> {
         self.registry()?;
-        let store =
-            ControlStore::connect(self.control.configuration(self.control.endpoint(base)?)?)
-                .await
-                .map_err(|_| "Fixture control store unavailable")?;
+        let store = ControlStore::connect(self.control.configuration(
+            self.control.endpoint(base)?,
+            if self.load_profile { 8 } else { 4 },
+        )?)
+        .await
+        .map_err(|_| "Fixture control store unavailable")?;
         let i = store
             .installation()
             .await

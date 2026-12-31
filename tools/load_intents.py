@@ -131,12 +131,18 @@ class Journal:
         ).fetchone()[0]
         return value
 
-    def close(self):
-        self.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-        self.db.close()
+    def close(self, *, checkpoint=True):
+        try:
+            if checkpoint:
+                self.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        finally:
+            self.db.close()
 
     def __enter__(self):
         return self
 
-    def __exit__(self, *_args):
-        self.close()
+    def __exit__(self, exc_type, *_args):
+        # A verification traceback can retain a partially consumed cursor.
+        # A forced checkpoint on that connection would mask the original
+        # failure with SQLITE_LOCKED. Committed rows remain durable in the WAL.
+        self.close(checkpoint=exc_type is None)

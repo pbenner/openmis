@@ -11,6 +11,7 @@ from compatibility_fixture import CycleFixture, load_config, private
 from compatibility_fixture import prepare as clone
 from compatibility_reference import verify_installed_reference
 from compatibility_scenarios import load
+from compatibility_setup import candidate_profile
 from compatibility_setup import prepare as bind
 from control_fixture import prepare as control
 from native_fixture import digest, write_json
@@ -29,6 +30,7 @@ def prepare(args):
     if not args.worker.is_absolute() or not args.worker.is_file():
         raise ValueError("An existing absolute frozen fixture worker is required")
     args.root.mkdir(mode=0o700)
+    settings["profile"] = str(candidate_profile(Path(settings["profile"]), args.root, "load"))
     native = args.root / "native"
     with (source["output_root"] / "private/load-copy.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)

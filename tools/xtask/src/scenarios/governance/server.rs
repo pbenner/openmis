@@ -200,7 +200,7 @@ pub(super) async fn serve(settings: &Settings, base: &Path) -> Result<(), String
         installation,
         HttpSettings {
             bind: address,
-            active_requests: 16,
+            active_requests: if settings.core.load_profile { 64 } else { 16 },
             file_streams: 2,
             request_timeout_seconds: 120,
             max_request_bytes: 76 * 1024 * 1024,

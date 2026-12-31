@@ -171,6 +171,89 @@ timed-window completion before later drain/effect checks. The original measureme
 effect verification, although its returned window and raw observations cover all
 1200 seconds. A regression now verifies completion reporting across later failures.
 
+### Save failure investigation
+
+The measurement keys in the preserved control database identify 9464 completed
+jobs, 174 stale-revision rejections and two unlinked claims. These counts describe
+server outcomes for keys that reached the queue. The client also had to observe
+the receipt and verify the saved value before its deadline. The median time from
+queue insertion to native prepare was 6.91 seconds, already over the two-second
+end-to-end budget.
+
+For 172 of the 174 rejections, another notes edit on a linked specimen completed
+between queue insertion and rejection. Including the 200 ms before insertion
+accounts for the other two. In 81 cases the other specimen held a reference to
+the target. Editing notes used to publish an incoming-reference change even
+when the reference row was untouched. The other 93 involved an edit to a
+dependency of the target, which can legitimately invalidate its revision.
+
+All three unlinked claims across the run overlapped edits by referencing
+specimens. The original logs lack the exact worker errors. A temporary lock
+failure before admission could leave a running claim without an operation.
+The dispatcher now retries transient admission failures under the live claim,
+checking for durable work before retrying. It preserves the submitted revision
+and key. Exhaustion can reject only a live, unlinked claim. The original
+generation still requires verified recovery.
+
+On an isolated copy, PostgreSQL scanned 12883 historical and active jobs for
+the pending count. Matching the existing partial index let it inspect just the
+three active jobs. Queue lookups also include the installation key. The
+[load fixture limits](load-testing.md) were adjusted after observing HTTP,
+publication and native pool saturation.
+
+### Short local save diagnostics
+
+These runs use the 50-session closed loop and original interaction mix on
+private sockets. They do not establish T143 acceptance. The first run used
+12000 records, the original target order, 12 seconds of warmup and 70 seconds
+of measurement. Of 1191 measured saves, 1188 completed and 1178 (98.91%)
+were verified within two seconds. The p95 was 1812 ms. The three rejections
+each coincided with a change to an outgoing dependency. The strict check for
+completion of every acknowledged save therefore failed. All jobs reached
+terminal states and handback succeeded. A separate audit matched all 1398
+completed edits across both windows to native history and Java values. There
+were also 63 failed file-metadata interactions during measurement.
+
+The original target order concentrated early writes in adjacent seed batches.
+The runner now rotates each session's starting point across the population.
+Every session keeps its original target set, and the same timing and failure
+rules apply. During drain, one pending receipt can no longer delay an entire
+batch. Failed verification also preserves the original error when closing a
+partly read SQLite journal.
+
+The [100000-record diagnostic](../artifacts/save-large/result.json) used the
+distributed starting points, one API, two workers, 20 seconds of warmup and
+90 seconds of measurement. All 50 sessions participated. Both short load runs
+used the first optimized worker build. The final build also retries temporarily
+unavailable admission lookups and reports a 503 problem on confirmed exhaustion.
+
+| Interaction | Offered | Successful | p95 including failures | Successful within target |
+| --- | ---: | ---: | ---: | ---: |
+| Browse/detail | 5537 | 5537 | 255 ms | 100% within 2000 ms |
+| Typed search | 2766 | 2766 | 298 ms | 100% within 3000 ms |
+| Mutation | 1661 | 1661 | 1984 ms | 95.36% within 2000 ms |
+| Operation/file metadata | 1107 | 1029 | 1529 ms | No separate target |
+
+Median queue insertion to native prepare took 444 ms. Of the 1661 measured
+saves, 1584 finished within two seconds. All 1994 edits including warmup matched
+one durable job, one native history change and the expected value in Java.
+No prepared transactions or unresolved intents remained. Handback succeeded
+and native schemas were unchanged. The 78 metadata failures returned
+`native_read_unavailable` and remain unresolved. Window lengths, worker
+capacity and target order differ from the original baseline. The shortened
+measurement cannot establish sustained throughput or close T143.
+
+An independent [controlled contention test](../artifacts/save-lock-diagnostic/result.json)
+used a fresh 512-record fixture and the final worker build. A temporary row lock
+on the referenced specimen reproduced a running, unlinked save. Releasing it
+allowed the original claim to finish once in 842 ms. Holding the lock through
+the retry budget produced a terminal `temporarily_unavailable` problem with
+status 503. Replaying each key returned its original receipt. Updating the
+referenced specimen then invalidated the dependent record's previous revision
+as expected (412). All four jobs terminated on their original claims. The two
+successful writes produced two native history rows, and Java confirmed both
+values after normal handback.
+
 ## Required remaining runs
 
 The canonical policy in [load-profiles.json](../fixtures/manifests/load-profiles.json)

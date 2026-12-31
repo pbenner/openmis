@@ -5,6 +5,7 @@ writer or qualification receipt. All deployment roots and executables are inputs
 """
 
 import argparse
+import hashlib
 import json
 import re
 import uuid
@@ -16,8 +17,35 @@ from compatibility_generation import control_binding
 from compatibility_inspection import inspect
 from compatibility_reference import authorization_policy, verify_installed_reference
 from compatibility_scenarios import connections, load, worker
-from native_fixture import load_config, write_json
+from native_fixture import digest, load_config, write_json
 from native_oracle import NativeOracle, dto, type_id
+
+
+def candidate_profile(source, root, scenario):
+    """Bind this fixture to the local adapter. Never carry acceptance across revisions."""
+    workspace = Path(__file__).resolve().parent.parent
+    profile = load(source)
+    adapter = workspace / "crates/compatibility/src"
+    inventory = {
+        str(p.relative_to(adapter)): digest(p) for p in sorted(adapter.rglob("*")) if p.is_file()
+    }
+    inventory.update(
+        {
+            "workspace-manifest": digest(workspace / "Cargo.toml"),
+            "dependency-lock": digest(workspace / "Cargo.lock"),
+        }
+    )
+    profile.update(
+        id=f"openbis-7.0.0-openmis-null-array-history-1-{scenario}-candidate",
+        adapter_revision=hashlib.sha256(
+            json.dumps(inventory, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest(),
+        acceptance={},
+    )
+    selected = root / "candidate-profile.json"
+    write_json(selected, profile)
+    write_json(root / "adapter-files.json", inventory)
+    return selected
 
 
 def seed_values(reference, placement, output):

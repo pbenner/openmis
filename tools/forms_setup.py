@@ -1,14 +1,13 @@
 """Prepare private guided-form bindings from an existing isolated native fixture."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 from types import SimpleNamespace
 
 from compatibility_fixture import private
 from compatibility_scenarios import load
-from compatibility_setup import prepare
+from compatibility_setup import candidate_profile, prepare
 from native_fixture import digest, write_json
 
 
@@ -24,27 +23,7 @@ def run(args):
     shares = {store["share"] for store in read_settings["storage"]["stores"]}
     if len(shares) != 1:
         raise ValueError("An unambiguous existing native share binding is required")
-    profile = load(Path(previous["profile"]))
-    adapter = workspace / "crates/compatibility/src"
-    inventory = {
-        str(p.relative_to(adapter)): digest(p) for p in sorted(adapter.rglob("*")) if p.is_file()
-    }
-    inventory.update(
-        {
-            "workspace-manifest": digest(workspace / "Cargo.toml"),
-            "dependency-lock": digest(workspace / "Cargo.lock"),
-        }
-    )
-    profile.update(
-        id="openbis-7.0.0-openmis-null-array-history-1-forms-candidate",
-        adapter_revision=hashlib.sha256(
-            json.dumps(inventory, sort_keys=True, separators=(",", ":")).encode()
-        ).hexdigest(),
-        acceptance={},
-    )
-    selected = root / "candidate-profile.json"
-    write_json(selected, profile)
-    write_json(root / "adapter-files.json", inventory)
+    selected = candidate_profile(Path(previous["profile"]), root, "forms")
     catalog = root / "catalog"
     catalog.mkdir()
     bundle_path = workspace / "fixtures/metadata/forms.bundle.json"

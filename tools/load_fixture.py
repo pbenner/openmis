@@ -85,6 +85,7 @@ class LoadFixture(FilesFixture):
         if self.load_apis or replicas not in (1, 4) or not 1 <= sessions <= 500:
             raise ValueError("Fresh explicit load replica and session counts are required")
         self.stop()
+        self.broker_core["load_profile"] = True
         for index in range(replicas):
             if index == 0:
                 self.settings["load_sessions"] = {

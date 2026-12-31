@@ -201,3 +201,61 @@ def test_real_sdk_transmits_one_strong_precondition_and_exact_retries(workload):
     assert len({request.headers["idempotency-key"] for request in requests}) == 1
     assert requests[0].content == requests[1].content
     assert journal.summary()["completed"] == 1
+
+
+def test_drain_keeps_visiting_later_keys_while_first_receipt_waits(workload):
+    module, journal = workload
+    caller = build(module, journal, Peer())
+    for i in range(40):
+        journal.begin(
+            dict(
+                key=str(i),
+                session=0,
+                target=f"record-{i}",
+                revision='"r"',
+                phase="measurement",
+                body={},
+            )
+        )
+
+    last_seen = asyncio.Event()
+    active = peak = 0
+
+    async def resolve(intent, _progress, *, deadline):
+        nonlocal active, peak
+        active += 1
+        peak = max(active, peak)
+        key = intent["key"]
+        if key == "0":
+            await last_seen.wait()
+        elif key == "39":
+            last_seen.set()
+        await asyncio.sleep(0)
+        journal.acknowledge(key, "operation-" + key)
+        journal.finish(key, "completed", canonical_verified=True)
+        active -= 1
+
+    caller.settle = resolve
+    result = asyncio.run(caller.drain(timeout_seconds=2))
+    assert result["completed"] == 40
+    assert result["errors"] == {}
+    assert peak == 16
+
+
+@pytest.mark.parametrize(
+    ("population", "sessions"), [(64, 4), (97, 7), (100_000, 50), (1_000_000, 500)]
+)
+def test_mutations_spread_starts_and_preserve_every_session_target(workload, population, sessions):
+    module, _ = workload
+    starts = []
+    for session in range(sessions):
+        assigned = range(session, population, sessions)
+        order = [
+            module.mutation_position(population, sessions, session, ordinal)
+            for ordinal in range(len(assigned))
+        ]
+        starts.append(order[0])
+        assert sorted(order) == list(assigned)
+        assert module.mutation_position(population, sessions, session, len(assigned)) == order[0]
+    assert starts[0] == 0
+    assert starts[-1] >= 3 * population // 4

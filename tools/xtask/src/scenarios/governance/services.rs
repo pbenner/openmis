@@ -45,15 +45,22 @@ pub(super) struct Context {
 impl Context {
     pub async fn open(core: &Core, base: &Path) -> Result<Self, String> {
         let store = core.store(base).await?;
-        let native = core.native_read.pool(base, true).await?;
+        let native = core
+            .native_read
+            .sized_pool(base, true, if core.load_profile { 12 } else { 4 })
+            .await?;
         let access = AccessDirectory::new(native.clone(), core.project_authorization);
         let publication = Publication::new(
             store.clone(),
             ReadLimits {
                 max_resources: 65_536,
                 max_response_bytes: BUDGET,
-                max_active_reads: 8,
-                max_wait: Duration::ZERO,
+                max_active_reads: if core.load_profile { 64 } else { 8 },
+                max_wait: if core.load_profile {
+                    Duration::from_millis(250)
+                } else {
+                    Duration::ZERO
+                },
                 poll_interval: Duration::from_millis(10),
                 deadline: DEADLINE,
             },

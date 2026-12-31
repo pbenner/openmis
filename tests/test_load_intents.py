@@ -65,3 +65,15 @@ def test_terminal_failure_is_preserved_and_success_requires_canonical_readback(j
     value.finish("one", "failed", canonical_verified=False)
     assert not value.reserved("record-1")
     assert value.summary()["failed"] == 1 and value.summary()["completed"] == 0
+
+
+def test_unfinished_verification_cursor_preserves_the_original_failure(journal):
+    value, module = journal
+    value.begin(intent())
+    value.begin(intent("two", "record-2"))
+    with pytest.raises(ValueError, match="receipt mismatch"):
+        with module.Journal(value.path, reopen=True) as reader:
+            cursor = reader.db.execute("SELECT key FROM intent ORDER BY rowid")
+            assert cursor.fetchone()["key"] == "one"
+            raise ValueError("receipt mismatch")
+    assert value.summary()["uncertain"] == 2
