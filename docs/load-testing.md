@@ -191,6 +191,16 @@ failed interactions. Target qualification requires 95% of all offered interactio
 in each targeted class to succeed within 2 seconds for browse/detail and mutations,
 or 3 seconds for typed searches. File transfer durations are separate.
 
+The async SDK accepts an optional caller-owned `page_executor`. The generator
+shares a pool of spawned processes across sessions to validate and convert
+successful entity pages without blocking the arrival scheduler. The pool uses
+up to 16 workers, bounded by the session count and the CPUs available to
+the generator. Only the schema identifier and response body
+go to a worker. The SDK checks HTTP status, content type and size locally.
+Session state, bearer tokens and error responses stay in the client process.
+The same model validation, request deadline and latency measurement cover
+the entire decode. Ordinary SDK callers continue to decode inline by default.
+
 For the seeded workload, every type listing and typed score range has matches.
 The runner checks each page even after a successful readiness preflight.
 HTTP 200 pages with `rebuilding` or `unavailable` status count as failed
@@ -237,7 +247,8 @@ also includes the initial read, HTTP requests, receipt polling and readback.
 Resource observations include:
 
 - PID/start-time/executable-bound CPU ticks, RSS, peak RSS, PSS and I/O counters;
-  PostgreSQL live descendants are included. Shared pages are aggregated using PSS.
+  Live PostgreSQL and generator descendants are included. Shared pages are
+  aggregated using PSS.
   Short-lived processes between samples are not represented by these process samples.
   If Linux denies a descendant's counters while it exits, the sampler waits
   up to 20 ms for kernel confirmation through a PID file descriptor. A live

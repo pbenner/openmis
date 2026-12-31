@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import time
+from concurrent.futures import Executor
 from typing import Any, Self
 
 import httpx
@@ -19,7 +20,7 @@ from .errors import (
 )
 from .options import ClientOptions
 from .streaming import AsyncDownloadStream, ByteRange
-from .transport import BOOTSTRAP, BaseTransport, Call
+from .transport import BOOTSTRAP, BaseTransport, Call, decode_payload
 
 
 class AsyncTransport(BaseTransport):
@@ -29,6 +30,7 @@ class AsyncTransport(BaseTransport):
         *,
         options: ClientOptions | None = None,
         transport: httpx.AsyncBaseTransport | None = None,
+        page_executor: Executor | None = None,
     ) -> None:
         super().__init__(endpoint, options)
         self._http = httpx.AsyncClient(
@@ -38,6 +40,7 @@ class AsyncTransport(BaseTransport):
             follow_redirects=False,
         )
         self._negotiation = asyncio.Lock()
+        self._page_executor = page_executor
 
     async def __aenter__(self) -> Self:
         return self
@@ -132,6 +135,19 @@ class AsyncTransport(BaseTransport):
                         if len(content) + len(chunk) > self.options.max_response_bytes:
                             raise ResponseTooLarge("HTTP response")
                         content.extend(chunk)
+                    if (
+                        self._page_executor is not None
+                        and response.status_code in call.statuses
+                        and call.schema == m.EntityPage._schema_ref
+                    ):
+                        # Only successful page bodies go to the caller's executor.
+                        # Credentials, response headers, errors and session state
+                        # stay on the owning event loop, as does the deadline.
+                        payload = bytes(content)
+                        self._response_schema(call, response, payload)
+                        return await asyncio.get_running_loop().run_in_executor(
+                            self._page_executor, decode_payload, call.schema, payload
+                        )
                     return self._decode(call, response, bytes(content))
             except (TimeoutError, httpx.TimeoutException):
                 error: Exception = RequestTimeout(call.operation)

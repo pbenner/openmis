@@ -9,8 +9,10 @@ of 1756 ms. **Its overall pass is unverified.** The original runner accepted
 HTTP 200 search and listing responses without checking index readiness.
 The [replica-loss diagnostics](#short-local-replica-loss-diagnostics) explain
 the corrected measurement and its impact on earlier results.
-In the corrected short run, all 2700 saves met their target, but all 9000
-indexed searches and listings returned non-ready pages under sustained writes.
+The [latest short replica-loss run](#replica-loss-with-concurrent-property-edits)
+returned ready, nonempty results for all 9000 indexed pages under sustained
+writes. The previous run returned zero ready pages. All 2700 measured saves
+met their target in both runs.
 The separate local 10 GiB diagnostic passed its measured application-payload budget.
 
 ## Local native integration diagnostic
@@ -271,8 +273,8 @@ that would identify the cause of every historical failure.
 
 The reader now follows the exact owner and its containing collection. It
 still checks permissions, definitions, placement, the FILES dataset even
-before first registration, and the storage resource when present. Object
-searches still observe the full object domain. The change leaves write
+before first registration, and the storage resource when present. At that
+stage, object searches still observed the full object domain. The change leaves write
 admission, storage publication and client retries unchanged.
 
 Two fresh 512-record fixtures compared the [previous reader](../artifacts/t143-metadata-old2/attempt-1/result.json)
@@ -550,13 +552,58 @@ After normal handback, Java verified all 3600 edits including warmup.
 The history audit found no duplicate or lost effect, outstanding prepared
 transaction or schema change.
 
-The batch fix prevented the unnecessary rescan in this run. The indexer
-still needs to read a consistent native snapshot and finish a batch while
-writes are being published. Search readiness requires both a drained queue
-and a clear publication boundary. The remaining work is to let indexing
-make progress under continuous writes while preserving those consistency
-and authorization checks. The measured save latency applies to this
-degraded workload, where indexed requests returned no records.
+The batch fix prevented the unnecessary rescan in this run. At that point,
+the indexer still checked every record class when reading a small set of
+changed IDs. Any active object edit could interrupt that read. Every query
+also waited for all publication barriers and the entire indexing queue to
+clear. The measured save latency applies to this degraded workload, where
+indexed requests returned no records.
+
+### Replica loss with concurrent property edits
+
+The [fifth copy](../artifacts/t143-queue-loss5/attempt-1/run.json) repeated
+the 20000-record local diagnostic with 500 sessions, four APIs, two workers
+and 100 scheduled interactions per second. Saves changed `FORMS_NOTES`.
+Listings selected the specimen type and searches filtered `FORMS_SCORE`.
+The [updated indexer and reader](search-development.md) check the changed
+IDs and the fields that can affect the query. The [generator](load-testing.md)
+used 16 processes to validate page bodies with the same Python SDK model
+checks. The timing includes validation and scheduling delay. These changes
+were measured together.
+
+All 6000 warmup interactions succeeded. One API stopped 90.006 seconds
+into the 180-second measurement. All 18000 scheduled interactions succeeded,
+including 4500 listings and 4500 typed searches with ready, nonempty pages.
+Of those 18000 interactions, 17972 finished within the window and the final
+response arrived 0.523 seconds later.
+
+| Interaction | Successful / offered | p95 | Retries |
+|---|---:|---:|---:|
+| Browse and detail | 9000 / 9000 | 594 ms | 2 |
+| Typed search | 4500 / 4500 | 524 ms | 49 |
+| Save | 2700 / 2700 | 336 ms | 88 |
+| Operation and file metadata | 1800 / 1800 | 38 ms | 0 |
+
+The 139 retries followed 88 `operation_unavailable` and 47
+`native_read_unavailable` responses plus four transport errors. All three
+latency targets were met for every scheduled interaction in those classes.
+Queue insertion to completion took a median of 166 ms and p95 of 188 ms.
+The [local measurements](../artifacts/acceptance/t143-scoped-search-loss5.json)
+show a p95 scheduling delay of 13.7 ms. The generator and its sampled live
+children used about 8.9 CPU cores on average.
+
+All 36 measurement samples showed a complete initial scan. Publication
+barriers were active in 28 samples, the projection advanced from step 1054
+to 2891 and the queue held zero to two events. No resource samples failed.
+Native history recorded 3600 distinct edits including warmup, with no
+missing or duplicate effects and no outstanding prepared transactions.
+After normal handback, independent Java readback verified all 3600 values.
+The native schema snapshots matched before and after the run.
+
+This diagnostic used first pages on a shared host with local sockets.
+The frozen load binary preceded the additional cursor and response ETag
+checks, which the [native HTTP tests](../crates/server/tests/search_http.rs)
+exercise separately. T143 still requires the reference runs below.
 
 ## Required remaining runs
 

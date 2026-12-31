@@ -113,7 +113,7 @@ class Monitor:
         processes = []
         for process in self.processes:
             value = process.sample()
-            if process.expected["role"] == "database":
+            if process.expected["role"] in {"database", "generator"}:
                 value["descendants"] = process.descendants()
             processes.append(value)
         dead = {p.pid for p in self.processes if p.terminated}

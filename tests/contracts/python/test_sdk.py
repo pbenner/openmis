@@ -393,3 +393,47 @@ def test_configuration_rejects_implicit_or_unsafe_endpoint_without_echoing_secre
     with pytest.raises(errors.ConfigurationError) as caught:
         getattr(sdk, surface)(endpoint)
     assert "secret" not in str(caught.value) and "token" not in str(caught.value)
+
+
+def test_async_page_executor_preserves_validation_and_keeps_credentials_local(sdk):
+    import multiprocessing
+    from concurrent.futures import ProcessPoolExecutor
+
+    models = importlib.import_module("openmis.models")
+    errors = importlib.import_module("openmis.errors")
+    body = {"items": [], "page": {"next_cursor": None, "has_more": False, "index_status": "ready"}}
+    invalid = {**body, "items": [{}]}
+    transport, seen = peer([(200, body), (200, invalid), (403, problem(403))])
+    submissions = []
+
+    class Pages(ProcessPoolExecutor):
+        def submit(self, fn, *args, **kwargs):
+            submissions.append((args, kwargs))
+            return super().submit(fn, *args, **kwargs)
+
+    async def run(pool):
+        async with sdk.AsyncClient(
+            "https://fixture.invalid/api/v1/",
+            transport=transport,
+            options=sdk.ClientOptions(bearer_token="private-session"),
+            page_executor=pool,
+        ) as client:
+            page = await client.list_entities("objects")
+            assert page == models.EntityPage.from_json(json.dumps(body))
+            with pytest.raises(errors.ProtocolError) as remote:
+                await client.list_entities("objects")
+            with pytest.raises(errors.ProtocolError) as local:
+                models.EntityPage.from_json(json.dumps(invalid))
+            assert str(remote.value) == str(local.value)
+            with pytest.raises(errors.ApiError):
+                await client.list_entities("objects")
+
+    with Pages(max_workers=1, mp_context=multiprocessing.get_context("spawn")) as pool:
+        asyncio.run(run(pool))
+    assert len(submissions) == 2
+    for (args, kwargs), expected in zip(submissions, (body, invalid), strict=True):
+        assert not kwargs
+        schema, payload = args
+        assert schema == models.EntityPage._schema_ref
+        assert json.loads(payload) == expected
+    assert all(request.headers["authorization"] == "Bearer private-session" for request in seen)

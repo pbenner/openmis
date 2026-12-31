@@ -102,7 +102,7 @@ class Process:
         return value
 
     def descendants(self):
-        """Sample live database children; shared pages are summed as PSS, not RSS.
+        """Sample live database or generator children using proportional memory.
 
         Short-lived backends between samples are not visible here. Database
         cumulative counters are collected independently for that reason.

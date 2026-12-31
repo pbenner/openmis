@@ -64,3 +64,46 @@ def test_credentials_require_explicit_private_regular_files(config, tmp_path):
     link.symlink_to(path)
     with pytest.raises(ValueError, match="regular"):
         config.read_json(link, private=True)
+
+
+def test_closed_loop_baseline_can_open_the_shared_page_executor(monkeypatch):
+    import asyncio
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "tools"))
+    module = importlib.import_module("load_clients")
+    client = AsyncMock()
+    client.__aenter__.return_value = client
+    client.negotiate.return_value = SimpleNamespace(
+        active_family="openmis",
+        write_mode="enabled",
+        search_index_state="ready",
+        installation_id="installation",
+        epoch="1",
+    )
+    client.get_session.return_value = SimpleNamespace(
+        mode="bearer",
+        id="s",
+        identity=SimpleNamespace(id="user"),
+        expires_at="2100-01-01T00:00:00Z",
+    )
+    executors = []
+
+    def connect(_endpoint, *, page_executor, **_kwargs):
+        executors.append(page_executor)
+        return client
+
+    monkeypatch.setattr(module, "AsyncClient", connect)
+    monkeypatch.setattr(module.httpx, "AsyncHTTPTransport", lambda **_kwargs: None)
+    bindings = {
+        "apis": [{"ready": {"endpoint": "https://fixture.invalid"}}],
+        "sessions": [{"token": "local", "id": "s", "identity_id": "user"}] * 2,
+    }
+
+    async def preflight():
+        async with module.Clients(bindings) as clients:
+            await clients.open(baseline())
+            assert len(executors) == 2 and executors[0] is executors[1]
+
+    asyncio.run(preflight())

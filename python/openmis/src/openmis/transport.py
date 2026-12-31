@@ -65,6 +65,13 @@ def token_header(token: str) -> str:
     return "Bearer " + token
 
 
+def decode_payload(schema: str, content: bytes) -> Any:
+    try:
+        return decode(schema, content.decode("utf-8"))
+    except UnicodeError:
+        raise ProtocolError(schema) from None
+
+
 class BaseTransport:
     def __init__(self, endpoint: str, options: ClientOptions | None) -> None:
         self.options = options or ClientOptions()
@@ -194,7 +201,7 @@ class BaseTransport:
     def _reference(value: str) -> str:
         return "openapi.json" + value if value.startswith("#") else value.removeprefix("./")
 
-    def _decode(self, call: Call, response: httpx.Response, content: bytes) -> Any:
+    def _response_schema(self, call: Call, response: httpx.Response, content: bytes) -> str | None:
         if response.status_code < 400 and response.status_code not in call.statuses:
             raise ProtocolError("HTTP status")
         schema = (
@@ -211,10 +218,13 @@ class BaseTransport:
             "application/problem+json",
         ):
             raise ProtocolError("Content-Type")
-        try:
-            value = decode(schema, content.decode("utf-8"))
-        except UnicodeError:
-            raise ProtocolError(schema) from None
+        return schema
+
+    def _decode(self, call: Call, response: httpx.Response, content: bytes) -> Any:
+        schema = self._response_schema(call, response, content)
+        if schema is None:
+            return None
+        value = decode_payload(schema, content)
         if response.status_code >= 400:
             if not isinstance(value, m.Problem) or value.status != response.status_code:
                 raise ProtocolError("Problem status")

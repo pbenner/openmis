@@ -1,7 +1,9 @@
 """Explicit isolated SDK clients; no ambient proxy, endpoint or authentication."""
 
 import asyncio
+import multiprocessing
 import os
+from concurrent.futures import ProcessPoolExecutor
 from contextlib import AsyncExitStack
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -15,6 +17,14 @@ class Clients:
         self.bindings, self.stack, self.rows = bindings, AsyncExitStack(), []
 
     async def open(self, plan):
+        # A ready 50-item page takes more CPU to validate than the time
+        # between arrivals. Share a bounded pool across sessions and replicas.
+        workers = min(16, len(os.sched_getaffinity(0)), plan["sessions"])
+        pages = self.stack.enter_context(
+            ProcessPoolExecutor(
+                max_workers=workers, mp_context=multiprocessing.get_context("spawn")
+            )
+        )
         sockets = []
         for api in self.bindings["apis"]:
             path = api["ready"].get("socket")
@@ -38,6 +48,7 @@ class Clients:
                 client = AsyncClient(
                     api["ready"]["endpoint"].rstrip("/") + "/api/v1/",
                     transport=transport,
+                    page_executor=pages,
                     options=ClientOptions(
                         bearer_token=session["token"],
                         allow_loopback_http=True,

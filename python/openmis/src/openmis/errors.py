@@ -21,6 +21,9 @@ class ProtocolError(Error, ValueError):
         self.schema, self.path = schema, path
         super().__init__(f"Invalid response for {schema} at {path}")
 
+    def __reduce__(self) -> tuple[type[ProtocolError], tuple[str, str]]:
+        return type(self), (self.schema, self.path)
+
 
 class UnsupportedVariant(ProtocolError):
     pass
