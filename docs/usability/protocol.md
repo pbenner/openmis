@@ -50,19 +50,54 @@ Create and independently verify this seed inventory before the first session:
 | Seed | Required contents and verification |
 | --- | --- |
 | Researcher workspace | A published process with a supplied, approved metadata-model binding, required typed fields and an allowed relation to an existing object. Record the process/node/binding and required field values in a private facilitator answer key. |
-| Linking target | An accessible existing object named `Reference material 017`; freeze its immutable ID and expected relation direction. |
-| Lookup population | At least 30 plausible synthetic records, with similar names and differing dates/material codes. Exactly one satisfies the task's combination of material code `MAT-017`, date `2026-11-18` and dataset label `Microscopy results`. |
-| Associated dataset | The lookup target has a real, accessible associated dataset with a small synthetic file. Confirm dataset identity, association and file availability before the session. |
+| Linking target | An accessible object with code `REFERENCE_MATERIAL_017` and notes `Reference material 017`. Freeze its immutable ID. The new specimen references it through `FORMS_REFERENCE`. |
+| Lookup population | The 36 specimen codes combine 12 materials with three observation dates. Exactly one matches `MAT-017` and `2026-11-18`. The observation date is part of the specimen code, separate from the native creation date. |
+| Associated dataset | The matching specimen owns one accessible `FILES_DATA` dataset. Identify it by the registered file `Microscopy results.csv`. Verify its immutable ID, owner and file contents before the session. |
 | Steward catalog | The supplied BAM metadata-model release is already available in the catalog, with source identity and revision visible. Any activation needed for the exercise is completed beforehand. No catalog preparation is assigned to the steward. |
 | Steward proposal | Choose a clearly absent, non-conflicting property for the supplied BAM type. Record active-model fingerprints before the exercise. No external approval is pre-created for this proposal. |
 
-Save a seed manifest containing the immutable IDs, revision references, expected
-values, independent readback evidence and hashes of task cards. This preparation
-is **not yet recorded as completed**. Resolve the concrete BAM type/property labels
-from the supplied catalog before freezing task cards; do not invent BAM semantics.
-Pilot only with the facilitator and exclude pilot observations from the cohort.
-The pilot must demonstrate that each seeded task is possible without changing
-the scoring thresholds or giving participants a click-by-click solution.
+## Task cards and rehearsal
+
+Give out [register a specimen](cards/create.md) and [find a measurement](cards/lookup.md)
+separately. For the steward, withhold [request a metadata change](cards/proposal.md)
+until [publish a microscopy workflow](cards/steward.md) is complete. Keep the answer
+key, observation template and the other cards out of view during each task.
+
+The rehearsal checks the pinned BAM release against
+[the catalog manifest](../../dev/catalog/manifest.json). The first output uses
+`EXPERIMENTAL_STEP.SEM` with `SEM.IMAGESIZEX` (Image Size X, text). The second
+takes this output as its input and produces `EXPERIMENTAL_STEP.IMAGE_SERIES`
+with `IMAGE_SERIES_COUNT` (Number of images recorded, integer). The optional
+`MICROSCOPY_MOUNT_NOTE` property must be absent at the start. Only the draft
+proposal may contain the new property. Composition uses the supplied release
+directly from the catalog.
+
+Prepare a fresh disposable native installation with
+[`tools/load_prepare.py`](../load-testing.md#private-bindings-and-seed-evidence), a frozen worker and the matching
+browser fixture. Use a separate copy for each rehearsal. Set `FIXTURE` to its
+absolute output directory and run from the repository root.
+
+```sh
+source dev/environment.sh
+uv run --frozen python tools/usability_rehearsal.py --fixture-only \
+  --settings "$FIXTURE/native-settings.json" --root "$FIXTURE/rehearsal"
+```
+
+The command creates the MICROSCOPY space, a guided process, typed specimens
+and a real dataset using the public service. Chromium exercises the researcher
+cards with a space-scoped USER grant and the steward cards with the separate
+fixture administrator. It checks the published revision and dependency, the
+draft and downloaded package, and fingerprints the active native definitions
+and model revision before and after the steward exercise. After writer handback,
+Java reads the specimens and the native file service returns the file bytes.
+
+Keep the output directory private. Its `seed-manifest.json` records synthetic
+identifiers, revisions, field values, card and build hashes, and readback
+evidence. The command consumes the tasks on this copy. It produces no observed
+sessions, participant times or ratings. For the evaluation, prepare equivalent
+fresh workspaces and a separate frozen seed manifest and answer key. Confirm
+the actual participant grants, display and assistive technology in a facilitator
+pilot before scheduling the cohort. Exclude pilot observations from scoring.
 
 ## Researcher session
 
@@ -83,26 +118,24 @@ Do not require think-aloud during timed work. If someone asks for help, record i
 provide help only after ending and scoring the unassisted attempt. Do not pause
 the clock for loading, validation, retries or confusion.
 
-**Task A — modeled record and link.** Give the participant a task card containing
-the real-world values selected in the seed manifest, their workspace and process,
-and the instruction: “Register this specimen using the supplied process and link
-it to Reference material 017. Make sure your work is saved.” The card supplies
-the information a researcher would possess, not control names or navigation steps.
+**Task A — modeled record and link.** Give the participant the
+[registration card](cards/create.md). Use the same values and workflow as the
+private answer key. Withhold navigation instructions and the target's immutable ID.
 
 Start timing when the card is available and the participant can act. Stop when
 the application has confirmed the valid record and correct relationship and the
 participant declares completion. Verify both immutable IDs, required values,
 relationship direction and terminal operation receipts independently. A queued
 save, wrong relation, invalid record or facilitator-assisted attempt is not a
-success. Stop the acceptance timer at **300 seconds**; later exploration may be
-recorded separately. SC-004 requires at least **9 of the 10** participants to
+success. Score both researcher tasks using the recorded monotonic interval,
+even when the displayed duration rounds down. Stop Task A at **300 seconds**.
+Record later exploration separately. SC-004 requires at least **9 of the 10** participants to
 finish correctly without facilitator assistance within the limit, with at least
 eight participants in the cohort new to OpenMIS.
 
 **Task B — find and open.** Return to the same neutral home route, without a
-preselected search or record. Give the instruction: “Find the specimen for
-MAT-017 recorded on 18 November 2026 and open its associated Microscopy results
-dataset.” Start timing when the card is available. Stop when the correct dataset
+preselected search or record. Give the [measurement card](cards/lookup.md).
+Start timing when the card is available. Stop when the correct dataset
 is visibly open and the participant declares completion. Verify the record and
 dataset IDs against the answer key. Opening only the record, a similarly named
 dataset or an unavailable/restricted result does not complete the task. Stop

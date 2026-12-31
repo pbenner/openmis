@@ -24,14 +24,12 @@ the complete public catalog.
 
 **Organization**: Setup → shared foundations → one phase per story in priority order → full acceptance. The default execution is sequential. Stories have independent seeded acceptance scenarios; shared service dependencies remain explicit.
 
-**Execution status**: T001–T133 are complete (133/150). US1–US6 have scoped
-acceptance receipts under `artifacts/acceptance/`; US6 covers 14 environments and
-94 workflow cases, with 14 administration-unavailable checks deferred to US7.
-T126–T131 add SDK contract tests and all four low-level client surfaces.
-T132/T133 add bounded helpers and transfer orchestration.
-T134–T141 own native administration and complete conformance acceptance. Full compatibility, load and
-participant-based usability qualification remain unfinished. See
-[implementation-status.md](implementation-status.md) for evidence and limitations.
+**Execution status** — T001–T142 and T146–T148 are complete (145/150).
+US1–US7 have scoped acceptance receipts under `artifacts/acceptance/`.
+T143 awaits reference performance measurements and T144 awaits observed sessions.
+T145, T149 and T150 remain open for final accessibility, combined acceptance
+and qualification. See [implementation-status.md](implementation-status.md)
+for evidence and limitations.
 
 **Engineering amendment (2026-12-28)**: NFR-001–NFR-004, SC-017/SC-018 and
 [Q01–Q08](contracts/configuration.md) apply to all affected work. T013/T015/T017 establish

@@ -1,6 +1,6 @@
 # Implementation status
 
-Updated 2026-12-30. **145 of 150 tasks completed: T001–T142, T146–T148. US2 governance acceptance is recorded in `artifacts/acceptance/us2.json` for the implemented HTTP, browser and native metadata interfaces. US3 browser/native acceptance is recorded in `artifacts/acceptance/us3.json`; US4 search/files acceptance is recorded in `artifacts/acceptance/us4.json`. US5 collaboration acceptance is recorded in `artifacts/acceptance/us5.json`. US6 browser/packaged desktop acceptance is recorded in `artifacts/acceptance/us6.json`. T139 SDK acceptance is recorded in `artifacts/acceptance/sdk-parity.json`. T140 recovery acceptance is recorded in `artifacts/acceptance/replicas.json`. T141 combined US7 acceptance is recorded in `artifacts/acceptance/us7.json`. A fresh isolated native runtime is available. T054's nine native story groups (30 cases) and 21 recovery scenarios remain historical core-record evidence; full production qualification remains T150.**
+Updated 2026-12-31. **145 of 150 tasks completed: T001–T142, T146–T148. US2 governance acceptance is recorded in `artifacts/acceptance/us2.json` for the implemented HTTP, browser and native metadata interfaces. US3 browser/native acceptance is recorded in `artifacts/acceptance/us3.json`; US4 search/files acceptance is recorded in `artifacts/acceptance/us4.json`. US5 collaboration acceptance is recorded in `artifacts/acceptance/us5.json`. US6 browser/packaged desktop acceptance is recorded in `artifacts/acceptance/us6.json`. T139 SDK acceptance is recorded in `artifacts/acceptance/sdk-parity.json`. T140 recovery acceptance is recorded in `artifacts/acceptance/replicas.json`. T141 combined US7 acceptance is recorded in `artifacts/acceptance/us7.json`. A fresh isolated native runtime is available. T054's nine native story groups (30 cases) and 21 recovery scenarios remain historical core-record evidence; full production qualification remains T150.**
 Release-bundle inspection and the isolated native AS/DSS/AFS fixture are verified.
 Native seeded lifecycle observations pass; shared wire/configuration/boundary tests are
 registered. The wire, architecture, configuration and read-only server foundation now pass.
@@ -9,8 +9,8 @@ Product workflows and full native compatibility remain unfinished. The sections 
 
 On 2026-12-30, the user confirmed that T144 participants still need scheduling.
 The protocol requires ten representative researchers, including at least eight new
-to OpenMIS, and a steward. Evaluation materials can be prepared, but observed human
-results and the dependent acceptance gates remain pending until sessions occur.
+to OpenMIS, and a steward. The task cards and automated rehearsal are ready. Observed human
+results and dependent acceptance gates remain pending until sessions occur.
 
 The user also confirmed that the reference deployment is unavailable and requested
 local diagnostics for now. T143's reference-environment performance qualification
@@ -165,13 +165,31 @@ mutations because SDK If-Match values were unquoted. The new real SDK regression
 the rejection and verifies the corrected header and identical retry. Both attempts
 returned cleanly to Java. No failed receipt was replaced or promoted.
 
-## T144 materials; T146 and T147 documentation
+## T144 rehearsal and evaluation materials
 
-[The usability protocol](../../docs/usability/protocol.md) and blank session template
-cover recruitment, the common introduction, seed requirements, exact timing/assistance
-rules and SC-004/SC-005/SC-010 scoring. The actual evaluation seed, ten observed
-researchers (at least eight new to OpenMIS) and steward sessions remain pending scheduling.
-No participant evidence or usability acceptance artifact has been fabricated.
+[The protocol](../../docs/usability/protocol.md) links four separate task cards
+and the blank observation template. The scorer now uses the measured monotonic
+interval for the 60- and 300-second limits. Rounding the displayed duration
+cannot turn an overrun into a pass.
+
+On 2026-12-31, `tools/usability_rehearsal.py` completed a synthetic Chromium
+run on a fresh isolated fixture using the frozen `c742fe1` worker. The
+[private rehearsal manifest](../../artifacts/t144-card-second/attempt-1/seed-manifest.json)
+records 36 dated lookup specimens, a linking target, the saved researcher record,
+two operation receipts and a registered dataset. A workspace USER found the
+reference, saved and linked the record, located the intended specimen and opened
+the dataset. Java verified 38 objects after normal handback. DSS returned the
+same 30 file bytes. A separate fixture administrator published both dependent
+BAM nodes and downloaded a package matching the inactive draft. The native
+metadata fingerprint and model revision were unchanged.
+
+The rehearsal consumes its disposable workspace. The evaluation still needs a
+frozen build, fresh equivalent seeds, a facilitator pilot and actual sessions
+with ten representative researchers (at least eight new to OpenMIS) and a steward.
+No participant observations, times or ratings have been recorded. T144 and the
+dependent T145 gate remain open.
+
+## T146 and T147 documentation
 
 T146 is complete for documentation: [operations](../../docs/operations.md),
 [compatibility](../../docs/compatibility.md) and [configuration](../../docs/configuration.md)
@@ -195,8 +213,8 @@ explicitly handles historical formats and archive-relative assets, and checks al
 operation/client combinations against actual SDK success and Problem calls. It reports
 passed, failed and unrun separately and requires all gates for complete certification.
 
-The current readiness pass verifies the ten historical foundation/story/SDK/recovery
-gates and leaves performance, usability, final accessibility, configuration and final
+The T148 readiness pass verified the ten historical foundation/story/SDK/recovery
+gates and left performance, usability, final accessibility, configuration and final
 validation unrun. Ten focused aggregation tests and 15 Rust command tests pass. Final full checks
 passed **382 Rust and 2,091 Python tests**, with 73 external Python cases deselected
 (`artifacts/t148-full-check-second.log`). The final metadata/provenance addition also

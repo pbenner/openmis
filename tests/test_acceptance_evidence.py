@@ -184,3 +184,19 @@ def test_passed_label_without_the_foundation_observations_is_rejected(acceptance
     )
     result = acceptance.gate(tmp_path, {"path": report.name, "validator": "foundation"})
     assert result["state"] == "failed"
+
+
+@pytest.mark.parametrize("limit", [60, 300])
+def test_rounded_display_time_cannot_hide_a_late_usability_task(acceptance, limit):
+    checks = importlib.import_module("acceptance_checks")
+    observed = {
+        "started_monotonic_ns": 10,
+        "finished_monotonic_ns": 10 + limit * 1_000_000_000,
+        "elapsed_seconds": limit,
+    }
+    assert checks.timed(observed) == limit
+    observed["finished_monotonic_ns"] += 1
+    assert checks.timed(observed) > limit
+    observed["finished_monotonic_ns"] += 60_000_000
+    with pytest.raises(ValueError, match="timing differs"):
+        checks.timed(observed)

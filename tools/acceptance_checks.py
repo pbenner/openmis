@@ -24,8 +24,10 @@ def timed(row):
     start, end = row.get("started_monotonic_ns"), row.get("finished_monotonic_ns")
     require(type(start) is int and type(end) is int and 0 <= start <= end, "Missing observed times")
     value = seconds(row.get("elapsed_seconds"))
-    require(abs(value - (end - start) / 1e9) <= 0.05, "Observed timing differs")
-    return value
+    observed = (end - start) / 1e9
+    require(abs(value - observed) <= 0.05, "Observed timing differs")
+    # Allow rounding in the displayed duration only. Score the measured interval.
+    return observed
 
 
 def sha(value):
