@@ -3,10 +3,13 @@
 **Reference-environment acceptance is unrun.** The user confirmed that the reference
 deployment is unavailable and requested local diagnostics for now. The retained
 [performance gate](../artifacts/acceptance/performance.json) records that limitation.
-The [latest local warm baseline](#warm-baseline-after-queue-and-receipt-changes)
-verified all 19710 measured saves, with 99.94% within two seconds and a p95
-of 1756 ms. **Its overall pass is unverified.** The original runner accepted
-HTTP 200 search and listing responses without checking index readiness.
+The [latest local warm baseline](#warm-baseline-with-one-read-slot-per-page)
+passed all three latency targets with 100000 records and 50 sessions. All
+136758 measured interactions succeeded, including 20514 saves. There were
+7195 retryable HTTP 503 responses. Java confirmed all 25770 writes across
+warmup and measurement after normal handback. The fourth run's search and
+listing counts remain unverified because its runner accepted HTTP 200 without
+checking index readiness.
 The [replica-loss diagnostics](#short-local-replica-loss-diagnostics) explain
 the corrected measurement and its impact on earlier results.
 The [latest short replica-loss run](#replica-loss-with-concurrent-property-edits)
@@ -605,6 +608,139 @@ The frozen load binary preceded the additional cursor and response ETag
 checks, which the [native HTTP tests](../crates/server/tests/search_http.rs)
 exercise separately. T143 still requires the reference runs below.
 
+### Full baseline with page readiness enforced
+
+The [fifth local run](../artifacts/t143-baseline-local-fifth/attempt-1/run.json)
+used revision `c742fe1`, 100000 records, 50 sessions for one synthetic researcher,
+one API and two workers with four slots each. The shared host used private sockets.
+Search preparation took 217.5 seconds before the 300-second warmup. During the
+1200-second measurement, 7471 of 17146 interactions failed. The
+[independent recount](../artifacts/acceptance/t143-baseline-scoped-local.json)
+includes retries, scheduling delays and failures in the latency distribution.
+The slowdown was already present in warmup. Low-priority compilation and
+preparation of a separate fixture overlapped part of the measured interval.
+
+| Interaction | Offered | Successful | Within target | p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Browse and detail | 8571 | 5288 | 4215 (49.18%) | 10784 ms |
+| Save notes | 2573 | 1768 | 115 (4.47%) | 4285 ms |
+| Typed search | 4287 | 1027 | 2 (0.05%) | 10772 ms |
+| Operations and file metadata | 1715 | 1592 | — | 1911 ms |
+
+Of the 805 failed save interactions, 53 failed on the initial read before
+journaling a write. Another 505 had no receipt when the interaction ended,
+and 247 had a receipt but lacked confirmation. Reconciliation used the original
+keys and verified all 752 journaled requests. The drain took 19.2 seconds.
+Across warmup and measurement, all 3151 journaled writes had one native history
+effect each. Java verified all 3151 values after normal handback. The native
+schemas were unchanged. Reconciliation leaves the measured failures in place.
+
+The service control pool was full in all 240 samples. The native pool was
+full in none. The p95 from queue entry to coordinator completion was 221.27 ms
+across the 2520 measured writes. The p95 queue-to-dispatch time was 8.82 ms.
+During warmup, read-only activity samples showed the control connections
+executing candidate queries. The generic type-equality plan estimated one
+matching row and joined 100000 before sorting and returning 64. Timeouts also
+affected operation lookups sharing that pool.
+
+### Candidate query plans
+
+Revision `84f5c74` keeps query parameters bound and plans candidate statements
+with their actual values. For a single positive range ordered only by ID, the
+first page can select the matching field IDs before joining revisions and sort
+keys. Publication checks, canonical authorization, final matching and cursor
+rules stay in place. No native schema or pool-size changes were needed.
+
+After handback, [six alternating pairs per case](../artifacts/acceptance/t143-control-plan-pairs.json)
+measured reconstructed statements on the same control projection using read-only
+PostgreSQL `EXPLAIN ANALYZE`. Each pair returned an identical 64-row page,
+including sort keys and source revisions. These medians cover candidate SQL only.
+The range comparisons use plans with bound values on both sides.
+
+| Request | Earlier median | Revised median |
+| --- | ---: | ---: |
+| Type equality, generic versus value-specific plan | 1051.01 ms | 1.08 ms |
+| Score at or above the midpoint | 307.38 ms | 165.24 ms |
+| Score at or above the last sixteenth | 564.83 ms | 268.87 ms |
+
+### Warm baseline after candidate planning
+
+The [sixth local run](../artifacts/t143-baseline-local-sixth/attempt-1/run.json)
+used the same 100000-record profile with the `84f5c74` release. The service
+completed search preparation in 228.5 seconds before warmup. During measurement
+the 50 sessions offered 120435 interactions. All three latency targets passed.
+The [recount](../artifacts/acceptance/t143-baseline-planned-local.json) keeps
+all 2079 failed interactions in the denominators. Low-priority compilation and
+separate fixture tests overlapped part of this shared-host diagnostic.
+
+| Interaction | Offered | Successful | Within target | p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Browse and detail | 60215 | 59254 | 59175 (98.27%) | 1014 ms |
+| Save notes | 18066 | 17951 | 17951 (99.36%) | 535 ms |
+| Typed search | 30110 | 29113 | 29104 (96.66%) | 1632 ms |
+| Operations and file metadata | 12044 | 12038 | — | 122 ms |
+
+One save interaction ended before submission. Another 41 ended without a receipt
+and 73 ended after a receipt but before confirmation. All 114 journaled requests
+reconciled. Across both windows, Java confirmed all 22700 completed writes,
+with no lost or duplicate history effects and no schema changes. The p95 from
+queue entry to completion was 209.06 ms across 18065 measured writes.
+
+The remaining HTTP failures included `native_read_capacity`. Each search page
+held a publication read slot while each sequential detail requested another
+one from the same budget. With just one configured slot, a page could never
+load its first record. A separate PostgreSQL regression test reproduced the
+rejection. Revision `4c34f26` allows one detail at a time to use the page's
+slot, while keeping the per-record and final page checks. A concurrent detail
+and an unrelated request still fail at capacity. The native projection test
+passed with one active read, including hidden candidates, canonical predicate
+checks and cursor continuation. The HTTP search and listing suite also passed.
+
+### Warm baseline with one read slot per page
+
+The [seventh local run](../artifacts/t143-baseline-local-seventh/attempt-1/run.json)
+used revision `4c34f26`, the same mix and 100000 freshly seeded records. One
+API served 50 independent sessions for a single synthetic researcher over
+private sockets. Two workers shared eight dispatch slots. The 64-CPU host
+had no reference resource limits. Index preparation took 342.3 seconds
+before a 300-second warmup and a 1200-second measurement. No concurrent
+project build or separate test suite ran during measurement.
+
+| Interaction | Successful / offered | Median | p95 | Maximum | Target |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Browse and detail | 68378 / 68378 | 146 ms | 750 ms | 1551 ms | 2000 ms |
+| Save notes | 20514 / 20514 | 394 ms | 494 ms | 746 ms | 2000 ms |
+| Typed search | 34190 / 34190 | 802 ms | 1017 ms | 2218 ms | 3000 ms |
+| Operations and file metadata | 13676 / 13676 | 47 ms | 107 ms | 316 ms | — |
+
+The [independent recount](../artifacts/acceptance/t143-baseline-serial-local.json)
+verified the source and executable hashes, request counts, every measured save
+against the intent journal, and the reported latency percentiles. Indexed pages
+required a ready generation and nonempty results. Of 136758 offered interactions,
+136708 succeeded within the window and the remaining 50 completed within
+491 ms of its end. Each met its own applicable deadline including retries and
+scheduling delay. The 35037 warmup interactions also had zero failures.
+
+Of 224954 measured HTTP attempts, 6921 returned `operation_unavailable` and
+274 returned `native_read_unavailable`. All 7195 retryable HTTP 503 responses
+resolved within the interaction budget. There were no `native_read_capacity`
+responses. No job needed recovery. All 25770 journaled writes across both
+windows had exactly one native history effect. Java verified every final value
+after normal handback and the native schemas were unchanged.
+
+For the 20514 measured writes, the p95 from queue entry to dispatch was 9.45 ms,
+dispatch to durable intent 104.99 ms, intent to preparation 77.55 ms, and
+preparation to completion 30.33 ms. The separately measured end-to-end
+coordinator p95 was 207.58 ms. These intervals include work around the
+authorization checks. They do not isolate authorization cost.
+
+All 239 resource samples succeeded. The API averaged 4.323 CPU cores and
+peaked at 387690496 bytes sampled RSS. Each worker averaged about 0.19 cores.
+The service control pool was full in 208 samples and the native pool in 102.
+These samples measure occupancy. The API's observed CPU use exceeded the
+four cores allowed on the reference deployment, so this run cannot establish
+that deployment's latency or scaling results.
+
 ## Required remaining runs
 
 The canonical policy in [load-profiles.json](../fixtures/manifests/load-profiles.json)
@@ -618,7 +754,7 @@ input evidence, durable retries, exact denominators and measured resource scope.
 Reference conditions are 4 vCPU/8 GiB per API, PostgreSQL 16 vCPU/64 GiB with NVMe,
 two workers sharing 8 vCPU/16 GiB, and a 1 Gbit LAN, with actual storage latency
 recorded. The second fixture's three retained claims still need verified
-fenced recovery. The third and fourth fixtures returned to Java independently.
+fenced recovery. The third through seventh fixtures returned to Java independently.
 The reference warm and cold baselines, scaled and replica-loss runs, and their
 coordinator and authorization costs remain outstanding.
 

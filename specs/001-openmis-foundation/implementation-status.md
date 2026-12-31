@@ -16,7 +16,36 @@ The user also confirmed that the reference deployment is unavailable and request
 local diagnostics for now. T143's reference-environment performance qualification
 remains pending; local observations must retain their actual topology and limits.
 
-## T143 full local baseline: failed targets and retained claims
+## T143 local warm baseline and search fixes
+
+The [latest local results](../../docs/performance.md#warm-baseline-with-one-read-slot-per-page)
+cover the complete 100000-record warm baseline with 50 sessions. The first
+readiness-checked run exposed a generic PostgreSQL plan that joined an entire
+generation before selecting a small page. Revision `84f5c74` uses bound-value
+plans and selects the first ID-ordered range page before joining record data.
+That run met the latency targets but retained 2079 failed interactions.
+A one-slot regression then reproduced a second capacity request while reading
+each candidate. Revision `4c34f26` shares the page's slot across sequential
+reads and preserves per-record publication and access checks.
+
+The [final local diagnostic](../../artifacts/acceptance/t143-baseline-serial-local.json)
+verified all 136758 measured interactions, including 20514 saves. Browse/detail,
+save and typed-search p95 values were 750, 494 and 1017 ms. The workload
+retried 7195 HTTP 503 responses. Java verified all 25770 journaled writes from
+both windows after handback, with no lost or duplicate history effects.
+The shared host averaged 4.323 CPU cores for the API, above the reference
+allocation. T143 stays open for the required reference profiles and cost
+attribution. The earlier failed runs and the second fixture's three unresolved
+claims remain recorded.
+
+The final `make check` passed 393 Rust and 2155 Python tests, with 73 external
+Python cases deselected. Separate PostgreSQL, native projection and HTTP search
+tests passed. The [readiness report](../../artifacts/acceptance/readiness-t143-planning.json)
+verified 98 coverage entries and 384 operation/client outcomes. Ten gates
+passed. Performance, usability, accessibility, configuration and final validation
+are unrun. Compatibility remains uncertified.
+
+## Earlier T143 local baselines and retained claims
 
 `tools/load_run.py` now orchestrates an exact warm profile on an explicitly prepared
 fixture: shared ownership lock, bounded Java seeding, real file-metadata targets,
