@@ -11,6 +11,7 @@ def stat(pid):
     fields = (Path("/proc") / str(pid) / "stat").read_text().rsplit(") ", 1)[1].split()
     return {
         "pid": pid,
+        "process_state": fields[0],
         "parent": int(fields[1]),
         "start_ticks": int(fields[19]),
         "cpu_ticks": int(fields[11]) + int(fields[12]),
@@ -127,15 +128,24 @@ class Process:
             before = observed[pid]
             try:
                 directory = Path("/proc") / str(pid)
-                value = dict(
-                    before,
-                    pss_bytes=counters(directory / "smaps_rollup")["Pss"],
-                    io=counters(directory / "io"),
-                )
+                try:
+                    value = dict(
+                        before,
+                        pss_bytes=counters(directory / "smaps_rollup")["Pss"],
+                        io=counters(directory / "io"),
+                    )
+                except PermissionError:
+                    # Linux can deny /proc/<pid>/io while an exited backend
+                    # is still waiting to be reaped. Live denials must fail.
+                    if stat(pid)["process_state"] not in {"Z", "X"}:
+                        raise
+                    raced += 1
+                    continue
                 after = stat(pid)
                 if (
                     after["start_ticks"] != before["start_ticks"]
                     or after["parent"] != before["parent"]
+                    or after["process_state"] in {"Z", "X"}
                 ):
                     raced += 1
                     continue

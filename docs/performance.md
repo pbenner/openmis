@@ -3,9 +3,10 @@
 **Reference-environment acceptance is unrun.** The user confirmed that the reference
 deployment is unavailable and requested local diagnostics for now. The retained
 [performance gate](../artifacts/acceptance/performance.json) records that limitation;
-it does not claim SC-006 or SC-013 has passed. The separate local 10 GiB diagnostic
-below passed its measured application-payload budget; it does not qualify the
-reference environment or full workload profiles.
+it does not claim SC-006 or SC-013 has passed. In the [latest local warm baseline](#warm-baseline-after-the-file-reader-fix),
+all 16523 saves completed and the integrity checks passed. Save p95 was
+3525 ms and two resource samples were missing, so the local workload failed.
+The separate local 10 GiB diagnostic passed its measured application-payload budget.
 
 ## Local native integration diagnostic
 
@@ -239,7 +240,7 @@ saves, 1584 finished within two seconds. All 1994 edits including warmup matched
 one durable job, one native history change and the expected value in Java.
 No prepared transactions or unresolved intents remained. Handback succeeded
 and native schemas were unchanged. The 78 metadata failures returned
-`native_read_unavailable` and remain unresolved. Window lengths, worker
+`native_read_unavailable`. Window lengths, worker
 capacity and target order differ from the original baseline. The shortened
 measurement cannot establish sustained throughput or close T143.
 
@@ -254,6 +255,114 @@ as expected (412). All four jobs terminated on their original claims. The two
 successful writes produced two native history rows, and Java confirmed both
 values after normal handback.
 
+### File-list invalidation during saves
+
+The file reader included the version of the entire object search domain in
+each owner's file-list revision. A notes edit on any object advanced that
+version. An edit between the reader's initial and final checks could therefore
+return HTTP 503 `native_read_unavailable` even when the owner and files were
+unchanged. The short run recorded the response code, but no per-request trace
+that would identify the cause of every historical failure.
+
+The reader now follows the exact owner and its containing collection. It
+still checks permissions, definitions, placement, the FILES dataset even
+before first registration, and the storage resource when present. Object
+searches still observe the full object domain. The change leaves write
+admission, storage publication and client retries unchanged.
+
+Two fresh 512-record fixtures compared the [previous reader](../artifacts/t143-metadata-old2/attempt-1/result.json)
+and [fixed reader](../artifacts/t143-metadata-probe/attempt-1/result.json).
+Only `mutations/afs/read.rs` differed among the 103 adapter inputs. Each test
+read the file-list ETags of an owner with a file and an owner without files,
+then saved notes on a third object and on each owner in turn. Previously,
+even the unrelated edit changed both ETags. With the fix, only editing an
+owner changed its own ETag. In each fixture all three jobs completed on
+their first claims and Java verified the values after normal handback.
+An earlier comparison stopped on a transient `operation_unavailable` from
+receipt polling. The repeated comparison allowed a bounded retry for that
+lookup and needed none.
+
+The fixed fixture also measured authenticated requests over a private socket.
+After ten warmups per route and principal, the probe timed 100 sequential
+requests per row, rotating the order. The roles endpoint checks current native
+grants under the access publication barrier. These end-to-end times include
+session verification, transport and response handling. They do not isolate
+the CPU time of an authorization decision under load.
+
+| Principal and request | HTTP status | Median | p95 |
+| --- | ---: | ---: | ---: |
+| Observer session | 200 | 0.746 ms | 0.853 ms |
+| Observer roles | 403 | 1.177 ms | 1.515 ms |
+| Administrator session | 200 | 0.705 ms | 1.045 ms |
+| Administrator roles | 200 | 1.532 ms | 2.127 ms |
+
+### Warm baseline after the file reader fix
+
+The [third fresh fixture](../artifacts/t143-baseline-local-third/attempt-1/run.json)
+used 100000 Java-created records, 16 populated file owners, 50 independently
+issued sessions, one API and two workers. Search was ready before warmup.
+The closed-loop profile offered 32616 interactions during 300 seconds of
+warmup and **110150** during 1200 seconds of measurement. Of the latter,
+110108 finished within the window and 42 in the 1.027-second completion tail.
+The [local summary](../artifacts/acceptance/t143-baseline-metadata-local.json)
+checks counts and percentiles against the raw measurements. Read-only
+PostgreSQL diagnostics sampled statistics and recent job stages during the run.
+
+| Interaction | Offered | Successful | p95 | Successful within target |
+| --- | ---: | ---: | ---: | ---: |
+| Browse/detail | 55073 | 55073 | 225 ms | 100% within 2000 ms |
+| Typed search | 27538 | 27538 | 257 ms | 100% within 3000 ms |
+| Mutation | 16523 | 16523 | 3525 ms | 13.80% within 2000 ms |
+| Operation/file metadata | 11016 | 11016 | 275 ms | No separate target |
+
+**Save latency failed.** Only 2280 of 16523 measured saves met the two-second
+target. The generator retried 4385 HTTP 503 responses. Saves accounted for
+4376 `operation_unavailable` and eight `operation_capacity_exceeded` responses.
+One operation/metadata interaction retried `operation_capacity_exceeded`.
+No measured request returned `native_read_unavailable`.
+
+**Integrity passed.** Including warmup, all 21416 edits matched their
+canonical values, durable jobs and native history changes. There were no
+missing or duplicate effects, unresolved intents or prepared transactions.
+Normal handback succeeded and Java independently verified all 21416 values.
+Native schemas, all 19 measured load sources and the worker digest stayed
+unchanged during execution.
+
+The [coordinator timings](../artifacts/t143-baseline-local-third/attempt-1/coordinator-costs.json)
+cover all 16523 measurement jobs. Each completed on its first claim with one
+committed PostgreSQL participant. The control database recorded the following
+elapsed times. Each percentile is computed independently.
+
+| Interval | Median | p95 |
+| --- | ---: | ---: |
+| Queue insertion to native prepare | 2522.6 ms | 2941.9 ms |
+| Prepare to durable decision | 4.9 ms | 12.0 ms |
+| Decision to participant resolution | 22.4 ms | 38.3 ms |
+| Resolution to operation completion | 18.5 ms | 28.4 ms |
+| Prepare to operation completion | 46.4 ms | 70.7 ms |
+
+Most of the delay occurred before native prepare. This interval includes
+queueing, admission and native work. The median queue held 29 jobs, with a
+peak of 37. All four dispatch slots were occupied in 198 of 237 valid
+measurement samples. Neither worker's observed pools filled. The API native
+pool filled in 48 samples. These observations cannot separate queue residence
+from execution time or attribute the delay to a specific SQL statement.
+The next timing breakdown should record the claim and admission timestamps.
+The operation's existing acceptance timestamp preserves the original queue time.
+
+The shared Linux host reported 64 logical CPUs. Processes used private sockets
+without reference resource limits. Both fixture storage roots shared the same
+block device. Across the valid samples, host-wide disk counters averaged
+0.149 ms per read and 0.262 ms per write, including other traffic. PostgreSQL
+I/O timing was off. No database deadlocks were observed.
+
+One warmup sample and one measurement sample reported `PermissionError`,
+so resource collection failed. A [separate Linux reproduction](../artifacts/t143-sampler-regression/exit.json)
+confirmed that a backend exiting between the memory and I/O reads can cause
+this error. The original samples lack the failing path. After the run the
+monitor was changed to count confirmed exits separately while preserving
+errors for live processes. Both missing samples remain in the report.
+
 ## Required remaining runs
 
 The canonical policy in [load-profiles.json](../fixtures/manifests/load-profiles.json)
@@ -266,10 +375,11 @@ input evidence, durable retries, exact denominators and measured resource scope.
 
 Reference conditions are 4 vCPU/8 GiB per API, PostgreSQL 16 vCPU/64 GiB with NVMe,
 two workers sharing 8 vCPU/16 GiB, and a 1 Gbit LAN, with actual storage latency
-recorded. Fenced recovery of the retained claims, demonstrated-bottleneck fixes and
-a passing fresh baseline must precede further qualification. Full reference-environment
-verification, cold/scaled/loss runs and independently attributed coordinator/authorization
-costs remain pending.
+recorded. The second fixture's three retained claims still need verified
+fenced recovery. The third fixture returned to Java independently. Further
+qualification requires a passing baseline with complete sampling, the cold,
+scaled and loss runs, and coordinator and authorization costs on the reference
+deployment.
 
 The local transfer result supplies actual interruption/resume/cancellation, allocation
 and independent readback evidence. It does not replace full reference-environment

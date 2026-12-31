@@ -46,3 +46,34 @@ def test_api_loss_uses_pidfd_and_preserves_a_measured_exit(processes):
         if child.poll() is None:
             child.terminate()
             child.wait(timeout=5)
+
+
+@pytest.mark.parametrize("exited", [True, False])
+def test_descendant_io_denial_requires_a_confirmed_exit(processes, monkeypatch, exited):
+    # A PostgreSQL backend can exit between /proc memory and I/O reads. Keep
+    # the exited child unreaped so its PID and parent still match the sample.
+    with subprocess.Popen(
+        [sys.executable, "-c", "import os; os.read(0, 1)"], stdin=subprocess.PIPE
+    ) as child:
+        original = processes.counters
+        denied = []
+
+        def counters(path):
+            if path == Path("/proc") / str(child.pid) / "io":
+                if exited:
+                    child.stdin.close()
+                    os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOWAIT)
+                denied.append(path)
+                raise PermissionError("descendant I/O")
+            return original(path)
+
+        monkeypatch.setattr(processes, "counters", counters)
+        with processes.Process(processes.identity(os.getpid()) | {"role": "database"}) as db:
+            if exited:
+                sample = db.descendants()
+                assert sample["raced_exits"] >= 1
+                assert child.pid not in {row["pid"] for row in sample["children"]}
+            else:
+                with pytest.raises(PermissionError, match="descendant I/O"):
+                    db.descendants()
+            assert len(denied) == 1

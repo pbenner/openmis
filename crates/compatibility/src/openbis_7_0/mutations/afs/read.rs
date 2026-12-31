@@ -163,27 +163,7 @@ impl AfsOwnerReader {
             return Err(StorageError::Capacity);
         }
         let revision = format!("{:x}", Sha256::digest(&bytes));
-        let mut scopes = vec![ACCESS_RESOURCE.into(), DEFINITION_RESOURCE.into()];
-        // Include query domains even for an owner without FILES, so first
-        // registration and placement/permission changes invalidate empty reads.
-        for kind in [
-            RecordKind::Spaces,
-            RecordKind::Projects,
-            RecordKind::Collections,
-            RecordKind::Objects,
-            RecordKind::Datasets,
-        ] {
-            scopes.push(query_resource(kind));
-        }
-        scopes.push(record_resource(RecordKind::Datasets, &owner.id));
-        for head in heads {
-            scopes.push(record_resource(head.kind, &head.id));
-        }
-        if let Some(location) = &location {
-            scopes.push(storage_resource(&location.resource));
-        }
-        scopes.sort();
-        scopes.dedup();
+        let scopes = read_scopes(&owner.id, &heads, location.as_ref());
         Ok(Some(AfsOwnerObservation {
             owner: owner.clone(),
             scope: head.scope,
@@ -193,11 +173,102 @@ impl AfsOwnerReader {
         }))
     }
 }
+fn read_scopes(
+    owner_id: &str,
+    heads: &[query::Head],
+    location: Option<&CommittedLocation>,
+) -> Vec<String> {
+    let mut scopes = vec![ACCESS_RESOURCE.into(), DEFINITION_RESOURCE.into()];
+    // This lookup follows a named owner and its containing collection. All
+    // object mutations affecting that placement publish the exact object
+    // resource below. The object search domain also changes on unrelated
+    // notes edits, which must not invalidate an in-flight file listing.
+    // Retain placement and dataset checks even before first registration.
+    for kind in [
+        RecordKind::Spaces,
+        RecordKind::Projects,
+        RecordKind::Collections,
+        RecordKind::Datasets,
+    ] {
+        scopes.push(query_resource(kind));
+    }
+    scopes.push(record_resource(RecordKind::Datasets, owner_id));
+    for head in heads {
+        scopes.push(record_resource(head.kind, &head.id));
+    }
+    if let Some(location) = location {
+        scopes.push(storage_resource(&location.resource));
+    }
+    scopes.sort();
+    scopes.dedup();
+    scopes
+}
 fn failure(error: MutationError) -> StorageError {
     match error {
         MutationError::Invalid => StorageError::InvalidConfiguration,
         MutationError::NotFound | MutationError::Forbidden => StorageError::NotFound,
         MutationError::Unsupported | MutationError::Protected => StorageError::Unsupported,
         _ => StorageError::Unavailable,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn file_reads_track_named_owners_without_blocking_unrelated_object_edits() {
+        let head = |kind, id: &str| query::Head {
+            kind,
+            id: id.into(),
+            technical_id: 1,
+            scope: Resource {
+                space_id: Some("1".into()),
+                project_id: None,
+                is_internal: false,
+            },
+            type_code: None,
+        };
+        let object = head(RecordKind::Objects, "sample");
+        let collection = head(RecordKind::Collections, "collection");
+        let location = CommittedLocation {
+            resource: "store".into(),
+            relative_directory: "one/two/sample".into(),
+        };
+        for heads in [
+            vec![object.clone()],
+            vec![object, collection.clone()],
+            vec![collection],
+        ] {
+            let id = &heads[0].id;
+            for registered in [None, Some(&location)] {
+                let scopes = read_scopes(id, &heads, registered);
+                assert!(scopes.windows(2).all(|pair| pair[0] < pair[1]));
+                for resource in [
+                    ACCESS_RESOURCE.into(),
+                    DEFINITION_RESOURCE.into(),
+                    query_resource(RecordKind::Spaces),
+                    query_resource(RecordKind::Projects),
+                    query_resource(RecordKind::Collections),
+                    query_resource(RecordKind::Datasets),
+                    record_resource(RecordKind::Datasets, id),
+                ] {
+                    assert!(scopes.contains(&resource));
+                }
+                for head in &heads {
+                    assert!(scopes.contains(&record_resource(head.kind, &head.id)));
+                }
+                assert_eq!(
+                    scopes.contains(&storage_resource("store")),
+                    registered.is_some()
+                );
+                for unrelated in [
+                    query_resource(RecordKind::Objects),
+                    record_resource(RecordKind::Objects, "another"),
+                ] {
+                    assert!(!scopes.contains(&unrelated), "{unrelated}");
+                }
+            }
+        }
     }
 }
