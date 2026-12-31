@@ -91,6 +91,16 @@ independent of this projection.
 Comparison keys use a versioned byte encoding; database collation and floating
 point do not define numeric ordering. Prefix indexes have bounded key width, but
 full keys define comparison. Arrays/JSON have normalized exact equality keys.
+The candidate statement uses bound parameters and a new PostgreSQL plan per
+execution. Reusing a generic plan across very different filter values can make
+a common type lookup join and sort an entire generation for a small page.
+For an initial page ordered only by ID, a single non-reference range over one
+record kind can select matching field IDs before joining revisions and sort
+keys. The field primary key guarantees at most one hit per ID. Subsequent
+pages, additional predicates, free text and other sort orders use the general
+query. Both paths recheck projection readiness, and the server still checks
+access and evaluates the filter on each canonical record.
+
 Reference predicates remain conservative candidates under both positive and
 negative boolean expressions because access checks can redact targets. Their
 actual truth is evaluated on the canonical record. Reference-valued sorting is

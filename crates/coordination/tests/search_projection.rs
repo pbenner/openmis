@@ -210,6 +210,52 @@ async fn projection_keys_publication_queue_leases_and_generation_readiness() {
             operand,
         })
     };
+    // The first ID-ordered range page may be limited before materializing
+    // record and sort keys. Its cursor must still continue in the same order
+    // as canonical evaluation, including ties, missing values and nulls.
+    for direction in [Direction::Asc, Direction::Desc] {
+        let by_identifier = SortPlan::compile(
+            vec![SortTerm {
+                field: Field::Id,
+                direction,
+            }],
+            &schema,
+        )
+        .unwrap();
+        for op in [Operator::Lt, Operator::Lte, Operator::Gt, Operator::Gte] {
+            let filter = CompiledFilter::compile(
+                predicate("N", op, Operand::One(real("9007199254740993"))),
+                &schema,
+            )
+            .unwrap();
+            let mut expected = documents
+                .iter()
+                .filter(|doc| filter.matches(&doc.record).unwrap())
+                .map(|doc| &doc.record)
+                .collect::<Vec<_>>();
+            expected.sort_by(|a, b| by_identifier.compare(a, b).unwrap());
+            let mut after = None;
+            for record in expected.into_iter().map(Some).chain([None]) {
+                let mut page = store
+                    .search_candidates(
+                        &stamp,
+                        CandidateQuery {
+                            kinds: &kinds,
+                            filter: Some(&filter),
+                            sort: &by_identifier,
+                            query: None,
+                            after: after.as_ref(),
+                            limit: 1,
+                        },
+                    )
+                    .await
+                    .unwrap();
+                assert_eq!(page.len(), usize::from(record.is_some()));
+                after = page.pop();
+                assert_eq!(after.as_ref().map(|c| &c.id), record.map(|r| &r.id));
+            }
+        }
+    }
     for expression in [
         predicate("N", Operator::Gt, Operand::One(real("9007199254740992"))),
         predicate("N", Operator::Lt, Operand::One(real("1e1000000"))),

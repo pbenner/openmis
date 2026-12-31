@@ -56,6 +56,59 @@ fn from(q: &mut QueryBuilder<Postgres>, sort: &SortPlan) {
 fn where_field(q: &mut QueryBuilder<Postgres>, field: String) {
     q.push(" FROM openmis_control.search_field f WHERE f.generation=r.generation AND f.kind=r.kind AND f.id=r.id AND f.field=").push_bind(field);
 }
+fn comparison(operator: Operator) -> Option<&'static str> {
+    match operator {
+        Operator::Lt => Some("<"),
+        Operator::Lte => Some("<="),
+        Operator::Gt => Some(">"),
+        Operator::Gte => Some(">="),
+        _ => None,
+    }
+}
+
+// For a single positive range the field primary key admits at most one hit
+// per record. In ID order we can limit that stream before joining revisions
+// and sort keys. A cursor, additional predicate or different order must be
+// applied before LIMIT, so those requests use the general planner below.
+fn first_range_page(
+    q: &mut QueryBuilder<Postgres>,
+    generation: &str,
+    input: &CandidateQuery<'_>,
+) -> Result<bool, SearchError> {
+    let ([kind], Some(ValidatedExpression::Predicate(p, definition))) =
+        (input.kinds, input.filter.map(CompiledFilter::root))
+    else {
+        return Ok(false);
+    };
+    let (Some(op), Operand::One(value)) = (comparison(p.operator), &p.operand) else {
+        return Ok(false);
+    };
+    let mut terms = input.sort.terms();
+    let term = terms.next().ok_or(SearchError::Invalid)?;
+    if definition.kind == Kind::Object
+        || input.after.is_some()
+        || input.query.is_some_and(|text| !text.is_empty())
+        || term.field != Field::Id
+        || terms.next().is_some()
+    {
+        return Ok(false);
+    }
+    q.push(" JOIN (SELECT f.generation,f.kind,f.id FROM openmis_control.search_field f WHERE f.generation=")
+        .push_bind(generation.to_owned())
+        .push(" AND f.kind=").push_bind(kind.clone())
+        .push(" AND f.field=").push_bind(p.field.name())
+        .push(" AND NOT f.is_null AND f.order_key").push(op)
+        .push_bind(definition.order_key(Some(value))?)
+        .push(" ORDER BY f.id ")
+        .push(match term.direction {
+            Direction::Asc => "ASC",
+            Direction::Desc => "DESC",
+        })
+        .push(" LIMIT ").push_bind(i64::from(input.limit))
+        .push(") hit ON hit.generation=r.generation AND hit.kind=r.kind AND hit.id=r.id");
+    Ok(true)
+}
+
 fn filter(
     q: &mut QueryBuilder<Postgres>,
     node: &ValidatedExpression,
@@ -118,12 +171,7 @@ fn filter(
                             }
                             Operator::Lt | Operator::Lte | Operator::Gt | Operator::Gte => {
                                 q.push("f.order_key")
-                                    .push(match op {
-                                        Operator::Lt => "<",
-                                        Operator::Lte => "<=",
-                                        Operator::Gt => ">",
-                                        _ => ">=",
-                                    })
+                                    .push(comparison(op).ok_or(SearchError::Invalid)?)
                                     .push_bind(definition.order_key(Some(v))?);
                             }
                             Operator::Contains | Operator::StartsWith => {
@@ -216,6 +264,7 @@ impl ControlStore {
         self.search_recheck(stamp).await?;
         let mut q = select(input.sort);
         from(&mut q, input.sort);
+        let limited = first_range_page(&mut q, &stamp.generation, &input)?;
         q.push(" WHERE r.generation=")
             .push_bind(stamp.generation.clone());
         if let [kind] = input.kinds {
@@ -225,7 +274,7 @@ impl ControlStore {
                 .push_bind(input.kinds.to_vec())
                 .push(")");
         }
-        if let Some(f) = input.filter {
+        if let Some(f) = input.filter.filter(|_| !limited) {
             q.push(" AND ");
             filter(&mut q, f.root(), true)?;
         }
@@ -316,16 +365,24 @@ fn order(q: &mut QueryBuilder<Postgres>, sort: &SortPlan) {
     }
     q.push(",r.kind ASC");
 }
+fn statement(
+    q: &mut QueryBuilder<Postgres>,
+) -> sqlx::query::Query<'_, Postgres, sqlx::postgres::PgArguments> {
+    q.push(") SELECT kind,id,source_revision,CASE WHEN sum(pg_column_size(keys)::bigint) OVER()<=16777216 THEN keys END AS keys FROM candidates ORDER BY ordinal");
+    // A type can match one record or an entire generation. A reusable
+    // PostgreSQL generic plan can join and sort the whole generation for a
+    // small first page. Keep parameters bound but plan with their values.
+    q.build().persistent(false)
+}
 async fn fetch(
     store: &ControlStore,
     mut q: QueryBuilder<Postgres>,
 ) -> Result<Vec<Candidate>, SearchError> {
-    q.push(") SELECT kind,id,source_revision,CASE WHEN sum(pg_column_size(keys)::bigint) OVER()<=16777216 THEN keys END AS keys FROM candidates ORDER BY ordinal");
     let mut tx = store.pool.begin().await?;
     sqlx::query("SET LOCAL statement_timeout='5s'")
         .execute(&mut *tx)
         .await?;
-    let rows = q.build().fetch_all(&mut *tx).await?;
+    let rows = statement(&mut q).fetch_all(&mut *tx).await?;
     let result = rows
         .into_iter()
         .map(|r| {
@@ -341,4 +398,23 @@ async fn fetch(
         .collect();
     tx.commit().await?;
     result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use openmis_domain::search::Schema;
+    use sqlx::Execute;
+
+    #[test]
+    fn candidate_queries_do_not_reuse_plans_across_different_filter_values() {
+        let schema = Schema::new(Default::default()).unwrap();
+        let sort = SortPlan::compile(vec![], &schema).unwrap();
+        let mut query = select(&sort);
+        from(&mut query, &sort);
+        query.push(" WHERE r.kind=").push_bind("objects");
+        let mut statement = statement(&mut query);
+        assert!(statement.take_arguments().unwrap().is_some());
+        assert!(!Execute::persistent(&statement));
+    }
 }
