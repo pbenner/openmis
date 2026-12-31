@@ -57,8 +57,10 @@ Completed native publications enqueue exact operation identities in the same
 control transaction. Pending, aborted and rolled-back operations do not enqueue.
 Acknowledgment deletes only the selected events, so an event committed later with
 a lower ID cannot be skipped by a high-water mark. Record events refresh or delete
-affected documents. Definition, permission, organization and unrecognized native
-scope changes start a replacement scan. Large affected sets also use that path.
+affected documents. A burst of small changes drains in batches of whole
+operations. Repeated record IDs count once toward the batch size. A single
+operation exceeding that size still requires a replacement scan, as do
+definition, permission, organization and unrecognized native scope changes.
 
 Readiness requires a completed scan, a drained event queue, the same writer and
 legacy generation, and no active publication barriers. Candidate results contain
@@ -105,7 +107,9 @@ OPENMIS_MODEL_WRITE_FIXTURE="$MODEL_WRITE_MANIFEST" \
 The test clones the template into new native/control databases. It checks full
 projection scan, canonical paging for administrator and observer, rejection of an
 injected false projected match, deactivated-user denial, and a delta refresh from a
-controlled completed-event notification. It does not replace coordinated mutation,
+controlled completed-event notification. A burst of 33 deletion events with
+a batch size of 32 must leave one pending after the first tick and drain on
+the second without changing the generation. This does not replace coordinated mutation,
 physical handover, browser, performance or production qualification. The external
 tests are registered in `make test-integration`; `make check` runs component checks.
 The `openmis-server --test search_http` target uses the same native-copy manifest

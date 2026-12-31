@@ -80,13 +80,25 @@ class Native:
             'prepared',(SELECT json_build_object('count',count(*),'oldest_seconds',
                  coalesce(max(extract(epoch FROM clock_timestamp()-prepared)),0)) FROM pg_prepared_xacts)
             ) AS value"""
-        queue = """SELECT state,count(*) AS count,
-            max(extract(epoch FROM clock_timestamp()-created_at)) AS oldest_seconds
-            FROM openmis_control.job WHERE state IN ('queued','running','recovering') GROUP BY state"""
+        activity = self.rows(
+            """SELECT coalesce((SELECT json_agg(q) FROM (
+                SELECT state,count(*) AS count,
+                    max(extract(epoch FROM clock_timestamp()-created_at)) AS oldest_seconds
+                FROM openmis_control.job WHERE state IN ('queued','running','recovering')
+                GROUP BY state) q), '[]'::json) AS queue,
+            json_build_object(
+                'pending',(SELECT count(*) FROM openmis_control.search_pending),
+                'publication_blocked',EXISTS(SELECT 1 FROM openmis_control.publication_barrier),
+                'scan_complete',s.scan_complete,'step',s.step) AS search
+            FROM openmis_control.installation i LEFT JOIN openmis_control.search_projection_state s
+                ON s.installation_id=i.id WHERE i.singleton""",
+            control=True,
+        )[0]
         return {
             "native": self.rows(stats)[0]["value"],
             "control": self.rows(stats, control=True)[0]["value"],
-            "queue": self.rows(queue, control=True),
+            "queue": activity["queue"],
+            "search": activity["search"],
             "scope": "database-clusters-and-control-queue",
             "connections_are_not_pool_wait_measurements": True,
         }

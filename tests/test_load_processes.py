@@ -48,19 +48,27 @@ def test_api_loss_uses_pidfd_and_preserves_a_measured_exit(processes):
             child.wait(timeout=5)
 
 
-@pytest.mark.parametrize("exited", [True, False])
-def test_descendant_io_denial_requires_a_confirmed_exit(processes, monkeypatch, exited):
+@pytest.mark.parametrize("state", ["live", "exiting", "zombie"])
+def test_descendant_io_denial_requires_a_confirmed_exit(processes, monkeypatch, state):
     # A PostgreSQL backend can exit between /proc memory and I/O reads. Keep
     # the exited child unreaped so its PID and parent still match the sample.
     with subprocess.Popen(
         [sys.executable, "-c", "import os; os.read(0, 1)"], stdin=subprocess.PIPE
     ) as child:
         original = processes.counters
+        read_stat = processes.stat
         denied = []
+
+        def stat(pid):
+            observed = read_stat(pid)
+            if pid == child.pid and denied and state == "exiting":
+                # I/O can become unreadable before /proc/stat shows a zombie.
+                observed["process_state"] = "R"
+            return observed
 
         def counters(path):
             if path == Path("/proc") / str(child.pid) / "io":
-                if exited:
+                if state != "live":
                     child.stdin.close()
                     os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOWAIT)
                 denied.append(path)
@@ -68,8 +76,9 @@ def test_descendant_io_denial_requires_a_confirmed_exit(processes, monkeypatch, 
             return original(path)
 
         monkeypatch.setattr(processes, "counters", counters)
+        monkeypatch.setattr(processes, "stat", stat)
         with processes.Process(processes.identity(os.getpid()) | {"role": "database"}) as db:
-            if exited:
+            if state != "live":
                 sample = db.descendants()
                 assert sample["raced_exits"] >= 1
                 assert child.pid not in {row["pid"] for row in sample["children"]}

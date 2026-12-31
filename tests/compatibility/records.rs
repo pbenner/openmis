@@ -168,8 +168,14 @@ async fn denied_and_missing_records_share_a_negative_publication_boundary() {
                 .unwrap_err(),
             ReadError::NotFound
         );
+        assert_eq!(
+            reader
+                .check_visibility(&observer, 0, RecordKind::Spaces, id)
+                .await,
+            Err(ReadError::NotFound)
+        );
     }
-    assert_eq!(gate.entries.load(Ordering::SeqCst), before + 2);
+    assert_eq!(gate.entries.load(Ordering::SeqCst), before + 4);
     assert_eq!(
         *gate.resources.lock().unwrap(),
         vec!["native:access".to_owned(), "records:spaces".to_owned()]
@@ -182,6 +188,12 @@ async fn denied_and_missing_records_share_a_negative_publication_boundary() {
                 .await
                 .unwrap_err(),
             ReadError::Unavailable
+        );
+        assert_eq!(
+            reader
+                .check_visibility(&observer, 0, RecordKind::Spaces, id)
+                .await,
+            Err(ReadError::Unavailable)
         );
     }
     let before = gate.entries.load(Ordering::SeqCst);
@@ -199,6 +211,50 @@ async fn denied_and_missing_records_share_a_negative_publication_boundary() {
     );
     pool.close().await;
 }
+#[tokio::test]
+async fn queued_status_checks_the_same_visibility_without_loading_record_contents() {
+    let (pool, reader, gate, admin, _) = setup().await;
+    let id: String = sqlx::query_scalar("SELECT perm_id FROM samples_all WHERE code='OM1'")
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    let kind = RecordKind::Objects;
+    reader.detail(&admin, 0, kind, &id).await.unwrap();
+    let expected = gate.resources.lock().unwrap().clone();
+    let small = RecordReader::new(
+        pool.clone(),
+        AccessDirectory::new(pool.clone(), true),
+        TestBarrier(gate.clone()),
+        ReadSettings {
+            max_page_size: 1,
+            max_scan: 1024,
+            max_native_bytes: 1024,
+            deadline: Duration::from_secs(5),
+        },
+    )
+    .unwrap();
+    assert_eq!(
+        small.detail(&admin, 0, kind, &id).await.unwrap_err(),
+        ReadError::Capacity
+    );
+    gate.resources.lock().unwrap().clear();
+    small.check_visibility(&admin, 0, kind, &id).await.unwrap();
+    assert_eq!(*gate.resources.lock().unwrap(), expected);
+    assert_eq!(gate.finishes.load(Ordering::SeqCst), 2);
+    gate.reject_after.store(true, Ordering::SeqCst);
+    assert_eq!(
+        small.check_visibility(&admin, 0, kind, &id).await,
+        Err(ReadError::Unavailable)
+    );
+    gate.reject_after.store(false, Ordering::SeqCst);
+    gate.reject_before.store(true, Ordering::SeqCst);
+    assert_eq!(
+        small.check_visibility(&admin, 0, kind, &id).await,
+        Err(ReadError::Unavailable)
+    );
+    pool.close().await;
+}
+
 #[tokio::test]
 async fn canonical_browse_is_bounded_stable_and_only_returns_visible_records() {
     let (pool, reader, gate, admin, observer) = setup().await;

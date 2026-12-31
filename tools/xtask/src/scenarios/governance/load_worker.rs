@@ -5,17 +5,60 @@ use super::{
     settings::{Action, Settings},
 };
 use openmis_coordination::{
-    coordinator::{Coordinator, CoordinatorLimits},
+    coordinator::{
+        Coordinator, CoordinatorError, CoordinatorEvent, CoordinatorLimits, CoordinatorObserver,
+        CoordinatorPoint,
+    },
+    jobs::{JobClaim, JobQueue},
     operation::OperationLimits,
     participant::{PgInventory, PgParticipantSettings},
     storage_participant::StorageInventory,
 };
 use openmis_server::{
     services::native::NativeDispatcher,
-    worker::{Worker, WorkerLimits, WorkerMode},
+    worker::{DispatchOutcome, JobDispatcher, Worker, WorkerError, WorkerLimits, WorkerMode},
 };
 use serde_json::json;
 use std::{io::Write, os::unix::fs::OpenOptionsExt, path::Path, sync::Arc, time::Duration};
+
+pub(super) const DISPATCH_SLOTS: usize = 4;
+
+// The job and operation share an ID and acceptance timestamp. Record the two
+// intervening events in the private worker log without touching either store.
+struct Timing;
+impl Timing {
+    fn record(point: &str, id: &str) {
+        let Ok(at) = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH) else {
+            return;
+        };
+        let event = json!({"point":point,"id":id,"unix_us":at.as_micros()});
+        // Observation failures must never change the outcome of an admitted
+        // mutation. Incomplete samples are detected when joining with jobs.
+        let _ = writeln!(std::io::stdout().lock(), "{event}");
+    }
+}
+impl CoordinatorObserver for Timing {
+    fn reached(&self, event: &CoordinatorEvent<'_>) -> Result<(), CoordinatorError> {
+        if event.point == CoordinatorPoint::IntentDurable {
+            Self::record("intent_durable", event.operation_id);
+        }
+        Ok(())
+    }
+}
+struct TimedDispatcher(NativeDispatcher);
+impl JobDispatcher for TimedDispatcher {
+    fn kinds(&self) -> &[String] {
+        self.0.kinds()
+    }
+    async fn dispatch(
+        &self,
+        queue: JobQueue,
+        claim: Arc<JobClaim>,
+    ) -> Result<DispatchOutcome, WorkerError> {
+        Timing::record("dispatch", claim.id());
+        self.0.dispatch(queue, claim).await
+    }
+}
 
 pub(super) async fn run(settings: &Settings, base: &Path) -> Result<(), String> {
     let Action::LoadDispatch {
@@ -32,7 +75,8 @@ pub(super) async fn run(settings: &Settings, base: &Path) -> Result<(), String> 
         .records
         .as_ref()
         .ok_or("Native record services required")?;
-    if participants.is_empty()
+    if !settings.core.load_profile
+        || participants.is_empty()
         || participants.len() > 3
         || records.main_resource != *main_resource
         || !participants.iter().any(|p| &p.resource == main_resource)
@@ -81,16 +125,19 @@ pub(super) async fn run(settings: &Settings, base: &Path) -> Result<(), String> 
                     max_request_bytes: 64 * 1024,
                     max_targets: 65_536,
                 },
-                max_active: 2,
+                max_active: DISPATCH_SLOTS,
                 max_result_bytes: 64 * 1024 * 1024,
             },
-            None,
+            Some(Arc::new(Timing)),
         )
         .await
         .map_err(|_| "Native load coordinator generation rejected")?,
     );
     let services = context.record_services(records, base).await?;
-    let dispatcher = Arc::new(NativeDispatcher::new(coordinator, services));
+    let dispatcher = Arc::new(TimedDispatcher(NativeDispatcher::new(
+        coordinator,
+        services,
+    )));
     let owner = context
         .queue
         .new_worker_identity()
@@ -101,7 +148,7 @@ pub(super) async fn run(settings: &Settings, base: &Path) -> Result<(), String> 
         owner,
         WorkerMode::Dispatch(settings.core.epoch),
         WorkerLimits {
-            max_concurrent: 2,
+            max_concurrent: DISPATCH_SLOTS,
             poll_interval: Duration::from_millis(10),
             heartbeat_interval: Duration::from_secs(30),
             job_deadline: Duration::from_secs(300),
@@ -115,7 +162,7 @@ pub(super) async fn run(settings: &Settings, base: &Path) -> Result<(), String> 
         .map_err(|_| "Cannot bind load worker shutdown")?;
     let value = json!({"format":"openmis.load-worker/1","fixture_only":true,"pid":std::process::id(),
         "epoch":settings.core.epoch,"installation_id":settings.core.installation,
-        "max_concurrent":2,"scope":"native-record-operations"});
+        "max_concurrent":DISPATCH_SLOTS,"scope":"native-record-operations"});
     let mut ready = std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)

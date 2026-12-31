@@ -187,6 +187,40 @@ async fn native_projection_is_complete_only_after_scan_and_rechecks_canonical_pe
         .unwrap();
     assert_eq!(page.items.len(), 1);
     assert_eq!(page.items[0].id, first.id);
+
+    // Controlled deletion events for absent objects overflow the 32-record
+    // batch by one. The second tick must drain the remainder incrementally.
+    sqlx::query(
+        "INSERT INTO openmis_control.operation(
+            id,installation_id,principal,idempotency_key,request_digest,operation_id,
+            target,allocated_ids,targets,owner_epoch,state,publication_scopes,
+            decision,result_body,result_identity,completed_at)
+         SELECT 'projection-burst-'||n,id,$1,'projection-native-burst-'||n,
+            decode(repeat('00',32),'hex'),'fixture','fixture','[]','[]',1,'completed',
+            jsonb_build_array('record:objects:10:missing-'||n, 'records:objects'),
+            'commit','{}','{}',clock_timestamp()
+         FROM openmis_control.installation CROSS JOIN generate_series(10,42) AS n
+         WHERE singleton",
+    )
+    .bind(&f.actor)
+    .execute(&f.admin)
+    .await
+    .unwrap();
+    worker.tick().await.unwrap();
+    let remaining: i64 = sqlx::query_scalar("SELECT count(*) FROM openmis_control.search_pending")
+        .fetch_one(&f.admin)
+        .await
+        .unwrap();
+    assert_eq!(remaining, 1);
+    assert_eq!(
+        f.store.search_readiness().await.unwrap(),
+        Readiness::Rebuilding
+    );
+    worker.tick().await.unwrap();
+    let Readiness::Ready(drained) = f.store.search_readiness().await.unwrap() else {
+        panic!("the remaining deletion must drain without a new scan")
+    };
+    assert_eq!(drained.generation, updated.generation);
     f.store.close().await;
     f.admin.close().await;
     f.native.close().await;

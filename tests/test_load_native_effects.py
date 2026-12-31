@@ -44,6 +44,24 @@ def verification(monkeypatch, tmp_path):
         journal.close()
 
 
+def test_control_sample_distinguishes_blocked_publication_and_pending_search(verification):
+    native, *_ = verification
+    observation = {"pending": 11, "publication_blocked": True, "scan_complete": True, "step": 8}
+
+    def rows(query, *, control=False):
+        if "openmis_control.job" not in query:
+            return [{"value": {}}]
+        assert control
+        assert "search_pending" in query and "publication_barrier" in query
+        assert "search_projection_state" in query
+        return [{"queue": [], "search": observation}]
+
+    native.rows = rows
+    sample = native.sample()
+    assert sample["queue"] == []
+    assert sample["search"] == observation
+
+
 @pytest.mark.parametrize(
     "fault", ["missing_effect", "duplicate_effect", "wrong_job", "missing_job", "pending_prepare"]
 )

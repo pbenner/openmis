@@ -2,10 +2,15 @@
 
 **Reference-environment acceptance is unrun.** The user confirmed that the reference
 deployment is unavailable and requested local diagnostics for now. The retained
-[performance gate](../artifacts/acceptance/performance.json) records that limitation;
-it does not claim SC-006 or SC-013 has passed. In the [latest local warm baseline](#warm-baseline-after-the-file-reader-fix),
-all 16523 saves completed and the integrity checks passed. Save p95 was
-3525 ms and two resource samples were missing, so the local workload failed.
+[performance gate](../artifacts/acceptance/performance.json) records that limitation.
+The [latest local warm baseline](#warm-baseline-after-queue-and-receipt-changes)
+verified all 19710 measured saves, with 99.94% within two seconds and a p95
+of 1756 ms. **Its overall pass is unverified.** The original runner accepted
+HTTP 200 search and listing responses without checking index readiness.
+The [replica-loss diagnostics](#short-local-replica-loss-diagnostics) explain
+the corrected measurement and its impact on earlier results.
+In the corrected short run, all 2700 saves met their target, but all 9000
+indexed searches and listings returned non-ready pages under sustained writes.
 The separate local 10 GiB diagnostic passed its measured application-payload budget.
 
 ## Local native integration diagnostic
@@ -347,7 +352,6 @@ peak of 37. All four dispatch slots were occupied in 198 of 237 valid
 measurement samples. Neither worker's observed pools filled. The API native
 pool filled in 48 samples. These observations cannot separate queue residence
 from execution time or attribute the delay to a specific SQL statement.
-The next timing breakdown should record the claim and admission timestamps.
 The operation's existing acceptance timestamp preserves the original queue time.
 
 The shared Linux host reported 64 logical CPUs. Processes used private sockets
@@ -363,6 +367,197 @@ this error. The original samples lack the failing path. After the run the
 monitor was changed to count confirmed exits separately while preserving
 errors for live processes. Both missing samples remain in the report.
 
+### Warm baseline after queue and receipt changes
+
+The [fourth fixture](../artifacts/t143-baseline-local-fourth/attempt-1/run.json)
+used the same 100000-record warm profile, 50 sessions, one API, two workers
+and 16 file owners. The previous run often filled all four dispatch slots.
+Each load worker now has four slots, for eight in total. Production defaults
+are unchanged. The previous run also made 196778 SDK calls for 16523 saves.
+Each queued receipt poll performed two full record reads to check visibility
+even though the response carried no record data.
+
+Queued status checks now repeat the record and dependency authorization
+inside the publication boundary without loading property values or definitions
+for a response. Hidden and missing records retain the same negative lookup.
+Admission and completed results still use full detail checks. In two paired
+native reader probes, the median cost fell from 2.072 to 0.493 ms for the
+[first 256 records](../artifacts/t143-queue-probe/result.json) and from
+1.848 to 0.496 ms for the [next 256](../artifacts/t143-queue-probe/related/result.json).
+Each probe alternated call order after 32 warmup pairs, using the same
+principal, a real PostgreSQL fixture and a test publication barrier. HTTP and
+the durable control store were outside these probes.
+
+The full warm baseline met the save target. The 300-second warmup offered 36990
+interactions. Of 131394 arrivals during 1200 seconds of measurement, 131349
+finished inside the window and 45 in the 0.785-second tail. The
+[independent summary](../artifacts/acceptance/t143-baseline-queue-local.json)
+checks each count and percentile against the raw observations. The table
+preserves the original runner's classifications. All previous browse and
+search success counts are upper bounds because the observations omit page
+readiness. Save, history and Java readbacks are independent of this issue.
+
+| Interaction | Offered | Successful | p95 | Successful within target |
+| --- | ---: | ---: | ---: | ---: |
+| Browse/detail | 65694 | 65694 | 312 ms | 100% within 2000 ms |
+| Typed search | 32850 | 32850 | 349 ms | 100% within 3000 ms |
+| Mutation | 19710 | 19710 | 1756 ms | 99.94% within 2000 ms |
+| Operation/file metadata | 13140 | 13140 | 441 ms | No separate target |
+
+Twelve saves exceeded two seconds. Saves made 93109 SDK calls, including
+3849 retries for `operation_unavailable` and three for `operation_capacity_exceeded`.
+All 19710 measured jobs completed on their first claims. Across both windows
+25259 edits matched their canonical values, individual native history changes
+and independent Java readback after normal handback. No duplicate or missing
+effect, unresolved intent, prepared transaction or schema change was found.
+
+The worker recorded dispatch start and durable admission for each measured
+save. The [timing breakdown](load-testing.md#local-save-timings) combines
+those events with PostgreSQL timestamps on the same host clock.
+
+| Interval | Median | p95 |
+| --- | ---: | ---: |
+| Queue insertion to dispatch | 7.8 ms | 82.3 ms |
+| Dispatch to durable admission | 140.5 ms | 169.5 ms |
+| Durable admission to native prepare | 113.8 ms | 148.4 ms |
+| Prepare to operation completion | 60.6 ms | 109.1 ms |
+| Queue insertion to operation completion | 338.2 ms | 441.7 ms |
+
+Median queue insertion to native prepare fell from 2522.6 to 270.8 ms.
+The median waiting queue fell from 29 to zero jobs, with a peak of four.
+All eight slots were occupied in 10 of 235 measurement samples. There were
+no monitoring errors. Both changes ran together, so the end-to-end speedup
+cannot be attributed to either change alone. Browse, search and metadata
+p95 increased from 225, 257 and 275 ms respectively.
+
+The shared Linux host reported 64 logical CPUs. Processes used private sockets
+and shared storage without dedicated CPU or memory limits. The API averaged
+0.66 CPU cores and peaked at 389525504 bytes of sampled RSS. Host-wide block
+device counters averaged 0.152 ms per read and 0.119 ms per write, including
+other traffic. PostgreSQL I/O timing was off.
+
+### Short local replica-loss diagnostics
+
+The [first run](../artifacts/t143-queue-loss/attempt-1/run.json) used four
+APIs, two workers and 500 independent bearer sessions for one fixture
+researcher. It offered 100 interactions per second on the shared host over
+private sockets. This reduced workload used 20000 records, 60 seconds of
+warmup and 180 seconds of measurement. The first API stopped at 90.012
+seconds. The other three continued serving requests.
+
+The original runner counted all 18000 measured interactions as successful.
+Only 17322 finished within the measurement window. The last response
+arrived 7.783 seconds later.
+The generator was already starting requests up to 3.520 seconds late before
+the API stopped. Scheduling delay reached 7.191 seconds overall. It remains
+part of every reported latency. All three latency targets failed.
+
+The Python SDK was resolving the same packaged schema paths repeatedly and
+walking each decoded response twice after JSON Schema validation. A regression
+test reproduced the duplicate parsing of JSON embedded in records. The SDK
+now caches schema lookups and checks semantic constraints while constructing
+the models. Each response still undergoes structural validation. The full
+warm baseline above used the earlier SDK.
+
+In [160 paired decodes](../artifacts/acceptance/t143-sdk-costs.json) after
+16 warmup pairs, median CPU time fell from 217.940 to 124.317 ms for a
+50-record page and from 4.358 to 2.515 ms for a single record. Each pair
+decoded the same synthetic response with both versions, alternating order
+and comparing the resulting models. These timings exclude HTTP.
+
+The [second copy](../artifacts/t143-queue-loss2/attempt-1/run.json) repeated
+the workload with the updated SDK. The p95 scheduling delay fell from
+6527 to 16 ms. Save p95 fell from 7357 to 507 ms. Both copies completed
+all 2700 measured saves and verified 3600 edits each including warmup
+through native history and independent Java readback. Neither lost nor
+duplicated an acknowledged edit.
+
+One warmup resource sample failed with `PermissionError` on the second copy.
+The failing path was unavailable. In a separate Linux test, an exiting
+child's I/O counters became unreadable while its process state still showed
+running in [12 of 12 trials](../artifacts/t143-sampler-queue/before.json).
+The updated sampler [confirmed all 12 exits](../artifacts/t143-sampler-queue/after.json)
+using PID file descriptors. A denied read on a live process still fails.
+The original missing sample remains a failure.
+
+**The search results exposed a measurement error.** Typed search p95 on
+the second copy was 35 ms, well below the CPU time to decode the sampled
+page. Inspection showed that the service can return an empty HTTP 200 page
+while the search index is rebuilding or unavailable. The original runner
+discarded page contents and status. The exact counts cannot be reconstructed
+for earlier runs. The [corrected runner](load-testing.md#measurements-and-interpretation)
+checks every seeded page and retains failures in the original denominator.
+
+### Results with page readiness enforced
+
+The [third copy](../artifacts/t143-queue-loss3/attempt-1/run.json) repeated
+the same reduced workload with the corrected runner and sampler. The first
+API stopped at 90.005 seconds. The [comparison](../artifacts/acceptance/t143-queue-replica-local.json)
+retains all three results, the scheduling delays and hashes of the private
+observations. **The corrected workload failed.** Of 18000 arrivals, 8991
+succeeded inside the window and nine more in the 0.488-second tail.
+
+| Interaction | Offered | Successful | p95 including failed responses |
+| --- | ---: | ---: | ---: |
+| Browse/detail | 9000 | 4500 | 55 ms |
+| Typed search | 4500 | 0 | 47 ms |
+| Mutation | 2700 | 2700 | 651 ms |
+| Operation/file metadata | 1800 | 1800 | 85 ms |
+
+All direct detail reads succeeded. Each of the two indexed routes returned
+4490 unavailable pages and ten rebuilding pages. No indexed request produced
+a ready result, so the 47 ms typed search p95 measures time to an incomplete
+response. All saves met the two-second target, including 918 retries after
+`operation_unavailable`. Queue insertion to completion took a median of
+328 ms and p95 of 387 ms. All 3600 edits including warmup matched native
+history and Java readback after handback. No duplicate or lost effect,
+prepared transaction, schema change or resource sampling error was observed.
+
+The index was ready before warmup. During warmup it restarted its scan.
+All 36 measurement samples showed the scan incomplete at step 334. Pending
+publications grew from 842 to 3466. In 35 samples an active publication
+barrier also prevented ready results. The service checks that barrier first,
+then verifies a complete scan and an empty pending queue. These independent
+checks protect against incomplete or unpublished results.
+
+The indexer previously read up to 256 publication events at once and could
+restart a full scan when their combined record count exceeded the 128-record
+fixture batch. A [read-only sample](../artifacts/t143-queue-loss3/search-observations.jsonl)
+found 256 individual object scopes and 256 corresponding class scopes in a
+batch. The [batching change](search-development.md) now applies a prefix of
+whole operations that fits the limit. A [native regression test](../crates/server/tests/search_projection.rs)
+queued 33 deletion events with a limit of 32. The first tick left exactly
+one pending. The second drained it without replacing the index generation.
+
+### Replica loss after the index batching fix
+
+The [fourth copy](../artifacts/t143-queue-loss4/attempt-1/run.json) repeated
+the corrected workload on a rebuilt release binary. The SDK and load scripts
+matched the third copy by digest. One API stopped at 90.001 seconds. All 36
+measurement samples showed a complete initial scan. The projection advanced
+from step 330 at preflight to 331 by the first measurement sample and stayed
+there. The pending queue grew from 848 to 3471 over those samples. All 36
+observed an active publication barrier.
+
+**Search availability still failed.** Of 9000 indexed requests, 8965
+returned unavailable and 35 returned rebuilding. All 4500 direct reads and
+1800 operation/file metadata interactions succeeded. All 2700 saves met
+the target with a p95 of 658 ms, including 882 retries for
+`operation_unavailable` and one transport retry. The generator retained
+all 18000 arrivals. There were no resource collection errors. Queue
+insertion to completion took a median of 331 ms and p95 of 385 ms.
+After normal handback, Java verified all 3600 edits including warmup.
+The history audit found no duplicate or lost effect, outstanding prepared
+transaction or schema change.
+
+The batch fix prevented the unnecessary rescan in this run. The indexer
+still needs to read a consistent native snapshot and finish a batch while
+writes are being published. Search readiness requires both a drained queue
+and a clear publication boundary. The remaining work is to let indexing
+make progress under continuous writes while preserving those consistency
+and authorization checks. The measured save latency applies to this
+degraded workload, where indexed requests returned no records.
+
 ## Required remaining runs
 
 The canonical policy in [load-profiles.json](../fixtures/manifests/load-profiles.json)
@@ -376,10 +571,9 @@ input evidence, durable retries, exact denominators and measured resource scope.
 Reference conditions are 4 vCPU/8 GiB per API, PostgreSQL 16 vCPU/64 GiB with NVMe,
 two workers sharing 8 vCPU/16 GiB, and a 1 Gbit LAN, with actual storage latency
 recorded. The second fixture's three retained claims still need verified
-fenced recovery. The third fixture returned to Java independently. Further
-qualification requires a passing baseline with complete sampling, the cold,
-scaled and loss runs, and coordinator and authorization costs on the reference
-deployment.
+fenced recovery. The third and fourth fixtures returned to Java independently.
+The reference warm and cold baselines, scaled and replica-loss runs, and their
+coordinator and authorization costs remain outstanding.
 
 The local transfer result supplies actual interruption/resume/cancellation, allocation
 and independent readback evidence. It does not replace full reference-environment

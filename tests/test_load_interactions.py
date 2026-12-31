@@ -64,6 +64,45 @@ def build(module, journal, peer):
     return module.Interactions(inventory, [[peer, peer]], journal, "test-run")
 
 
+@pytest.mark.parametrize("kind", ["browse_detail", "typed_search"])
+@pytest.mark.parametrize(
+    ("status", "generation", "populated", "error"),
+    [
+        ("ready", "generation", True, None),
+        ("ready", "generation", False, "empty_seeded_page"),
+        ("rebuilding", models.UNSET, False, "search_index_rebuilding"),
+        ("unavailable", models.UNSET, False, "search_index_unavailable"),
+        (models.UNSET, models.UNSET, True, "search_index_unverified"),
+        ("ready", models.UNSET, True, "search_index_unverified"),
+    ],
+)
+def test_seeded_pages_must_return_ready_results(
+    workload, kind, status, generation, populated, error
+):
+    module, journal = workload
+    peer = Peer()
+
+    async def page(*_args, **_kwargs):
+        return models.EntityPage(
+            items=[await peer.get_entity()] if populated else [],
+            page=models.PageInfo(
+                next_cursor=None,
+                has_more=False,
+                index_status=status,
+                index_generation=generation,
+            ),
+        )
+
+    peer.list_entities = peer.search_entities = page
+    caller = build(module, journal, peer)
+    caller.counts["browse_detail"] = 1  # Alternate from detail to listing.
+    caller.searches = [models.SearchRequest(kinds=["objects"], limit=50)]
+    progress = module.Progress()
+    result = asyncio.run(caller.perform(0, 0, kind, progress))
+    assert result == ({"succeeded": False, "error": error} if error else {"succeeded": True})
+    assert progress.http_requests == 1
+
+
 def test_response_loss_replays_the_same_intent_and_records_one_acknowledgement(workload):
     module, journal = workload
     peer = Peer()

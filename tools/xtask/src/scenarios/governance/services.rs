@@ -70,7 +70,11 @@ impl Context {
             store.clone(),
             JobLimits {
                 max_pending: 64,
-                max_running: 4,
+                max_running: if core.load_profile {
+                    2 * super::load_worker::DISPATCH_SLOTS as u32
+                } else {
+                    4
+                },
                 max_request_bytes: 64 * 1024,
                 lease_seconds: 300,
             },

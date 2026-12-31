@@ -44,6 +44,26 @@ impl<B: ReadBarrier> RecordReader<B> {
             settings,
         })
     }
+    /// Check a queued status target without reading a result payload. As with
+    /// detail, authorize the record and its dependencies on both sides of
+    /// permit acquisition. This does not grant permission to return any data.
+    pub async fn check_visibility(
+        &self,
+        actor: &str,
+        now: i64,
+        kind: RecordKind,
+        id: &str,
+    ) -> Result<(), ReadError> {
+        tokio::time::timeout(self.settings.deadline, async {
+            let prepared = self.select_detail(actor, now, kind, id).await?;
+            let permit = self.barrier.enter(prepared.resources.clone()).await?;
+            let current = self.select(actor, now, kind, Some(id), None).await?;
+            prepared.verify(&current)?;
+            self.barrier.finish(permit).await
+        })
+        .await
+        .map_err(|_| ReadError::Unavailable)?
+    }
     pub async fn detail(
         &self,
         actor: &str,
@@ -51,16 +71,8 @@ impl<B: ReadBarrier> RecordReader<B> {
         kind: RecordKind,
         id: &str,
     ) -> Result<CanonicalRecord, ReadError> {
-        validate_id(actor)?;
-        validate_id(id)?;
         tokio::time::timeout(self.settings.deadline, async {
-            let prepared = match self.select(actor, now, kind, Some(id), None).await {
-                Ok(prepared) => prepared,
-                Err(ReadError::NotFound) => {
-                    return self.negative_detail(actor, now, kind, id).await;
-                }
-                Err(error) => return Err(error),
-            };
+            let prepared = self.select_detail(actor, now, kind, id).await?;
             let permit = self.barrier.enter(prepared.resources.clone()).await?;
             let mut rows = self.load(actor, now, &prepared, &permit).await?;
             self.barrier.finish(permit).await?;
@@ -69,16 +81,21 @@ impl<B: ReadBarrier> RecordReader<B> {
         .await
         .map_err(|_| ReadError::Unavailable)?
     }
-    /// Permanent native deletion leaves no row from which to discover a record
-    /// permit. Missing and hidden IDs therefore use the same class-wide boundary
-    /// as browsing. No target-specific lock is exposed by this negative path.
-    async fn negative_detail(
+    async fn select_detail(
         &self,
         actor: &str,
         now: i64,
         kind: RecordKind,
         id: &str,
-    ) -> Result<CanonicalRecord, ReadError> {
+    ) -> Result<Selection, ReadError> {
+        validate_id(actor)?;
+        validate_id(id)?;
+        match self.select(actor, now, kind, Some(id), None).await {
+            Err(ReadError::NotFound) => {}
+            result => return result,
+        }
+        // Permanent deletion leaves no row from which to discover a record
+        // permit. Missing and hidden IDs share the class-wide browse boundary.
         let context = self
             .access
             .current(actor)
@@ -330,16 +347,7 @@ impl<B: ReadBarrier> RecordReader<B> {
                 selection.browse.as_ref(),
             )
             .await?;
-        if current.resources != selection.resources
-            || current.more != selection.more
-            || current
-                .heads
-                .iter()
-                .map(|h| h.technical_id)
-                .ne(selection.heads.iter().map(|h| h.technical_id))
-        {
-            return Err(ReadError::Unavailable);
-        }
+        selection.verify(&current)?;
         let expected: BTreeSet<_> = selection.resources.iter().cloned().collect();
         let mut definitions = BTreeMap::new();
         let mut bytes = 0_usize;
@@ -446,6 +454,21 @@ struct Selection {
     more: bool,
     id: Option<String>,
     browse: Option<Browse>,
+}
+impl Selection {
+    fn verify(&self, current: &Self) -> Result<(), ReadError> {
+        if current.resources != self.resources
+            || current.more != self.more
+            || current
+                .heads
+                .iter()
+                .map(|h| h.technical_id)
+                .ne(self.heads.iter().map(|h| h.technical_id))
+        {
+            return Err(ReadError::Unavailable);
+        }
+        Ok(())
+    }
 }
 fn validate_id(value: &str) -> Result<(), ReadError> {
     if value.is_empty() || value.len() > 1024 || value.contains('\0') {

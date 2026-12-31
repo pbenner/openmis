@@ -118,6 +118,7 @@ def catalog() -> tuple[dict[str, Any], Registry[Any]]:
     return documents, registry
 
 
+@lru_cache(maxsize=2048)
 def schema_at(reference: str) -> dict[str, Any]:
     document, _, pointer = reference.partition("#")
     try:
@@ -216,7 +217,7 @@ def walk(reference: str, value: Any, *, convert: bool, depth: int = 0) -> Any:
     return value
 
 
-def validate(reference: str, value: Any) -> None:
+def _validate_structure(reference: str, value: Any) -> None:
     # Schema first ensures semantic checks only inspect structurally valid values.
     error = next(validator(reference).iter_errors(value), None)
     if error is not None:
@@ -228,12 +229,17 @@ def validate(reference: str, value: Any) -> None:
 
         error_type = UnsupportedVariant if variant(error) else ProtocolError
         raise error_type(reference, "/" + "/".join(str(part) for part in error.absolute_path))
+
+
+def validate(reference: str, value: Any) -> None:
+    _validate_structure(reference, value)
     walk(reference, value, convert=False)
 
 
 def decode(reference: str, text: str) -> Any:
     value = loads(text)
-    validate(reference, value)
+    _validate_structure(reference, value)
+    # The conversion walk checks the same semantic constraints as the encoding walk.
     return walk(reference, value, convert=True)
 
 

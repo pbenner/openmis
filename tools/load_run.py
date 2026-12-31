@@ -14,9 +14,11 @@ from compatibility_scenarios import load
 from files_http import FileClient
 from load_configuration import read_json, validate_plan
 from load_fixture import LoadFixture
+from load_native import Native
 from load_run_evidence import finish_report, schema_snapshot, verify_java, wait_for_search
 from load_seed import seed
 from load_seed_files import seed_files
+from load_timings import coordinator_timings
 from native_fixture import digest, write_json
 
 
@@ -149,9 +151,10 @@ def run_owned(args):
         fixture.stop_load_processes()
         fixture.leave()
         report["writer_handback_completed"] = True
+        journal = measurement_path.with_name(measurement_path.name + ".evidence") / "intents.sqlite"
         report["java_readback"] = verify_java(
             fixture.reference,
-            measurement_path.with_name(measurement_path.name + ".evidence") / "intents.sqlite",
+            journal,
             inventory["mutation_property"],
             args.root / "java-readback.jsonl",
         )
@@ -167,6 +170,9 @@ def run_owned(args):
         if measurement.get("effects", {}).get("state") != "passed":
             raise ValueError("Full native effect verification did not pass")
         report["integrity_state"] = "passed"
+        report["coordinator_timings"] = coordinator_timings(
+            args.root, journal, Native(read_json(metrics_path, private=True)).rows
+        )
         # A failed latency/error target remains failed after a successful handback.
         report["state"] = measurement["state"]
     except BaseException as caught:

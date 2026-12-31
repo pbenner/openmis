@@ -5,9 +5,10 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
+from openmis import _model
 from openmis._model import decode, encode, loads
 from openmis.errors import ProtocolError
-from openmis.models import UNSET, UpdateEntityRequest
+from openmis.models import UNSET, Entity, EntityPage, UpdateEntityRequest
 
 CASES = json.loads((Path(__file__).parents[1] / "wire-cases.json").read_text())
 
@@ -52,3 +53,29 @@ def test_models_resolve_packaged_schemas_after_cwd_changes(tmp_path, monkeypatch
     destination.mkdir()
     monkeypatch.chdir(destination)
     assert UpdateEntityRequest(description="value").to_json() == '{"description":"value"}'
+
+
+def test_page_decode_checks_embedded_json_once_per_record(monkeypatch):
+    parsed = []
+
+    def observe(text):
+        parsed.append(text)
+        return loads(text)
+
+    monkeypatch.setattr(_model, "loads", observe)
+    record = dict(kind="objects", code="A", revision="1", properties={}, lifecycle="active")
+    items = [
+        dict(record, id="1", metadata='{"n":1}'),
+        dict(record, id="2", metadata='{"n":2}'),
+    ]
+    page = dict(items=items, page=dict(next_cursor=None, has_more=False))
+    text = json.dumps(page)
+    result = EntityPage.from_json(text)
+    assert all(isinstance(item, Entity) for item in result.items)
+    assert parsed == [text, '{"n":1}', '{"n":2}']
+
+    items[1]["metadata"] = '{"n":2,"n":3}'
+    with pytest.raises(ProtocolError):
+        EntityPage.from_json(json.dumps(page))
+    with pytest.raises(ProtocolError):
+        encode(EntityPage._schema_ref, page)

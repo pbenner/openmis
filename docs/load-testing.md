@@ -129,8 +129,10 @@ using the ordinary load principal before starting persistent record workers.
 Persistent load replicas use 64 HTTP slots, 64 publication reads, a 250 ms
 maximum wait for an initial publication snapshot, 12 native reader connections
 and eight connections per control pool. Each of the two record workers can
-dispatch two jobs at once, within the shared four-job limit. These settings
-apply to the load fixture only. Production capacity remains configurable.
+dispatch four jobs at once, within the shared eight-job limit. The limit
+matches four coordinator slots and four participant connections per worker.
+These settings apply to the load fixture only. Production capacity remains
+configurable.
 
 The harness issues the full session population, waits for actual search readiness
 in the same enabled generation, and then invokes `xtask load` with private generated
@@ -189,6 +191,15 @@ failed interactions. Target qualification requires 95% of all offered interactio
 in each targeted class to succeed within 2 seconds for browse/detail and mutations,
 or 3 seconds for typed searches. File transfer durations are separate.
 
+For the seeded workload, every type listing and typed score range has matches.
+The runner checks each page even after a successful readiness preflight.
+HTTP 200 pages with `rebuilding` or `unavailable` status count as failed
+interactions under `search_index_rebuilding` or `search_index_unavailable`.
+Missing readiness or generation evidence counts as `search_index_unverified`.
+A ready page without matches counts as `empty_seeded_page`. These outcomes
+stay in the latency denominator and appear in `interaction_errors` separately
+from HTTP errors. Ordinary detail reads still verify the requested record ID.
+
 The raw `http_requests` counter counts attempted SDK method calls, including a call
 that client-side validation rejects before transmission. It is not a wire-request or
 network-packet count. `http_attempt_errors` retains SDK-observed HTTP error statuses
@@ -197,16 +208,48 @@ codes from typed Problem responses, without details, trace identifiers, headers 
 request bodies; invalid codes are classified without retaining their text.
 Session/capability preflight occurs outside measured windows.
 
+### Local save timings
+
+The local wrapper joins private worker events to the control database after
+normal handback. In `run.json`, `coordinator_timings` reports median, p95 and
+p99 milliseconds for completed measurement saves, excluding warmup. Each
+worker records the job ID and host timestamp when dispatch starts after
+claiming a job and when the coordinator confirms durable admission. The
+operation's acceptance timestamp preserves the original enqueue time and
+cannot measure admission on its own.
+
+| Interval | Included work |
+| --- | --- |
+| Queue insertion to dispatch | Queue residence, claiming and scheduling the worker task |
+| Dispatch to durable intent | Validation, authorization, admission retries and persistence |
+| Durable intent to prepared | Native execution and preparation of the PostgreSQL participant |
+| Prepared to completed | Commit decision, resolution, result verification and publication |
+
+These intervals require a shared host clock. The wrapper checks every completed
+measurement ID against one dispatch event, one durable intent and one committed
+PostgreSQL participant. Missing, repeated or reversed timings fail the report.
+The worker log digests are retained with the summary. Worker events contain
+no request bodies, tokens or property values. Client-visible save latency
+also includes the initial read, HTTP requests, receipt polling and readback.
+
+### Resource samples
+
 Resource observations include:
 
 - PID/start-time/executable-bound CPU ticks, RSS, peak RSS, PSS and I/O counters;
   PostgreSQL live descendants are included. Shared pages are aggregated using PSS.
   Short-lived processes between samples are not represented by these process samples.
+  If Linux denies a descendant's counters while it exits, the sampler waits
+  up to 20 ms for kernel confirmation through a PID file descriptor. A live
+  denial fails the sample. Confirmed exits increment `raced_exits`.
 - Private one-second samples from actual SQLx native/control pools. Size, idle and
   configured capacity are observed separately; acquisition wait time and unlisted
   pools are not inferred from them. Sampled peaks can miss shorter saturation bursts.
 - Control queue depth/oldest age, database activity/wait classes, cumulative PostgreSQL
   statistics, prepared-transaction count and oldest age, and timing configuration.
+  The queue observation also records the search projection step, initial scan
+  status, number of pending publications and presence of a publication barrier.
+  These point samples cannot determine the status of an individual request.
 - Host CPU/memory/pressure, filesystem space, device I/O and network counters. These
   are explicitly host-wide observations, not proof of dedicated service resources.
 - Application upload ingress-frame peaks and tracked per-stream producer, queued,

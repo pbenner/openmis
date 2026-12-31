@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import select
 import signal
 import time
 from pathlib import Path
@@ -135,10 +136,18 @@ class Process:
                         io=counters(directory / "io"),
                     )
                 except PermissionError:
-                    # Linux can deny /proc/<pid>/io while an exited backend
-                    # is still waiting to be reaped. Live denials must fail.
-                    if stat(pid)["process_state"] not in {"Z", "X"}:
-                        raise
+                    # The kernel can revoke /proc I/O before stat shows a
+                    # zombie. Require a kernel-confirmed exit, including
+                    # when the backend is still releasing its address space.
+                    fd = os.pidfd_open(pid)
+                    try:
+                        poller = select.poll()
+                        poller.register(fd, select.POLLIN)
+                        events = poller.poll(20)
+                        if not events or not events[0][1] & select.POLLIN:
+                            raise
+                    finally:
+                        os.close(fd)
                     raced += 1
                     continue
                 after = stat(pid)

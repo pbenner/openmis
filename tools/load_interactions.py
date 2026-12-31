@@ -21,6 +21,19 @@ def mutation_position(population, sessions, session, ordinal):
     return session + (start + ordinal) % count * sessions
 
 
+def seeded_page_result(page):
+    # A non-ready index returns HTTP 200 with a status and no matches. Both
+    # the fixture type and every generated score range have known matches.
+    status = page.page.index_status
+    if status in ("rebuilding", "unavailable"):
+        return {"succeeded": False, "error": "search_index_" + status}
+    if status != "ready" or page.page.index_generation is models.UNSET:
+        return {"succeeded": False, "error": "search_index_unverified"}
+    if not page.items:
+        return {"succeeded": False, "error": "empty_seeded_page"}
+    return {"succeeded": True}
+
+
 class Interactions:
     def __init__(self, inventory, clients, journal, run_id):
         self.inventory, self.clients, self.journal, self.run_id = (
@@ -133,7 +146,7 @@ class Interactions:
         ids = self.inventory["ids"]
         if kind == "browse_detail":
             if ordinal % 2:
-                await self.call(
+                page = await self.call(
                     session,
                     progress,
                     "list_entities",
@@ -141,6 +154,7 @@ class Interactions:
                     type_code=self.inventory["type_code"],
                     limit=50,
                 )
+                return seeded_page_result(page)
             else:
                 entity = await self.call(
                     session, progress, "get_entity", "objects", ids[index % len(ids)]
@@ -148,9 +162,10 @@ class Interactions:
                 if entity.id != ids[index % len(ids)]:
                     raise ValueError("Load detail returned a different record")
         elif kind == "typed_search":
-            await self.call(
+            page = await self.call(
                 session, progress, "search_entities", self.searches[ordinal % len(self.searches)]
             )
+            return seeded_page_result(page)
         elif kind == "operation_file_metadata":
             operation_id = self.last_operation[session]
             if ordinal % 2 and operation_id is not None:

@@ -3,12 +3,28 @@ use crate::http::operations::{OperationVisibility, VisibilityError};
 use openmis_coordination::{jobs::QueuedReceipt, operation::OperationRecord};
 use openmis_domain::authorization::{AccessContext, Action, authorize_definition};
 use std::{future::Future, pin::Pin};
+
+enum TargetCheck {
+    QueuedStatus,
+    Detail,
+}
+
 impl RecordServices {
     pub async fn visible_targets(
         &self,
         context: &AccessContext,
         now: i64,
         targets: &[String],
+    ) -> Result<bool, ReadError> {
+        self.check_targets(context, now, targets, TargetCheck::Detail)
+            .await
+    }
+    async fn check_targets(
+        &self,
+        context: &AccessContext,
+        now: i64,
+        targets: &[String],
+        check: TargetCheck,
     ) -> Result<bool, ReadError> {
         if targets.is_empty()
             || targets.len() > 256
@@ -46,11 +62,14 @@ impl RecordServices {
             if length != Some(id.len().to_string().as_str()) {
                 return Ok(false);
             }
-            match self
-                .records
-                .detail(&context.identity.id, now, kind, id)
-                .await
-            {
+            let actor = &context.identity.id;
+            let result = match check {
+                TargetCheck::QueuedStatus => {
+                    self.records.check_visibility(actor, now, kind, id).await
+                }
+                TargetCheck::Detail => self.records.detail(actor, now, kind, id).await.map(drop),
+            };
+            match result {
                 Ok(_) => {}
                 Err(ReadError::NotFound) => return Ok(false),
                 Err(e) => return Err(e),
@@ -199,9 +218,16 @@ impl OperationVisibility for RecordServices {
             if !known(&request.job.kind) {
                 return Ok(false);
             };
-            self.visible_targets(context, now, &request.visibility_targets)
-                .await
-                .map_err(|_| VisibilityError)
+            // A queued receipt exposes status only. Admission and completed
+            // result visibility still require the full canonical detail path.
+            self.check_targets(
+                context,
+                now,
+                &request.visibility_targets,
+                TargetCheck::QueuedStatus,
+            )
+            .await
+            .map_err(|_| VisibilityError)
         })
     }
 }
