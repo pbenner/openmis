@@ -7,7 +7,10 @@
 mod fixture;
 use openmis_compatibility::openbis_7_0::records::{ReadSettings, RecordKind, index::IndexSource};
 use openmis_contracts::{Wire, dto};
-use openmis_coordination::search::Readiness;
+use openmis_coordination::{
+    publication::{Publication, ReadLimits},
+    search::Readiness,
+};
 use openmis_domain::search::{Kind, Scalar, Value, ValueType};
 use openmis_server::{
     search::{
@@ -48,11 +51,25 @@ async fn native_projection_is_complete_only_after_scan_and_rechecks_canonical_pe
     }
     let stamp = stamp.expect("bounded fixture scan must finish");
     let schema = f.store.search_schema(&stamp).await.unwrap();
+    // A configured single active request must be able to read a whole page,
+    // including the visibility and dependency checks of each candidate.
+    let publication = Publication::new(
+        f.store.clone(),
+        ReadLimits {
+            max_resources: 64,
+            max_response_bytes: fixture::BUDGET,
+            max_active_reads: 1,
+            max_wait: Duration::ZERO,
+            poll_interval: Duration::from_millis(10),
+            deadline: Duration::from_secs(30),
+        },
+    )
+    .unwrap();
     let records = Arc::new(
         RecordServices::new(
             f.native.clone(),
             f.access.clone(),
-            f.publication.clone(),
+            publication.clone(),
             f.store.clone(),
             ReadSettings {
                 max_page_size: 200,
@@ -65,7 +82,7 @@ async fn native_projection_is_complete_only_after_scan_and_rechecks_canonical_pe
     );
     let reader = ProjectionReader::new(
         f.store.clone(),
-        f.publication.clone(),
+        publication,
         f.access.clone(),
         records.clone(),
         4096,

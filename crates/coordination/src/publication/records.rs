@@ -125,6 +125,27 @@ impl ReadBarrier for Publication {
 }
 
 impl RecordPermit {
+    /// The page already owns one active read. Borrow it exclusively while
+    /// hydrating candidates one at a time. Each detail still acquires and
+    /// verifies its own publication snapshot, including its dependencies.
+    pub fn serial_reads<'a>(
+        &'a mut self,
+        publication: &'a Publication,
+    ) -> Result<impl ReadBarrier + 'a, ReadError> {
+        if !Arc::ptr_eq(&publication.budget, &self.owner) {
+            return Err(ReadError::Unavailable);
+        }
+        let remaining = self.deadline.saturating_duration_since(Instant::now());
+        if remaining.is_zero() {
+            return Err(ReadError::Unavailable);
+        }
+        let mut limits = publication.limits;
+        limits.max_active_reads = 1;
+        limits.deadline = remaining;
+        limits.max_wait = limits.max_wait.min(remaining);
+        Publication::new(publication.store.clone(), limits).map_err(failure)
+    }
+
     /// Extend a page's observation before accessing another candidate batch.
     /// The original versions stay pinned through the final page recheck.
     pub async fn include_candidates(

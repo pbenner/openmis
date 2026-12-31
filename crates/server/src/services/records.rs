@@ -4,7 +4,7 @@ use super::representation;
 use openmis_compatibility::openbis_7_0::{
     access::AccessDirectory,
     history::{HistoryBrowse, HistoryReader},
-    records::{Browse, ReadError, ReadSettings, RecordKind, RecordReader},
+    records::{Browse, ReadBarrier, ReadError, ReadSettings, RecordKind, RecordReader},
     relations::{Direction, RelationBrowse, RelationReader},
 };
 use openmis_contracts::{
@@ -12,7 +12,9 @@ use openmis_contracts::{
     values::{Nullable, Presence},
 };
 use openmis_coordination::{
-    control::ControlStore, operation::OperationError, publication::Publication,
+    control::ControlStore,
+    operation::OperationError,
+    publication::{Publication, RecordPermit},
 };
 use openmis_domain::relations::{Endpoint, RelationKind};
 use serde::{Serialize, de::DeserializeOwned};
@@ -21,6 +23,8 @@ use sqlx::PgPool;
 
 pub struct RecordServices {
     control: ControlStore,
+    pool: PgPool,
+    settings: ReadSettings,
     access: AccessDirectory,
     publication: Publication,
     records: RecordReader<Publication>,
@@ -60,6 +64,8 @@ impl RecordServices {
         settings: ReadSettings,
     ) -> Result<Self, ReadError> {
         Ok(Self {
+            pool: pool.clone(),
+            settings,
             access: access.clone(),
             publication: publication.clone(),
             records: RecordReader::new(
@@ -77,6 +83,17 @@ impl RecordServices {
             history: HistoryReader::new(pool, access, publication, settings)?,
             control,
         })
+    }
+    pub(crate) fn page_reader<'a>(
+        &'a self,
+        page: &'a mut RecordPermit,
+    ) -> Result<RecordReader<impl ReadBarrier + 'a>, ReadError> {
+        RecordReader::new(
+            self.pool.clone(),
+            self.access.clone(),
+            page.serial_reads(&self.publication)?,
+            self.settings,
+        )
     }
     async fn restore<T: DeserializeOwned>(
         &self,

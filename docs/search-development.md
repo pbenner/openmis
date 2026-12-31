@@ -83,6 +83,10 @@ Delta workers check the affected record IDs, access and definitions before
 and after reading the native snapshot. Full scans still check all classes.
 For search pages the reader pins candidate versions through the final check
 and rechecks canonical permissions, dependencies, ordering and predicates.
+One page holds one active-read slot. Its record reader borrows the page
+permit exclusively and can check only one record at a time. Each record
+keeps its own dependency snapshot and completion check. The page retains
+its original deadline and ownership checks, including when a record is hidden.
 An active write on a returned record can prevent release even if it changes
 only an unfiltered field. Candidate counts stay private. Exceeding a scan,
 byte or deadline limit fails the request. Direct record lookup remains

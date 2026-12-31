@@ -9,6 +9,47 @@ use serde_json::json;
 use sqlx::{ConnectOptions, PgPool};
 use std::collections::BTreeMap;
 
+async fn serial_page_reads(store: &ControlStore) {
+    use openmis_compatibility::openbis_7_0::records::{ReadBarrier, ReadError};
+    use openmis_coordination::publication::{Publication, ReadLimits};
+    use std::time::Duration;
+
+    let limits = ReadLimits {
+        max_active_reads: 1,
+        max_resources: 8,
+        max_response_bytes: 4096,
+        max_wait: Duration::ZERO,
+        poll_interval: Duration::from_millis(10),
+        deadline: Duration::from_secs(5),
+    };
+    let publication = Publication::new(store.clone(), limits).unwrap();
+    let resources = || vec!["record:objects:1:a".to_owned()];
+    let mut page = publication.enter(resources()).await.unwrap();
+    {
+        let reader = page.serial_reads(&publication).unwrap();
+        let item = reader.enter(resources()).await.unwrap();
+        assert!(matches!(
+            reader.enter(resources()).await,
+            Err(ReadError::Capacity)
+        ));
+        assert!(matches!(
+            publication.enter(resources()).await,
+            Err(ReadError::Capacity)
+        ));
+        reader.finish(item).await.unwrap();
+        let next = reader.enter(resources()).await.unwrap();
+        reader.finish(next).await.unwrap();
+    }
+    let other = Publication::new(store.clone(), limits).unwrap();
+    assert!(matches!(
+        page.serial_reads(&other),
+        Err(ReadError::Unavailable)
+    ));
+    publication.finish(page).await.unwrap();
+    let next = publication.enter(resources()).await.unwrap();
+    publication.finish(next).await.unwrap();
+}
+
 fn configuration(prefix: &str) -> DatabaseConfig {
     let get = |key| {
         std::env::var(format!("OPENMIS_{prefix}_{key}"))
@@ -110,6 +151,7 @@ async fn projection_keys_publication_queue_leases_and_generation_readiness() {
         store.search_readiness().await.unwrap(),
         Readiness::Rebuilding
     );
+    serial_page_reads(&store).await;
     let mut lease = store.search_claim(60).await.unwrap();
     let stale = lease.clone();
     assert!(matches!(

@@ -1,7 +1,7 @@
 use super::{keys, kind, native_error};
 use crate::{
     search::{PreparedQuery, cursor::Position, wire},
-    services::records::RecordServices,
+    services::{records::RecordServices, representation},
 };
 use openmis_compatibility::openbis_7_0::{
     access::AccessDirectory,
@@ -157,17 +157,22 @@ impl ProjectionReader {
                     .await
                     .map_err(native_error)?;
             }
+            let reader = self
+                .records
+                .page_reader(&mut permit)
+                .map_err(native_error)?;
             for candidate in candidates {
                 scanned += 1;
                 if scanned > self.max_scan {
                     return Err(SearchError::Capacity);
                 }
-                let value = match self
-                    .records
+                let value = match reader
                     .detail(actor, now, kind(&candidate.kind)?, &candidate.id)
                     .await
                 {
-                    Ok(value) => value,
+                    Ok(value) => {
+                        representation::entity(&value).map_err(|_| SearchError::Unavailable)?
+                    }
                     Err(ReadError::NotFound) => {
                         after = Some(candidate);
                         continue;
