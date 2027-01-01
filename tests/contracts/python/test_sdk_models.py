@@ -24,6 +24,27 @@ def test_shared_wire_values(case):
             decode(case["schema"], text)
 
 
+def test_multivalue_references_remain_whole_and_preserve_shared_targets():
+    def reference(identifier):
+        return {"kind": "object", "value": {"kind": "objects", "id": identifier}}
+
+    properties = {
+        "PARTS": {
+            "kind": "array",
+            "element_kind": "object",
+            "values": [reference("0"), reference("20260702-12345")],
+        },
+        "PRIMARY": reference("20260702-12345"),
+        "LABELS": {
+            "kind": "array",
+            "element_kind": "text",
+            "values": [{"kind": "text", "value": ""}, None],
+        },
+    }
+    request = UpdateEntityRequest.from_json(json.dumps({"properties": properties}))
+    assert loads(request.to_json()) == {"properties": properties}
+
+
 def test_omission_null_and_empty_are_separate_and_never_rounded():
     value = UpdateEntityRequest.from_json(
         '{"description":null,"properties":{"SCORE":{"kind":"integer","value":"9007199254740993"},"NOTES":{"kind":"text","value":""}}}'

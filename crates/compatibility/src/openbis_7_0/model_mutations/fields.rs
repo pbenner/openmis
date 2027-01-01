@@ -142,3 +142,32 @@ pub(super) fn validate(d: &TargetDefinition) -> Result<(), MutationError> {
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn unique_assignment_cannot_enable_an_unverified_dynamic_script() {
+        let mut assignment = TargetDefinition {
+            key: DefinitionKey {
+                kind: DefinitionKind::Assignment,
+                owner: Some("object:SPECIMEN".into()),
+                code: "SERIAL".into(),
+            },
+            native: json!({
+                "required": false, "visible_in_edit": true, "section": "Specimen",
+                "ordinal": 1, "unique": true, "internal": false,
+                "dynamic_behavior": null, "show_raw_value": false
+            }),
+            constraints: Default::default(),
+        };
+        validate(&assignment).unwrap();
+        assignment.native["dynamic_behavior"] = json!("generate_serial");
+        assert!(matches!(
+            validate(&assignment),
+            Err(MutationError::Unsupported)
+        ));
+    }
+}

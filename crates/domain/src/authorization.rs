@@ -294,6 +294,35 @@ mod tests {
         );
     }
     #[test]
+    fn overlapping_space_and_project_grants_are_additive_only_within_scope() {
+        let project = Scope::Project {
+            space_id: "s".into(),
+            project_id: "p".into(),
+        };
+        let sibling = Resource {
+            project_id: Some("other".into()),
+            ..record()
+        };
+        for (space_role, project_role) in
+            [(Role::Admin, Role::Observer), (Role::Observer, Role::Admin)]
+        {
+            let mut user = context(space_role, Scope::Space("s".into()));
+            user.grants.push(Grant {
+                role: project_role,
+                scope: project.clone(),
+            });
+            for _ in 0..2 {
+                assert!(authorize(&user, Action::Write, &record(), 0).is_ok());
+                assert_eq!(
+                    authorize(&user, Action::Write, &sibling, 0).is_ok(),
+                    space_role == Role::Admin
+                );
+                user.grants.reverse();
+            }
+        }
+    }
+
+    #[test]
     fn shared_records_do_not_turn_space_write_access_into_instance_write_access() {
         let shared = Resource {
             space_id: None,

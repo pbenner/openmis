@@ -348,6 +348,40 @@ def test_renegotiation_clears_previously_advertised_operations(sdk, surface):
 
 
 @pytest.mark.parametrize("surface", ["Client", "AsyncClient"])
+@pytest.mark.parametrize("declared", [False, True])
+def test_collection_reads_stop_at_response_budget(sdk, surface, declared):
+    from openmis.errors import ResponseTooLarge
+
+    capabilities, _ = peer([])
+    seen = []
+
+    def handler(request):
+        if request.url.path.endswith("/capabilities"):
+            return capabilities.handler(request)
+        seen.append(request.url.path)
+        headers = {"content-type": "application/json"}
+        if declared:
+            headers["content-length"] = "65536"
+        return httpx.Response(200, headers=headers, stream=httpx.ByteStream(b" " * 65536))
+
+    endpoint = "https://fixture.invalid/api/v1/"
+    options = sdk.ClientOptions(max_response_bytes=8192)
+    transport = httpx.MockTransport(handler)
+
+    async def run():
+        async with sdk.AsyncClient(endpoint, options=options, transport=transport) as client:
+            await client.get_entity("collections", "measurement")
+
+    with pytest.raises(ResponseTooLarge):
+        if surface == "Client":
+            with sdk.Client(endpoint, options=options, transport=transport) as client:
+                client.get_entity("collections", "measurement")
+        else:
+            asyncio.run(run())
+    assert seen == ["/api/v1/entities/collections/measurement"]
+
+
+@pytest.mark.parametrize("surface", ["Client", "AsyncClient"])
 def test_streamed_body_failure_retries_identical_read(sdk, surface):
     class BrokenSync(httpx.SyncByteStream):
         def __iter__(self):

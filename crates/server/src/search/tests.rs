@@ -75,6 +75,23 @@ fn canonical_defaults_bind_equivalent_requests_without_the_continuation_token() 
 }
 
 #[test]
+fn type_filter_is_exact_even_when_free_text_matches_a_shared_prefix() {
+    let exact = prepare(predicate(
+        "type_code",
+        json!({"kind":"text","value":"DEVICE_PART"}),
+    ))
+    .unwrap();
+    let text = prepare(json!({"query":"VICE_PA"})).unwrap();
+    for (code, expected) in [("DEVICE_PART", true), ("DEVICE_PART_INSTANCE", false)] {
+        let mut item = entity(json!({}));
+        item.type_code = Presence::Present(openmis_contracts::values::Nullable::Value(code.into()));
+        let record = wire::record(&item).unwrap();
+        assert_eq!(exact.matches(&record).unwrap(), expected);
+        assert!(text.matches(&record).unwrap());
+    }
+}
+
+#[test]
 fn exact_public_values_reach_the_predicate_engine() {
     let q = prepare(predicate(
         "property:SCORE",

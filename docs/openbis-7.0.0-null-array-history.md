@@ -3,8 +3,8 @@
 Observed 2026-12-28 against the original `7.0.0:1782999440:clean` build and fixed the
 same day in the user-authorized local derivative
 `openbis-7.0.0-openmis-null-array-history-1`. The original reproduction below is retained.
-T054 remains incomplete; the fix does not relax acceptance requirements or authorize
-production writes. Subsequent implementation phases have not started.
+T054 subsequently passed on the patched reference. The fix does not relax
+acceptance requirements or authorize production writes.
 
 ## Native-only reproduction
 

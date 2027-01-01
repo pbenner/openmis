@@ -240,3 +240,45 @@ pub(super) fn key(entry: &HistoryEntry) -> (i64, String, i64) {
         entry.provenance.technical_id,
     )
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn historical_and_current_arrays_keep_null_positions_and_empty_strings() {
+        let kind = RecordKind::Objects;
+        let sources = sources(kind);
+        for current in [false, true] {
+            let source = sources
+                .iter()
+                .find(|s| s.assignment.is_some() && s.current == current)
+                .unwrap();
+            for (field, datatype, member) in [
+                ("strings", "ARRAY_STRING", ""),
+                ("integers", "ARRAY_INTEGER", "0"),
+                ("reals", "ARRAY_REAL", "-1.5"),
+                (
+                    "timestamps",
+                    "ARRAY_TIMESTAMP",
+                    "2026-07-02T00:00:00.000000Z",
+                ),
+            ] {
+                let row = json!({
+                    "id": 1, "from": 2, "code": "VALUES", "datatype": datatype,
+                    (field): [member, null]
+                });
+                let entry = decode(kind, source, row).unwrap();
+                assert_eq!(
+                    entry.change,
+                    HistoryChange::Property {
+                        code: "VALUES".into(),
+                        datatype: datatype.into(),
+                        value: HistoryValue::Array(vec![Some(member.into()), None]),
+                    }
+                );
+            }
+        }
+    }
+}
