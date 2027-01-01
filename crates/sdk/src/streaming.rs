@@ -49,12 +49,7 @@ impl DownloadStream {
         {
             return Err(Error::InvalidRange);
         }
-        if headers
-            .get("content-type")
-            .and_then(|v| v.to_str().ok())
-            .and_then(|s| s.split(';').next())
-            != Some("application/octet-stream")
-        {
+        if !crate::client::response_type(headers, &["application/octet-stream"]) {
             return Err(Error::Protocol {
                 schema: "Content-Type",
                 path: String::new(),

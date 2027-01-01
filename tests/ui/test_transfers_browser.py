@@ -179,6 +179,7 @@ def prepare_download(page, state):
 def test_ranged_download_resumes_verifies_and_pins_content_version(bundle, page):
     with application(bundle) as state:
         api = prepare_download(page, state)
+        api.download_content_type = "application/octet-stream; charset=utf-8"
         api.download_fail = CHUNK
         page.get_by_role("button", name="Save verified download").click()
         expect(page.get_by_text("Download incomplete.", exact=False)).to_be_visible()

@@ -231,8 +231,9 @@ pub fn validate_download_headers(
         .filter(|s| digest_valid(s))
         .ok_or(UiError::Protocol)?
         .clone();
-    if headers.get("content-type").map(String::as_str) != Some("application/octet-stream")
-        || headers.get("accept-ranges").map(String::as_str) != Some("bytes")
+    if !headers.get("content-type").is_some_and(|value| {
+        openmis_contracts::matches_media_type(value, "application/octet-stream")
+    }) || headers.get("accept-ranges").map(String::as_str) != Some("bytes")
         || headers.get("content-length") != Some(&length.to_string())
         || headers.get("etag") != Some(&format!("\"sha256:{sha256}\""))
         || digest.is_some_and(|d| d != sha256)

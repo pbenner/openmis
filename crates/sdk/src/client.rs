@@ -27,10 +27,33 @@ pub(crate) struct Session {
     operations: Option<BTreeSet<String>>,
 }
 
+pub(crate) fn response_type(headers: &HeaderMap, expected: &[&str]) -> bool {
+    let mut values = headers.get_all(CONTENT_TYPE).iter();
+    let Some(value) = values.next().and_then(|v| v.to_str().ok()) else {
+        return false;
+    };
+    values.next().is_none()
+        && expected
+            .iter()
+            .any(|media| openmis_contracts::matches_media_type(value, media))
+}
+
+#[test]
+fn reject_missing_or_ambiguous_response_types() {
+    let mut headers = HeaderMap::new();
+    let expected = &["application/octet-stream"];
+    assert!(!response_type(&headers, expected));
+    headers.append(CONTENT_TYPE, HeaderValue::from_static(expected[0]));
+    assert!(response_type(&headers, expected));
+    headers.append(CONTENT_TYPE, HeaderValue::from_static("text/html"));
+    assert!(!response_type(&headers, expected));
+}
+
 enum Reply {
     Text(String),
     Response(reqwest::Response),
 }
+
 impl Reply {
     fn text(self) -> String {
         match self {
@@ -383,16 +406,10 @@ impl Client {
         mut response: reqwest::Response,
         operation: &'static str,
     ) -> Result<String> {
-        let content = response
-            .headers()
-            .get(CONTENT_TYPE)
-            .and_then(|v| v.to_str().ok())
-            .unwrap_or("")
-            .split(';')
-            .next()
-            .unwrap_or("")
-            .trim();
-        if !matches!(content, "application/json" | "application/problem+json") {
+        if !response_type(
+            response.headers(),
+            &["application/json", "application/problem+json"],
+        ) {
             return Err(Error::Protocol {
                 schema: "Content-Type",
                 path: String::new(),

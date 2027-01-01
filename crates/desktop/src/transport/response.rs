@@ -55,7 +55,11 @@ pub(super) fn headers(
         "retry-after",
         "cache-control",
     ] {
-        if let Some(value) = input.get(name) {
+        let mut values = input.get_all(name).iter();
+        if let Some(value) = values.next() {
+            if name == "content-type" && values.next().is_some() {
+                return Err(Error::InvalidResponse);
+            }
             let value = value.to_str().map_err(|_| Error::InvalidResponse)?;
             if value.len() > 4096 {
                 return Err(Error::Capacity);
@@ -65,6 +69,18 @@ pub(super) fn headers(
     }
     Ok(output)
 }
+
+#[test]
+fn repeated_content_type_is_rejected_before_flattening() {
+    use reqwest::header::{CONTENT_TYPE, HeaderMap, HeaderValue};
+    let mut fields = HeaderMap::new();
+    let value = "application/octet-stream; charset=utf-8";
+    fields.append(CONTENT_TYPE, HeaderValue::from_static(value));
+    assert_eq!(headers(&fields).unwrap()["content-type"], value);
+    fields.append(CONTENT_TYPE, HeaderValue::from_static("text/html"));
+    assert!(matches!(headers(&fields), Err(Error::InvalidResponse)));
+}
+
 pub(super) fn observe<S: SecretStore>(
     state: &Arc<Mutex<Session<S>>>,
     operation: &str,

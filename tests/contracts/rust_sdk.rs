@@ -411,14 +411,14 @@ async fn owned_blocking_range_reader_survives_client_drop() {
     let app = Router::new().fallback(|request: Request| async move {
         if request.uri().path() == "/api/v1/capabilities" {
             return Response::builder()
-                .header("content-type", "application/json")
+                .header("content-type", "Application/JSON ; charset=utf-8")
                 .body(Body::from(capabilities().to_string()))
                 .unwrap();
         }
         assert_eq!(request.headers()["range"], "bytes=3-5");
         Response::builder()
             .status(206)
-            .header("content-type", "application/octet-stream")
+            .header("content-type", "Application/Octet-Stream ; charset=UTF-8")
             .header("content-range", "bytes 3-5/9")
             .header("content-length", "3")
             .body(Body::from("def"))

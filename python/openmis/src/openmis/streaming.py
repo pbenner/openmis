@@ -13,6 +13,14 @@ from .errors import ConfigurationError, ProtocolError, RequestTimeout, Transport
 CHUNK_BYTES = 8 * 1024 * 1024
 
 
+def response_media_type(response: httpx.Response) -> str:
+    """Match one media type even when a proxy adds parameters or changes case."""
+    values = response.headers.get_list("content-type")
+    if len(values) != 1 or "," in values[0]:
+        return ""
+    return values[0].partition(";")[0].strip(" \t").lower()
+
+
 class AsyncReader(Protocol):
     async def read(self, size: int = -1) -> bytes: ...
 
@@ -88,8 +96,7 @@ class _Download:
             if (
                 self.length < 0
                 or response.headers.get("content-encoding", "identity") != "identity"
-                or response.headers.get("content-type", "").split(";")[0]
-                != "application/octet-stream"
+                or response_media_type(response) != "application/octet-stream"
             ):
                 raise ValueError
             if byte_range is None:

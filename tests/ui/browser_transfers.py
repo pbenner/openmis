@@ -37,6 +37,7 @@ class Transfers(Files):
         self.download_fail = None
         self.download_delay = None
         self.download_corrupt = False
+        self.download_content_type = "application/octet-stream"
         self.content = b"A" * (CHUNK + 19)
         self.files["one"]["size_bytes"] = str(len(self.content))
         self.dataset_type = copy.deepcopy(self.definition)
@@ -107,7 +108,7 @@ class Transfers(Files):
             if self.download_corrupt and data:
                 data = bytes([data[0] ^ 1]) + data[1:]
             headers = {
-                "Content-Type": "application/octet-stream",
+                "Content-Type": self.download_content_type,
                 "ETag": f'"sha256:{digest}"',
                 "X-Content-SHA256": digest,
                 "Accept-Ranges": "bytes",

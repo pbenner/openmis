@@ -45,6 +45,28 @@ fn partial() -> HttpBytesResponse {
         body: vec![1, 2, 3],
     }
 }
+#[test]
+fn download_accepts_proxy_parameters_only_on_the_expected_media_type() {
+    use openmis_ui::transport::transfers::validate_download_reply;
+    for (content_type, accepted) in [
+        ("application/octet-stream; charset=utf-8", true),
+        ("Application/Octet-Stream ; charset=UTF-8", true),
+        ("text/plain; charset=utf-8", false),
+        ("application/octet-stream-extra", false),
+        ("application/octet-stream; charset=UTF-8, text/html", false),
+    ] {
+        let mut reply = partial();
+        reply
+            .headers
+            .insert("content-type".into(), content_type.into());
+        assert_eq!(
+            validate_download_reply(reply, 3, 0, None).is_ok(),
+            accepted,
+            "{content_type}"
+        );
+    }
+}
+
 #[tokio::test]
 async fn bounded_upload_uses_session_and_digest_without_forbidden_fetch_headers() {
     let (client, fixture) = bytes_client(vec![HttpBytesResponse {

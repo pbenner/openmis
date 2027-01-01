@@ -147,6 +147,39 @@ def test_resume_multiple_files_and_empty_file_checksums(asynchronous, corrupt):
         assert seen[2].headers["if-match"] == '"manifest-rev"'
 
 
+@pytest.mark.parametrize(
+    ("content_type", "valid"),
+    [
+        ("Application/Octet-Stream ; charset=UTF-8", True),
+        ("application/octet-stream; charset=utf-8", True),
+        ("text/plain; charset=utf-8", False),
+        ("application/octet-stream-extra", False),
+        ("application/octet-stream; charset=utf-8, text/html", False),
+    ],
+)
+def test_download_media_type_through_proxy(content_type, valid):
+    from openmis.errors import ProtocolError
+
+    transport, _ = peer([])
+
+    def handler(request):
+        if request.url.path.endswith("capabilities"):
+            reply = transport.handler(request)
+            reply.headers["content-type"] = "Application/JSON ; charset=utf-8"
+            return reply
+        return httpx.Response(200, headers={"content-type": content_type}, content=b"abc")
+
+    with Client(
+        "https://fixture.invalid/api/v1/", transport=httpx.MockTransport(handler)
+    ) as client:
+        if valid:
+            with client.download_dataset_file("dataset", "file") as stream:
+                assert b"".join(stream.iter_bytes()) == b"abc"
+        else:
+            with pytest.raises(ProtocolError):
+                client.download_dataset_file("dataset", "file")
+
+
 @pytest.mark.parametrize("asynchronous", [False, True])
 def test_download_range_stream_and_truncation(asynchronous):
     errors = importlib.import_module("openmis.errors")

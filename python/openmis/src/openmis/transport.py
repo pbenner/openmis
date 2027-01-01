@@ -22,7 +22,7 @@ from .errors import (
     UnsupportedVersion,
 )
 from .options import ClientOptions
-from .streaming import ByteRange
+from .streaming import ByteRange, response_media_type
 
 BOOTSTRAP = frozenset(
     (
@@ -213,7 +213,7 @@ class BaseTransport:
             if content:
                 raise ProtocolError("Empty response")
             return None
-        if response.headers.get("content-type", "").split(";")[0] not in (
+        if response_media_type(response) not in (
             "application/json",
             "application/problem+json",
         ):
