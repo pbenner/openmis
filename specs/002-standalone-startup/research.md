@@ -17,5 +17,29 @@
   evidence. Its marker must keep those two cases distinguishable.
 - PostgreSQL database creation and startup locking have different transaction
   lifetimes. The [startup contract](contracts/startup.md) links the PostgreSQL
-  documentation and defines recovery for that interval. Database creation is
-  confined to the first server launch with explicit provisioning credentials.
+  documentation and defines recovery for that interval. Only the server
+  starting or resuming an authorized first installation can create a store.
+- A replacement replica cannot use a missing local file as evidence that a
+  site is new. Keep a permanent, non-secret reservation in a private schema
+  in the existing maintenance database. This costs a setup-time schema grant
+  and adds a backup responsibility. It avoids an extra service, shared
+  filesystem or third application database. The whole cluster and its
+  reservation can still be lost together. Keep the installation ID outside
+  the cluster and pin replacement hosts to that ID. A deployment that loses
+  all independent evidence cannot safely infer its history from empty storage.
+- Setup credentials have different lifetimes. Resume under the same name locks
+  even after both databases exist. Once no creation remains, recovery needs
+  no database creation privilege. Routine startup needs neither maintenance
+  nor migration credentials. A crash before ownership is provable requires
+  inspection. This deliberately sacrifices automatic retry in that interval.
+- A first login cannot establish administrator intent. Persist enrollment
+  history separately from the grant. An operator who omitted authentication
+  can enroll once with the research owner credential while services are
+  stopped. This limits elevated access to an explicit maintenance operation.
+- The [installation migration](../../crates/coordination/migrations/0013_handover.sql)
+  defaults admission to open. Override it explicitly for standalone startup.
+  [Coordinator ownership](../../crates/coordination/src/operation.rs#L270)
+  requires OpenMIS, an enabled mode, a positive epoch and no pending fence.
+  Enable the verified generation with admission closed before opening the
+  coordinator. Open admission last. A lost lease cannot replace the physical
+  proof required by the [queue contract](../001-openmis-foundation/contracts/configuration.md#L60).

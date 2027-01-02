@@ -10,8 +10,9 @@ description: "Dependency-ordered tasks for standalone OpenMIS startup"
 
 **Prerequisites** — Follow the [constitution](../../.specify/memory/constitution.md)
 and [configuration rules](../001-openmis-foundation/contracts/configuration.md).
-The operator supplies PostgreSQL 18 and roles. The ordinary server creates
-the application databases. No task in this feature depends on a foundation
+The operator supplies PostgreSQL 18, an existing maintenance database and
+the [role permissions](contracts/startup.md#recovery-decisions). The ordinary
+server creates its reservation and application databases. No task depends on a foundation
 release gate, a native installer or an openBIS database for standalone use.
 
 **Tests** — Write the specified tests first. Observe a failure for the missing
@@ -32,7 +33,7 @@ are relative to this file.
 service and no native fixture configuration.
 
 - [ ] T001 Register a dedicated `standalone` integration target in `crates/server/Cargo.toml`, scaffold the support and scenario modules referenced by `tests/standalone/main.rs`, and add `make test-standalone` in `Makefile` using the locked server build and an explicit disposable cluster input. Keep it separate from unit tests and native fixture discovery.
-- [ ] T002 [P] Build the PostgreSQL harness in `tests/standalone/support/postgres.rs` to verify the disposable cluster, allocate isolated names and least-privilege roles per case, leave both target databases absent, snapshot catalogs and grants independently, and clean up only resources owned by that case.
+- [ ] T002 [P] Build the PostgreSQL harness in `tests/standalone/support/postgres.rs` with an explicit disposable cluster, isolated target names and least-privilege roles. Leave both stores absent. Independently snapshot the maintenance reservation, catalogs and grants. Simulate loss only on test-owned targets and confine cleanup to this fixture.
 - [ ] T003 [P] Build the installed-process harness in `tests/standalone/support/process.rs` to copy the binary to a read-only location, supply an allowlisted environment and independent roots, supervise server and worker processes with timeouts, probe health, and capture diagnostics for redaction assertions.
 
 **Checkpoint** — The new target builds without a native manifest, and an
@@ -43,11 +44,11 @@ unspecified test cluster produces a clear failure before any database changes.
 **Purpose** — Establish the mode boundary and shared identity checks before
 allowing any database creation. Covers FR-001 and the selection rules in FR-005.
 
-- [ ] T004 [P] Register `tests/configuration/standalone.rs` in `tests/configuration/main.rs` and test old and explicit modes, file/environment/CLI precedence, malformed overrides, mixed targets, identifier limits, incomplete administrator settings, role-specific secret access, root resolution and redacted offline inspection.
-- [ ] T005 [P] Add process and store inspection cases in `tests/standalone/selection.rs` for offline `config check`, missing legacy inputs, absent versus unreachable targets, unmarked and mismatched stores, and worker startup before creation. Assert unchanged catalogs and files, no listener and no leaked credentials on rejection.
-- [ ] T006 Implement typed configuration variants for [`Startup.mode`](data-model.md), [`Startup.research_database`](data-model.md), [`Startup.control_database`](data-model.md), [`Startup.bootstrap_url_env`](data-model.md) and [`Startup.administrator`](data-model.md) in `crates/server/src/config.rs` and `crates/server/src/config/standalone.rs`. Resolve the remaining [contract inputs](contracts/startup.md#selection-and-inputs) at the process boundary in `crates/server/src/main.rs` with role-aware secret loading and explicit override mappings.
+- [ ] T004 [P] Register `tests/configuration/standalone.rs` in `tests/configuration/main.rs` and test old and explicit modes, file/environment/CLI precedence, invalid overrides, mixed targets, maintenance URL mismatch, identifier limits, pinned IDs, incomplete administrator settings, role-specific secrets, root resolution and redacted offline inspection.
+- [ ] T005 [P] Add refusal tests in `tests/standalone/selection.rs` for offline `config check`, missing legacy inputs, unreachable targets, unmarked or mismatched stores, unsafe roots, conflicting local and configured IDs and workers before creation. Assert unchanged catalogs, maintenance schema and files, no listener and no leaked credentials on rejection.
+- [ ] T006 Implement typed configuration for [`Startup.mode`](data-model.md), [`Startup.research_database`](data-model.md), [`Startup.control_database`](data-model.md), [`Startup.maintenance_database`](data-model.md), [`Startup.bootstrap_url_env`](data-model.md), [`Startup.expected_installation_id`](data-model.md) and [`Startup.administrator`](data-model.md) in `crates/server/src/config.rs` and `crates/server/src/config/standalone.rs`. Implement [input precedence](contracts/startup.md#selection-and-inputs) and role-aware secret resolution at the boundary in `crates/server/src/main.rs`. Defer setup secrets until a setup path is established.
 - [ ] T007 Define read-only inspection and comparison of [`StoreIdentity.installation_id`](data-model.md), [`StoreIdentity.kind`](data-model.md), [`StoreIdentity.version`](data-model.md), [`StoreIdentity.peer`](data-model.md) and [`StoreIdentity.state`](data-model.md) in `crates/coordination/src/bootstrap/identity.rs`. Export typed outcomes for absent, initializing, ready and rejected targets via `crates/coordination/src/bootstrap/mod.rs` and `crates/coordination/src/lib.rs`. Preserve the original database error category.
-- [ ] T008 Dispatch by validated mode in `crates/server/src/runtime.rs` before manifest, native pool and projector setup. Keep legacy checks intact, gate standalone startup on verified stores, and separate non-mutating path checks from owned directory and log creation in `crates/server/src/config/paths.rs` and `crates/server/src/main.rs`. Run the configuration and selection tests.
+- [ ] T008 Dispatch by validated mode in `crates/server/src/runtime.rs` before native setup. Preserve legacy checks. In `crates/server/src/config/paths.rs` and `crates/server/src/main.rs` validate roots, local bindings and pinned IDs before directory, log or database creation. Reject conflicts before mutation and run the configuration and selection tests.
 
 **Checkpoint** — Existing configurations follow the original path. Inspection
 works offline. No failed legacy startup can enter the provisioning path.
@@ -64,16 +65,16 @@ that attaches without provisioning.
 
 ### Tests for User Story 1
 
-- [ ] T009 [P] [US1] In `tests/standalone/first_launch.rs`, launch the installed server without a checkout, Java, native environment, provider or pre-created targets. Assert the configured pair, role grants, migration histories, matching identities, empty research tables, health response and denial of anonymous protected requests.
-- [ ] T010 [P] [US1] In `tests/standalone/restart.rs`, restart with restricted credentials alone, compare identities, migration counts and persisted rows, and attach a worker. Verify the API cannot write research tables, workers cannot create databases and no provisioning connection remains open.
+- [ ] T009 [P] [US1] In `tests/standalone/first_launch.rs`, launch without a checkout, Java, native environment, provider or application databases. Assert the prior name reservation, matching store identities, verified grants and migrations, closed initial admission, empty catalog, health and anonymous denial. Reject foreign reservation schemas, overlapping names, wrong clusters and insufficient privileges before creation.
+- [ ] T010 [P] [US1] In `tests/standalone/restart.rs`, compare IDs, migrations, grants and data after runtime-only restart and pinned attachment from a clean host. Verify restricted API and worker access and closed setup connections. Remove either or both test stores and retry from an empty root with setup credentials, both with and without a pin. Assert refusal with zero replacement DDL or new registration.
 
 ### Implementation for User Story 1
 
-- [ ] T011 [P] [US1] Implement the fresh and ready paths in `crates/coordination/src/bootstrap/provision.rs` per [first launch and reuse](contracts/startup.md#first-launch-and-reuse). Validate the cluster, roles and both targets, lock both names in stable order on one maintenance session, recheck absence, and expose guarded creation with quoted identifiers and a clean PostgreSQL template outside transactions. Reject ambiguous or incomplete states until recovery is implemented.
-- [ ] T012 [P] [US1] Embed an OpenMIS-owned research baseline in `crates/compatibility/src/standalone/migrations/0001_research.sql` and `crates/compatibility/src/standalone/mod.rs`, exported from `crates/compatibility/src/lib.rs`. Include the store identity, migration checks, empty space and access tables, and restricted grants. Check ownership before DDL and keep native SQL and fixture seeding out of this path.
-- [ ] T013 [US1] Sequence control creation, verified `control::initialize`, durable pair reservation, research creation and migration, restricted reconnection and ready publication in `crates/coordination/src/bootstrap/mod.rs`. Add standalone registration in `crates/coordination/src/installation.rs` and reuse identity and grant checks in `crates/coordination/src/control.rs`. Keep admission closed during setup and distinguish standalone provenance from a native release.
-- [ ] T014 [US1] Assemble `serve` and attach-only `worker` in `crates/server/src/runtime/standalone.rs` and `crates/server/src/runtime.rs`. Initialize owned roots, verify and atomically persist the local binding, release setup connections and start the existing HTTP service only after verification. In `crates/server/src/http/mod.rs` keep protected routes closed without authentication and suppress unavailable capabilities.
-- [ ] T015 [US1] Supply a minimal secret-free `dev/openmis.standalone.toml` and first-launch instructions in `docs/server-configuration.md`. Run the selection, first-launch and restart cases with that example under two independent roots using `tests/standalone/main.rs`. Compare the results with [acceptance steps 1–4](quickstart.md).
+- [ ] T011 [P] [US1] Implement [preflight and guarded creation](contracts/startup.md#first-launch-and-reuse) in `crates/coordination/src/bootstrap/provision.rs` and `crates/coordination/src/bootstrap/reservation.rs`. Verify cluster, roles, both targets and prior bindings before mutation. Under ordered locks reserve [`BootstrapReservation.targets`](data-model.md) and conditionally advance [`BootstrapReservation.phase`](data-model.md) in the private maintenance schema. Reject lost, unmarked, mismatched and partial installations. Quote names and create only under committed intent outside a transaction.
+- [ ] T012 [P] [US1] Embed an OpenMIS-owned research baseline in `crates/compatibility/src/standalone/migrations/0001_research.sql` and `crates/compatibility/src/standalone/mod.rs`, exported from `crates/compatibility/src/lib.rs`. Include store identity, migration checks, empty space, enrollment and access tables, and restricted grants. Check ownership before DDL and keep native SQL and fixture seeding out of this path.
+- [ ] T013 [US1] In `crates/coordination/src/bootstrap/mod.rs` reserve first, create and bind control via `control::initialize`, then create and migrate research. Reuse grant checks in `crates/coordination/src/control.rs`. In `crates/coordination/src/installation.rs` register the [initial owner, epoch, inventory and closed admission](contracts/startup.md#writer-admission). Verify restricted access, seal the reservation and publish research ready before control.
+- [ ] T014 [US1] Assemble `serve` and attach-only `worker` in `crates/server/src/runtime/standalone.rs` and `crates/server/src/runtime.rs`. Enforce binding and restore refusals before setup. Reject enrollment or writes before creation until those features are available. Only the server saves the verified binding atomically. Close setup connections before listening. In `crates/server/src/http/mod.rs` keep protected routes closed and suppress unavailable capabilities.
+- [ ] T015 [US1] Supply minimal secret-free `dev/openmis.standalone.toml` and document grants, ID retention, setup credential removal and replacement hosts in `docs/server-configuration.md`. Run the selection, first-launch and restart cases under two independent roots using `tests/standalone/main.rs`. Complete only the [US1 acceptance checks](quickstart.md#us1-launch-and-restart).
 
 **Checkpoint** — A fresh PostgreSQL service can host OpenMIS after one launch.
 Restart preserves existing data and needs no creation or migration privileges.
@@ -89,15 +90,15 @@ schema, grants, records, files, process exit and listener state before and after
 
 ### Tests for User Story 2
 
-- [ ] T016 [P] [US2] Exercise concurrent servers on separate ports, reversed and overlapping target pairs, lock loss, duplicate creation and process interruption at each creation, marking, migration and publication boundary in `tests/standalone/recovery.rs`. Use deterministic test barriers in `tests/standalone/support/barriers.rs`. Assert one installation or explicit recovery instructions for unprovable ownership.
-- [ ] T017 [P] [US2] Cover permission, authentication, TLS, timeout and offline failures, cross-cluster targets, empty unmarked and foreign databases, changed owners, drifted checksums, newer versions, lost or swapped stores, unsafe roots and native outages in `tests/standalone/isolation.rs`. Assert no mutations to sentinels, fallback, premature readiness or sensitive diagnostics.
+- [ ] T016 [P] [US2] Use deterministic barriers in `tests/standalone/support/barriers.rs` to exercise concurrent servers, reversed and overlapping pairs, lock loss, duplicate creation and interruption at every [reservation and publication transition](contracts/startup.md#recovery-decisions) in `tests/standalone/recovery.rs`. For each resumable state retry with missing credentials first, then the documented minimum, including recovery without creation privileges.
+- [ ] T017 [P] [US2] Cover permission, authentication, TLS, timeout and offline failures, cross-cluster targets, unmarked and foreign databases, changed owners, drifted checksums, newer versions, missing reservations, lost or swapped stores, unsafe roots and legacy outages in `tests/standalone/isolation.rs`. Assert no changes to sentinels, fallback, premature readiness or sensitive diagnostics.
 
 ### Implementation for User Story 2
 
-- [ ] T018 [US2] Implement reconciliation in `crates/coordination/src/bootstrap/recovery.rs` and `crates/coordination/src/bootstrap/provision.rs`. Reinspect after contention or duplicate creation, bound lock waits, stop on session loss and advance only recorded, owned stages under both locks. Handle a crash between store publications without replaying completed migrations.
-- [ ] T019 [US2] Enforce pair, ownership, privilege, schema and local binding checks before any setup or reuse in `crates/coordination/src/bootstrap/identity.rs`, `crates/coordination/src/bootstrap/mod.rs` and `crates/server/src/runtime/standalone.rs`. Require inspection for unmarked targets and restoration for missing ready stores, including loss of both with an existing local binding.
+- [ ] T018 [US2] Implement the [recovery decisions](contracts/startup.md#recovery-decisions) in `crates/coordination/src/bootstrap/recovery.rs` and `crates/coordination/src/bootstrap/provision.rs`. Reinspect after contention or duplicate creation, bound lock waits, stop on session loss and advance only proven phases under both locks. Resume partial publication without replaying completed migrations or grants.
+- [ ] T019 [US2] Integrate the recovery classifier in `crates/coordination/src/bootstrap/mod.rs` and `crates/server/src/runtime/standalone.rs` behind the US1 safety checks. Resolve the minimum phase-specific credentials in `crates/server/src/config/standalone.rs`, reject missing authority before mutation and preserve all refusal paths when new recovery cases are enabled.
 - [ ] T020 [US2] Map startup failures to stable, redacted phase diagnostics, operator actions and nonzero exits in `crates/server/src/main.rs` and `crates/server/src/runtime.rs`. Ensure failure releases resources and never opens admission. Preserve legacy configuration, fencing and outage behavior.
-- [ ] T021 [US2] Run `tests/standalone/recovery.rs` and `tests/standalone/isolation.rs` across both root layouts, including spaces, non-ASCII names and unrelated working directories. Document verified retry, inspection and restore procedures in `docs/operations.md` and check them against the captured failure categories.
+- [ ] T021 [US2] Run `tests/standalone/recovery.rs` and `tests/standalone/isolation.rs` across both root layouts, including spaces, non-ASCII names and unrelated working directories. Complete the [US2 acceptance checks](quickstart.md#us2-recovery-and-isolation). Document verified retry, inspection and restore procedures in `docs/operations.md` and check them against the captured failure categories.
 
 **Checkpoint** — A proven partial installation can resume. Every ambiguous
 case fails safely and leaves the operator enough information to act.
@@ -108,33 +109,34 @@ case fails safely and leaves the operator enough information to act.
 first workspace through the existing API. This follow-up covers FR-006–FR-007
 and SC-003. The startup MVP runs without an identity provider.
 
-**Independent test** — Start a new pair with a controlled provider, administrator
-mapping and writes enabled. Sign in, list zero spaces, create one, poll its
-receipt, restart both processes and replay the same key. Verify one attributed
-record by ID and deny the same access to a different subject.
+**Independent test** — Exercise initial and offline enrollment on separate
+pairs. Sign in, list zero spaces, create one, poll its receipt, restart both
+processes and replay the same key. Verify one attributed record by ID and
+deny the same access to a different subject. Repeat with failed activation
+and controlled interruptions before and after the durable commit decision.
 
 ### Tests for User Story 3
 
-- [ ] T022 [P] [US3] Use the provider flow from `tests/contracts/oidc_fixture.rs` in `tests/standalone/auth.rs` to exercise exact provider and subject matching, an unrelated first login, absent mapping, changed mapping on restart, session revocation and anonymous denial. Verify no default account or public setup operation exists.
-- [ ] T023 [P] [US3] In `tests/standalone/workspace.rs`, drive the [public API](../001-openmis-foundation/contracts/openapi.json) through the installed server and worker. Assert capability filtering, empty list, space creation, operation polling, post-restart readback, duplicate and conflicting key behavior, denied access and independent SQL counts. Cover disabled writes and unsupported operations.
+- [ ] T022 [P] [US3] Use the provider flow from `tests/contracts/oidc_fixture.rs` in `tests/standalone/auth.rs` to test both [enrollment paths](contracts/startup.md#first-administrator), unverified or unrelated first login, wrong ID or role, live services, concurrent attempts, rollback, changed mapping, revocation and attempted reenrollment. Assert one initial grant, no public setup route and no automatic promotion.
+- [ ] T023 [P] [US3] In `tests/standalone/workspace.rs` test capability filtering, disabled writes, access denial, creation, polling, restart and duplicate or conflicting keys via the [public API](../001-openmis-foundation/contracts/openapi.json). Implement every [writer failure test](contracts/startup.md#writer-failure-tests) in `tests/standalone/writer_failures.rs` with isolated process and database fencing in `tests/standalone/support/fencing.rs`. Exercise capacity, inventory, stale epochs, lease loss and crashes before and after the commit decision. Inspect receipts, claims, prepared transactions and effects independently.
 
 ### Implementation for User Story 3
 
-- [ ] T024 [US3] Persist the initial [`Startup.administrator`](data-model.md) binding and grant during verified initialization in `crates/compatibility/src/standalone/access.rs` and `crates/coordination/src/bootstrap/mod.rs`. Check the stored binding on reuse and prevent a restart from creating or restoring a grant.
+- [ ] T024 [US3] Implement [`Startup.administrator`](data-model.md) enrollment once in `crates/compatibility/src/standalone/access.rs` for creation and the [offline command](contracts/startup.md#first-administrator). Wire the separate role in `crates/server/src/main.rs` and `crates/server/src/config.rs`, lifetime service locks and exclusive enrollment in `crates/server/src/runtime/standalone.rs`, and initial enrollment in `crates/coordination/src/bootstrap/mod.rs`. Preserve the enrollment record across revocation and prevent ordinary startup from granting access.
 - [ ] T025 [US3] Isolate native project settings and username bindings in `crates/server/src/auth/settings.rs`. Select the identity directory in `crates/server/src/auth/sessions.rs`, `crates/server/src/http/auth.rs` and `crates/server/src/runtime/standalone.rs`. Use existing provider verification and authorization policies, recheck current grants and preserve session expiry, revocation and request protections.
 - [ ] T026 [US3] Implement empty listing, retrieval and attributed space creation with stable public IDs in `crates/compatibility/src/standalone/spaces.rs` and `crates/compatibility/src/standalone/mod.rs`. Reuse domain validation, check permissions, and make writes recoverable by durable operation identity.
-- [ ] T027 [US3] Wire a space command handler into `crates/server/src/worker.rs` and `crates/server/src/runtime/standalone.rs` using `crates/coordination/src/coordinator.rs`. Verify the standalone participant inventory, prepared transaction capacity and writer generation before opening write admission. Recheck the epoch and authorization before dispatch. Preserve one outcome across lost leases, retries and restarts without invoking native handlers.
-- [ ] T028 [US3] Connect standalone records and durable submission to `crates/server/src/services/records.rs`, `crates/server/src/http/entities.rs`, `crates/server/src/http/mutations.rs` and `crates/server/src/http/mod.rs`. Reuse the [session, operation and error contracts](../001-openmis-foundation/contracts/api-semantics.md), advertise only supported operations and reject unavailable features before queuing work.
-- [ ] T029 [US3] Run the two-subject scenario in `tests/standalone/auth.rs` and `tests/standalone/workspace.rs` against a fresh installation. Verify the persisted ID, actor, receipt and effect count through restart and replay, then document the supported workflow and limits in `docs/user-guide.md`.
+- [ ] T027 [US3] Implement [writer activation](contracts/startup.md#writer-admission) in `crates/coordination/src/installation.rs`, `crates/server/src/worker.rs` and `crates/server/src/runtime/standalone.rs`. Verify role, generation, inventory, grants, prepare budget and fencing before enabling the owner with admission closed. Open `crates/coordination/src/coordinator.rs` through its existing interface, then conditionally publish live admission. Guard dispatch and preparation, close on loss and reuse fenced resolution and publication for interrupted work.
+- [ ] T028 [US3] Connect standalone records and submission to `crates/server/src/services/records.rs`, `crates/server/src/http/entities.rs`, `crates/server/src/http/mutations.rs` and `crates/server/src/http/mod.rs`. Check live admission in capability reporting and `crates/coordination/src/jobs/queue.rs` before new work. Preserve [idempotent replay](../001-openmis-foundation/contracts/api-semantics.md#durable-mutations-and-retries) and require a durable operation link before HTTP 202.
+- [ ] T029 [US3] Run `tests/standalone/auth.rs`, `tests/standalone/workspace.rs` and `tests/standalone/writer_failures.rs` against fresh installations per the [US3 checks](quickstart.md#us3-enrollment-and-saves). Verify both enrollment paths, actor, operation ID and committed effect count through fenced recovery and replay. Document enrollment and operating limits in `docs/user-guide.md` and `docs/operations.md`.
 
 **Checkpoint** — The administrator can save and reopen the first space. A
 replay leaves exactly one record and no other user gains administrator access.
 
 ## Phase 6: Polish and cross-cutting concerns
 
-- [ ] T030 [P] Finalize `README.md`, `docs/configuration.md`, `docs/server-configuration.md`, `docs/operations.md` and `docs/architecture.md` with the two startup paths, minimum PostgreSQL grants, source precedence, first-launch and runtime secrets, storage layout, backup of both stores, supported upgrades, restore procedure and capability limits. Check every example against `dev/openmis.standalone.toml`.
-- [ ] T031 [P] Add an isolated PostgreSQL 18 job to `.github/workflows/checks.yml` that runs `make test-standalone` without any native fixture. Document equivalent local setup and failure reporting in `docs/development.md`. Keep the existing source checks and native acceptance entry points intact.
-- [ ] T032 Follow `specs/002-standalone-startup/quickstart.md` from clean roots. Run `make check`, `make test-standalone` and the existing native startup checks separately. Record commands, prerequisites, results and any unavailable checks in `specs/002-standalone-startup/implementation-status.md`. Verify SC-001–SC-003 independently of foundation release evidence.
+- [ ] T030 [P] Finalize `README.md`, `docs/configuration.md`, `docs/server-configuration.md`, `docs/operations.md` and `docs/architecture.md` with mode selection, grants and precedence, phase-specific secrets, offline enrollment, storage layout, backup and restoration of both stores and the reservation, ID retention, upgrades and capabilities. Check examples against `dev/openmis.standalone.toml`.
+- [ ] T031 [P] Run `make test-standalone` in `.github/workflows/checks.yml` with disposable PostgreSQL 18, a controlled identity provider and isolated worker fencing prerequisites, without native fixtures. Document equivalent setup, privileges and failure reporting in `docs/development.md`. Preserve source checks and native acceptance entry points.
+- [ ] T032 Follow `specs/002-standalone-startup/quickstart.md` from clean roots. Run `make check`, `make test-standalone` and native startup checks separately. In `specs/002-standalone-startup/implementation-status.md` link each acceptance criterion to actual evidence, record failed or unavailable checks and impact, and reassess the [constitution gates](plan.md#constitution-check). Keep SC-001–SC-003 independent of foundation release evidence.
 
 ## Dependencies and execution order
 
@@ -151,11 +153,12 @@ Setup T001 → (T002 + T003)
 
 ### User story dependencies
 
-US1 provides initial creation and normal reuse. US2 and US3 both need US1
+US1 provides guarded initial creation and normal reuse. US2 and US3 both need US1
 and use separate fresh installations. Run US2 first by default because it
 protects stored data. US3 tests may start after US1. Serialize edits to
-`crates/coordination/src/bootstrap/mod.rs` and `crates/server/src/runtime/standalone.rs`
-across the two stories and rerun both suites after integration.
+`crates/coordination/src/bootstrap/mod.rs`, `crates/server/src/runtime/standalone.rs`,
+`crates/server/src/main.rs` and `docs/operations.md` across the two stories
+and rerun both suites after integration.
 
 ### Within each story
 
