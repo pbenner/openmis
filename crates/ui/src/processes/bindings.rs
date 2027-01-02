@@ -60,7 +60,7 @@ impl Metadata {
             return Err("At most 64 metadata-model releases can be pinned.");
         }
         let mut size = Count(0);
-        serde_json::to_writer(&mut size, &release)
+        serde_json::to_writer(&mut size, release.as_ref())
             .map_err(|_| "The metadata model could not be read.")?;
         if size.0
             + self

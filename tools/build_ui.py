@@ -1,15 +1,17 @@
-"""Build a relocatable shared WASM UI package into an explicitly selected directory."""
+"""Build the shared WASM UI for a server package or Tauri's embedded frontend."""
 
 import argparse
 import json
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
+from build_desktop import ASSETS, stage_assets
 
-def build(args):
+
+def build(args, output):
     root = args.workspace.resolve()
-    output = args.output
     if not output.is_absolute() or output.exists():
         raise ValueError("Select a new absolute output directory")
     result = subprocess.run(
@@ -22,10 +24,10 @@ def build(args):
             "--target",
             "wasm32-unknown-unknown",
             "--release",
-            "--message-format=json",
+            "--message-format=json-render-diagnostics",
         ],
         cwd=root,
-        capture_output=True,
+        stdout=subprocess.PIPE,
         text=True,
         check=True,
     )
@@ -57,21 +59,30 @@ def build(args):
     )
     for name in ["index.html", "app.js", "style.css"]:
         shutil.copyfile(root / "crates/ui/assets" / name, output / name)
-    expected = {"index.html", "app.js", "style.css", "openmis_ui.js", "openmis_ui_bg.wasm"}
-    if {p.name for p in output.iterdir()} != expected:
+    if {p.name for p in output.iterdir()} != set(ASSETS):
         raise RuntimeError("Generated UI package has unsupported assets; inspect before serving")
-    print(f"Shared UI package built: {output}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--output", type=Path, required=True)
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--output", type=Path, help="New absolute directory for the server bundle")
+    target.add_argument("--desktop", action="store_true", help="Stage Tauri assets in dist/desktop")
     parser.add_argument("--cargo", default="cargo")
     parser.add_argument("--wasm-bindgen", default="wasm-bindgen")
     args = parser.parse_args()
     try:
-        build(args)
+        if args.desktop:
+            destination = args.workspace.resolve() / "dist/desktop"
+            with tempfile.TemporaryDirectory() as temp:
+                bundle = Path(temp) / "ui"
+                build(args, bundle)
+                stage_assets(bundle, destination)
+            print(f"Desktop UI staged: {destination}")
+        else:
+            build(args, args.output)
+            print(f"Shared UI package built: {args.output}")
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         parser.exit(1, f"UI build failed: {error}\n")
 

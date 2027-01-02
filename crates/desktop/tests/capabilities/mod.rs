@@ -6,6 +6,33 @@ use tauri::{
     webview::InvokeRequest,
 };
 
+fn desktop_context() -> tauri::Context<tauri::test::MockRuntime> {
+    tauri::generate_context!()
+}
+
+#[test]
+fn desktop_embeds_the_shared_ui_and_its_wasm_module() {
+    let context = desktop_context();
+    let assets = context.assets();
+    for path in [
+        "index.html",
+        "assets/app.js",
+        "assets/style.css",
+        "assets/openmis_ui.js",
+    ] {
+        assert!(
+            assets
+                .get(&path.into())
+                .is_some_and(|data| !data.is_empty()),
+            "missing or empty embedded asset {path}"
+        );
+    }
+    let wasm = assets
+        .get(&"assets/openmis_ui_bg.wasm".into())
+        .expect("embedded UI module");
+    assert!(wasm.starts_with(b"\0asm"));
+}
+
 #[test]
 fn actual_tauri_acl_denies_remote_frames_other_windows_and_arbitrary_commands() {
     let root = tempfile::tempdir().unwrap();
@@ -14,7 +41,7 @@ fn actual_tauri_acl_denies_remote_frames_other_windows_and_arbitrary_commands() 
         cache: Some(root.path().join("cache")),
     };
     let mut app = configure(mock_builder(), options)
-        .build(tauri::generate_context!())
+        .build(desktop_context())
         .unwrap();
     // The pinned mock runtime requires one event iteration to execute setup.
     #[allow(deprecated)]

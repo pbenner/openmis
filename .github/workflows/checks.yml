@@ -5,6 +5,11 @@ permissions:
 jobs:
   source-checks:
     runs-on: ubuntu-24.04
+    # Keep the native test binaries and embedded WASM build within runner disk space.
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
@@ -21,7 +26,6 @@ jobs:
       # Includes the same architecture and schema/coverage-inventory gates as local checks.
       # Full operation coverage remains a separate release gate and currently fails honestly.
       - run: make check
-      - run: make build-ui
       - run: cargo clippy --locked -p openmis-ui --target wasm32-unknown-unknown --all-features -- -D warnings
       # Reference integration is a separate required acceptance gate once T011 supplies
       # the verified deployment. This job does not claim database compatibility.

@@ -30,6 +30,12 @@ CI dependency installation is recorded in `.github/workflows/checks.yml`.
 Missing native libraries are a failed build prerequisite; `check-core` is explicitly
 a narrower development check and never substitutes for the desktop build gate.
 
+`make lint` and `make check` run `make build-ui` before compiling the desktop crate.
+This installs the pinned wasm-bindgen CLI under `.cache/wasm-tools` on first use,
+builds the shared UI and stages its HTML, JavaScript, CSS and WASM in `dist/desktop`.
+Run `make build-ui` first when invoking Cargo directly for the desktop crate on a
+fresh checkout or after UI changes. Generated assets stay out of version control.
+
 `make format` applies Rust/Python formatting. `make check` checks formatting, Clippy,
 Ruff, Python typing, and unit tests. `make test-integration` separately requires a
 verified, running native reference installation; absent fixtures fail explicitly.

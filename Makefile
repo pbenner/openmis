@@ -8,6 +8,7 @@ export CARGO_HOME := $(CURDIR)/.cache/cargo
 export PATH := $(CARGO_HOME)/bin:$(PATH)
 endif
 export UV_CACHE_DIR ?= $(CURDIR)/.cache/uv
+WASM_TOOLS ?= $(CURDIR)/.cache/wasm-tools
 
 .PHONY: help setup format format-check lint lint-core typecheck test-unit test-integration check check-core build-ui architecture contract-check
 
@@ -18,7 +19,7 @@ help:
 	@echo 'check-core     Server/tooling checks without the desktop native dependencies'
 	@echo 'test-standalone  Installed server on private PostgreSQL 18 clusters (PG18_TEST_BIN)'
 	@echo 'test-integration  Run external-service tests; missing fixtures fail explicitly'
-	@echo 'build-ui       Compile the shared UI for WASM'
+	@echo 'build-ui       Build and stage the shared WASM UI for Tauri'
 
 setup:
 	uv sync --frozen --all-packages --group dev
@@ -31,7 +32,7 @@ format-check:
 	cargo fmt --all -- --check
 	uv run --frozen ruff format --check python tools tests examples
 
-lint:
+lint: build-ui
 	cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
 	uv run --frozen ruff check python tools tests examples
 
@@ -177,8 +178,13 @@ test-integration:
 	cargo test --locked -p openmis-server --test worker
 	uv run --frozen pytest -q -m integration
 
-build-ui:
-	cargo build --locked -p openmis-ui --target wasm32-unknown-unknown
+.PHONY: wasm-bindgen
+wasm-bindgen:
+	cargo install wasm-bindgen-cli --version 0.2.131 --locked --root "$(WASM_TOOLS)"
+
+# Tauri embeds the complete frontend during macro expansion, including in Clippy.
+build-ui: wasm-bindgen
+	python3 tools/build_ui.py --wasm-bindgen "$(WASM_TOOLS)/bin/wasm-bindgen" --desktop
 
 architecture:
 	cargo run --locked -p xtask -- architecture check --root "$(CURDIR)"

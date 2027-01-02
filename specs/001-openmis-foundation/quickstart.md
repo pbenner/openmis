@@ -59,14 +59,12 @@ rustup toolchain install 1.101.0 --profile minimal --component rustfmt --compone
 rustup target add wasm32-unknown-unknown --toolchain 1.101.0
 uv sync --frozen --all-packages --group dev
 cargo build --locked --workspace --exclude openmis-desktop
-cargo run --locked -p xtask -- ui build
+make build-ui
 ```
 
-The setup checks that currently run are `make check` and `make build-ui` (the latter
-compiles the WASM crate; it does not produce a working browser application). The typed
-`xtask ui build` interface still exits with an explicit unimplemented error until the
-asset pipeline exists. Rust 1.101.0 is installed locally; the Python packages currently
-contain scaffolding rather than public SDK methods.
+`make build-ui` installs the pinned wasm-bindgen CLI and stages the shared frontend
+in `dist/desktop` for Tauri. `make check` includes this step. Follow the
+[UI build instructions](../../docs/ui.md) to create a separate server bundle.
 
 ## 2. Prepare and inspect the upstream input fixture
 

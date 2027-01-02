@@ -10,7 +10,6 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 openmis-contracts.workspace = true
-leptos.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 url = "=2.5.9"
@@ -18,6 +17,7 @@ percent-encoding = "=2.3.2"
 sha2 = "=0.10.9"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
+leptos.workspace = true
 wasm-bindgen = "=0.2.131"
 wasm-bindgen-futures = "=0.4.81"
 js-sys = "=0.3.108"

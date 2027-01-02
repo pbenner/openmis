@@ -192,7 +192,7 @@ Build tools require a checkout; installed applications do not. From the workspac
 
 ```bash
 source dev/environment.sh
-cargo install wasm-bindgen-cli --version 0.2.131 --locked --root .cache/wasm-tools
+make wasm-bindgen
 python3 tools/build_ui.py --output "$PWD/artifacts/ui/package" \
   --wasm-bindgen "$PWD/.cache/wasm-tools/bin/wasm-bindgen"
 ```
@@ -204,8 +204,9 @@ uses the page's origin, and the configured OIDC redirect must match its callback
 HTTPS is required except explicitly enabled loopback development. See the
 [configuration contract](../specs/001-openmis-foundation/contracts/configuration.md).
 
-`make check` runs native transport/state and asset relocation tests. `make build-ui` compiles
-WASM; also run WASM-target Clippy because browser code is target-specific:
+`make check` runs `make build-ui` to stage the shared frontend in `dist/desktop`
+before checking the desktop crate. It tests the embedded assets, native transport,
+state and asset relocation. Run WASM-target Clippy separately to check browser code.
 
 ```bash
 cargo clippy --locked -p openmis-ui --target wasm32-unknown-unknown --all-features -- -D warnings
