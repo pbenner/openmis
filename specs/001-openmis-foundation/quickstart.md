@@ -206,8 +206,14 @@ The source databases retain their original database schema fingerprints.
 
 ```bash
 cargo run --locked -p xtask -- test-ui --client browser --suite core
-cargo run --locked -p xtask -- desktop build --format deb
-cargo run --locked -p xtask -- desktop build --format appimage
+```
+
+Build both the Debian package and AppImage following the
+[Linux desktop build instructions](../../docs/desktop-builds.md). Launch the
+compiled `xtask` directly for packaging so Cargo's library paths do not affect
+the release checks. Then run the desktop suite.
+
+```bash
 cargo run --locked -p xtask -- test-ui --client desktop --suite core
 ```
 

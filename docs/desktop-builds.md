@@ -8,10 +8,13 @@ publishing a release.
 
 Install the build dependencies listed in that workflow. Compile the shared UI
 with `tools/build_ui.py`, giving it an absolute output directory and an explicit
-wasm-bindgen executable. Then run:
+wasm-bindgen executable. From the repository root, compile `xtask` and launch it
+directly. Using `cargo run` adds library directories to `LD_LIBRARY_PATH` and
+triggers the release builder's check for foreign libraries.
 
 ```bash
-cargo run --locked -p xtask -- desktop build \
+cargo build --locked -p xtask --target-dir "$OPENMIS_SOURCE/target"
+"$OPENMIS_SOURCE/target/debug/xtask" desktop build \
   --format deb \
   --root "$OPENMIS_SOURCE" \
   --ui-bundle "$OPENMIS_SHARED_UI" \
@@ -51,8 +54,10 @@ restrictive checkout umask cannot make installed resources unreadable. The packa
 check inspects extracted directory/file permissions and rejects privileged bits or
 shared writable files. For AppImage it inspects the actual SquashFS filesystem;
 the runtime's own extraction command deliberately creates a private directory.
-CI retains `build.log` on failure as well as success. A failed check does not create
-a successful build receipt.
+If packaging fails, download `openmis-linux-<format>-diagnostics` from the CI run.
+It contains the driver's console output even if a preflight check failed before
+`build.log` existed, plus any build and extraction logs. CI uploads packages and
+receipts only after all packaging checks pass.
 
 Installed desktop entries use `openmis`, which resolves the native executable next
 to itself and reports missing libraries before starting it. `openmis --runtime-check`

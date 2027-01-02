@@ -1,10 +1,13 @@
 """Release gates reject newer baselines and unsafe asset replacement."""
 
 import importlib.util
+import os
 import stat
+import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
 
 
 @pytest.fixture
@@ -14,6 +17,45 @@ def builder():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+@pytest.mark.parametrize("package", ["deb", "appimage"])
+@pytest.mark.parametrize("library_path", [None, "/foreign/lib"])
+def test_ci_preserves_the_release_environment_and_early_diagnostics(
+    tmp_path, package, library_path
+):
+    workflow = Path(__file__).parents[1] / ".github/workflows/desktop.yml"
+    steps = yaml.safe_load(workflow.read_text())["jobs"]["packages"]["steps"]
+    build = next(step for step in steps if step.get("id") == "package")
+    # GitHub Actions enables pipefail when Bash is explicitly selected.
+    assert build["shell"] == "bash"
+    # Stand in for the compiled driver on hosts without the release toolchain.
+    driver = tmp_path / "target/debug/xtask"
+    driver.parent.mkdir(parents=True)
+    driver.write_text(
+        '#!/bin/sh\n[ "$1 $2" = "desktop build" ] || exit 2\n'
+        'echo "preflight LD_LIBRARY_PATH=${LD_LIBRARY_PATH-unset}" >&2\nexit 23\n'
+    )
+    driver.chmod(0o755)
+    env = {
+        "PATH": os.defpath,
+        "GITHUB_WORKSPACE": str(tmp_path),
+        "RUNNER_TEMP": str(tmp_path),
+    }
+    if library_path:
+        env["LD_LIBRARY_PATH"] = library_path
+    script = build["run"].replace("${{ matrix.format }}", package)
+    result = subprocess.run(
+        ["bash", "-eo", "pipefail", "-c", script],
+        env=env,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 23
+    expected = f"preflight LD_LIBRARY_PATH={library_path or 'unset'}"
+    assert expected in result.stdout + result.stderr
+    assert expected in (tmp_path / f"openmis-{package}.log").read_text()
 
 
 def test_release_baseline_requires_declared_os_architecture_and_actual_elf_symbols(builder):

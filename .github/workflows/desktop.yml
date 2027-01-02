@@ -31,16 +31,21 @@ jobs:
           tar -xzf "$RUNNER_TEMP/tauri/cli.tgz" -C "$RUNNER_TEMP/tauri"
       - name: Build shared UI
         run: python3 tools/build_ui.py --wasm-bindgen "$RUNNER_TEMP/wasm-tools/bin/wasm-bindgen" --output "$RUNNER_TEMP/shared-ui"
+      # cargo run adds its own LD_LIBRARY_PATH, which the release builder rejects.
+      - name: Compile desktop build driver
+        run: cargo build --locked -p xtask --target-dir "$GITHUB_WORKSPACE/target"
       - name: Build and inspect package
-        run: >-
-          cargo run --locked -p xtask -- desktop build
-          --format "${{ matrix.format }}" --root "$GITHUB_WORKSPACE"
-          --ui-bundle "$RUNNER_TEMP/shared-ui"
-          --output "$RUNNER_TEMP/openmis-${{ matrix.format }}"
-          --build-directory "$RUNNER_TEMP/desktop-target"
-          --tauri "$RUNNER_TEMP/tauri/cargo-tauri"
+        id: package
+        shell: bash
+        run: |
+          "$GITHUB_WORKSPACE/target/debug/xtask" desktop build \
+            --format "${{ matrix.format }}" --root "$GITHUB_WORKSPACE" \
+            --ui-bundle "$RUNNER_TEMP/shared-ui" \
+            --output "$RUNNER_TEMP/openmis-${{ matrix.format }}" \
+            --build-directory "$RUNNER_TEMP/desktop-target" \
+            --tauri "$RUNNER_TEMP/tauri/cargo-tauri" \
+            2>&1 | tee "$RUNNER_TEMP/openmis-${{ matrix.format }}.log"
       - name: Retain package and build receipt
-        if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: openmis-linux-${{ matrix.format }}
@@ -52,5 +57,16 @@ jobs:
             ${{ runner.temp }}/openmis-${{ matrix.format }}/manifest.json
             ${{ runner.temp }}/openmis-${{ matrix.format }}/runtime.json
             ${{ runner.temp }}/openmis-${{ matrix.format }}/build.log
+      - name: Retain package failure diagnostics
+        if: failure() && steps.package.outcome == 'failure'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: openmis-linux-${{ matrix.format }}-diagnostics
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/openmis-${{ matrix.format }}.log
+            ${{ runner.temp }}/openmis-${{ matrix.format }}/build.log
+            ${{ runner.temp }}/openmis-${{ matrix.format }}/extract.log
       # Release publishing and the graphical distribution/display matrix are
       # separate steps; package creation does not certify application acceptance.
