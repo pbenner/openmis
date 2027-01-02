@@ -30,7 +30,7 @@ impl std::error::Error for ControlError {}
 
 #[derive(Clone)]
 pub struct DatabaseConfig {
-    options: PgConnectOptions,
+    pub(crate) options: PgConnectOptions,
     database: String,
     role: String,
     max_connections: u32,

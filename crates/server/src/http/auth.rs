@@ -1,6 +1,7 @@
 //! Authentication transport. Secrets are confined to bounded request bodies, secure
 //! cookies and one-time issuance responses; none enter tracing or business receipts.
 use super::{ServiceState, TraceId, problem, wire};
+use crate::auth::Directory as AccessDirectory;
 use crate::auth::{
     providers::ProviderError,
     sessions::{self, Authenticated, CsrfContext, SessionError, SessionMode},
@@ -12,7 +13,7 @@ use axum::{
     http::{HeaderMap, HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
 };
-use openmis_compatibility::openbis_7_0::access::{AccessDirectory, NativeIdentity};
+use openmis_compatibility::openbis_7_0::access::NativeIdentity;
 use openmis_contracts::{
     Wire, dto,
     values::{Nullable, Presence},

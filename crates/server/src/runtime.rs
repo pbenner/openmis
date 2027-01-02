@@ -1,5 +1,4 @@
-//! Dependency assembly and service lifecycle. Database migrations and installation
-//! registration are explicit operator actions, never implicit startup side effects.
+//! Service lifecycle. Only an explicitly selected standalone server may provision stores.
 use crate::{
     config::{Config, ProcessRole},
     http::{self, ServiceState},
@@ -15,9 +14,13 @@ use tracing_subscriber::{
     Layer, fmt::writer::BoxMakeWriter, layer::SubscriberExt, util::SubscriberInitExt,
 };
 mod search;
+pub mod standalone;
 
 pub fn tracing(config: &Config) -> Result<(), &'static str> {
-    let writer = if let Some(root) = &config.storage.log_root {
+    tracing_at(config.storage.log_root.as_deref())
+}
+fn tracing_at(root: Option<&std::path::Path>) -> Result<(), &'static str> {
+    let writer = if let Some(root) = root {
         let file = fs::File::create_new(root.join(format!("openmis-{}.jsonl", std::process::id())))
             .map_err(|_| "log_file_unavailable")?;
         BoxMakeWriter::new(file)

@@ -117,7 +117,7 @@ pub struct Authenticated {
 pub async fn verify(
     store: &openmis_coordination::control::ControlStore,
     registry: &super::settings::ProviderRegistry,
-    directory: &openmis_compatibility::openbis_7_0::access::AccessDirectory,
+    directory: &super::Directory,
     token: &str,
     supplied_mode: SessionMode,
 ) -> Result<Authenticated, SessionError> {
@@ -141,7 +141,7 @@ pub async fn verify(
 pub async fn recheck(
     store: &openmis_coordination::control::ControlStore,
     registry: &super::settings::ProviderRegistry,
-    directory: &openmis_compatibility::openbis_7_0::access::AccessDirectory,
+    directory: &super::Directory,
     authenticated: &Authenticated,
 ) -> Result<Authenticated, SessionError> {
     verify_digest(
@@ -156,7 +156,7 @@ pub async fn recheck(
 async fn verify_digest(
     store: &openmis_coordination::control::ControlStore,
     registry: &super::settings::ProviderRegistry,
-    directory: &openmis_compatibility::openbis_7_0::access::AccessDirectory,
+    directory: &super::Directory,
     token_digest: Vec<u8>,
     supplied_mode: SessionMode,
 ) -> Result<Authenticated, SessionError> {

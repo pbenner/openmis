@@ -36,8 +36,8 @@ struct FileConfig {
     max_sessions_per_identity: u32,
     #[serde(default = "challenge_capacity")]
     max_pending_challenges: u32,
-    project_authorization: bool,
-    project_authorization_users: String,
+    project_authorization: Option<bool>,
+    project_authorization_users: Option<String>,
     providers: Vec<RawProvider>,
     #[serde(default)]
     bindings: Vec<IdentityBinding>,
@@ -97,6 +97,21 @@ impl AuthConfig {
         environment: &BTreeMap<String, String>,
         resolve_secrets: bool,
     ) -> Result<Self, ProviderError> {
+        Self::read(path, environment, resolve_secrets, false)
+    }
+    pub fn standalone(
+        path: &Path,
+        environment: &BTreeMap<String, String>,
+        resolve: bool,
+    ) -> Result<Self, ProviderError> {
+        Self::read(path, environment, resolve, true)
+    }
+    fn read(
+        path: &Path,
+        environment: &BTreeMap<String, String>,
+        resolve_secrets: bool,
+        standalone: bool,
+    ) -> Result<Self, ProviderError> {
         let file = fs::File::open(path).map_err(|_| ProviderError::Configuration)?;
         let mut text = String::new();
         file.take(1_048_577)
@@ -121,7 +136,14 @@ impl AuthConfig {
             || raw.providers.is_empty()
             || raw.providers.len() > 32
             || raw.bindings.len() > 100_000
-            || raw.project_authorization_users != ".*"
+            || if standalone {
+                raw.project_authorization.is_some()
+                    || raw.project_authorization_users.is_some()
+                    || !raw.bindings.is_empty()
+            } else {
+                raw.project_authorization.is_none()
+                    || raw.project_authorization_users.as_deref() != Some(".*")
+            }
         {
             return Err(ProviderError::Configuration);
         }
@@ -245,7 +267,7 @@ impl AuthConfig {
             limits,
             origin: raw.origin,
             session_ttl_seconds: raw.session_ttl_seconds,
-            project_authorization: raw.project_authorization,
+            project_authorization: raw.project_authorization.unwrap_or(false),
             providers,
             bindings: raw.bindings,
             secret_sources,
@@ -298,7 +320,7 @@ impl ProviderRegistry {
     /// identity matching is explicit and exact; failed mappings reveal no user data.
     pub async fn resolve_subject(
         &self,
-        directory: &openmis_compatibility::openbis_7_0::access::AccessDirectory,
+        directory: &super::Directory,
         provider_id: &str,
         subject: &str,
         now: i64,
@@ -306,6 +328,22 @@ impl ProviderRegistry {
         if !self.providers.contains_key(provider_id) {
             return Err(ProviderError::Rejected);
         }
+        let directory = match directory {
+            super::Directory::Native(d) => d,
+            super::Directory::Standalone(pool) => {
+                let identity =
+                    openmis_compatibility::standalone::access::resolve(pool, provider_id, subject)
+                        .await
+                        .map_err(|_| ProviderError::Unavailable)?
+                        .ok_or(ProviderError::Rejected)?;
+                return Ok(openmis_compatibility::openbis_7_0::access::NativeIdentity {
+                    display_name: identity.user_name.clone(),
+                    revision: identity.id.clone(),
+                    email: None,
+                    identity,
+                });
+            }
+        };
         let binding = self
             .config
             .bindings
@@ -329,7 +367,7 @@ impl ProviderRegistry {
     }
     pub async fn credentials(
         &self,
-        directory: &openmis_compatibility::openbis_7_0::access::AccessDirectory,
+        directory: &super::Directory,
         provider_id: &str,
         native_user_name: &str,
         password: &str,
@@ -338,6 +376,12 @@ impl ProviderRegistry {
         let Some(Provider::Ldap(provider)) = self.providers.get(provider_id) else {
             return Err(ProviderError::UnsupportedMode);
         };
+        if matches!(directory, super::Directory::Standalone(_)) {
+            let subject = provider.authenticate(native_user_name, password).await?;
+            return self
+                .resolve_subject(directory, provider_id, &subject, now)
+                .await;
+        }
         let bindings: Vec<_> = self
             .config
             .bindings

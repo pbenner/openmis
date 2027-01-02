@@ -1,15 +1,14 @@
 # Server configuration and authentication
 
 The complete, current setting inventory, precedence, path bases, resource ownership
-and lifecycle rules are in [configuration.md](configuration.md). The ordinary server
-executable remains read-only; implemented mutation services are assembled separately
-by the fenced native acceptance harness. See [operations.md](operations.md) for the
+and lifecycle rules are in [configuration.md](configuration.md). Native startup is read-only. Standalone startup supports the
+[space workflow](operations.md#standalone-enrollment-and-saves). See [operations.md](operations.md) for the
 current deployment scope. This page describes authentication behavior shared by those
 assemblies.
 
 ## Authentication provider configuration
 
-Select a file based on `dev/auth.providers.example.toml`. Its top-level fields are
+For native mode select a file based on `dev/auth.providers.example.toml`. Its top-level fields are
 `origin` (exact HTTPS origin), `session_ttl_seconds` (60–86400, default 28800),
 `project_authorization` (required native setting), `project_authorization_users`
 (required; the verified baseline is `.*`), `providers` and explicit subject `bindings`.
@@ -81,3 +80,65 @@ plus a unique `--name` and unprivileged `--port`. No ports are published; the te
 LDAP container is stopped after the run. `tools/control_fixture.py ... test --suite
 sessions` separately exercises durable expiry, revocation and concurrent rotation.
 
+
+## Standalone first launch
+
+Start with [the standalone example](../dev/openmis.standalone.toml). Use a
+running PostgreSQL 18 cluster. Supply the following secret variables to the
+first server through your process manager. Each URL must explicitly select
+the same cluster, a separate login and its intended database. The application
+databases must be absent. No openBIS installation or native storage is needed.
+
+| Example variable | Target and permissions |
+| --- | --- |
+| `OPENMIS_SETUP_URL` | Existing maintenance database, here `postgres`. A dedicated non-superuser needs CREATE on that database, CREATEDB and SET membership of the two owner roles. |
+| `OPENMIS_CONTROL_OWNER_URL` | Future `om_control` database, nonadministrative owner for control migrations |
+| `OPENMIS_RESEARCH_OWNER_URL` | Future `om_data` database, separate nonadministrative research owner |
+| `OPENMIS_CONTROL_DATABASE_URL` | `om_control`, restricted control runtime login |
+| `OPENMIS_RESEARCH_URL` | `om_data`, restricted research reader |
+
+Allow the four target logins to connect to the maintenance database for
+preflight. None may inherit another login or elevated privileges. Use
+protected PostgreSQL connections and keep credentials outside the TOML file.
+Use the same maintenance database for every setup session. The server
+reserves both names in its private `openmis_bootstrap` schema there.
+
+A DBA can prepare the logins on a fresh PostgreSQL 18 cluster with the
+following grants, then configure the site's normal authentication securely.
+These statements contain no passwords and create no application databases.
+
+```sql
+CREATE ROLE om_setup LOGIN CREATEDB;
+CREATE ROLE om_research_owner LOGIN;
+CREATE ROLE om_control_owner LOGIN;
+CREATE ROLE om_reader LOGIN;
+CREATE ROLE om_control LOGIN;
+GRANT CREATE ON DATABASE postgres TO om_setup;
+GRANT om_control_owner, om_research_owner TO om_setup WITH INHERIT FALSE, SET TRUE;
+```
+
+Use the reader login for `om_data` and the control login for `om_control`.
+For a site that will accept saves also create `om_writer` with LOGIN only.
+The checks require permission to inspect the PostgreSQL system identifier
+via `pg_catalog.pg_control_system()`. Give the logins CONNECT on the
+maintenance database if the cluster restricts that default. Keep the two
+application databases absent until first launch. Set up the
+[administrator mapping](operations.md#standalone-enrollment-and-saves)
+now or enroll offline later.
+
+```sh
+openmis-server config check --config dev/openmis.standalone.toml
+openmis-server serve --config dev/openmis.standalone.toml
+```
+
+Check `GET /api/v1/health` on the configured listener. With the example
+settings the server listens on loopback port 8080. The first launch creates
+both databases, their schemas and the configured directories. Remove the
+setup and owner credentials for subsequent launches. Save the installation
+ID from `installation.json` in the configured state directory independently
+of this host and cluster. Back up the reservation and both databases.
+A replacement host with an empty state root must set
+`standalone.expected_installation_id` to the saved ID and use the runtime
+credentials only. Never change names or delete a reservation to bypass a
+failed startup. An unavailable existing installation requires inspection
+or restore.

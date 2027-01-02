@@ -380,6 +380,16 @@ async fn visible_in(
             .await
             .map_err(|_| Failure::Unavailable);
     }
+    if state.standalone.is_some() {
+        return Ok(match receipt {
+            PublicOperation::Native(r) => {
+                r.operation_id == "create_entity"
+                    && r.target == crate::services::standalone::COLLECTION
+                    && r.principal == authenticated.identity.identity.id
+            }
+            PublicOperation::Queued(_) => false,
+        });
+    }
     let Some(policy) = state.operation_visibility.as_ref() else {
         return Ok(false);
     };

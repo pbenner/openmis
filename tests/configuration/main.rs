@@ -88,3 +88,4 @@ impl Drop for Fixture {
         fs::remove_dir_all(&self.root).unwrap();
     }
 }
+mod standalone;

@@ -31,5 +31,6 @@ pub mod file_commands;
 pub mod file_mutations;
 pub mod file_submissions;
 pub mod snapshots;
+pub mod standalone;
 pub mod transfer_cleanup;
 pub mod transfer_publication;

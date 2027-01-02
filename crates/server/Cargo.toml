@@ -65,3 +65,7 @@ path = "../../tests/compatibility/native_dispatch/main.rs"
 [lints]
 workspace = true
 
+
+[[test]]
+name = "standalone"
+path = "../../tests/standalone/main.rs"

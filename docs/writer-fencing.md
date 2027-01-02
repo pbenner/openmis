@@ -111,3 +111,32 @@ checkout. They do not mark research mutations complete or release publication ba
 Protocol references: [PostgreSQL role revocation](https://www.postgresql.org/docs/18/sql-revoke.html),
 [backend termination](https://www.postgresql.org/docs/18/functions-admin.html), and
 [Podman process isolation](https://docs.podman.io/en/v4.9.3/markdown/podman-run.1.html).
+
+## Standalone spaces
+
+Standalone has one PostgreSQL participant named `research` and no file
+participants. A separate local Linux profile records each worker's boot,
+PID and user namespaces, UID, PID, generation, writer role and prepare
+budget during admission. This profile requires a shared, visible procfs on
+the same boot and in the same namespaces. Terminate and reap every worker
+and disable restart supervision. A missing host identity, live process,
+reused PID or remaining registration prevents retirement. Other deployment
+topologies need an independently supported fencing profile.
+
+The operator library starts with `ControlStore::begin_standalone_fence` and
+the single recorded database target. It blocks admission and verifies the
+registered inventory. Use the existing `fence_database` driver with a separate
+DBA and restricted NOINHERIT recovery login authorized to assume the retired
+writer. Pass its proof to `FenceGuard::finish_standalone`. The controller
+checks physical process retirement and session exclusion before recording
+evidence and advancing the epoch. This profile rejects any file bindings.
+The native Podman profile continues to require the complete container proof.
+
+Use the verified recovery epoch with `JobQueue::reclaim_fenced` and
+`claim_recovery`. Resolve the linked operation with `Recovery::recover` and
+`SpaceVerifier`, publish the resulting proof, then finish the claim.
+Reconcile all effects against the original IDs and decisions. A verified
+fence leaves the installation blocked. The executable never advances the
+epoch on timeout, automatically rotates a generation or reopens a block.
+The [disposable integration harness](../tests/standalone/support/fencing.rs)
+demonstrates the library sequence with isolated credentials.

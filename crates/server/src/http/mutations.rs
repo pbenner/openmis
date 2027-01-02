@@ -186,6 +186,60 @@ pub(super) async fn submit(
                 json!({})
             }
         };
+        if state.standalone.is_some() {
+            use openmis_domain::authorization::{Action as Permission, Resource, authorize};
+            if !matches!(action, Action::Create) || !matches!(kind, Some(RecordKind::Spaces)) {
+                return Err(Failure::Unsupported);
+            }
+            authorize(
+                &auth.access,
+                Permission::Write,
+                &Resource {
+                    space_id: None,
+                    project_id: None,
+                    is_internal: false,
+                },
+                auth.session.server_now,
+            )
+            .map_err(|_| Failure::NotFound)?;
+            openmis_compatibility::standalone::spaces::validate(&payload)
+                .ok_or(Failure::Invalid)?;
+            let queue = state.mutation_queue.as_ref().ok_or(Failure::Closed)?;
+            let operation = OperationRequest {
+                principal: auth.identity.identity.id.clone(),
+                idempotency_key: key,
+                identity: RequestIdentity {
+                    operation_id: action.name().into(),
+                    target: crate::services::standalone::COLLECTION.into(),
+                    payload,
+                    preconditions,
+                },
+            };
+            let mut job = match queue.submit(operation).await.map_err(job_error)? {
+                Submission::ExistingOperation(op) => return Ok(op.id),
+                Submission::Job(job) => job,
+            };
+            // A retry can recover the same request if its worker has not linked
+            // an operation before the bounded HTTP wait expires.
+            for _ in 0..100 {
+                if let Some(id) = job.operation_id {
+                    return Ok(id);
+                }
+                if job.state == openmis_coordination::jobs::JobState::Rejected {
+                    return Err(match job.error_code.as_deref() {
+                        Some("conflict") => Failure::Conflict,
+                        _ => Failure::Invalid,
+                    });
+                }
+                tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+                job = queue
+                    .get_for(&auth.identity.identity.id, &job.id)
+                    .await
+                    .map_err(job_error)?
+                    .ok_or(Failure::Unavailable)?;
+            }
+            return Err(Failure::Unavailable);
+        }
         let mut targets = vec![];
         let target = match action {
             Action::Create => {

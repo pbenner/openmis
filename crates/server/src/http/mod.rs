@@ -55,8 +55,9 @@ pub struct ServiceState {
     decoding: Arc<Semaphore>,
     next_trace: AtomicU64,
     pub(crate) authentication: Option<Arc<crate::auth::settings::ProviderRegistry>>,
-    pub(crate) identities: Option<openmis_compatibility::openbis_7_0::access::AccessDirectory>,
+    pub(crate) identities: Option<crate::auth::Directory>,
     operation_visibility: Option<Arc<dyn operations::OperationVisibility>>,
+    pub(crate) standalone: Option<crate::services::records::StandaloneRecords>,
     records: Option<Arc<crate::services::records::RecordServices>>,
     access: Option<Arc<crate::services::access::AccessServices>>,
     access_queue: Option<openmis_coordination::jobs::JobQueue>,
@@ -71,7 +72,7 @@ pub struct ServiceState {
     transfer_queue: Option<openmis_coordination::jobs::JobQueue>,
     definitions: Option<Arc<crate::services::definitions::DefinitionServices>>,
     guided_submissions: bool,
-    mutation_queue: Option<openmis_coordination::jobs::JobQueue>,
+    pub(crate) mutation_queue: Option<openmis_coordination::jobs::JobQueue>,
     model_reads: Option<Arc<crate::services::model_reads::ModelReadServices>>,
     model_previews: Option<Arc<dyn crate::services::model_preview::PreviewApi>>,
     model_queue: Option<openmis_coordination::jobs::JobQueue>,
@@ -101,6 +102,7 @@ impl ServiceState {
             authentication: None,
             identities: None,
             operation_visibility: None,
+            standalone: None,
             records: None,
             access: None,
             access_queue: None,
@@ -319,7 +321,7 @@ impl ServiceState {
             ));
         }
         state.authentication = Some(Arc::new(registry));
-        state.identities = Some(identities);
+        state.identities = Some(crate::auth::Directory::Native(identities));
         Ok(())
     }
     pub fn attach_model_reads(
@@ -427,7 +429,9 @@ impl ServiceState {
                 CapabilitiesWriteMode::ReadOnly
             },
             epoch: UnsignedString(installation.epoch.to_string()),
-            entity_kinds: if self.records.is_some() {
+            entity_kinds: if self.standalone.is_some() {
+                vec![EntityKind::Spaces]
+            } else if self.records.is_some() {
                 vec![
                     EntityKind::Spaces,
                     EntityKind::Projects,
@@ -1061,6 +1065,23 @@ async fn capabilities(State(state): State<Arc<ServiceState>>, request: Request) 
         None => state.installation.clone(),
     };
     let mut value = state.capabilities(&installation);
+    if let Some(records) = &state.standalone {
+        value
+            .operations
+            .extend(["list_entities", "get_entity"].map(str::to_owned));
+        if matches!(value.write_mode, CapabilitiesWriteMode::Enabled) {
+            if records
+                .control
+                .standalone_admission(installation.epoch)
+                .await
+                .unwrap_or(false)
+            {
+                value.operations.push("create_entity".into());
+            } else {
+                value.write_mode = CapabilitiesWriteMode::ReadOnly;
+            }
+        }
+    }
     if let Some(service) = &state.search {
         value.search_index_state = service.readiness().await;
     }

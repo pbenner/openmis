@@ -6,6 +6,23 @@ the connected server's capabilities and its current write mode. Current builds a
 under evaluation; see [compatibility status](compatibility.md). Your administrator
 supplies the server address and the workflows enabled for your installation.
 
+## Standalone workspaces
+
+A new standalone installation starts empty. Your administrator must enroll
+your exact provider account before you sign in. Other accounts cannot claim
+the site by signing in first. The first release supports one enrolled
+administrator and the space list, detail and creation workflow. Search,
+datasets, file transfers and native administration are outside this scope.
+
+Use your configured client to list spaces. If the server advertises
+`create_entity`, choose a unique space code and an optional description.
+The code is normalized to uppercase and serves as the permanent ID.
+Check the returned operation until it completes before relying on the new
+space. If a response is lost, retry the same request with the same
+idempotency key. A conflicting request needs its own key. When saves are
+unavailable, ask the operator to check worker status and outstanding
+operations. Restarting a client cannot clear a blocked installation.
+
 ## Sign in and choose where to work
 
 Open the supplied browser address and choose a sign-in provider. For the Linux app,

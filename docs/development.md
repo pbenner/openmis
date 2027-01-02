@@ -223,3 +223,35 @@ dependencies stay in the versioned adapter; the domain remains independent.
 [Canonical reads](canonical-reads.md) documents the authorized reader and its
 control-store publication implementation. Its `records` and `canonical-reads`
 fixture suites are separate from the broader, still-unfinished US1 roundtrip gate.
+
+## Standalone startup checks
+
+Use a non-root Linux account with a writable private temporary directory,
+an executable temporary filesystem, procfs and loopback networking. Install
+the pinned Rust toolchain, build dependencies and PostgreSQL 18 server and
+client binaries. No running PostgreSQL service or native fixture is needed.
+
+```sh
+export PG18_TEST_BIN=/usr/lib/postgresql/18/bin
+export TMPDIR=/tmp
+make test-standalone
+OPENMIS_TEST_ABSOLUTE_ROOTS=1 make test-standalone
+cargo test --locked -p openmis-server --test configuration
+```
+
+Each case starts a private cluster with `initdb` and `pg_ctl`, Unix sockets
+inside a mode-0700 directory and no TCP database listener. Keep temporary
+directory names short enough for Unix sockets. The harness uses `psql` for
+a competing creator and lock loss. A disposable cluster administrator creates
+separate setup, owner, reader, control, writer and recovery principals.
+Trust authentication and disabled fsync are confined to disposable clusters.
+The API and worker receive only their respective secrets. A loopback OIDC
+fixture provides signed challenges. SQL barriers and process termination
+exercise lease loss, preparation, durable decisions and publication.
+
+Missing binaries, wrong PostgreSQL version or unavailable isolation fail the
+job. To reproduce a case run, for example,
+`cargo test --locked -p openmis-server --test standalone -- writer_failures::interrupted_saves --nocapture`.
+Read the failing boundary and operation outcome before retrying. Keep database
+credentials out of reports. The separate `make check` and native startup
+checks retain their own prerequisites and acceptance evidence.

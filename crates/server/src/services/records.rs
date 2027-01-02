@@ -258,3 +258,81 @@ impl RecordServices {
         })
     }
 }
+
+pub struct StandaloneRecords {
+    pub pool: PgPool,
+    pub publication: Publication,
+    pub control: ControlStore,
+}
+impl StandaloneRecords {
+    pub async fn spaces(
+        &self,
+        actor: &str,
+        id: Option<&str>,
+        request: PageRequest,
+    ) -> Result<Page<dto::EntityPage>, ReadError> {
+        use super::standalone::{COLLECTION, entity};
+        use openmis_coordination::publication::{PublicationError, ReadKind};
+        use sha2::{Digest, Sha256};
+        let query = json!({"kind":COLLECTION,"limit":request.limit});
+        let after = match request.cursor {
+            Some(token) => Some(
+                self.control
+                    .resolve_read_cursor(actor, &query, &token)
+                    .await
+                    .map_err(cursor_error)?
+                    .as_str()
+                    .ok_or(ReadError::Invalid)?
+                    .to_owned(),
+            ),
+            None => None,
+        };
+        let bytes = self
+            .publication
+            .read_json(ReadKind::Record, vec![COLLECTION.into()], || async {
+                let mut conn = self
+                    .pool
+                    .acquire()
+                    .await
+                    .map_err(|_| PublicationError::Unavailable)?;
+                let rows = openmis_compatibility::standalone::spaces::list(
+                    &mut conn,
+                    actor,
+                    id,
+                    after.as_deref(),
+                    request.limit + 1,
+                )
+                .await
+                .map_err(|_| PublicationError::Unavailable)?;
+                rows.iter()
+                    .map(|s| entity(s).map_err(|_| PublicationError::Verification))
+                    .collect::<Result<Vec<_>, _>>()
+            })
+            .await
+            .map_err(|_| ReadError::Unavailable)?;
+        let mut items: Vec<dto::Entity> =
+            serde_json::from_slice(&bytes).map_err(|_| ReadError::Unavailable)?;
+        let more = items.len() > request.limit as usize;
+        items.truncate(request.limit as usize);
+        let next = if more {
+            let key = &items.last().ok_or(ReadError::Invalid)?.id.0;
+            Some(
+                self.control
+                    .save_read_cursor(actor, &query, &json!(key))
+                    .await
+                    .map_err(cursor_error)?,
+            )
+        } else {
+            None
+        };
+        let value = dto::EntityPage {
+            items,
+            page: page_info(next),
+        };
+        let revision = format!(
+            "{:x}",
+            Sha256::digest(serde_json::to_vec(&value).map_err(|_| ReadError::Unavailable)?)
+        );
+        Ok(Page { value, revision })
+    }
+}

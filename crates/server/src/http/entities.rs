@@ -90,6 +90,15 @@ pub(super) async fn list(
         {
             return Err(Failure::Unsupported);
         }
+        if let Some(records) = &state.standalone {
+            if kind.name() != "spaces" {
+                return Err(Failure::Unsupported);
+            }
+            let page = records
+                .spaces(&auth.identity.identity.id, None, native::paging(&query)?)
+                .await?;
+            return native::encoded(&page.value, &page.revision);
+        }
         let page = native::service(&state)?
             .entities(
                 &auth.identity.identity.id,
@@ -122,6 +131,23 @@ pub(super) async fn get(
         let kind = native::kind(&kind)?;
         native::id(&id)?;
         native::query(raw_query.as_deref(), &[])?;
+        if let Some(records) = &state.standalone {
+            if kind.name() != "spaces" {
+                return Err(Failure::Unsupported);
+            }
+            let page = records
+                .spaces(
+                    &auth.identity.identity.id,
+                    Some(&id),
+                    crate::services::records::PageRequest {
+                        limit: 1,
+                        cursor: None,
+                    },
+                )
+                .await?;
+            let value = page.value.items.first().ok_or(Failure::NotFound)?;
+            return native::encoded(value, &value.revision.0);
+        }
         let value = native::service(&state)?
             .detail(
                 &auth.identity.identity.id,

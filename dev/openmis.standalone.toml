@@ -1,0 +1,28 @@
+# No openBIS installation, manifest, native storage or preparatory migration.
+# Names below refer to environment variables. Never put passwords in this file.
+[installation]
+mode = "standalone"
+write_admission = false
+
+[http]
+bind = "127.0.0.1:8080"
+
+[standalone]
+maintenance_database = "postgres"
+database_name = "om_data"
+read_url_env = "OPENMIS_RESEARCH_URL"
+bootstrap_url_env = "OPENMIS_SETUP_URL"
+control_owner_url_env = "OPENMIS_CONTROL_OWNER_URL"
+owner_url_env = "OPENMIS_RESEARCH_OWNER_URL"
+# Set this on a replacement host to prohibit initialization.
+# expected_installation_id = "saved-installation-id"
+
+[control]
+database_name = "om_control"
+url_env = "OPENMIS_CONTROL_DATABASE_URL"
+
+[storage]
+state_root = "local/standalone/state"
+cache_root = "local/standalone/cache"
+temporary_root = "local/standalone/tmp"
+staging_root = "local/standalone/stage"

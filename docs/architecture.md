@@ -230,3 +230,25 @@ Unknown outcomes retain the decision, backups and reservations. The detailed lay
 metadata limits, retention responsibilities and evidence scope are documented in
 [storage-participant.md](storage-participant.md). Worker assembly must validate the
 complete storage inventory; the read-only API still assembles no mutation drivers.
+
+## Standalone installation boundary
+
+The entry point selects a deployment before loading any native manifest or
+opening native connections. Configuration inspection does no network or
+filesystem provisioning. The server owns local paths, credentials, the ID
+binding, process locks and provider discovery. The coordination crate owns
+the maintenance reservation, ordered name locks, pair verification, control
+registration, live worker admission and durable operation lifecycle. The
+standalone research adapter owns its SQL migrations, enrollment, access and
+space rows. The domain validates identity, normalized codes and authorization.
+
+A pre-existing PostgreSQL maintenance database retains the reservation across
+loss of either target. First setup publishes research readiness before control
+readiness. Attachment checks the persisted identity on both sides. No native
+release descriptor, Java service, storage broker, catalog or search service is
+needed. The API reads through the publication barrier and uses the existing
+authenticated HTTP contracts. Only a worker opens the research participant.
+An operation links its job and durable intent before acknowledgment. A
+committed save becomes readable after result verification and publication.
+See the [startup protocol](../specs/002-standalone-startup/contracts/startup.md)
+and [standalone recovery](operations.md#standalone-recovery).

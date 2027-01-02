@@ -16,6 +16,7 @@ help:
 	@echo 'format         Format Rust and Python sources'
 	@echo 'check          Required full formatting, lint, type and unit checks (needs desktop libraries)'
 	@echo 'check-core     Server/tooling checks without the desktop native dependencies'
+	@echo 'test-standalone  Installed server on private PostgreSQL 18 clusters (PG18_TEST_BIN)'
 	@echo 'test-integration  Run external-service tests; missing fixtures fail explicitly'
 	@echo 'build-ui       Compile the shared UI for WASM'
 
@@ -192,3 +193,8 @@ check: format-check architecture contract-check lint typecheck test-unit
 
 check-core: format-check architecture contract-check lint-core typecheck test-unit
 
+
+.PHONY: test-standalone
+test-standalone:
+	@test -x "$(PG18_TEST_BIN)/initdb" && test -x "$(PG18_TEST_BIN)/pg_ctl" && test -x "$(PG18_TEST_BIN)/psql" || { echo 'Set PG18_TEST_BIN to a PostgreSQL 18 bin directory' >&2; exit 1; }
+	cargo test --locked -p openmis-server --test standalone -- --test-threads=2

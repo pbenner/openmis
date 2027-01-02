@@ -2,6 +2,8 @@
 //! No configuration discovery or mutable global settings; entry points supply inputs.
 
 pub mod paths;
+pub mod standalone;
+pub use standalone::{Deployment, Standalone};
 mod ui;
 pub use ui::UiBootstrap;
 
@@ -27,6 +29,7 @@ pub struct ConfigInput {
 pub enum ProcessRole {
     Serve,
     Worker,
+    Enroll,
     Check,
 }
 
@@ -218,6 +221,61 @@ struct Setting {
 }
 // Only portable limits and secret-source names default. Endpoints/roots are explicit.
 const SETTINGS: &[Setting] = &[
+    Setting {
+        key: "installation.mode",
+        kind: Kind::Text,
+        default: Some("openbis"),
+    },
+    Setting {
+        key: "standalone.maintenance_database",
+        kind: Kind::Text,
+        default: None,
+    },
+    Setting {
+        key: "standalone.database_name",
+        kind: Kind::Text,
+        default: None,
+    },
+    Setting {
+        key: "standalone.read_url_env",
+        kind: Kind::Text,
+        default: None,
+    },
+    Setting {
+        key: "standalone.bootstrap_url_env",
+        kind: Kind::Text,
+        default: None,
+    },
+    Setting {
+        key: "standalone.owner_url_env",
+        kind: Kind::Text,
+        default: None,
+    },
+    Setting {
+        key: "standalone.control_owner_url_env",
+        kind: Kind::Text,
+        default: None,
+    },
+    Setting {
+        key: "standalone.writer_role",
+        kind: Kind::Text,
+        default: None,
+    },
+    Setting {
+        key: "standalone.expected_installation_id",
+        kind: Kind::Text,
+        default: None,
+    },
+    Setting {
+        key: "standalone.admin_provider",
+        kind: Kind::Text,
+        default: None,
+    },
+    Setting {
+        key: "standalone.admin_subject",
+        kind: Kind::Text,
+        default: None,
+    },
     Setting {
         key: "search.batch_size",
         kind: Kind::Integer,
@@ -565,75 +623,18 @@ impl Config {
         Self::load_for(ProcessRole::Check, input)
     }
     pub fn load_for(role: ProcessRole, input: ConfigInput) -> Result<Self, ConfigError> {
-        let base = if let Some(file) = &input.file {
-            if !file.is_absolute() {
-                return Err(ConfigError::new(
-                    "config",
-                    "option",
-                    "absolute_config_path_required",
-                ));
-            }
-            file.parent().map(Path::to_path_buf)
-        } else {
-            if input.base.as_ref().is_some_and(|p| !p.is_absolute()) {
-                return Err(ConfigError::new("base", "option", "absolute_base_required"));
-            }
-            input.base.clone()
-        };
-        if let Some(base) = &base
-            && !base.is_dir()
+        let resolved = Resolved::read(&input)?;
+        Self::legacy(role, input, resolved)
+    }
+    fn legacy(
+        role: ProcessRole,
+        input: ConfigInput,
+        resolved: Resolved,
+    ) -> Result<Self, ConfigError> {
+        if resolved.text("installation.mode")? != "openbis"
+            || resolved.values.keys().any(|k| k.starts_with("standalone."))
         {
-            return Err(ConfigError::new(
-                "base",
-                "option_or_file",
-                "directory_missing",
-            ));
-        }
-        let mut resolved = Resolved {
-            values: BTreeMap::new(),
-            sources: BTreeMap::new(),
-            base,
-        };
-        for setting in SETTINGS {
-            if let Some(value) = setting.default {
-                resolved.values.insert(
-                    setting.key.into(),
-                    parse_override(setting.key, value, "default")?,
-                );
-                resolved
-                    .sources
-                    .insert(setting.key.into(), "default".into());
-            }
-        }
-        if let Some(file) = &input.file {
-            let text = fs::read_to_string(file)
-                .map_err(|_| ConfigError::new("config", "file", "unreadable_file"))?;
-            let value = toml::from_str::<toml::Value>(&text)
-                .map_err(|_| ConfigError::new("config", "file", "malformed_toml"))?;
-            let mut values = BTreeMap::new();
-            flatten(&value, "", &mut values)?;
-            for (key, value) in values {
-                resolved.sources.insert(key.clone(), "file".into());
-                resolved.values.insert(key, value);
-            }
-        }
-        for setting in SETTINGS {
-            let name = environment_name(setting.key);
-            if let Some(value) = input.environment.get(&name) {
-                resolved.values.insert(
-                    setting.key.into(),
-                    parse_override(setting.key, value, &format!("environment:{name}"))?,
-                );
-                resolved
-                    .sources
-                    .insert(setting.key.into(), format!("environment:{name}"));
-            }
-        }
-        for (key, value) in &input.overrides {
-            resolved
-                .values
-                .insert(key.clone(), parse_override(key, value, "option")?);
-            resolved.sources.insert(key.clone(), "option".into());
+            return Err(resolved.error("installation.mode", "invalid_or_mixed_mode"));
         }
         let secret_names = [
             resolved.text("legacy.read_url_env")?,
@@ -727,15 +728,6 @@ impl Config {
                 "write_admission_requires_verified_fencing",
             ));
         }
-        let lease_seconds: u32 = resolved.number("worker.lease_seconds", 3600)?;
-        let heartbeat_interval_seconds: u32 =
-            resolved.number("worker.heartbeat_interval_seconds", 1200)?;
-        if heartbeat_interval_seconds > lease_seconds / 3 {
-            return Err(resolved.error(
-                "worker.heartbeat_interval_seconds",
-                "heartbeat_must_fit_three_times_in_lease",
-            ));
-        }
         let mut config = Self {
             search: SearchSettings {
                 batch_size: resolved.number("search.batch_size", 256)?,
@@ -752,16 +744,7 @@ impl Config {
                 manifest: resolved.path("installation.manifest")?,
                 write_admission,
             },
-            http: HttpSettings {
-                bind: resolved
-                    .text("http.bind")?
-                    .parse()
-                    .map_err(|_| resolved.error("http.bind", "invalid_listen_address"))?,
-                active_requests: resolved.number("http.active_requests", 65536)?,
-                file_streams: resolved.number("http.file_streams", 4096)?,
-                request_timeout_seconds: resolved.number("http.request_timeout_seconds", 3600)?,
-                max_request_bytes: resolved.number("http.max_request_bytes", 1073741824)?,
-            },
+            http: http(&resolved)?,
             legacy: LegacySettings {
                 read_url_env: secret_names[0].clone(),
                 max_connections: resolved.number("legacy.max_connections", 1024)?,
@@ -773,19 +756,7 @@ impl Config {
                 max_connections: resolved.number("control.max_connections", 1024)?,
                 url: control_url,
             },
-            worker: WorkerSettings {
-                mutation_url_env: secret_names[2].clone(),
-                max_connections: resolved.number("worker.max_connections", 1024)?,
-                max_concurrent_jobs: resolved.number("worker.max_concurrent_jobs", 64)?,
-                max_pending_jobs: resolved.number("worker.max_pending_jobs", 1_000_000)?,
-                max_running_jobs: resolved.number("worker.max_running_jobs", 4096)?,
-                lease_seconds,
-                heartbeat_interval_seconds,
-                poll_interval_ms: resolved.number("worker.poll_interval_ms", 60_000)?,
-                max_job_seconds: resolved.number("worker.max_job_seconds", 86_400)?,
-                shutdown_grace_seconds: resolved.number("worker.shutdown_grace_seconds", 3600)?,
-                mutation_url,
-            },
+            worker: worker(&resolved, mutation_url)?,
             storage: StorageSettings {
                 committed_root: resolved.path("storage.committed_root")?,
                 state_root: resolved.path("storage.state_root")?,
@@ -818,9 +789,6 @@ impl Config {
             sources: resolved.sources.clone(),
             path_base: resolved.base.clone(),
         };
-        if config.http.file_streams > config.http.active_requests {
-            return Err(resolved.error("http.file_streams", "exceeds_active_requests"));
-        }
         if config.search.lease_seconds < 3 * config.search.deadline_seconds as u32 {
             return Err(resolved.error("search.lease_seconds", "must_cover_three_search_deadlines"));
         }
@@ -850,4 +818,124 @@ impl Config {
     pub fn redacted_json(&self) -> serde_json::Value {
         serde_json::to_value(self).expect("configuration contains only serializable settings")
     }
+}
+
+impl Resolved {
+    fn read(input: &ConfigInput) -> Result<Self, ConfigError> {
+        let base = if let Some(file) = &input.file {
+            if !file.is_absolute() {
+                return Err(ConfigError::new(
+                    "config",
+                    "option",
+                    "absolute_config_path_required",
+                ));
+            }
+            file.parent().map(Path::to_path_buf)
+        } else {
+            if input.base.as_ref().is_some_and(|p| !p.is_absolute()) {
+                return Err(ConfigError::new("base", "option", "absolute_base_required"));
+            }
+            input.base.clone()
+        };
+        if let Some(base) = &base
+            && !base.is_dir()
+        {
+            return Err(ConfigError::new(
+                "base",
+                "option_or_file",
+                "directory_missing",
+            ));
+        }
+        let mut resolved = Resolved {
+            values: BTreeMap::new(),
+            sources: BTreeMap::new(),
+            base,
+        };
+        for setting in SETTINGS {
+            if let Some(value) = setting.default {
+                resolved.values.insert(
+                    setting.key.into(),
+                    parse_override(setting.key, value, "default")?,
+                );
+                resolved
+                    .sources
+                    .insert(setting.key.into(), "default".into());
+            }
+        }
+        if let Some(file) = &input.file {
+            let text = fs::read_to_string(file)
+                .map_err(|_| ConfigError::new("config", "file", "unreadable_file"))?;
+            let value = toml::from_str::<toml::Value>(&text)
+                .map_err(|_| ConfigError::new("config", "file", "malformed_toml"))?;
+            let mut values = BTreeMap::new();
+            flatten(&value, "", &mut values)?;
+            for (key, value) in values {
+                resolved.sources.insert(key.clone(), "file".into());
+                resolved.values.insert(key, value);
+            }
+        }
+        for setting in SETTINGS {
+            let name = environment_name(setting.key);
+            if let Some(value) = input.environment.get(&name) {
+                resolved.values.insert(
+                    setting.key.into(),
+                    parse_override(setting.key, value, &format!("environment:{name}"))?,
+                );
+                resolved
+                    .sources
+                    .insert(setting.key.into(), format!("environment:{name}"));
+            }
+        }
+        for (key, value) in &input.overrides {
+            resolved
+                .values
+                .insert(key.clone(), parse_override(key, value, "option")?);
+            resolved.sources.insert(key.clone(), "option".into());
+        }
+        Ok(resolved)
+    }
+}
+fn http(resolved: &Resolved) -> Result<HttpSettings, ConfigError> {
+    let settings = HttpSettings {
+        bind: resolved
+            .text("http.bind")?
+            .parse()
+            .map_err(|_| resolved.error("http.bind", "invalid_listen_address"))?,
+        active_requests: resolved.number("http.active_requests", 65536)?,
+        file_streams: resolved.number("http.file_streams", 4096)?,
+        request_timeout_seconds: resolved.number("http.request_timeout_seconds", 3600)?,
+        max_request_bytes: resolved.number("http.max_request_bytes", 1073741824)?,
+    };
+    if settings.file_streams > settings.active_requests {
+        return Err(resolved.error("http.file_streams", "exceeds_active_requests"));
+    }
+    Ok(settings)
+}
+fn worker(
+    resolved: &Resolved,
+    mutation_url: Option<SecretUrl>,
+) -> Result<WorkerSettings, ConfigError> {
+    let lease_seconds: u32 = resolved.number("worker.lease_seconds", 3600)?;
+    let heartbeat_interval_seconds: u32 =
+        resolved.number("worker.heartbeat_interval_seconds", 1200)?;
+    if heartbeat_interval_seconds > lease_seconds / 3 {
+        return Err(resolved.error(
+            "worker.heartbeat_interval_seconds",
+            "heartbeat_must_fit_three_times_in_lease",
+        ));
+    }
+    let settings = WorkerSettings {
+        mutation_url_env: resolved.text("worker.mutation_url_env")?,
+        max_connections: resolved.number("worker.max_connections", 1024)?,
+        max_concurrent_jobs: resolved.number("worker.max_concurrent_jobs", 64)?,
+        max_pending_jobs: resolved.number("worker.max_pending_jobs", 1_000_000)?,
+        max_running_jobs: resolved.number("worker.max_running_jobs", 4096)?,
+        lease_seconds,
+        heartbeat_interval_seconds,
+        poll_interval_ms: resolved.number("worker.poll_interval_ms", 60_000)?,
+        max_job_seconds: resolved.number("worker.max_job_seconds", 86_400)?,
+        shutdown_grace_seconds: resolved.number("worker.shutdown_grace_seconds", 3600)?,
+        mutation_url,
+    };
+    Ok(settings)
 }

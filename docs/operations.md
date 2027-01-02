@@ -1,9 +1,10 @@
 # Installation operations
 
 OpenMIS has scoped native, browser, desktop and SDK acceptance evidence, but **no
-final certified production profile**. The ordinary `openmis-server` executable runs
-read-only services and the search projector; write admission is rejected and native
-mutation handlers are not registered there. The native acceptance harness separately
+final certified production profile**. The [standalone path](server-configuration.md#standalone-first-launch)
+can create a new installation and enable space creation. The native
+`openmis-server` deployment runs read-only services and the search projector.
+It rejects write admission. The native acceptance harness separately
 assembles implemented mutation services inside physically fenced, disposable copies.
 Do not deploy that harness as a production service. See [compatibility](compatibility.md)
 and [implementation status](../specs/001-openmis-foundation/implementation-status.md).
@@ -138,3 +139,116 @@ Use stop/reconfigure/start for settings changes and full handover/fencing for ch
 ownership, credentials, roots or mounts. Upgrade control schemas only with the explicit
 migration credential. Keep old evidence and backups. Pending human, performance, final
 relocation and production assembly gates remain explicit in implementation status.
+
+## Standalone recovery
+
+Save the installation ID from `storage.state_root/installation.json` off host.
+Back up both databases and the two matching rows of
+`openmis_bootstrap.reservation` in the maintenance database at a consistent,
+quiescent point. Preserve roles, grants, the cluster identity and the binding.
+Test restoration on an isolated copy. A new cluster identifier requires a
+separate migration procedure. This launcher cannot rebind a backup to a
+different cluster. Never edit markers, drop databases or clear reservations to
+force a launch.
+
+* On `initialization_busy` or `not_ready`, wait for the other server, then
+  retry. For a database connection failure inspect service availability,
+  TLS, authentication and permissions before retrying.
+* For an interrupted first launch, inspect both reserved targets and the
+  committed phase using the setup role. Retry the same unbound server with
+  both runtime credentials, maintenance login and both owner credentials.
+  Keep creation authority through research creation. Once both markers are
+  present a retry can finish verification and publication without CREATEDB.
+* On `inspection_required`, `unexpected_store` or `reservation_conflict`,
+  stop setup. Compare owners, pair bindings, phases, versions, migration
+  checksums and privileges against the [recovery table](../specs/002-standalone-startup/contracts/startup.md#recovery-decisions).
+  A creation intent or an unmarked database cannot prove ownership. Preserve
+  the targets and investigate the interrupted operation with the DBA.
+* On `restore_required`, stop all services and restore the missing installation
+  from consistent backups. For an ID mismatch verify the configuration and
+  original binding before reconnecting. A replacement host uses the saved
+  `standalone.expected_installation_id` and runtime credentials alone.
+  A completed pair without a published local file also needs that pin.
+
+## Standalone enrollment and saves
+
+Use [standalone first launch](server-configuration.md#standalone-first-launch).
+If you know the initial administrator, configure the provider file, administrator
+and optional writer **before the first launch**. Otherwise start without those
+settings and use the offline procedure below. Put these entries in the existing
+`[standalone]` section of the example and add a single `[auth]` section.
+
+```toml
+admin_provider = "lab"
+admin_subject = "exact-subject-from-provider"
+writer_role = "om_writer"
+
+[auth]
+providers_file = "providers.toml"
+```
+
+For example, use the following shape for an OIDC provider. Replace the
+origin, issuer, client and registered redirect URI with the site's settings.
+The client secret belongs in the API's secret environment.
+
+```toml
+origin = "https://research.example"
+[[providers]]
+id = "lab"
+label = "Lab"
+kind = "oidc"
+endpoint = "https://identity.example"
+client_id = "openmis"
+client_secret_env = "LAB_OIDC_SECRET"
+redirect_uri = "https://research.example/callback"
+```
+
+A verified OIDC subject or LDAP identity must match the enrollment exactly.
+Omit native username bindings and project settings. There is no default
+password. The first grant is distinct from the permanent enrollment record.
+Revoking the grant ends protected access. Restarting or repeating enrollment
+cannot restore it. A site enrolled without a writer stays read-only in this
+version.
+
+For **offline enrollment** stop every API and worker, configure the mapping
+and set `standalone.expected_installation_id` to the saved ID. Keep
+`installation.write_admission = false`. Use both runtime URL variables
+and only `OPENMIS_RESEARCH_OWNER_URL` from the privileged setup environment.
+Run the command once on the installation host.
+
+```sh
+openmis-server standalone enroll-admin --config /absolute/path/site.toml
+```
+
+The command acquires exclusive maintenance access. It refuses live processes,
+a conflicting ID, an existing enrollment, unresolved work or a fence. It
+creates no session. Remove the owner secret when the command succeeds.
+
+For saves, create the restricted PostgreSQL LOGIN role before enrollment.
+Give it no memberships, ownership or administrative privileges. Enrollment
+grants schema usage, read access and insertion into the space table. Only
+the worker receives `OPENMIS_WORKER_DATABASE_URL` for that login and the
+research database. Supply the two runtime URLs to both processes. Configure
+the same `worker.max_running_jobs` on all workers. Reserve at least this many
+PostgreSQL prepared transactions for OpenMIS in addition to other cluster
+users. The server never changes PostgreSQL settings.
+
+Set `installation.write_admission = true` on the API and worker and restart
+them with the same site file. The API can start first. The worker must
+verify the installation, grants, prepare capacity, inventory and coordinator
+before the API advertises creation. Use `GET /api/v1/capabilities` with an
+authenticated session to check `write_mode` and `operations`. The worker runs
+with `openmis-server worker --config /absolute/path/site.toml`.
+
+If a worker dies with unfinished work, keep the installation closed. Inspect
+the job claim, participant records, decision and prepared transactions.
+Never clear a claim manually or commit a prepared transaction by hand.
+Follow [writer fencing](writer-fencing.md#standalone-spaces) and
+[decision recovery](mutation-coordinator.md). A completed fence leaves
+admission blocked. Recovery in this increment uses the operator library.
+There is no automatic writer replacement or public recovery command.
+
+For upgrades stop writes, quiesce all processes and take a consistent backup.
+This version recognizes the standalone baseline only. A migration mismatch
+or newer schema requires inspection and a compatible executable. Never run
+openBIS migrations or handover against these stores.

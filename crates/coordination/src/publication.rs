@@ -129,13 +129,14 @@ impl Publication {
     ) -> Result<ReadVersion, PublicationError> {
         // One statement gives versions, barriers and installation ownership from
         // one PostgreSQL snapshot; no unlocked check/read gap is trusted.
-        let rows=sqlx::query("SELECT i.id,i.epoch,i.active_family,i.mode,coalesce(v.version,0) AS version,EXISTS(SELECT 1 FROM openmis_control.publication_barrier b WHERE b.resource=q.resource) AS blocked FROM unnest($1::text[]) WITH ORDINALITY AS q(resource,ordinal) CROSS JOIN openmis_control.installation i LEFT JOIN openmis_control.publication_version v ON v.resource=q.resource WHERE i.singleton ORDER BY q.ordinal")
+        let rows=sqlx::query("SELECT i.id,i.epoch,i.active_family,i.mode,coalesce(i.release_manifest->>'engine'='openmis-standalone/1' AND i.mode='read_only' AND NOT i.admission_open,false) AS standalone_reader,coalesce(v.version,0) AS version,EXISTS(SELECT 1 FROM openmis_control.publication_barrier b WHERE b.resource=q.resource) AS blocked FROM unnest($1::text[]) WITH ORDINALITY AS q(resource,ordinal) CROSS JOIN openmis_control.installation i LEFT JOIN openmis_control.publication_version v ON v.resource=q.resource WHERE i.singleton ORDER BY q.ordinal")
             .bind(resources).fetch_all(connection).await.map_err(|_|PublicationError::Unavailable)?;
         if rows.len() != resources.len()
             || rows.iter().any(|r| {
                 r.get::<bool, _>("blocked")
                     || r.get::<&str, _>("active_family") != "openmis"
-                    || !matches!(r.get::<&str, _>("mode"), "enabled" | "blocked")
+                    || !(r.get::<bool, _>("standalone_reader")
+                        || matches!(r.get::<&str, _>("mode"), "enabled" | "blocked"))
             })
         {
             return Err(PublicationError::Unavailable);

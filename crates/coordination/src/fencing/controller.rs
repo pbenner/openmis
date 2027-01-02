@@ -46,11 +46,14 @@ pub struct FenceInventory {
 }
 impl FenceInventory {
     pub(crate) fn validate(&self) -> Result<(), FenceError> {
+        self.validate_profile(false)
+    }
+    fn validate_profile(&self, local: bool) -> Result<(), FenceError> {
         if self.databases.is_empty()
             || self.databases.len() > 256
-            || self.workers.is_empty()
+            || (local && (!self.workers.is_empty() || self.databases.len() != 1))
             || self.workers.len() > 256
-            || !self.workers.iter().any(|w| w.kind == WorkerKind::Storage)
+            || (!local && !self.workers.iter().any(|w| w.kind == WorkerKind::Storage))
         {
             return Err(FenceError::Incomplete);
         }
@@ -187,10 +190,10 @@ impl ControlStore {
         connection: &mut sqlx::PgConnection,
         epoch: i64,
     ) -> Result<RecoveryOwnership, FenceError> {
-        let row=sqlx::query("SELECT i.id,f.inventory FROM openmis_control.writer_fence f JOIN openmis_control.installation i ON i.id=f.installation_id WHERE i.singleton AND i.active_family='openmis' AND i.mode='blocked' AND i.epoch=$1 AND f.new_epoch=i.epoch AND f.verified_at IS NOT NULL AND NOT EXISTS(SELECT 1 FROM openmis_control.writer_fence pending WHERE pending.installation_id=i.id AND pending.old_epoch=i.epoch AND pending.verified_at IS NULL)").bind(epoch).fetch_optional(connection).await.map_err(|_|FenceError::Unavailable)?.ok_or(FenceError::StaleOwner)?;
+        let row=sqlx::query("SELECT i.id,f.inventory,coalesce(i.release_manifest->>'engine'='openmis-standalone/1' AND jsonb_typeof(f.evidence->'retired_processes')='array',false) AS local FROM openmis_control.writer_fence f JOIN openmis_control.installation i ON i.id=f.installation_id WHERE i.singleton AND i.active_family='openmis' AND i.mode='blocked' AND i.epoch=$1 AND f.new_epoch=i.epoch AND f.verified_at IS NOT NULL AND NOT EXISTS(SELECT 1 FROM openmis_control.writer_fence pending WHERE pending.installation_id=i.id AND pending.old_epoch=i.epoch AND pending.verified_at IS NULL)").bind(epoch).fetch_optional(connection).await.map_err(|_|FenceError::Unavailable)?.ok_or(FenceError::StaleOwner)?;
         let inventory: FenceInventory =
             serde_json::from_value(row.get("inventory")).map_err(|_| FenceError::WrongIdentity)?;
-        inventory.validate()?;
+        inventory.validate_profile(row.get("local"))?;
         Ok(RecoveryOwnership {
             installation: row.get("id"),
             epoch,
@@ -205,6 +208,28 @@ impl ControlStore {
         inventory: FenceInventory,
     ) -> Result<FenceGuard, FenceError> {
         inventory.validate()?;
+        self.start_fence(epoch, inventory, false).await
+    }
+    /// Database-only deployments keep an append-only inventory of every locally
+    /// registered process. No caller-supplied PID or success flag is accepted.
+    pub async fn begin_standalone_fence(
+        &self,
+        epoch: i64,
+        database: DatabaseTarget,
+    ) -> Result<FenceGuard, FenceError> {
+        let inventory = FenceInventory {
+            databases: vec![database],
+            workers: vec![],
+        };
+        inventory.validate_profile(true)?;
+        self.start_fence(epoch, inventory, true).await
+    }
+    async fn start_fence(
+        &self,
+        epoch: i64,
+        inventory: FenceInventory,
+        local: bool,
+    ) -> Result<FenceGuard, FenceError> {
         if epoch <= 0 || epoch == i64::MAX {
             return Err(FenceError::Invalid);
         }
@@ -242,6 +267,20 @@ impl ControlStore {
             return Err(FenceError::StaleOwner);
         }
         let manifest: Value = row.get("release_manifest");
+        if local {
+            if manifest["engine"] != "openmis-standalone/1" {
+                return Err(FenceError::WrongIdentity);
+            }
+            let db = &inventory.databases[0];
+            let matches:bool=sqlx::query_scalar("SELECT EXISTS(SELECT FROM openmis_control.standalone WHERE state='ready' AND binding->>'installation_id'=$1 AND binding->>'cluster'=$2 AND binding->>'research'=$3)
+             AND NOT EXISTS(SELECT FROM openmis_control.storage_binding)
+             AND EXISTS(SELECT FROM openmis_control.standalone_worker WHERE epoch=$4)
+             AND NOT EXISTS(SELECT FROM openmis_control.standalone_worker WHERE epoch=$4 AND NOT (writer_role=ANY($5)))")
+            .bind(&id).bind(&db.system_identifier).bind(&db.database).bind(epoch).bind(&db.retired_roles).fetch_one(&mut *tx).await.map_err(|_|FenceError::Unavailable)?;
+            if !matches || db.resource != "research" || db.retired_roles.len() != 1 {
+                return Err(FenceError::Incomplete);
+            }
+        }
         if let Some(expected) = manifest.get("database_versions").and_then(Value::as_object) {
             let names: BTreeSet<_> = inventory
                 .databases
@@ -322,7 +361,8 @@ impl FenceGuard {
         workers: Vec<RetiredContainer>,
         generation: GenerationProcessProof,
     ) -> Result<RecoveryOwnership, FenceError> {
-        if databases.len() != self.inventory.databases.len()
+        if self.inventory.workers.is_empty()
+            || databases.len() != self.inventory.databases.len()
             || workers.len() != self.inventory.workers.len()
         {
             return Err(FenceError::Incomplete);
@@ -372,6 +412,44 @@ impl FenceGuard {
         verify_storage_roots(&mut self.connection, &self.inventory).await?;
         let evidence = json!({"databases":databases.iter().map(|p|json!({"resource":p.resource(),"prepared":p.prepared_ids()})).collect::<Vec<_>>(),
             "retired_containers":workers.iter().map(|p|p.container_id()).collect::<Vec<_>>()});
+        self.advance(evidence).await
+    }
+    /// Require both physical database exclusion and proof that every registered
+    /// worker has disappeared from the same host and PID namespace.
+    pub async fn finish_standalone(
+        mut self,
+        proof: DatabaseFenceProof,
+    ) -> Result<RecoveryOwnership, FenceError> {
+        let [target] = self.inventory.databases.as_slice() else {
+            return Err(FenceError::Incomplete);
+        };
+        if !self.inventory.workers.is_empty()
+            || proof.resource() != target.resource
+            || proof.database() != target.database
+            || proof.system_identifier() != target.system_identifier
+            || proof.recovery_role() != target.recovery_role
+            || proof.retired_roles() != target.retired_roles
+        {
+            return Err(FenceError::WrongIdentity);
+        }
+        let closed:bool=sqlx::query_scalar("SELECT pg_try_advisory_lock(hashtextextended('openmis/writer/'||$1::text,$2)) AND NOT EXISTS(SELECT FROM openmis_control.storage_binding)").bind(&self.installation).bind(self.old_epoch).fetch_one(&mut *self.connection).await.map_err(|_|FenceError::Unavailable)?;
+        if !closed {
+            return Err(FenceError::SessionsRemain);
+        }
+        let rows:Vec<(String,i64)>=sqlx::query_as("SELECT host,worker_pid FROM openmis_control.standalone_worker WHERE epoch=$1 ORDER BY registered_at").bind(self.old_epoch).fetch_all(&mut *self.connection).await.map_err(|_|FenceError::Unavailable)?;
+        let host = local_host().ok_or(FenceError::UnsafeIsolation)?;
+        if rows.is_empty() {
+            return Err(FenceError::Incomplete);
+        }
+        for (identity, pid) in &rows {
+            let path = PathBuf::from(format!("/proc/{pid}"));
+            if identity != &host || path.try_exists().map_err(|_| FenceError::UnsafeIsolation)? {
+                return Err(FenceError::UnsafeIsolation);
+            }
+        }
+        self.advance(json!({"databases":[{"resource":proof.resource(),"prepared":proof.prepared_ids()}],"retired_processes":rows})).await
+    }
+    async fn advance(mut self, evidence: Value) -> Result<RecoveryOwnership, FenceError> {
         let mut tx = self
             .connection
             .begin()
@@ -396,4 +474,25 @@ impl FenceGuard {
             inventory: self.inventory,
         })
     }
+}
+
+/// Bind Linux process observations to one boot, user and PID namespace.
+pub(crate) fn local_host() -> Option<String> {
+    use std::fs;
+    let boot = fs::read_to_string("/proc/sys/kernel/random/boot_id").ok()?;
+    let pid = fs::read_link("/proc/self/ns/pid").ok()?;
+    let user = fs::read_link("/proc/self/ns/user").ok()?;
+    let status = fs::read_to_string("/proc/self/status").ok()?;
+    let uid = status.lines().find(|line| line.starts_with("Uid:"))?;
+    let own = fs::read_link("/proc/self").ok()?;
+    if own.to_str()? != std::process::id().to_string() {
+        return None;
+    }
+    Some(format!(
+        "{}/{}/{}/{}",
+        boot.trim(),
+        pid.display(),
+        user.display(),
+        uid
+    ))
 }

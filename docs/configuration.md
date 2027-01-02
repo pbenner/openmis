@@ -1,9 +1,8 @@
 # Configuration reference
 
 This inventory describes the current executable and its separately configured clients.
-It does not enable production writes: `openmis-server` still rejects write admission,
-and its worker has no native mutation handlers. The fenced native scenario harness
-assembles those implemented services for acceptance work. See [operations](operations.md)
+The native deployment remains read-only. Standalone installations can enable
+coordinated space creation after enrollment and worker activation. See [operations](operations.md)
 and [compatibility](compatibility.md) before choosing a deployment.
 
 ## Resolution and sources
@@ -29,6 +28,38 @@ Libraries receive resolved paths and do not search the working directory. Settin
 are immutable during a process lifetime; use stop/reconfigure/start, with the ownership
 procedure below for storage or writer changes.
 
+## Standalone mode
+
+Use [the standalone example](../dev/openmis.standalone.toml). The same
+precedence and file-relative paths apply to every process, including
+`standalone enroll-admin`. Values in URL settings name environment variables.
+Choose distinct PostgreSQL login names and distinct secret sources. Database
+names are ASCII identifiers of at most 63 bytes. Both stores must be on the
+same cluster, separate from the selected maintenance database and templates.
+Use one explicit host, port, user and database per URL. For Unix sockets use
+a single absolute `host` query parameter with an empty host or `localhost`.
+Additional query parameters are restricted to TLS settings and application name.
+Never put passwords in TOML or command-line overrides.
+
+| Key | When to set it |
+| --- | --- |
+| `installation.mode` | Defaults to `openbis`. Set `standalone` explicitly for an independent site. |
+| `standalone.database_name`, `standalone.read_url_env` | Required research store and reader. Pair with `control.database_name` and `control.url_env`. |
+| `standalone.maintenance_database`, `standalone.bootstrap_url_env` | Required for first launch and setup recovery. Every starter must use the same maintenance database. |
+| `standalone.owner_url_env`, `standalone.control_owner_url_env` | Research and control migration owners during setup. Only the research owner is needed for offline enrollment. |
+| `standalone.expected_installation_id` | Pin a replacement host or offline enrollment to the original ID. A pin prohibits creation. |
+| `standalone.admin_provider`, `standalone.admin_subject` | Supply together with `auth.providers_file` for one-time enrollment. Keep the mapping unchanged. |
+| `standalone.writer_role` | Optional restricted login named at enrollment. Omission leaves this installation read-only. |
+
+Standalone uses the shared HTTP, worker and resource settings below. Supply
+distinct state, cache, temporary and staging roots. Each must be an owned
+directory or a safe path where the server can create one. Log storage is
+optional. Keep configuration, static assets and provider files outside those
+roots. Omit native profiles, manifest, legacy connections, search settings,
+committed storage and catalog paths. Provider files omit native project
+authorization and username bindings. [Enrollment and activation](operations.md#standalone-enrollment-and-saves)
+describe when individual secrets are needed.
+
 ## Server and worker settings
 
 Integers are positive unless stated otherwise. Sizes are bytes; durations use the
@@ -44,9 +75,9 @@ in the final column. The owner is the setting's first component.
 | `search.max_native_bytes` | integer | `8388608` | Native response budget, 1024–67108864 bytes. |
 | `search.max_response_bytes` | integer | `8388608` | Search response budget, 1024–8388608 bytes. |
 | `search.deadline_seconds` | integer | `30` | Search deadline, 1–60 s. |
-| `installation.profile_id` | text | Required/optional | Required; executable currently accepts `openbis-7.0.0`. This is not a certification claim. |
-| `installation.manifest` | text | Required/optional | Required readable release-manifest file; path base below. |
-| `installation.write_admission` | boolean | `false` | `true` is currently rejected by ordinary executable startup. Fixture assembly has separate verified ownership inputs. |
+| `installation.profile_id` | text | Required/optional | Required in native mode, which accepts `openbis-7.0.0`. This is not a certification claim. |
+| `installation.manifest` | text | Required/optional | Native mode requires a readable release manifest. |
+| `installation.write_admission` | boolean | `false` | Native startup rejects `true`. Standalone requires an enrolled writer and live admission for saves. |
 | `http.bind` | text | Required/optional | Required IP socket address; port 0 selects an ephemeral listener. |
 | `http.active_requests` | integer | `128` | Concurrent request bound, 1–65536. |
 | `http.file_streams` | integer | `16` | 1–4096 and no greater than active requests. |
@@ -58,16 +89,16 @@ in the final column. The owner is the setting's first component.
 | `control.database_name` | text | Required/optional | Required; must match URL and initialized control-store identity. |
 | `control.max_connections` | integer | `8` | Control pool, 1–1024. |
 | `worker.mutation_url_env` | text | `OPENMIS_WORKER_DATABASE_URL` | Name of sensitive mutation URL source; not loaded by `serve`. |
-| `worker.max_connections` | integer | `8` | 1–1024; ordinary worker currently does not open a mutation connection. |
+| `worker.max_connections` | integer | `8` | 1–1024. Standalone uses this limit for the research pool and each writer pool. |
 | `worker.max_concurrent_jobs` | integer | `8` | Local dispatch slots, 1–64. |
 | `worker.max_pending_jobs` | integer | `1024` | Installation queue capacity, 1–1000000. |
-| `worker.max_running_jobs` | integer | `64` | Installation running-job capacity, 1–4096. |
+| `worker.max_running_jobs` | integer | `64` | Installation running-job capacity, 1–4096. Standalone PostgreSQL writers support a prepare budget up to 1024. |
 | `worker.lease_seconds` | integer | `30` | Job lease, 1–3600 s; expiry never authorizes unfenced takeover. |
 | `worker.heartbeat_interval_seconds` | integer | `10` | 1–1200 s; must fit at least three times inside lease. |
 | `worker.poll_interval_ms` | integer | `100` | 1–60000 ms. |
 | `worker.max_job_seconds` | integer | `300` | 1–86400 s. |
 | `worker.shutdown_grace_seconds` | integer | `30` | 1–3600 s; unresolved effects remain durable after timeout. |
-| `storage.committed_root` | text | Required/optional | Required existing native root; never created or probed by a test write. |
+| `storage.committed_root` | text | Required/optional | Native mode requires an existing root. Startup never creates it or probes it by writing. |
 | `storage.state_root` | text | Required/optional | Required existing owned directory for durable operational files. |
 | `storage.staging_root` | text | Required/optional | Required existing owned staging directory; retain unresolved participant data. |
 | `storage.cache_root` | text | Required/optional | Required existing owned derived-data directory. |
@@ -82,7 +113,7 @@ in the final column. The owner is the setting's first component.
 | `resources.allow_loopback_http` | boolean | `false` | Permits HTTP only for explicitly selected loopback development endpoints. |
 | `auth.providers_file` | text | Required/optional | Optional readable provider/binding TOML file; absent leaves authentication unavailable. |
 
-## Credentials, resources and lifecycle
+## Native credentials, resources and lifecycle
 
 The three database source-variable names must differ. Their PostgreSQL URLs require
 explicit host, user and database; the control database must be separate from native

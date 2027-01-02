@@ -156,3 +156,31 @@ pub fn resolve_logical(root: &Path, name: &str) -> Result<PathBuf, ConfigError> 
     }
     Ok(result)
 }
+
+/// Check every existing component without creating files during inspection.
+pub(crate) fn standalone_root(path: &Path, key: &str) -> Result<PathBuf, ConfigError> {
+    if !path.is_absolute() || path.parent().is_none() {
+        return Err(error(key, "invalid_root"));
+    }
+    let mut p = PathBuf::new();
+    for part in path.components() {
+        if matches!(part, Component::ParentDir) {
+            return Err(error(key, "invalid_root"));
+        }
+        p.push(part);
+        match fs::symlink_metadata(&p) {
+            Ok(m) if !m.is_dir() => return Err(error(key, "unsafe_path_component")),
+            Ok(m)
+                if p == path
+                    && (m.uid() != rustix::process::geteuid().as_raw()
+                        || m.mode() & 0o022 != 0) =>
+            {
+                return Err(error(key, "unsafe_owned_directory_owner_or_permissions"));
+            }
+            Ok(_) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(_) => return Err(error(key, "directory_unreadable")),
+        }
+    }
+    Ok(p)
+}

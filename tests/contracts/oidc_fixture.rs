@@ -79,6 +79,7 @@ impl Fixture {
             .as_secs();
         let mut claims = json!({"iss":self.issuer,"aud":["fixture-client"],"sub":"stable-subject","exp":now+300,"iat":now,"nonce":challenge.nonce});
         match variant {
+            "unrelated" => claims["sub"] = json!("unrelated-subject"),
             "expired" => claims["exp"] = json!(now - 60),
             "issuer" => claims["iss"] = json!(format!("{}/different", self.issuer)),
             "audience" => claims["aud"] = json!(["another-client"]),

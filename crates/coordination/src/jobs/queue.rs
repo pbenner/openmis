@@ -123,6 +123,12 @@ impl JobQueue {
             .fetch_optional(&mut *tx).await.map_err(|_|JobError::Unavailable)?;
         let epoch = epoch.ok_or(JobError::StaleClaim)?;
         operation::owner(&mut tx, epoch, false).await?;
+        if !crate::installation::live_worker(&mut tx, epoch)
+            .await
+            .map_err(|_| JobError::Unavailable)?
+        {
+            return Err(JobError::StaleClaim);
+        }
         let pending: i64 = sqlx::query_scalar(
             "SELECT count(*) FROM openmis_control.job WHERE state IN ('queued','running','recovering')",
         )

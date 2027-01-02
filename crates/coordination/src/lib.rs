@@ -1,6 +1,7 @@
 //! Control-store coordination, publication, and recovery boundaries.
 
 pub mod afs;
+pub mod bootstrap;
 pub mod cancellation;
 pub mod catalog;
 pub mod control;
