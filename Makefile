@@ -7,7 +7,7 @@ export RUSTUP_HOME := $(CURDIR)/.cache/rustup
 export CARGO_HOME := $(CURDIR)/.cache/cargo
 export PATH := $(CARGO_HOME)/bin:$(PATH)
 endif
-export UV_CACHE_DIR := $(CURDIR)/.cache/uv
+export UV_CACHE_DIR ?= $(CURDIR)/.cache/uv
 
 .PHONY: help setup format format-check lint lint-core typecheck test-unit test-integration check check-core build-ui architecture contract-check
 
