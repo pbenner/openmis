@@ -31,6 +31,10 @@ T145, T149 and T150 remain open for final accessibility, combined acceptance
 and qualification. See [implementation-status.md](implementation-status.md)
 for evidence and limitations.
 
+New installations without an openBIS database have a separate
+[standalone startup checklist](../002-standalone-startup/tasks.md).
+Its tasks and acceptance results are independent of these release gates.
+
 **Engineering amendment (2026-12-28)**: NFR-001–NFR-004, SC-017/SC-018 and
 [Q01–Q08](contracts/configuration.md) apply to all affected work. T013/T015/T017 establish
 tests, dependency checks and typed configuration before application behavior. Later tasks
